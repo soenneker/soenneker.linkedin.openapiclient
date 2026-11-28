@@ -1,6 +1,6 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module7",
-  "Title": "Module 7 - Job posting to job requisition migration",
+  "Title": "Module 7 - Job posting to job requisition migration certification",
   "Version": "li-lts-2026-04",
   "Error": null,
   "Links": [
@@ -25,8 +25,8 @@
   "Blocks": [
     {
       "Kind": "text",
-      "Section": "Module 7 - Job posting to job requisition migration",
-      "Anchor": "module-7---job-posting-to-job-requisition-migration",
+      "Section": "Module 7 - Job posting to job requisition migration certification",
+      "Anchor": "module-7---job-posting-to-job-requisition-migration-certification",
       "SectionPath": [],
       "Text": "As a LinkedIn partner migrating from job postings to job requisitions, you must demonstrate every test case in this module to LinkedIn as part of certification. This module covers the full migration:",
       "Headers": [],
@@ -34,8 +34,8 @@
     },
     {
       "Kind": "text",
-      "Section": "Module 7 - Job posting to job requisition migration",
-      "Anchor": "module-7---job-posting-to-job-requisition-migration",
+      "Section": "Module 7 - Job posting to job requisition migration certification",
+      "Anchor": "module-7---job-posting-to-job-requisition-migration-certification",
       "SectionPath": [],
       "Text": "Prepare for migration cutover\nSync job requisitions\nSync job requisition stages\nMaintain requisition ID parity and deduplication\nRe-link migrated applications\nMaintain One Click Export continuity\nMigrate requisition ACLs\nComplete cross-cutting migration checks",
       "Headers": [],
