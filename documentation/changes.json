@@ -7,13 +7,10 @@
     "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api",
     "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/marketing-integrations-overview",
     "https://learn.microsoft.com/en-us/linkedin/sales/display-services/authentication-with-sales-access-tokens",
-    "https://learn.microsoft.com/en-us/linkedin/sales/display-services/embedding-the-iframe",
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/best-practices/application-development",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-function-codes",
-    "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/profile/full-profile",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module7"
+    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs"
   ],
   "ChangedPostmanCollections": [],
   "PostmanFetchIssues": [
