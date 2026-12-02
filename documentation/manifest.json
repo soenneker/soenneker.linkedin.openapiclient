@@ -578,7 +578,7 @@
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-videos": {
     "error": null,
     "file": "73d5b5d6bb13e4afb77be7dc.json",
-    "sha256": "cd258b2bb48d21055f062c632cbcef9e8023f7289df379dc7ccd328590ec2ad5",
+    "sha256": "b545f37d6b56e386cf456e168d02d6e33dfe6ac400c66108a81aaf94f2a7efc2",
     "version": "li-dma-data-portability-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-viewer-count-analytics": {
