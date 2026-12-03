@@ -222757,7 +222757,7 @@
             "url": "https://api.linkedin.com"
           }
         ],
-        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#",
+        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#sample-request-with-query-tunneling-4",
         "x-postman-variants": [
           {
             "effectiveAuth": {
@@ -223071,7 +223071,7 @@
             "url": "https://api.linkedin.com"
           }
         ],
-        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#",
+        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#api-details",
         "x-postman-variants": [
           {
             "effectiveAuth": {
@@ -443326,20 +443326,6 @@
         },
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin#share-media"
       },
-      "LearnDmaPagesDataPortabilityAnalyticsOrganizationalPageContentAnalyticsOrganizationalpagedimensionfilter": {
-        "required": [
-          "values"
-        ],
-        "type": "object",
-        "properties": {
-          "values": {
-            "type": "array",
-            "items": {},
-            "description": "Represents the filter list with the same dimension type.\n\nDocumented type: Array[OrganizationalPageAnalyticsDimension]\n\nRequirement: Yes"
-          }
-        },
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/organizational-page-content-analytics#organizationalpagedimensionfilter"
-      },
       "LearnDmaPagesDataPortabilityContentPostsTaggedentity": {
         "type": "object",
         "properties": {
@@ -466812,52 +466798,21 @@
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/creator-analytics#creatoranalyticsdatapoint"
       },
       "PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponsePaging": {
-        "required": [
-          "q",
-          "sourcePostEntity",
-          "metricType"
-        ],
         "type": "object",
         "properties": {
           "count": {
             "type": "integer",
-            "description": "The number of items you want included on each page of results. There could be fewer items remaining than the value you specify. Defaults to 10.\n\nDocumented type: Integer\n\nRequirement: No",
-            "format": "int32"
-          },
-          "dimensionFilters": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LearnDmaPagesDataPortabilityAnalyticsOrganizationalPageContentAnalyticsOrganizationalpagedimensionfilter"
-            },
-            "description": "The dimensions filters for filtering the data.\n\nDocumented type: array[OrganizationalPageDimensionFilter]\n\nRequirement: No"
+            "format": "int64"
           },
           "links": {
             "type": "array",
             "items": {}
           },
-          "metricType": {
-            "$ref": "#/components/schemas/PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponsePagingMetricType"
-          },
-          "q": {
-            "type": "string",
-            "description": "Name of the finder to retrieve data from. Finder name: postGestures.\n\nDocumented type: String\n\nRequirement: Yes"
-          },
-          "sourcePostEntity": {
-            "type": "string",
-            "description": "Source post entity URN for which the analytics is being fetched for. It can either be a share URN with format urn:li:share:{ID} or an ugcPost URN with format urn:li:ugcPost:{ID}.\n\nDocumented type: URN\n\nRequirement: Yes"
-          },
           "start": {
             "type": "integer",
-            "description": "The index of the first item you want results for. Defaults to 0.\n\nDocumented type: Integer\n\nRequirement: No",
-            "format": "int32"
-          },
-          "viewer": {
-            "type": "string",
-            "description": "Optional viewer support to provide guest URN with format urn:li:guest:{ID}.\n\nDocumented type: GuestUrn\n\nRequirement: No"
+            "format": "int64"
           }
-        },
-        "x-linkedin-schema": "dma_pages_data_portability_analytics_organizational_page_content_analytics_parameters_2",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/organizational-page-content-analytics#parameters-2"
+        }
       },
       "PagesDataPortabilityDmaDegreesGetall200ResponseElementsItem": {
         "required": [
@@ -508762,38 +508717,6 @@
           ]
         }
       },
-      "PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponsePagingMetricType": {
-        "enum": [
-          "IMPRESSIONS",
-          "COMMENTS",
-          "REACTIONS",
-          "REPOSTS"
-        ],
-        "type": "string",
-        "description": "Types of analytics that is to be requested. Supported enum values include: IMPRESSIONSCOMMENTSREACTIONSREPOSTS\n\nDocumented type: OrganizationalPageContentAnalyticsType\n\nRequirement: Yes",
-        "x-ms-enum": {
-          "name": "PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponsePagingMetricType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "IMPRESSIONS",
-              "name": "Impressions"
-            },
-            {
-              "value": "COMMENTS",
-              "name": "Comments"
-            },
-            {
-              "value": "REACTIONS",
-              "name": "Reactions"
-            },
-            {
-              "value": "REPOSTS",
-              "name": "Reposts"
-            }
-          ]
-        }
-      },
       "PagesDataPortabilityDmaOrganizationAclsFinderOrganization200ResponseElementsItemState": {
         "enum": [
           "APPROVED",
@@ -520170,6 +520093,20 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/creator-analytics#percentagechange"
     },
+    "LearnDmaPagesDataPortabilityAnalyticsOrganizationalPageContentAnalyticsOrganizationalpagedimensionfilter": {
+      "required": [
+        "values"
+      ],
+      "type": "object",
+      "properties": {
+        "values": {
+          "type": "array",
+          "items": {},
+          "description": "Represents the filter list with the same dimension type.\n\nDocumented type: Array[OrganizationalPageAnalyticsDimension]\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/organizational-page-content-analytics#organizationalpagedimensionfilter"
+    },
     "LearnDmaPagesDataPortabilityAnalyticsOrganizationalPageContentAnalyticsOrganizationalpagedimensionfilter61": {
       "required": [
         "value"
@@ -528689,7 +528626,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api#response-schema"
     },
-    "LearnMarketingCommunityManagementBoostBoostAnalytics": {
+    "LearnMarketingCommunityManagementBoostBoostAnalyticsMoneyamountObjectSchema": {
       "required": [
         "amount",
         "currencyCode"
@@ -528705,7 +528642,7 @@
           "description": "ISO currency code. The current response value is USD.\n\nDocumented type: String\n\nRequirement: Yes"
         }
       },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics#"
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics#moneyamount-object-schema"
     },
     "LearnMarketingCommunityManagementBoostBoostAnalyticsQueryParameters": {
       "required": [
@@ -545255,25 +545192,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#request-body-fields-1"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationNotes": {
-      "type": "object",
-      "properties": {
-        "atsCreatedAt": {
-          "type": "integer",
-          "description": "Date record was created in your ATS\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
-          "format": "int64"
-        },
-        "author": {
-          "description": "The person who wrote the note\n\nDocumented type: Actor\n\nRequirement: No"
-        },
-        "note": {
-          "type": "string",
-          "description": "A note about the application\n\nDocumented type: string\n\nRequirement: No"
-        }
-      },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
-    },
-    "LearnTalentMiddlewarePlatformSyncApplicationNotes1058": {
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesActorSchema": {
       "required": [
         "firstName",
         "lastName"
@@ -545289,7 +545208,7 @@
           "description": "The last name of the actor\n\nDocumented type: String\n\nRequirement: Required"
         }
       },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#actor-schema"
     },
     "LearnTalentMiddlewarePlatformSyncApplicationNotesActorSchema1": {
       "required": [
@@ -545309,6 +545228,24 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#actor-schema-1"
     },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesRequestBodyFields": {
+      "type": "object",
+      "properties": {
+        "atsCreatedAt": {
+          "type": "integer",
+          "description": "Date record was created in your ATS\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
+          "format": "int64"
+        },
+        "author": {
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncApplicationNotesRequestBodyFieldsAuthor"
+        },
+        "note": {
+          "type": "string",
+          "description": "A note about the application\n\nDocumented type: string\n\nRequirement: No"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#request-body-fields"
+    },
     "LearnTalentMiddlewarePlatformSyncApplicationNotesRequestBodyFields1": {
       "required": [
         "note",
@@ -545318,7 +545255,7 @@
       "type": "object",
       "properties": {
         "author": {
-          "description": "The person who wrote the note.\n\nDocumented type: Actor\n\nRequirement: No"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncApplicationNotesRequestBodyFields1Author"
         },
         "externalCreatedAt": {
           "type": "integer",
@@ -555772,6 +555709,42 @@
         }
       },
       "description": "The person who interviewed the candidate and wrote the evaluation.\n\nDocumented type: Actor\n\nRequirement: No"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesRequestBodyFieldsAuthor": {
+      "required": [
+        "firstName",
+        "lastName"
+      ],
+      "type": "object",
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required"
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the actor\n\nDocumented type: String\n\nRequirement: Required"
+        }
+      },
+      "description": "The person who wrote the note\n\nDocumented type: Actor\n\nRequirement: No"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesRequestBodyFields1Author": {
+      "required": [
+        "firstName",
+        "lastName"
+      ],
+      "type": "object",
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required"
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the actor\n\nDocumented type: String\n\nRequirement: Required"
+        }
+      },
+      "description": "The person who wrote the note.\n\nDocumented type: Actor\n\nRequirement: No"
     },
     "LearnTalentMiddlewarePlatformSyncJobRequisitionsApiRequestBodyFieldsCompensation": {
       "required": [

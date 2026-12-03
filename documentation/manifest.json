@@ -62,7 +62,7 @@
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/": {
     "error": null,
     "file": "ba2e42909389625015eb634a.json",
-    "sha256": "905df46c370e719f3e68300d5e822a0fa1123a4cd4cd3ab4a7f5ef592741e5f0",
+    "sha256": "7c61cb52ea0c3de145633a8aafa168dfb91fd0fac5f15da815625c739fddd6a4",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/decoration-change-with-activityurn": {
@@ -104,7 +104,7 @@
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/instant-reposts": {
     "error": null,
     "file": "3dfffee48e2abc3b4c06ae69.json",
-    "sha256": "21c06d063197ddae8136a379e7e95182d037b06955df22516dd8ab129a838f6a",
+    "sha256": "d7092019a626b85604794a1eb8f65a368a60d3d139768e61ff25ae65ea5c75df",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/invitations": {
@@ -128,7 +128,7 @@
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/people": {
     "error": null,
     "file": "d3e9de7c734fb2964d360bb1.json",
-    "sha256": "5854428afefa46442dbfed22468dfa79af49ec3693f93e34e72cf2e9a93754a3",
+    "sha256": "8246ffa012b59ea69edf3cde0d5c5f9831cb9dcadc817129310bf87c324968bd",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/recommendation": {
@@ -266,7 +266,7 @@
   "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/plugins": {
     "error": null,
     "file": "89ca717705f12cde1df5095d.json",
-    "sha256": "3024ee4af33d3e2057ab98452f76d1cc951f6d58b3103c6cb2b90eb87698ddfd",
+    "sha256": "f37a234dc539a353ff42a5aea323d526ab658884fef30d2a9c3729b16e836bf0",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/plugins/follow-company-plugin": {
@@ -326,7 +326,7 @@
   "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/branding-ux-guidelines": {
     "error": null,
     "file": "b405f2d94bbb049c71c2befc.json",
-    "sha256": "1b1bd691d5d4aaa1494463fb2216cbe774ec8cb06264fde47ab8750beb466bc7",
+    "sha256": "c1d100a172cea619a04fe094dac1be2f5dd78f9c5584e9c74e64d2df931c40e2",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/faq": {
@@ -404,7 +404,7 @@
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/creator-analytics": {
     "error": null,
     "file": "2a50cdcca25380f186e6437b.json",
-    "sha256": "725cf0a509bdcbcb90ae8dcee1c852f2aa2604bc90e634c68871642d2de3c1ac",
+    "sha256": "d7dd5d1539374ada5d2696e660c036cb97b2cf909a8369847ff544a1ff6d478e",
     "version": "li-dma-data-portability-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/organizational-page-content-analytics": {
@@ -452,7 +452,7 @@
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/feed-social-metadata": {
     "error": null,
     "file": "fe35576cee017b441d3623ac.json",
-    "sha256": "0c9c7d8b9665662ebc1ec722fbaf72a6ba2c7b30f096d311615eca3e15deac56",
+    "sha256": "09cf61a63d438e59bd826850e570e580be085cebdc28cd2b369fb148ee579ec9",
     "version": "li-dma-data-portability-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/ingested-content-summaries": {
@@ -704,7 +704,7 @@
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/featuredcommitment-taxonomy-versions": {
     "error": null,
     "file": "2f0994154cefbb6eb9c726fe.json",
-    "sha256": "3cbe601af280e94ae642a8ea6819410cb122c10c3e5d7bab19ecc92f6e16b82b",
+    "sha256": "93e083d8271d9339c3dca0760ee83788358956230887cdaa0bcfe9e132f771e4",
     "version": "li-dma-data-portability-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/fields-of-study": {
@@ -836,7 +836,7 @@
   "https://learn.microsoft.com/en-us/linkedin/learning/integrations/locale-and-type-api": {
     "error": null,
     "file": "c769aa568fa56ed5c1119a93.json",
-    "sha256": "4bd66d80148e93950c4179137ef80f5a04a2988275cec2c4fb6625432bbe3fc2",
+    "sha256": "ffbec3dca3c2149e446830775ae5ae21fa0e7ca91d4cb6f3e9ae2ee280b96f27",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/learning/integrations/release-notes": {
@@ -1040,7 +1040,7 @@
   "https://learn.microsoft.com/en-us/linkedin/learning/lms-integrations/integration-docs/lms-integrations-overview": {
     "error": null,
     "file": "a2c286d90a07243d026ad60f.json",
-    "sha256": "30b3619dcd82d0005563f670ff2481a152746a5faa5b91098d63fb7ebf4a9097",
+    "sha256": "8950100e2b89c776af340c2f84a9c63ab145cc63468fc4358102ca06cdf5a292",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/learning/lms-integrations/integration-docs/marc-records": {
@@ -1112,7 +1112,7 @@
   "https://learn.microsoft.com/en-us/linkedin/learning/lms-integrations/integration-docs/sumtotal": {
     "error": null,
     "file": "747dc7675f8a33b4d73d1b97.json",
-    "sha256": "2b329899e62e97d7a3582f24d47f00fee32ca052c2b30814aa97533161e36c5d",
+    "sha256": "ba09deca30c2fc649feb6369d9082cf54d1209a3e736346224937a234dbcf683",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/learning/lms-integrations/integration-docs/thrive": {
@@ -1382,13 +1382,13 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api": {
     "error": null,
     "file": "900f8e2ecc020ef34ba6876c.json",
-    "sha256": "30fd8f4ea1f54761cd6f8ea288119b1a20c41904d0282b28450ecafa38e6678f",
+    "sha256": "0413c0d93134b9f60c510bd7ef5ce71b6751c26c66a8950903baabcc731729f4",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/company-intelligence-overview": {
     "error": null,
     "file": "1575ff963dbe93a525a249fa.json",
-    "sha256": "fb1de691ab4827b305abf217e40992925fe7ae7e6ee479103dcd843b8b88f4da",
+    "sha256": "082d87452fd1e2460a2c0452332fa5adec48d8b72ef9a3cd4f433e642399735a",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/integration-requirements-company-intel": {
@@ -1418,7 +1418,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics": {
     "error": null,
     "file": "3285c4ccdd51f18d03513b38.json",
-    "sha256": "f342585a63a12d91043b755bd60576f8c21917d6371edbefe3239c52e0064267",
+    "sha256": "213a4fb52d30838b63158e2fb46c85af15e46222e02c91b22779e43fbf9574f2",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-overview": {
@@ -1652,7 +1652,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/reactions-api": {
     "error": null,
     "file": "30f1c1876d4b01c82a1b5d89.json",
-    "sha256": "d50ddf62f15c982c1038c3dfb7de62a473e83f0b9f67f6e0b2dd59fd0983ac96",
+    "sha256": "2ae827fea09641392681a3710956ddcf0c7c7e0f19f8ac2804e8b3a534c95bdb",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/share-targeting": {
@@ -1850,7 +1850,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversions-api-schema": {
     "error": null,
     "file": "65b529a53cd2fb48e3e1e78a.json",
-    "sha256": "64ec821aeed1bb02e1a1a6e387d8f834ac9e8b4f6f7e0be9dbe6ef49ea328111",
+    "sha256": "787c20a94c7efc5a4c91badf0f9ef698afb2eed173f27498951af60d67ea85e3",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/dynamic-utm-tracking": {
@@ -2234,7 +2234,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/getting-access-leadsync": {
     "error": null,
     "file": "e9824ad1d69f85e33010ce48.json",
-    "sha256": "cf7fb52a3c34dac74edd4a5cadf56090ff1fe30911d697683e027bdb9486a797",
+    "sha256": "fcd48e4e7bd92786d8179233435ef6f126c08ce35346f3863a5ef3aadd673f99",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/lead-sync-api-migration-guide": {
@@ -2432,7 +2432,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/usecases/ad-tech/video-ads-usecase": {
     "error": null,
     "file": "00862311d89fe6dab212b02c.json",
-    "sha256": "aa480183103b51d962306b10b0e9ed8f7c5b7cea478d63bdbd4ba7814d071991",
+    "sha256": "d5a1623f8cc92b0a5fa5b453877b013437d8a29ab07e64f48726240f5a005ea9",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/usecases/experimentation/brand-lift-testing": {
@@ -2708,7 +2708,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/best-practices/secure-applications": {
     "error": null,
     "file": "f05eb22e846954445101533e.json",
-    "sha256": "b6a2ad41069161948505ef6da6509e2b25e551db57aa8710dcce79393bebe33d",
+    "sha256": "944d4a0f022fe1510327e70d20485c3dfea21307d8302ff4e3fbdffa2bd49e13",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts": {
@@ -3116,7 +3116,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/language-codes": {
     "error": null,
     "file": "c406c11b315229fcc7b3fd6c.json",
-    "sha256": "022d210d3a3ce38906b20a40714ffe0e584d088091c43d0ccc81ecfec4eb59bf",
+    "sha256": "d4aaad54234205f0fd944ca5924b42fea99c4da293738d88c72bd10763af5b3f",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/references/v2": {
@@ -3374,7 +3374,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/profile/publication": {
     "error": null,
     "file": "a3d2a7e308fc86c9e8656971.json",
-    "sha256": "9f94bb03a360a9f6fa9f5b2180c13dd6fb92a05031ff0766093e8184c5762689",
+    "sha256": "bf37b2f21ae9b584c1d2fcbeca7e367a9054e5a6af30d2fd315dcf3386438604",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/profile/skill": {
@@ -3602,7 +3602,7 @@
   "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application": {
     "error": null,
     "file": "f395c1d9c95829f747f20b7c.json",
-    "sha256": "460a615484ea3524a9d7fbeda04c0d863ee03cbcfb3038cf1d6c8381ca18b93d",
+    "sha256": "947632576cef4b46f10035e7b0a524ca83530783efed676aca48f5f828229c59",
     "version": "li-lts-2026-04"
   },
   "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins": {
@@ -3746,7 +3746,7 @@
   "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview": {
     "error": null,
     "file": "d828a3d56e6d40f3cca06ed9.json",
-    "sha256": "7d9cfd9a3ff199ab3f4979a6f8a562a3ec4a6093ed287ca790151441c9e09c2c",
+    "sha256": "0e5c8a738ca417ac5805e92f26fec55413df801e1bbb7ba71c740e5e40af1107",
     "version": "li-lts-2026-04"
   },
   "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration": {
@@ -3956,7 +3956,7 @@
   "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-cert-module6": {
     "error": null,
     "file": "6d95db97d2f500c30f1f084e.json",
-    "sha256": "7ff02146856b235fe4ab7d58c70311c97eb9c08120f3ec236023946b7c2ec8d3",
+    "sha256": "c5d100fc277c13dc50310ab64af8e3277d52bbcaa95840b3bbaf219b21a1c2de",
     "version": "li-lts-2026-04"
   },
   "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-%26-location-lookup": {
@@ -4142,7 +4142,7 @@
   "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes": {
     "error": null,
     "file": "37d24fc2320d75b061713587.json",
-    "sha256": "36b61ba6477ffc8017ab176434152d304d96cd285373d2480c076945a8e0464c",
+    "sha256": "bcfb8bf8815f549314399a5ab79b4de9a502ae5148a0973769a3c4a68ed98bc7",
     "version": "li-lts-2026-04"
   },
   "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages": {
@@ -4304,7 +4304,7 @@
   "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-overview": {
     "error": null,
     "file": "b6d1b16e431d251ef2d885e4.json",
-    "sha256": "a1511e66913f47981d89a1f4e55f918fae2bd8a6da36c618802eb70505609530",
+    "sha256": "6864271cc9a0adb92af08b70440a7ce20b99ebcbc55574ba7ce4d26052582a2b",
     "version": "li-lts-2026-04"
   },
   "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-receive-push-notifications": {

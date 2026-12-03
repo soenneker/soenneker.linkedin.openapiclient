@@ -1,6 +1,31 @@
 {
   "ChangedPages": [
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-videos"
+    "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/",
+    "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/instant-reposts",
+    "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/people",
+    "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/plugins",
+    "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/branding-ux-guidelines",
+    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/creator-analytics",
+    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/feed-social-metadata",
+    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/featuredcommitment-taxonomy-versions",
+    "https://learn.microsoft.com/en-us/linkedin/learning/integrations/locale-and-type-api",
+    "https://learn.microsoft.com/en-us/linkedin/learning/lms-integrations/integration-docs/lms-integrations-overview",
+    "https://learn.microsoft.com/en-us/linkedin/learning/lms-integrations/integration-docs/sumtotal",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/company-intelligence-overview",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/reactions-api",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversions-api-schema",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/getting-access-leadsync",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/usecases/ad-tech/video-ads-usecase",
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/best-practices/secure-applications",
+    "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/language-codes",
+    "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/profile/publication",
+    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-cert-module6",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-overview"
   ],
   "ChangedPostmanCollections": [],
   "PostmanFetchIssues": [
@@ -14,473 +39,248 @@
   "RemovedOperations": [],
   "SpecificationChanges": [
     {
-      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaLiveVideos/get/responses/default/content/application~1json/schema/anyOf",
-      "Before": [
-        {
-          "additionalProperties": {
-            "properties": {
-              "author": {
-                "properties": {
-                  "organization": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  }
-                },
-                "type": "object",
-                "x-linkedin-inferred-from-example": true
-              },
-              "event": {
-                "description": "The event URN this live video is associated with\n\nDocumented type: EventUrn (optional)\n\nRequirement: No",
-                "type": "string",
-                "x-linkedin-inferred-from-example": true
-              },
-              "id": {
-                "description": "Unique identifier for the live video event\n\nDocumented type: Long\n\nRequirement: Yes",
-                "format": "int64",
-                "type": "integer"
-              },
-              "liveVideoAsset": {
-                "description": "The video recording for the live video\n\nDocumented type: Video (optional)\n\nRequirement: No",
-                "properties": {
-                  "captions": {
-                    "items": {},
-                    "type": "array",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "downloadUrl": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "downloadUrlExpiresAt": {
-                    "type": "integer",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "status": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "thumbnails": {
-                    "items": {
-                      "properties": {
-                        "downloadUrl": {
-                          "type": "string",
-                          "x-linkedin-inferred-from-example": true
-                        },
-                        "downloadUrlExpiresAt": {
-                          "type": "integer",
-                          "x-linkedin-inferred-from-example": true
-                        }
-                      },
-                      "type": "object",
-                      "x-linkedin-inferred-from-example": true
-                    },
-                    "type": "array",
-                    "x-linkedin-inferred-from-example": true
-                  }
-                },
-                "type": "object",
-                "x-linkedin-inferred-from-example": true
-              },
-              "name": {
-                "description": "The name of the live video\n\nDocumented type: String (optional)\n\nRequirement: No",
-                "type": "string"
-              },
-              "scheduledAt": {
-                "description": "The epoch time in milliseconds the live video is intended to start streaming\n\nDocumented type: Time (optional)\n\nRequirement: No",
-                "type": "integer",
-                "x-linkedin-inferred-from-example": true
-              },
-              "state": {
-                "description": "The state of the live video\n\nDocumented type: LiveVideoState\n\nRequirement: No",
-                "type": "string",
-                "x-linkedin-inferred-from-example": true
-              },
-              "ugcPost": {
-                "description": "The UGC post associated with the live video. Can be resolved via the DMA Posts API BATCH_GET.\n\nDocumented type: UgcPostUrn (optional)\n\nRequirement: No",
-                "type": "string",
-                "x-linkedin-inferred-from-example": true
-              }
-            },
-            "required": [
-              "id"
-            ],
-            "type": "object",
-            "x-linkedin-schema": "dma_pages_data_portability_events_live_videos_schema",
-            "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-videos#schema"
+      "Pointer": "/components/schemas/Learn_marketing_community_management_boost_boost_analytics_",
+      "Before": {
+        "properties": {
+          "amount": {
+            "description": "Decimal string representing the spend amount.\n\nDocumented type: String (decimal)\n\nRequirement: Yes",
+            "type": "string"
           },
-          "type": "object",
-          "x-linkedin-inferred-from-example": true
+          "currencyCode": {
+            "description": "ISO currency code. The current response value is USD.\n\nDocumented type: String\n\nRequirement: Yes",
+            "type": "string"
+          }
         },
-        {
-          "properties": {
-            "errors": {
-              "additionalProperties": {
-                "properties": {
-                  "message": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "status": {
-                    "type": "integer",
-                    "x-linkedin-inferred-from-example": true
-                  }
-                },
-                "type": "object",
-                "x-linkedin-inferred-from-example": true
-              },
-              "type": "object",
-              "x-linkedin-inferred-from-example": true
-            },
-            "results": {
-              "additionalProperties": {
-                "properties": {
-                  "author": {
-                    "properties": {
-                      "organization": {
-                        "type": "string",
-                        "x-linkedin-inferred-from-example": true
-                      }
-                    },
-                    "type": "object",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "event": {
-                    "description": "The event URN this live video is associated with\n\nDocumented type: EventUrn (optional)\n\nRequirement: No",
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "id": {
-                    "description": "Unique identifier for the live video event\n\nDocumented type: Long\n\nRequirement: Yes",
-                    "format": "int64",
-                    "type": "integer"
-                  },
-                  "liveVideoAsset": {
-                    "description": "The video recording for the live video\n\nDocumented type: Video (optional)\n\nRequirement: No",
-                    "properties": {
-                      "captions": {
-                        "items": {},
-                        "type": "array",
-                        "x-linkedin-inferred-from-example": true
-                      },
-                      "downloadUrl": {
-                        "type": "string",
-                        "x-linkedin-inferred-from-example": true
-                      },
-                      "downloadUrlExpiresAt": {
-                        "type": "integer",
-                        "x-linkedin-inferred-from-example": true
-                      },
-                      "status": {
-                        "type": "string",
-                        "x-linkedin-inferred-from-example": true
-                      },
-                      "thumbnails": {
-                        "items": {
-                          "properties": {
-                            "downloadUrl": {
-                              "type": "string",
-                              "x-linkedin-inferred-from-example": true
-                            },
-                            "downloadUrlExpiresAt": {
-                              "type": "integer",
-                              "x-linkedin-inferred-from-example": true
-                            }
-                          },
-                          "type": "object",
-                          "x-linkedin-inferred-from-example": true
-                        },
-                        "type": "array",
-                        "x-linkedin-inferred-from-example": true
-                      }
-                    },
-                    "type": "object",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "name": {
-                    "description": "The name of the live video\n\nDocumented type: String (optional)\n\nRequirement: No",
-                    "type": "string"
-                  },
-                  "scheduledAt": {
-                    "description": "The epoch time in milliseconds the live video is intended to start streaming\n\nDocumented type: Time (optional)\n\nRequirement: No",
-                    "type": "integer",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "state": {
-                    "description": "The state of the live video\n\nDocumented type: LiveVideoState\n\nRequirement: No",
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "ugcPost": {
-                    "description": "The UGC post associated with the live video. Can be resolved via the DMA Posts API BATCH_GET.\n\nDocumented type: UgcPostUrn (optional)\n\nRequirement: No",
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  }
-                },
-                "required": [
-                  "id"
-                ],
-                "type": "object",
-                "x-linkedin-schema": "dma_pages_data_portability_events_live_videos_schema",
-                "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-videos#schema"
-              },
-              "type": "object",
-              "x-linkedin-inferred-from-example": true
-            },
-            "statuses": {
-              "additionalProperties": {
-                "type": "integer",
-                "x-linkedin-inferred-from-example": true
-              },
-              "type": "object",
-              "x-linkedin-inferred-from-example": true
-            }
+        "required": [
+          "amount",
+          "currencyCode"
+        ],
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics#"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/components/schemas/Learn_marketing_community_management_boost_boost_analytics_moneyamount_object_schema",
+      "Before": null,
+      "After": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string",
+            "description": "Decimal string representing the spend amount.\n\nDocumented type: String (decimal)\n\nRequirement: Yes"
           },
-          "type": "object",
-          "x-linkedin-inferred-from-example": true
-        }
-      ],
+          "currencyCode": {
+            "type": "string",
+            "description": "ISO currency code. The current response value is USD.\n\nDocumented type: String\n\nRequirement: Yes"
+          }
+        },
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics#moneyamount-object-schema",
+        "required": [
+          "amount",
+          "currencyCode"
+        ]
+      }
+    },
+    {
+      "Pointer": "/components/schemas/Learn_talent_middleware_platform_sync_application_notes_",
+      "Before": {
+        "properties": {
+          "atsCreatedAt": {
+            "description": "Date record was created in your ATS\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
+            "format": "int64",
+            "type": "integer"
+          },
+          "author": {
+            "description": "The person who wrote the note\n\nDocumented type: Actor\n\nRequirement: No"
+          },
+          "note": {
+            "description": "A note about the application\n\nDocumented type: string\n\nRequirement: No",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/components/schemas/Learn_talent_middleware_platform_sync_application_notes__1058",
+      "Before": {
+        "properties": {
+          "firstName": {
+            "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required",
+            "type": "string"
+          },
+          "lastName": {
+            "description": "The last name of the actor\n\nDocumented type: String\n\nRequirement: Required",
+            "type": "string"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName"
+        ],
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/components/schemas/Learn_talent_middleware_platform_sync_application_notes_actor_schema",
+      "Before": null,
+      "After": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "The last name of the actor\n\nDocumented type: String\n\nRequirement: Required"
+          }
+        },
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#actor-schema",
+        "required": [
+          "firstName",
+          "lastName"
+        ]
+      }
+    },
+    {
+      "Pointer": "/components/schemas/Learn_talent_middleware_platform_sync_application_notes_request_body_fields",
+      "Before": null,
+      "After": {
+        "type": "object",
+        "properties": {
+          "atsCreatedAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Date record was created in your ATS\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No"
+          },
+          "author": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Learn_talent_middleware_platform_sync_application_notes_actor_schema"
+              }
+            ],
+            "description": "The person who wrote the note\n\nDocumented type: Actor\n\nRequirement: No"
+          },
+          "note": {
+            "type": "string",
+            "description": "A note about the application\n\nDocumented type: string\n\nRequirement: No"
+          }
+        },
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#request-body-fields"
+      }
+    },
+    {
+      "Pointer": "/components/schemas/Learn_talent_middleware_platform_sync_application_notes_request_body_fields_1/properties/author/allOf",
+      "Before": null,
       "After": [
         {
-          "type": "object",
-          "additionalProperties": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "type": "integer",
-                "format": "int64",
-                "description": "Unique identifier for the live video event\n\nDocumented type: Long\n\nRequirement: Yes"
-              },
-              "scheduledAt": {
-                "type": "integer",
-                "x-linkedin-inferred-from-example": true,
-                "description": "The epoch time in milliseconds the live video is intended to start streaming\n\nDocumented type: Time (optional)\n\nRequirement: No"
-              },
-              "liveVideoAsset": {
-                "type": "object",
-                "properties": {
-                  "captions": {
-                    "type": "array",
-                    "items": {},
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "downloadUrl": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "downloadUrlExpiresAt": {
-                    "type": "integer",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "status": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  },
-                  "thumbnails": {
-                    "type": "array",
-                    "items": {
-                      "type": "object",
-                      "properties": {
-                        "downloadUrl": {
-                          "type": "string",
-                          "x-linkedin-inferred-from-example": true
-                        },
-                        "downloadUrlExpiresAt": {
-                          "type": "integer",
-                          "x-linkedin-inferred-from-example": true
-                        }
-                      },
-                      "x-linkedin-inferred-from-example": true
-                    },
-                    "x-linkedin-inferred-from-example": true
-                  }
-                },
-                "x-linkedin-inferred-from-example": true,
-                "description": "The video recording for the live video\n\nDocumented type: Video (optional)\n\nRequirement: No"
-              },
-              "state": {
-                "type": "string",
-                "x-linkedin-inferred-from-example": true,
-                "description": "The state of the live video\n\nDocumented type: LiveVideoState\n\nRequirement: No"
-              },
-              "ugcPost": {
-                "type": "string",
-                "x-linkedin-inferred-from-example": true,
-                "description": "The UGC post associated with the live video. Can be resolved via the DMA Posts API BATCH_GET.\n\nDocumented type: UgcPostUrn (optional)\n\nRequirement: No"
-              },
-              "event": {
-                "type": "string",
-                "x-linkedin-inferred-from-example": true,
-                "description": "The event URN this live video is associated with\n\nDocumented type: EventUrn (optional)\n\nRequirement: No"
-              },
-              "name": {
-                "type": "string",
-                "description": "The name of the live video\n\nDocumented type: String (optional)\n\nRequirement: No"
-              },
-              "author": {
-                "type": "object",
-                "properties": {
-                  "organization": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true
-                  }
-                },
-                "x-linkedin-inferred-from-example": true
-              }
-            },
-            "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-videos#schema",
-            "required": [
-              "id"
-            ],
-            "x-linkedin-schema": "dma_pages_data_portability_events_live_videos_schema"
-          },
-          "x-linkedin-inferred-from-example": true
-        },
-        {
-          "type": "object",
-          "properties": {
-            "errors": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "object",
-                "properties": {
-                  "message": {
-                    "type": "string",
-                    "description": "A description of the error.\n\nDocumented type: string"
-                  },
-                  "serviceErrorCode": {
-                    "type": "integer",
-                    "format": "int32",
-                    "description": "A subcode that further classifies the error.\n\nDocumented type: int"
-                  },
-                  "status": {
-                    "type": "integer",
-                    "format": "int32",
-                    "description": "The HTTP status code.\n\nDocumented type: int"
-                  },
-                  "errorDetails": {
-                    "description": "Additional error details. This field may be absent in certain cases.\n\nDocumented type: JSON object"
-                  },
-                  "errorDetailType": {
-                    "type": "string",
-                    "description": "Name of the schema for error detail. com.linkedin.common.error.BadRequest is the only available type in this release and more will be added in the future. This field may be absent in certain cases.\n\nDocumented type: string"
-                  },
-                  "code": {
-                    "type": "string",
-                    "description": "The constant error code that defines the category of the error. Please see this section for all possible error codes.\n\nDocumented type: string"
-                  }
-                },
-                "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/error-responses#error-response",
-                "x-linkedin-schema": "dma_error_responses_error_response"
-              },
-              "x-linkedin-inferred-from-example": true
-            },
-            "results": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "integer",
-                    "format": "int64",
-                    "description": "Unique identifier for the live video event\n\nDocumented type: Long\n\nRequirement: Yes"
-                  },
-                  "scheduledAt": {
-                    "type": "integer",
-                    "x-linkedin-inferred-from-example": true,
-                    "description": "The epoch time in milliseconds the live video is intended to start streaming\n\nDocumented type: Time (optional)\n\nRequirement: No"
-                  },
-                  "liveVideoAsset": {
-                    "type": "object",
-                    "properties": {
-                      "captions": {
-                        "type": "array",
-                        "items": {},
-                        "x-linkedin-inferred-from-example": true
-                      },
-                      "downloadUrl": {
-                        "type": "string",
-                        "x-linkedin-inferred-from-example": true
-                      },
-                      "downloadUrlExpiresAt": {
-                        "type": "integer",
-                        "x-linkedin-inferred-from-example": true
-                      },
-                      "status": {
-                        "type": "string",
-                        "x-linkedin-inferred-from-example": true
-                      },
-                      "thumbnails": {
-                        "type": "array",
-                        "items": {
-                          "type": "object",
-                          "properties": {
-                            "downloadUrl": {
-                              "type": "string",
-                              "x-linkedin-inferred-from-example": true
-                            },
-                            "downloadUrlExpiresAt": {
-                              "type": "integer",
-                              "x-linkedin-inferred-from-example": true
-                            }
-                          },
-                          "x-linkedin-inferred-from-example": true
-                        },
-                        "x-linkedin-inferred-from-example": true
-                      }
-                    },
-                    "x-linkedin-inferred-from-example": true,
-                    "description": "The video recording for the live video\n\nDocumented type: Video (optional)\n\nRequirement: No"
-                  },
-                  "state": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true,
-                    "description": "The state of the live video\n\nDocumented type: LiveVideoState\n\nRequirement: No"
-                  },
-                  "ugcPost": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true,
-                    "description": "The UGC post associated with the live video. Can be resolved via the DMA Posts API BATCH_GET.\n\nDocumented type: UgcPostUrn (optional)\n\nRequirement: No"
-                  },
-                  "event": {
-                    "type": "string",
-                    "x-linkedin-inferred-from-example": true,
-                    "description": "The event URN this live video is associated with\n\nDocumented type: EventUrn (optional)\n\nRequirement: No"
-                  },
-                  "name": {
-                    "type": "string",
-                    "description": "The name of the live video\n\nDocumented type: String (optional)\n\nRequirement: No"
-                  },
-                  "author": {
-                    "type": "object",
-                    "properties": {
-                      "organization": {
-                        "type": "string",
-                        "x-linkedin-inferred-from-example": true
-                      }
-                    },
-                    "x-linkedin-inferred-from-example": true
-                  }
-                },
-                "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-videos#schema",
-                "required": [
-                  "id"
-                ],
-                "x-linkedin-schema": "dma_pages_data_portability_events_live_videos_schema"
-              },
-              "x-linkedin-inferred-from-example": true
-            },
-            "statuses": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "integer",
-                "x-linkedin-inferred-from-example": true
-              },
-              "x-linkedin-inferred-from-example": true
-            }
-          },
-          "x-linkedin-inferred-from-example": true
+          "$ref": "#/components/schemas/Learn_talent_middleware_platform_sync_application_notes_actor_schema"
         }
       ]
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/properties/count/description",
+      "Before": "The number of items you want included on each page of results. There could be fewer items remaining than the value you specify. Defaults to 10.\n\nDocumented type: Integer\n\nRequirement: No",
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/properties/count/format",
+      "Before": "int32",
+      "After": "int64"
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/properties/dimensionFilters",
+      "Before": {
+        "description": "The dimensions filters for filtering the data.\n\nDocumented type: array[OrganizationalPageDimensionFilter]\n\nRequirement: No",
+        "items": {
+          "$ref": "#/components/schemas/Learn_dma_pages_data_portability_analytics_organizational_page_content_analytics_organizationalpagedimensionfilter"
+        },
+        "type": "array"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/properties/metricType",
+      "Before": {
+        "description": "Types of analytics that is to be requested. Supported enum values include: IMPRESSIONSCOMMENTSREACTIONSREPOSTS\n\nDocumented type: OrganizationalPageContentAnalyticsType\n\nRequirement: Yes",
+        "enum": [
+          "IMPRESSIONS",
+          "COMMENTS",
+          "REACTIONS",
+          "REPOSTS"
+        ],
+        "type": "string"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/properties/q",
+      "Before": {
+        "description": "Name of the finder to retrieve data from. Finder name: postGestures.\n\nDocumented type: String\n\nRequirement: Yes",
+        "type": "string"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/properties/sourcePostEntity",
+      "Before": {
+        "description": "Source post entity URN for which the analytics is being fetched for. It can either be a share URN with format urn:li:share:{ID} or an ugcPost URN with format urn:li:ugcPost:{ID}.\n\nDocumented type: URN\n\nRequirement: Yes",
+        "type": "string"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/properties/start/description",
+      "Before": "The index of the first item you want results for. Defaults to 0.\n\nDocumented type: Integer\n\nRequirement: No",
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/properties/start/format",
+      "Before": "int32",
+      "After": "int64"
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/properties/viewer",
+      "Before": {
+        "description": "Optional viewer support to provide guest URN with format urn:li:guest:{ID}.\n\nDocumented type: GuestUrn\n\nRequirement: No",
+        "type": "string"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/required",
+      "Before": [
+        "q",
+        "sourcePostEntity",
+        "metricType"
+      ],
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/x-linkedin-schema",
+      "Before": "dma_pages_data_portability_analytics_organizational_page_content_analytics_parameters_2",
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1pages-data-portability~1rest~1dmaCreatorAnalytics/get/responses/200/content/application~1json/schema/properties/paging/x-source-url",
+      "Before": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/organizational-page-content-analytics#parameters-2",
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1recruiter-system-connect-versioned~1rest~1applicationNotes/delete/x-linkedin-learn-source",
+      "Before": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#",
+      "After": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#sample-request-with-query-tunneling-4"
+    },
+    {
+      "Pointer": "/paths/~1recruiter-system-connect-versioned~1rest~1applicationNotes/put/x-linkedin-learn-source",
+      "Before": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#",
+      "After": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#api-details"
     }
   ],
   "SpecificationChanged": true
