@@ -10989,7 +10989,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api#response-schema"
       },
-      "Learn_marketing_community_management_boost_boost_analytics_moneyamount_object_schema": {
+      "Learn_marketing_community_management_boost_boost_analytics_": {
         "properties": {
           "amount": {
             "description": "Decimal string representing the spend amount.\n\nDocumented type: String (decimal)\n\nRequirement: Yes",
@@ -11005,7 +11005,7 @@
           "currencyCode"
         ],
         "type": "object",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics#moneyamount-object-schema"
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics#"
       },
       "Learn_marketing_community_management_boost_boost_analytics_query_parameters": {
         "properties": {
@@ -30973,7 +30973,25 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#request-body-fields-1"
       },
-      "Learn_talent_middleware_platform_sync_application_notes_actor_schema": {
+      "Learn_talent_middleware_platform_sync_application_notes_": {
+        "properties": {
+          "atsCreatedAt": {
+            "description": "Date record was created in your ATS\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
+            "format": "int64",
+            "type": "integer"
+          },
+          "author": {
+            "description": "The person who wrote the note\n\nDocumented type: Actor\n\nRequirement: No"
+          },
+          "note": {
+            "description": "A note about the application\n\nDocumented type: string\n\nRequirement: No",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
+      },
+      "Learn_talent_middleware_platform_sync_application_notes__1058": {
         "properties": {
           "firstName": {
             "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required",
@@ -30989,7 +31007,7 @@
           "lastName"
         ],
         "type": "object",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#actor-schema"
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
       },
       "Learn_talent_middleware_platform_sync_application_notes_actor_schema_1": {
         "properties": {
@@ -31009,37 +31027,9 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#actor-schema-1"
       },
-      "Learn_talent_middleware_platform_sync_application_notes_request_body_fields": {
-        "properties": {
-          "atsCreatedAt": {
-            "description": "Date record was created in your ATS\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
-            "format": "int64",
-            "type": "integer"
-          },
-          "author": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Learn_talent_middleware_platform_sync_application_notes_actor_schema"
-              }
-            ],
-            "description": "The person who wrote the note\n\nDocumented type: Actor\n\nRequirement: No"
-          },
-          "note": {
-            "description": "A note about the application\n\nDocumented type: string\n\nRequirement: No",
-            "type": "string"
-          }
-        },
-        "type": "object",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#request-body-fields"
-      },
       "Learn_talent_middleware_platform_sync_application_notes_request_body_fields_1": {
         "properties": {
           "author": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Learn_talent_middleware_platform_sync_application_notes_actor_schema"
-              }
-            ],
             "description": "The person who wrote the note.\n\nDocumented type: Actor\n\nRequirement: No"
           },
           "externalCreatedAt": {
@@ -202892,19 +202882,57 @@
                     "paging": {
                       "properties": {
                         "count": {
-                          "format": "int64",
+                          "description": "The number of items you want included on each page of results. There could be fewer items remaining than the value you specify. Defaults to 10.\n\nDocumented type: Integer\n\nRequirement: No",
+                          "format": "int32",
                           "type": "integer"
+                        },
+                        "dimensionFilters": {
+                          "description": "The dimensions filters for filtering the data.\n\nDocumented type: array[OrganizationalPageDimensionFilter]\n\nRequirement: No",
+                          "items": {
+                            "$ref": "#/components/schemas/Learn_dma_pages_data_portability_analytics_organizational_page_content_analytics_organizationalpagedimensionfilter"
+                          },
+                          "type": "array"
                         },
                         "links": {
                           "items": {},
                           "type": "array"
                         },
+                        "metricType": {
+                          "description": "Types of analytics that is to be requested. Supported enum values include: IMPRESSIONSCOMMENTSREACTIONSREPOSTS\n\nDocumented type: OrganizationalPageContentAnalyticsType\n\nRequirement: Yes",
+                          "enum": [
+                            "IMPRESSIONS",
+                            "COMMENTS",
+                            "REACTIONS",
+                            "REPOSTS"
+                          ],
+                          "type": "string"
+                        },
+                        "q": {
+                          "description": "Name of the finder to retrieve data from. Finder name: postGestures.\n\nDocumented type: String\n\nRequirement: Yes",
+                          "type": "string"
+                        },
+                        "sourcePostEntity": {
+                          "description": "Source post entity URN for which the analytics is being fetched for. It can either be a share URN with format urn:li:share:{ID} or an ugcPost URN with format urn:li:ugcPost:{ID}.\n\nDocumented type: URN\n\nRequirement: Yes",
+                          "type": "string"
+                        },
                         "start": {
-                          "format": "int64",
+                          "description": "The index of the first item you want results for. Defaults to 0.\n\nDocumented type: Integer\n\nRequirement: No",
+                          "format": "int32",
                           "type": "integer"
+                        },
+                        "viewer": {
+                          "description": "Optional viewer support to provide guest URN with format urn:li:guest:{ID}.\n\nDocumented type: GuestUrn\n\nRequirement: No",
+                          "type": "string"
                         }
                       },
-                      "type": "object"
+                      "required": [
+                        "q",
+                        "sourcePostEntity",
+                        "metricType"
+                      ],
+                      "type": "object",
+                      "x-linkedin-schema": "dma_pages_data_portability_analytics_organizational_page_content_analytics_parameters_2",
+                      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/analytics/organizational-page-content-analytics#parameters-2"
                     }
                   },
                   "type": "object"
@@ -234847,35 +234875,17 @@
                         "errors": {
                           "additionalProperties": {
                             "properties": {
-                              "code": {
-                                "description": "The constant error code that defines the category of the error. Please see this section for all possible error codes.\n\nDocumented type: string",
-                                "type": "string"
-                              },
-                              "errorDetailType": {
-                                "description": "Name of the schema for error detail. com.linkedin.common.error.BadRequest is the only available type in this release and more will be added in the future. This field may be absent in certain cases.\n\nDocumented type: string",
-                                "type": "string"
-                              },
-                              "errorDetails": {
-                                "description": "Additional error details. This field may be absent in certain cases.\n\nDocumented type: JSON object"
-                              },
                               "message": {
-                                "description": "A description of the error.\n\nDocumented type: string",
-                                "type": "string"
-                              },
-                              "serviceErrorCode": {
-                                "description": "A subcode that further classifies the error.\n\nDocumented type: int",
-                                "format": "int32",
-                                "type": "integer"
+                                "type": "string",
+                                "x-linkedin-inferred-from-example": true
                               },
                               "status": {
-                                "description": "The HTTP status code.\n\nDocumented type: int",
-                                "format": "int32",
-                                "type": "integer"
+                                "type": "integer",
+                                "x-linkedin-inferred-from-example": true
                               }
                             },
                             "type": "object",
-                            "x-linkedin-schema": "dma_error_responses_error_response",
-                            "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/error-responses#error-response"
+                            "x-linkedin-inferred-from-example": true
                           },
                           "type": "object",
                           "x-linkedin-inferred-from-example": true
@@ -291776,7 +291786,7 @@
         "tags": [
           "Module 5 - Delete Synced Data"
         ],
-        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#sample-request-with-query-tunneling-4",
+        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#",
         "x-postman-variants": [
           {
             "effectiveAuth": {
@@ -292090,7 +292100,7 @@
         "tags": [
           "Module 2 - Sync data from ATS to Linkedin / Sync Job Application Notes"
         ],
-        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#api-details",
+        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#",
         "x-postman-variants": [
           {
             "effectiveAuth": {

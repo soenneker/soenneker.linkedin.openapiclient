@@ -4,8 +4,28 @@
   "Version": "li-lts-2026-04",
   "Error": null,
   "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion"
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
   "Blocks": [
     {
@@ -115,7 +135,7 @@
     {
       "Kind": "table",
       "Section": "Request Body Fields",
-      "Anchor": "request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Request Body Fields"
@@ -201,7 +221,7 @@
     {
       "Kind": "table",
       "Section": "Actor Schema",
-      "Anchor": "actor-schema",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Request Body Fields",
@@ -264,7 +284,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Sample Request"
@@ -276,7 +296,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Sample Request"
@@ -288,7 +308,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Sample Request"
@@ -300,7 +320,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Sample Request"
@@ -312,7 +332,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Sample Response"
@@ -324,7 +344,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Sample Response",
@@ -337,7 +357,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Sample Response",
@@ -350,7 +370,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes",
         "Sample Response",
@@ -363,7 +383,7 @@
     {
       "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "API Details"
@@ -375,7 +395,7 @@
     {
       "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "API Details"
@@ -387,7 +407,7 @@
     {
       "Kind": "code",
       "Section": "API Details",
-      "Anchor": "api-details",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "API Details"
@@ -399,7 +419,7 @@
     {
       "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "API Details"
@@ -665,7 +685,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (with query tunneling)"
@@ -677,7 +697,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (without query tunneling)"
@@ -689,7 +709,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (with query tunneling)"
@@ -701,7 +721,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (without query tunneling)"
@@ -713,7 +733,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-2",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (with query tunneling)"
@@ -725,7 +745,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-2",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (without query tunneling)"
@@ -773,7 +793,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-4",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (with query tunneling)"
@@ -785,7 +805,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-4",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (without query tunneling)"
@@ -797,7 +817,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-5",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (with query tunneling)"
@@ -809,7 +829,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-5",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (without query tunneling)"
@@ -821,7 +841,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-6",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (with query tunneling)"
@@ -833,7 +853,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-6",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (without query tunneling)"
