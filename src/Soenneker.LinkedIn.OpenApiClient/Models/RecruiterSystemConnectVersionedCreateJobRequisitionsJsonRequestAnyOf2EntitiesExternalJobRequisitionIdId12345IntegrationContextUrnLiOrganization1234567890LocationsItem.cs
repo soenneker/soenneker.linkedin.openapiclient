@@ -27,7 +27,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>will be the standardized location in format of urn:li:geo:12345. GeoUrns can be looked up using jobPostingGeoLocations externalized API. Please send the geoUrn whenever possible.Documented type: StringRequirement: Provide locationGeoUrn if locationName can not be provided.</summary>
+        /// <summary>The locationGeoUrn property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LocationGeoUrn { get => _explicitNullValueLocationGeoUrn; set { _explicitNullValueLocationGeoUrn = value; AdditionalData?.Remove("locationGeoUrn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locationGeoUrn"); else _explicitNullProperties?.Remove("locationGeoUrn"); } }
@@ -37,7 +37,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string LocationGeoUrn { get => _explicitNullValueLocationGeoUrn; set { _explicitNullValueLocationGeoUrn = value; AdditionalData?.Remove("locationGeoUrn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locationGeoUrn"); else _explicitNullProperties?.Remove("locationGeoUrn"); } }
         private string _explicitNullValueLocationGeoUrn = default!;
 #endif
-        /// <summary>The actual location, e.g. &quot;San Francisco, California&quot;, &quot;Los Angeles, California, United States&quot;Documented type: StringRequirement: Provide locationName if locationGeoUrn can not be provided.</summary>
+        /// <summary>The locationName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LocationName { get => _explicitNullValueLocationName; set { _explicitNullValueLocationName = value; AdditionalData?.Remove("locationName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locationName"); else _explicitNullProperties?.Remove("locationName"); } }
@@ -47,7 +47,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string LocationName { get => _explicitNullValueLocationName; set { _explicitNullValueLocationName = value; AdditionalData?.Remove("locationName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locationName"); else _explicitNullProperties?.Remove("locationName"); } }
         private string _explicitNullValueLocationName = default!;
 #endif
-        /// <summary>The type of location. Available options are: UNKNOWN, PRIMARY, ALTERNATEDocumented type: StringRequirement: Yes</summary>
+        /// <summary>The locationType property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LocationType { get => _explicitNullValueLocationType; set { _explicitNullValueLocationType = value; AdditionalData?.Remove("locationType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locationType"); else _explicitNullProperties?.Remove("locationType"); } }

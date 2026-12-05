@@ -1,0 +1,883 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
+  "Title": "Exported application stages",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Exported application stages",
+      "Anchor": "exported-application-stages",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner integrating with Recruiter System Connect, retrieve application stage changes with this read-only endpoint. Use it after you receive an EXPORT_APPLICATION_STAGE push notification. Provide the notification\u0027s id as {key}, exactly as received. This endpoint has no REST.li predecessor; no migration from another endpoint is required.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Review the EXPORT_APPLICATION_STAGE push notification reference.\nObtain an access token through the OAuth 2.0 client credentials flow.\nFollow Set up stage-change notifications for customer callback configuration. An EXPORT_APPLICATION_STAGE notification contains id, type, and expiresAt. Use id before expiresAt, 24 hours after the notification is sent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Request headers"
+      ],
+      "Text": "Both headers are required.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Retrieve an exported application stage change",
+      "Anchor": "retrieve-an-exported-application-stage-change",
+      "SectionPath": [
+        "Retrieve an exported application stage change"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/exportedApplicationStages/{key}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve an exported application stage change",
+      "Anchor": "retrieve-an-exported-application-stage-change",
+      "SectionPath": [
+        "Retrieve an exported application stage change"
+      ],
+      "Text": "Provide the id from the push notification as {key}, exactly as received. Don\u0027t send a request body or query parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Example request"
+      ],
+      "Text": "The example uses a sample id. Replace it with the id from your push notification.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Example request"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/exportedApplicationStages/AQGx3uMBY5rWXw2oFhHk9n0vKJ8sLzQ\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "curl example",
+      "Anchor": "curl-example",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Example request",
+        "curl example"
+      ],
+      "Text": "curl -X GET \u0027https://api.linkedin.com/rest/exportedApplicationStages/AQGx3uMBY5rWXw2oFhHk9n0vKJ8sLzQ\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Path parameter",
+      "Anchor": "path-parameter",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Path parameter"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The id from the EXPORT_APPLICATION_STAGE push notification. Provide it exactly as received. It can\u0027t be blank. Use it before the notification\u0027s expiresAt and with an access token for the application that received the notification. The id is URL-safe Base64 and can be used in the path unchanged.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Response"
+      ],
+      "Text": "A successful request returns 200 OK with the stage change in value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Response"
+      ],
+      "Text": "The success response and API errors use Content-Type: application/json.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Response",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022value\u0022: {\n    \u0022externalApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n    \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n    \u0022newStageId\u0022: \u00225002\u0022,\n    \u0022oldStageId\u0022: \u00225001\u0022\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Response",
+        "Example response"
+      ],
+      "Text": "When the application enters its first stage, oldStageId is omitted:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Response",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022value\u0022: {\n    \u0022externalApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n    \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n    \u0022newStageId\u0022: \u00225001\u0022\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response field",
+      "Anchor": "response-field",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Response",
+        "Response field"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application stage change. If no stage change is found, the request fails with 404.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ExportedApplicationStage",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages?view=li-lts-2026-11#exportedapplicationstage-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "ExportedApplicationStage schema",
+      "Anchor": "exportedapplicationstage-schema",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Response",
+        "ExportedApplicationStage schema"
+      ],
+      "Text": "The ExportedApplicationStage object describes an application stage change that LinkedIn exported to your applicant tracking system (ATS). No field is returned empty.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ExportedApplicationStage schema",
+      "Anchor": "exportedapplicationstage-schema",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Response",
+        "ExportedApplicationStage schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ID of the application in your ATS whose stage changed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN of the customer that owns the application, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "newStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ID of the stage in your pipeline that the application moved to. It\u0027s one of the stages on the application\u0027s job requisition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "oldStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ID of the stage the application moved from. Omitted only when the application enters its first stage.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error response",
+      "Anchor": "error-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Error response"
+      ],
+      "Text": "Act on the HTTP status code. The JSON body helps you log and troubleshoot. Don\u0027t parse message, because its wording can change.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error response",
+      "Anchor": "error-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Error response"
+      ],
+      "Text": "Errors from the API gateway (authentication, access, and version) include the header x-restli-gateway-error: true:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Error response",
+      "Anchor": "error-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Error response"
+      ],
+      "Text": "{\n  \u0022status\u0022: 401,\n  \u0022serviceErrorCode\u0022: 65600,\n  \u0022code\u0022: \u0022INVALID_ACCESS_TOKEN\u0022,\n  \u0022message\u0022: \u0022Invalid access token\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error response",
+      "Anchor": "error-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Error response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The HTTP status code.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "serviceErrorCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn error code. Not included in every error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The short name for the error. Not included in every error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The description of the error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error response",
+      "Anchor": "error-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Error response"
+      ],
+      "Text": "Errors from this API use a numeric HTTP status:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Error response",
+      "Anchor": "error-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Error response"
+      ],
+      "Text": "{\n  \u0022status\u0022: 404,\n  \u0022message\u0022: \u0022No ExportedApplicationStage record found for the given key\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error response",
+      "Anchor": "error-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Error response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The HTTP status code, such as 404 for a missing stage change.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The description of the error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error response",
+      "Anchor": "error-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Error response"
+      ],
+      "Text": "API errors don\u0027t include code, serviceErrorCode, grpc-status, grpc-message, or x-restli-gateway-error. Gateway errors are separate, as shown above.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error response",
+      "Anchor": "error-response",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Error response"
+      ],
+      "Text": "In rare cases, such as during a deployment, an error can have a different body. Act on the HTTP status code even if the body differs from these examples.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The key is blank or isn\u0027t a valid notification id.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the id exactly as received in the notification. Don\u0027t retry unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 or 426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version header is missing or the version isn\u0027t supported.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send LinkedIn-Version: 202611.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing, invalid, or expired.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get a new access token, then retry.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application doesn\u0027t have access to this API.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t retry. Check your application\u0027s access.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The id was issued to a different application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the access token of the application that received the notification. Don\u0027t retry unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stage change doesn\u0027t exist for this id.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t retry. Wait for the next notification.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URL or method doesn\u0027t match the operation. The gateway returns a JSON error with a generic message.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the documented URL and method. Don\u0027t distinguish this case from a missing record by parsing the message or content type.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A gateway request limit was exceeded.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff before the notification id expires.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request encountered an internal error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "503",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API is temporarily unavailable.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request timed out.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve an exported application stage change",
+        "Errors"
+      ],
+      "Text": "This operation is read-only. You can call it again with the same id until it expires, so retrying is safe.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

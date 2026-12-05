@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
   "Title": "Sync ACLs",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines",
@@ -16,7 +15,6 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -57,7 +55,16 @@
       "Section": "Sync ACLs",
       "Anchor": "sync-acls",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync ACLs",
+      "Anchor": "sync-acls",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
@@ -225,7 +232,7 @@
           {
             "Text": "Job Postings",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -266,7 +273,7 @@
           {
             "Text": "Job Requisition",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -307,7 +314,7 @@
           {
             "Text": "Job Requisition",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -331,7 +338,7 @@
           {
             "Text": "CRM Pipeline",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -355,7 +362,7 @@
           {
             "Text": "CRM Interaction",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1238,7 +1245,7 @@
           {
             "Text": "One of the Securable Entity Types enums. Use the same value as in the request key.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04#securable-entity-types"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11#securable-entity-types"
             ],
             "Values": []
           },
@@ -1262,7 +1269,7 @@
           {
             "Text": "The entity\u0027s ID, from the EntityId Field column in Securable Entity Types. Use the same value as in the request key.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04#securable-entity-types"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11#securable-entity-types"
             ],
             "Values": []
           },
@@ -1439,7 +1446,7 @@
           {
             "Text": "One of the Securable Entity Types enums.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04#securable-entity-types"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11#securable-entity-types"
             ],
             "Values": []
           },
@@ -1463,7 +1470,7 @@
           {
             "Text": "The entity\u0027s ID, from the EntityId Field column in Securable Entity Types.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04#securable-entity-types"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11#securable-entity-types"
             ],
             "Values": []
           },
@@ -1583,7 +1590,7 @@
           {
             "Text": "One of the Securable Entity Types enums.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04#securable-entity-types"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11#securable-entity-types"
             ],
             "Values": []
           },
@@ -1607,7 +1614,7 @@
           {
             "Text": "The entity\u0027s ID, from the EntityId Field column in Securable Entity Types.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04#securable-entity-types"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11#securable-entity-types"
             ],
             "Values": []
           },
@@ -1783,7 +1790,7 @@
           {
             "Text": "One of the Securable Entity Types enums.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04#securable-entity-types"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11#securable-entity-types"
             ],
             "Values": []
           },
@@ -1807,7 +1814,7 @@
           {
             "Text": "The entity\u0027s ID, from the EntityId Field column in Securable Entity Types.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04#securable-entity-types"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11#securable-entity-types"
             ],
             "Values": []
           },
@@ -1928,7 +1935,7 @@
           {
             "Text": "The assigned user\u0027s Person URN, in the format urn:li:person:{id}. Refer to Bind Customer Users for details on mapping your users to Person URNs.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/bind-customer-users?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/bind-customer-users?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2212,7 +2219,7 @@
           {
             "Text": "The user\u0027s corresponding Person URN, in the format urn:li:person:{id}. See Bind Customer Users for details on mapping your users with Person Ids.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/bind-customer-users?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/bind-customer-users?view=li-lts-2026-11"
             ],
             "Values": []
           },

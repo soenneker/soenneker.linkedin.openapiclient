@@ -1,0 +1,1237 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+  "Title": "Migrate exported application evaluation from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate exported application evaluation from REST.li to REST",
+      "Anchor": "migrate-exported-application-evaluation-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your exportedApplicationEvaluation integration from REST.li to the REST by-key and finder operations in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate exported application evaluation from REST.li to REST",
+      "Anchor": "migrate-exported-application-evaluation-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "For operation definitions, refer to the exported application evaluation reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate exported application evaluation from REST.li to REST",
+      "Anchor": "migrate-exported-application-evaluation-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate exported application evaluation from REST.li to REST",
+      "Anchor": "migrate-exported-application-evaluation-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Both operations retrieve the same evaluation using the notification identifier. The finder route, response wrappers, two RSC identifier field names, and the evaluatedAt type change.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Find by request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/exportedApplicationEvaluation?q=request\u0026requestId={requestId}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/exportedApplicationEvaluation:findByRequest?requestId={requestId}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Get by key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/exportedApplicationEvaluation/{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/exportedApplicationEvaluation/{key}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Send Authorization: Bearer {token} and LinkedIn-Version: 202611. Both headers are required. Stop sending X-Restli-Protocol-Version. Neither request has a body, so neither needs Content-Type.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request identifiers",
+      "Anchor": "request-identifiers",
+      "SectionPath": [
+        "Request identifiers"
+      ],
+      "Text": "Get the identifier from the application evaluation push notification. Use it exactly as received and URL-encode it for its location. It can\u0027t be blank, expires 24 hours after the notification, and works only with a token for the receiving application. These constraints apply to both operations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request identifiers",
+      "Anchor": "request-identifiers",
+      "SectionPath": [
+        "Request identifiers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Parameter",
+        "Location",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Get by key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Path segment",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Find by request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Query value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request identifiers",
+      "Anchor": "request-identifiers",
+      "SectionPath": [
+        "Request identifiers"
+      ],
+      "Text": "Remove start and count from the finder call. They have no effect in 202611, and a bare start or count can be rejected with 400. The response always contains one evaluation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder request comparison",
+      "Anchor": "finder-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "Finder request comparison"
+      ],
+      "Text": "These example requests use the same notification identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder request comparison",
+      "Anchor": "finder-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "Finder request comparison"
+      ],
+      "Text": "REST.li (202604):",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Finder request comparison",
+      "Anchor": "finder-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "Finder request comparison"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/exportedApplicationEvaluation\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027 \\\n  -H \u0027X-Restli-Protocol-Version: 2.0.0\u0027 \\\n  --data-urlencode \u0027q=request\u0027 \\\n  --data-urlencode \u0027requestId=AQGq2Vw8m1xZ4kR7tP0sLbN3cY6uJ9eH\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder request comparison",
+      "Anchor": "finder-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "Finder request comparison"
+      ],
+      "Text": "REST (202611):",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Finder request comparison",
+      "Anchor": "finder-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "Finder request comparison"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/exportedApplicationEvaluation:findByRequest\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027requestId=AQGq2Vw8m1xZ4kR7tP0sLbN3cY6uJ9eH\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key request comparison",
+      "Anchor": "by-key-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "By-key request comparison"
+      ],
+      "Text": "Replace the example path segment with the URL-encoded notification identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key request comparison",
+      "Anchor": "by-key-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "By-key request comparison"
+      ],
+      "Text": "REST.li (202604):",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "By-key request comparison",
+      "Anchor": "by-key-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "By-key request comparison"
+      ],
+      "Text": "curl -X GET \u0027https://api.linkedin.com/rest/exportedApplicationEvaluation/AQGq2Vw8m1xZ4kR7tP0sLbN3cY6uJ9eH\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027 \\\n  -H \u0027X-Restli-Protocol-Version: 2.0.0\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key request comparison",
+      "Anchor": "by-key-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "By-key request comparison"
+      ],
+      "Text": "REST (202611):",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "By-key request comparison",
+      "Anchor": "by-key-request-comparison",
+      "SectionPath": [
+        "Request identifiers",
+        "By-key request comparison"
+      ],
+      "Text": "curl -X GET \u0027https://api.linkedin.com/rest/exportedApplicationEvaluation/AQGq2Vw8m1xZ4kR7tP0sLbN3cY6uJ9eH\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response wrappers",
+      "Anchor": "response-wrappers",
+      "SectionPath": [
+        "Response wrappers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "REST.li",
+        "REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Find by request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements[] with paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "One evaluation in values[], with fixed paging",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Get by key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The evaluation at the top level, without a wrapper",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The evaluation in value",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response wrappers",
+      "Anchor": "response-wrappers",
+      "SectionPath": [
+        "Response wrappers"
+      ],
+      "Text": "Read values[0] for the finder and value for by-key retrieval. Both REST operations return 200 OK on success and 404 for a missing evaluation. Finder paging always contains start: 0, count: 1, total: 1, and cacheKey: \u0022\u0022.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder response comparison",
+      "Anchor": "finder-response-comparison",
+      "SectionPath": [
+        "Response wrappers",
+        "Finder response comparison"
+      ],
+      "Text": "These example responses show the same evaluation. The REST.li example leaves out paging metadata. Both evaluatedAt values represent the same time in milliseconds since the Unix epoch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder response comparison",
+      "Anchor": "finder-response-comparison",
+      "SectionPath": [
+        "Response wrappers",
+        "Finder response comparison"
+      ],
+      "Text": "REST.li (202604), entity excerpt:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Finder response comparison",
+      "Anchor": "finder-response-comparison",
+      "SectionPath": [
+        "Response wrappers",
+        "Finder response comparison"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022applicationEvaluation\u0022: {\n        \u0022summary\u0022: \u0022Ranran has over 8 years of experience in software engineering and holds a Master\u0027s and Bachelor\u0027s degree in Computer Science.\u0022,\n        \u0022evaluationClassification\u0022: \u0022TOP_FIT\u0022,\n        \u0022evaluatedAt\u0022: 1748454105000,\n        \u0022requiredCriteriaExplanations\u0022: [\n          {\n            \u0022criteria\u0022: \u00222-5 years of experience in software engineering.\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n          }\n        ],\n        \u0022preferredCriteriaExplanations\u0022: [\n          {\n            \u0022criteria\u0022: \u0022Bachelor\u0027s or Master\u0027s Degree in Computer Science or related technical discipline, or related practical experience.\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n          }\n        ],\n        \u0022requiredCriteriaCount\u0022: 1,\n        \u0022requiredCriteriaMatchCount\u0022: 1,\n        \u0022preferredCriteriaCount\u0022: 1,\n        \u0022preferredCriteriaMatchCount\u0022: 1,\n        \u0022totalCriteriaCount\u0022: 2,\n        \u0022totalCriteriaMatchCount\u0022: 2,\n        \u0022evaluationProfileUrl\u0022: \u0022http://www.linkedin.com/profile/12345\u0022\n      },\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022source\u0022: \u0022LinkedIn\u0022,\n      \u0022atsApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n      \u0022jobRequisitionId\u0022: \u002203cd778e-7247-464b-b215-30b5b5e9e165\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder response comparison",
+      "Anchor": "finder-response-comparison",
+      "SectionPath": [
+        "Response wrappers",
+        "Finder response comparison"
+      ],
+      "Text": "REST (202611):",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Finder response comparison",
+      "Anchor": "finder-response-comparison",
+      "SectionPath": [
+        "Response wrappers",
+        "Finder response comparison"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 1,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022applicationEvaluation\u0022: {\n        \u0022summary\u0022: \u0022Ranran has over 8 years of experience in software engineering and holds a Master\u0027s and Bachelor\u0027s degree in Computer Science.\u0022,\n        \u0022evaluationClassification\u0022: \u0022TOP_FIT\u0022,\n        \u0022evaluatedAt\u0022: \u00221748454105000\u0022,\n        \u0022requiredCriteriaExplanations\u0022: [\n          {\n            \u0022criteria\u0022: \u00222-5 years of experience in software engineering.\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n          }\n        ],\n        \u0022preferredCriteriaExplanations\u0022: [\n          {\n            \u0022criteria\u0022: \u0022Bachelor\u0027s or Master\u0027s Degree in Computer Science or related technical discipline, or related practical experience.\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n          }\n        ],\n        \u0022requiredCriteriaCount\u0022: 1,\n        \u0022requiredCriteriaMatchCount\u0022: 1,\n        \u0022preferredCriteriaCount\u0022: 1,\n        \u0022preferredCriteriaMatchCount\u0022: 1,\n        \u0022totalCriteriaCount\u0022: 2,\n        \u0022totalCriteriaMatchCount\u0022: 2,\n        \u0022evaluationProfileUrl\u0022: \u0022http://www.linkedin.com/profile/12345\u0022\n      },\n      \u0022externalApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n      \u0022externalJobRequisitionId\u0022: \u002203cd778e-7247-464b-b215-30b5b5e9e165\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022source\u0022: \u0022LinkedIn\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key response comparison",
+      "Anchor": "by-key-response-comparison",
+      "SectionPath": [
+        "Response wrappers",
+        "By-key response comparison"
+      ],
+      "Text": "REST.li (202604), top-level entity:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "By-key response comparison",
+      "Anchor": "by-key-response-comparison",
+      "SectionPath": [
+        "Response wrappers",
+        "By-key response comparison"
+      ],
+      "Text": "{\n  \u0022applicationEvaluation\u0022: {\n    \u0022summary\u0022: \u0022Ranran has over 8 years of experience in software engineering and holds a Master\u0027s and Bachelor\u0027s degree in Computer Science.\u0022,\n    \u0022evaluationClassification\u0022: \u0022TOP_FIT\u0022,\n    \u0022evaluatedAt\u0022: 1748454105000,\n    \u0022requiredCriteriaExplanations\u0022: [\n      {\n        \u0022criteria\u0022: \u00222-5 years of experience in software engineering.\u0022,\n        \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n        \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n      }\n    ],\n    \u0022preferredCriteriaExplanations\u0022: [\n      {\n        \u0022criteria\u0022: \u0022Bachelor\u0027s or Master\u0027s Degree in Computer Science or related technical discipline, or related practical experience.\u0022,\n        \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n        \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n      }\n    ],\n    \u0022requiredCriteriaCount\u0022: 1,\n    \u0022requiredCriteriaMatchCount\u0022: 1,\n    \u0022preferredCriteriaCount\u0022: 1,\n    \u0022preferredCriteriaMatchCount\u0022: 1,\n    \u0022totalCriteriaCount\u0022: 2,\n    \u0022totalCriteriaMatchCount\u0022: 2,\n    \u0022evaluationProfileUrl\u0022: \u0022http://www.linkedin.com/profile/12345\u0022\n  },\n  \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n  \u0022source\u0022: \u0022LinkedIn\u0022,\n  \u0022atsApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n  \u0022jobRequisitionId\u0022: \u002203cd778e-7247-464b-b215-30b5b5e9e165\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key response comparison",
+      "Anchor": "by-key-response-comparison",
+      "SectionPath": [
+        "Response wrappers",
+        "By-key response comparison"
+      ],
+      "Text": "REST (202611), value envelope:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "By-key response comparison",
+      "Anchor": "by-key-response-comparison",
+      "SectionPath": [
+        "Response wrappers",
+        "By-key response comparison"
+      ],
+      "Text": "{\n  \u0022value\u0022: {\n    \u0022applicationEvaluation\u0022: {\n      \u0022summary\u0022: \u0022Ranran has over 8 years of experience in software engineering and holds a Master\u0027s and Bachelor\u0027s degree in Computer Science.\u0022,\n      \u0022evaluationClassification\u0022: \u0022TOP_FIT\u0022,\n      \u0022evaluatedAt\u0022: \u00221748454105000\u0022,\n      \u0022requiredCriteriaExplanations\u0022: [\n        {\n          \u0022criteria\u0022: \u00222-5 years of experience in software engineering.\u0022,\n          \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n          \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n        }\n      ],\n      \u0022preferredCriteriaExplanations\u0022: [\n        {\n          \u0022criteria\u0022: \u0022Bachelor\u0027s or Master\u0027s Degree in Computer Science or related technical discipline, or related practical experience.\u0022,\n          \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n          \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n        }\n      ],\n      \u0022requiredCriteriaCount\u0022: 1,\n      \u0022requiredCriteriaMatchCount\u0022: 1,\n      \u0022preferredCriteriaCount\u0022: 1,\n      \u0022preferredCriteriaMatchCount\u0022: 1,\n      \u0022totalCriteriaCount\u0022: 2,\n      \u0022totalCriteriaMatchCount\u0022: 2,\n      \u0022evaluationProfileUrl\u0022: \u0022http://www.linkedin.com/profile/12345\u0022\n    },\n    \u0022externalApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n    \u0022externalJobRequisitionId\u0022: \u002203cd778e-7247-464b-b215-30b5b5e9e165\u0022,\n    \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n    \u0022source\u0022: \u0022LinkedIn\u0022\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "The field paths below are relative to the evaluation object, not its wrapper. Required describes the REST response. Enum values don\u0027t change.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "For example, the finder changes elements[].atsApplicationId to values[].externalApplicationId. The by-key response changes the top-level atsApplicationId to value.externalApplicationId.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "In REST responses, RSC evaluations require both externalApplicationId and externalJobRequisitionId. Apply Connect evaluations require both jobApplicationId and externalJobPostingId. The two pairs are mutually exclusive.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "",
+      "Headers": [
+        "REST.li field",
+        "REST field",
+        "Type",
+        "Required",
+        "Change"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "applicationEvaluation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.summary",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.summary",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.evaluatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.evaluatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number to String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the timestamp as an unsigned 64-bit integer value serialized as a string, containing UTC milliseconds since the Unix epoch.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.evaluationClassification",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.evaluationClassification",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.requiredCriteriaExplanations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.requiredCriteriaExplanations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes; [] when empty",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.preferredCriteriaExplanations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.preferredCriteriaExplanations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes; [] when empty",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.requiredCriteriaCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.requiredCriteriaCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes; 0 when zero",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.requiredCriteriaMatchCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.requiredCriteriaMatchCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes; 0 when zero",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.preferredCriteriaCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.preferredCriteriaCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes; 0 when zero",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.preferredCriteriaMatchCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.preferredCriteriaMatchCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes; 0 when zero",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.totalCriteriaCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.totalCriteriaCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes; 0 when zero",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.totalCriteriaMatchCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.totalCriteriaMatchCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes; 0 when zero",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.evaluationProfileUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.evaluationProfileUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No; omitted when unavailable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.*CriteriaExplanations[].criteria",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.*CriteriaExplanations[].criteria",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.*CriteriaExplanations[].criteriaClassification",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.*CriteriaExplanations[].criteriaClassification",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "applicationEvaluation.*CriteriaExplanations[].explanationSource",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "applicationEvaluation.*CriteriaExplanations[].explanationSource",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No; only for Meets when a source is available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "atsApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes for RSC; omitted for Apply Connect",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalJobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes for RSC; omitted for Apply Connect",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes for Apply Connect; omitted for RSC",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes for Apply Connect; omitted for RSC",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "For REST.li version 202606 or later, the two identifiers already use externalApplicationId and externalJobRequisitionId.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "For field meanings and enum values, refer to the response schemas.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Errors"
+      ],
+      "Text": "API errors keep a numeric HTTP status, such as 404. The REST error message no longer includes a status prefix.\nGateway errors keep the status, serviceErrorCode, code, and message shape. serviceErrorCode and code aren\u0027t present in every error.\nIf the API is unavailable or the request times out, it returns 503 or 504 instead of 500.\nAct on the HTTP status code. Don\u0027t parse message.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Errors"
+      ],
+      "Text": "For the gateway and API error-body shapes, refer to Error response bodies. For status-specific recovery, refer to Errors and retries.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Errors"
+      ],
+      "Text": "Both operations are read-only. The identifier can be read again until it expires. For 429, retry after the daily limit resets; the limit is counted per UTC day.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adoption checklist",
+      "Anchor": "adoption-checklist",
+      "SectionPath": [
+        "Adoption checklist"
+      ],
+      "Text": "Change the finder URL from ?q=request to :findByRequest, keeping requestId.\n\nStop sending X-Restli-Protocol-Version and send LinkedIn-Version: 202611.\n\nRead values[0] instead of elements[] for the finder, and value for by-key retrieval.\n\nRead the renamed RSC identifiers when migrating from 202604.\n\nRead evaluatedAt as an unsigned 64-bit integer value serialized as a string, containing UTC milliseconds since the Unix epoch.\n\nHandle errors by HTTP status code.\n\nTest both retrieval operations with a current notification identifier and the receiving application\u0027s token. Verify value for by-key retrieval and exactly one values item with fixed paging for the finder.\n\nTest RSC and Apply Connect evaluations separately. Preserve their distinct application-reference pairs, empty explanation lists and zero counts.\n\nVerify handling of an invalid identifier (400), an identifier issued to another application (401), and an expired or missing evaluation (404). Don\u0027t retry unchanged invalid or expired identifiers.\n\nSwitch callers only after validating their request construction, response parsing and status-specific recovery.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

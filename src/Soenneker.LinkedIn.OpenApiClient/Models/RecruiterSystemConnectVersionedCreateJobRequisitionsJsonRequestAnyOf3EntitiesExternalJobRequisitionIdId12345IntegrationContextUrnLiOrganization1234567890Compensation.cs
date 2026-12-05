@@ -7,11 +7,10 @@ using System.IO;
 using System;
 namespace Soenneker.LinkedIn.OpenApiClient.Models
 {
-    /// <summary>
-    /// Compensation provided for the job requisition.Documented type: PosterProvidedCompensationRequirement: Optional
-    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public partial class RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890Compensation : IAdditionalDataHolder, IParsable
+    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -26,17 +25,17 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Compensation detailDocumented type: Array of compensationRequirement: Yes</summary>
+        /// <summary>The compensations property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema>? Compensations { get => _explicitNullValueCompensations; set { _explicitNullValueCompensations = value; AdditionalData?.Remove("compensations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compensations"); else _explicitNullProperties?.Remove("compensations"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema>? _explicitNullValueCompensations = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItem>? Compensations { get => _explicitNullValueCompensations; set { _explicitNullValueCompensations = value; AdditionalData?.Remove("compensations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compensations"); else _explicitNullProperties?.Remove("compensations"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItem>? _explicitNullValueCompensations = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema> Compensations { get => _explicitNullValueCompensations; set { _explicitNullValueCompensations = value; AdditionalData?.Remove("compensations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compensations"); else _explicitNullProperties?.Remove("compensations"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema> _explicitNullValueCompensations = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItem> Compensations { get => _explicitNullValueCompensations; set { _explicitNullValueCompensations = value; AdditionalData?.Remove("compensations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compensations"); else _explicitNullProperties?.Remove("compensations"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItem> _explicitNullValueCompensations = default!;
 #endif
-        /// <summary>Represent if compensation information is visible. Default value is TRUE.Documented type: booleanRequirement: No</summary>
+        /// <summary>The visible property</summary>
         public bool? Visible { get => _explicitNullValueVisible; set { _explicitNullValueVisible = value; AdditionalData?.Remove("visible"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("visible"); else _explicitNullProperties?.Remove("visible"); } }
         private bool? _explicitNullValueVisible = default!;
         /// <summary>
@@ -64,7 +63,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "compensations", n => { Compensations = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema>(global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "compensations", n => { Compensations = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItem>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "visible", n => { Visible = n.GetBoolValue(); } },
             };
         }
@@ -75,7 +74,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema>("compensations", Compensations);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItem>("compensations", Compensations);
             writer.WriteBoolValue("visible", Visible);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

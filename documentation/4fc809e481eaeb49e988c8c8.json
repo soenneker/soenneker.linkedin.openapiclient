@@ -1,0 +1,875 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+  "Title": "Migrate application stages from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate application stages from REST.li to REST",
+      "Anchor": "migrate-application-stages-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate from the REST.li applicationStage resource to the REST applicationStages actions in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate application stages from REST.li to REST",
+      "Anchor": "migrate-application-stages-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Review the application-stage reference for operation-specific fields and request requirements.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate application stages from REST.li to REST",
+      "Anchor": "migrate-application-stages-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate application stages from REST.li to REST",
+      "Anchor": "migrate-application-stages-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support. Review the API-version migration timeline for earlier version deadlines.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Update your routes, request bodies, and result handling together.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Batch create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PUT /rest/applicationStage with X-RestLi-Method: batch_update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/applicationStages:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Batch delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DELETE /rest/applicationStage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/applicationStages:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "The REST examples use LinkedIn-Version: 202611. Retain OAuth bearer-token authentication. Send the REST request body as JSON with Content-Type: application/json. Refer to the request headers.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Cutover and coexistence",
+      "Anchor": "cutover-and-coexistence",
+      "SectionPath": [
+        "Calls and headers",
+        "Cutover and coexistence"
+      ],
+      "Text": "REST.li and REST read and write the same application-stage records, so you can migrate one customer at a time. For each customer, switch all writes to REST at once; if both APIs write the same record, the last write wins. To roll back, send that customer\u0027s writes through REST.li again. Records written through either API remain available.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li requests",
+      "Anchor": "restli-requests",
+      "SectionPath": [
+        "Request changes",
+        "REST.li requests"
+      ],
+      "Text": "The REST.li update examples use compound keys in ids query parameters and an entities map for update values. The REST.li delete example also places compound keys in the query.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request bodies",
+      "Anchor": "rest-request-bodies",
+      "SectionPath": [
+        "Request changes",
+        "REST request bodies"
+      ],
+      "Text": "Move compound keys into the JSON body. Update requests use envelopes, with a key and value for each entry; delete requests use keys. Do not add a wrapper around either request object. The request comparisons show the complete calls and bodies.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update application stages",
+      "Anchor": "create-or-update-application-stages",
+      "SectionPath": [
+        "Request changes",
+        "REST request bodies",
+        "Create or update application stages"
+      ],
+      "Text": "Replace PUT /rest/applicationStage with POST /rest/applicationStages:batchUpdate. Provide each compound key and stage data in an envelope.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update application stages",
+      "Anchor": "create-or-update-application-stages",
+      "SectionPath": [
+        "Request changes",
+        "REST request bodies",
+        "Create or update application stages"
+      ],
+      "Text": "Send 1 to 100 envelopes. Skip the call when you have nothing to sync. Each envelope needs a key and a value, and each value needs stage, externalCreatedAt, and externalLastModifiedAt. A value missing a required field fails only its own entry and isn\u0027t written. A malformed or incomplete key rejects the whole request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete application stages",
+      "Anchor": "delete-application-stages",
+      "SectionPath": [
+        "Request changes",
+        "REST request bodies",
+        "Delete application stages"
+      ],
+      "Text": "Replace DELETE /rest/applicationStage with POST /rest/applicationStages:batchDelete. Provide the compound keys in keys.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete application stages",
+      "Anchor": "delete-application-stages",
+      "SectionPath": [
+        "Request changes",
+        "REST request bodies",
+        "Delete application stages"
+      ],
+      "Text": "Send 1 to 100 keys, each with all three identity fields. Skip the call when you have nothing to delete. Refer to batch collection handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "Each pair uses the same application, customer organization, and application-stage identifiers. The update pair also uses the same stage name and timestamp values. These examples compare the documented REST.li 202604 and REST 202611 requests.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "In the REST.li URL, ids[0].jobApplicationId, ids[0].integrationContext, and ids[0].jobApplicationStageId identify the first compound key. URL-encode the organization URN as urn%3Ali%3Aorganization%3A12345. In the REST JSON body, use the unencoded urn:li:organization:12345 value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li update",
+      "Anchor": "before-restli-update",
+      "SectionPath": [
+        "Before and after requests",
+        "Before: REST.li update"
+      ],
+      "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/applicationStage?ids[0].jobApplicationId=application-1\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].jobApplicationStageId=application-stage-1\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --header \u0027x-restli-method: batch_update\u0027 \\\n  --header \u0027LinkedIn-Version: 202604\u0027 \\\n  --header \u0027Authorization: Bearer {token}\u0027 \\\n  --data-raw \u0027{\n  \u0022entities\u0022: {\n    \u0022jobApplicationId=application-1\u0026integrationContext=urn:li:organization:12345\u0026jobApplicationStageId=application-stage-1\u0022: {\n      \u0022jobApplicationStageId\u0022: \u0022application-stage-1\u0022,\n      \u0022stage\u0022: \u0022Interview\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n      \u0022externalLastModifiedAt\u0022: 1792454400000,\n      \u0022externalCreatedAt\u0022: 1792454400000,\n      \u0022jobApplicationId\u0022: \u0022application-1\u0022\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST update",
+      "Anchor": "after-rest-update",
+      "SectionPath": [
+        "Before and after requests",
+        "After: REST update"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationStages:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-1\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n        \u0022externalApplicationStageId\u0022: \u0022application-stage-1\u0022\n      },\n      \u0022value\u0022: {\n        \u0022stage\u0022: \u0022Interview\u0022,\n        \u0022externalCreatedAt\u0022: \u00221792454400000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221792454400000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li delete",
+      "Anchor": "before-restli-delete",
+      "SectionPath": [
+        "Before and after requests",
+        "Before: REST.li delete"
+      ],
+      "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/applicationStage?ids[0].jobApplicationId=application-1\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].jobApplicationStageId=application-stage-1\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --header \u0027LinkedIn-Version: 202604\u0027 \\\n  --header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST delete",
+      "Anchor": "after-rest-delete",
+      "SectionPath": [
+        "Before and after requests",
+        "After: REST delete"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationStages:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalApplicationId\u0022: \u0022application-1\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n      \u0022externalApplicationStageId\u0022: \u0022application-stage-1\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "REST paths below are relative to one update envelope: key identifies the record, and value contains the data to write. REST delete entries contain the same key fields directly under each keys item, without a key wrapper. The REST.li column names compound-key members and entity fields, not JSON paths.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "The payload has no stage-category enum. Creates and updates use the same required fields, and omitted fields aren\u0027t defaulted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Customer organization (key)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key member integrationContext; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved into JSON key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the organization URN in integrationContext; move it into the JSON key with the other identity fields. Use an organization URN, not a company URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Application ID (key)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key member jobApplicationId; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalApplicationId; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed and moved into JSON key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Rename the key member to externalApplicationId.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Application-stage ID (key)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key member jobApplicationStageId; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalApplicationStageId; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed and moved into JSON key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Rename the key member to externalApplicationStageId.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Creation timestamp",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entity field externalCreatedAt; Number (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Type changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send it as a JSON string of digits representing a positive number of milliseconds since the Unix epoch (UTC).",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Last-modified timestamp",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entity field externalLastModifiedAt; Number (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Type changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send it as a JSON string of digits representing milliseconds since the Unix epoch (UTC).",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Customer organization (entity field)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entity field integrationContext; String; Required; Read only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present in value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Removed from value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide this identity in the key, not as a value field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Application ID (entity field)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entity field jobApplicationId; String; Required; Read only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present in value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Removed from value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide this identity as key.externalApplicationId, not as a value field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Application-stage ID (entity field)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entity field jobApplicationStageId; String; Required; Read only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present in value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Removed from value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide this identity as key.externalApplicationStageId, not as a value field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Stage name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entity field stage; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.stage; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retained",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the stage name as a free-text string. Empty and whitespace-only values are rejected. After trimming whitespace, values equal to Not available are rejected regardless of case.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "A malformed or incomplete key rejects the whole request, and nothing is written. An invalid value fails only its own entry; other entries in the request are still processed. Refer to the update value reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response changes",
+      "Anchor": "response-changes",
+      "SectionPath": [
+        "Response changes"
+      ],
+      "Text": "Read results for both REST operations from responses. If responses is omitted, handle it as an empty list. Each entry contains a key and either success: {} or an error, not the application-stage record.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response changes",
+      "Anchor": "response-changes",
+      "SectionPath": [
+        "Response changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "REST.li representation",
+        "REST representation",
+        "Parser change"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "The response uses keyed results and errors maps.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The response uses a responses array with a key in each entry.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Match results by the returned key, not by array position.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "The successful result includes status: 204 in the reference examples.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The empty success object marks entry success.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check for success in each entry.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "The failures appear in errors.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry failure uses error.code and error.message.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "code is a canonical error code, not an HTTP status. Don\u0027t parse the message text.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response changes",
+      "Anchor": "response-changes",
+      "SectionPath": [
+        "Response changes"
+      ],
+      "Text": "Refer to the response schemas and returned key reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response changes",
+      "Anchor": "response-changes",
+      "SectionPath": [
+        "Response changes"
+      ],
+      "Text": "For deletes, success: {} means the record was deleted or didn\u0027t exist.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response changes",
+      "Anchor": "response-changes",
+      "SectionPath": [
+        "Response changes"
+      ],
+      "Text": "If any customer in a request isn\u0027t enabled, the whole request is rejected.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after responses",
+      "Anchor": "before-and-after-responses",
+      "SectionPath": [
+        "Response changes",
+        "Before and after responses"
+      ],
+      "Text": "These examples show a successful result for the record in the request comparisons.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li update response",
+      "Anchor": "before-restli-update-response",
+      "SectionPath": [
+        "Response changes",
+        "Before and after responses",
+        "Before: REST.li update response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022integrationContext=urn%3Ali%3Aorganization%3A12345\u0026jobApplicationId=application-1\u0026jobApplicationStageId=application-stage-1\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li delete response",
+      "Anchor": "before-restli-delete-response",
+      "SectionPath": [
+        "Response changes",
+        "Before and after responses",
+        "Before: REST.li delete response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022integrationContext=urn:li:organization:12345\u0026jobApplicationId=application-1\u0026jobApplicationStageId=application-stage-1\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "After: REST update or delete response",
+      "Anchor": "after-rest-update-or-delete-response",
+      "SectionPath": [
+        "Response changes",
+        "Before and after responses",
+        "After: REST update or delete response"
+      ],
+      "Text": "Both REST operation examples use the same successful-result shape:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST update or delete response",
+      "Anchor": "after-rest-update-or-delete-response",
+      "SectionPath": [
+        "Response changes",
+        "Before and after responses",
+        "After: REST update or delete response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-1\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n        \u0022externalApplicationStageId\u0022: \u0022application-stage-1\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Both operations keep the maximum of 100 entries per call:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "REST.li maximum",
+        "REST maximum"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Create or update application stages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100 entries",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100 envelopes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete application stages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100 keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100 keys",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "A request times out after 60 seconds. Entries processed before the timeout might already be written or deleted. Retry failed requests with exponential backoff:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "For updates, resend the same values only if you haven\u0027t sent a newer update or delete for those records since.\nFor deletes, resend only if you haven\u0027t recreated the record after the original delete. A resend deletes a recreated record.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adoption checklist",
+      "Anchor": "adoption-checklist",
+      "SectionPath": [
+        "Adoption checklist"
+      ],
+      "Text": "Update your callers and parsers:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adoption checklist",
+      "Anchor": "adoption-checklist",
+      "SectionPath": [
+        "Adoption checklist"
+      ],
+      "Text": "Confirm each customer is enabled for your application.\nReplace the singular REST.li routes with the appropriate plural POST action. Build keys or envelopes in the JSON body, and rename the two key identifiers described above.\nKeep identity fields out of update values. Provide stage, externalCreatedAt, and externalLastModifiedAt in every update entry, and send timestamps as JSON strings of digits.\nDon\u0027t repeat a key within one request.\nIf responses is omitted, handle it as an empty list. Match each returned entry by its key, and check success or error.\nTest with 100 and 101 entries, blank stages, and missing timestamps. Test omitted, empty, and null collections separately. Verify whole-request failures for malformed keys and entry failures for invalid values.\nTest end to end in a test environment before rollout.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

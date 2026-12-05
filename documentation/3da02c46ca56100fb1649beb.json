@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/build-awli-v3",
   "Title": "Guide to Build AWLI V3 Directly (for Existing Partners)",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/apply-with-linkedin",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-certification-overview",
@@ -92,7 +91,7 @@
           {
             "Text": "Modify functionality to integrate with V3 Apply with LinkedIn widget on your job application page using the steps here. Fix page layout and any alignment issue with V3 button and ensure V3 button renders properly",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-plugin?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-plugin?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -118,7 +117,7 @@
           {
             "Text": "Please create a video (video requirements are listed here) which displays 1. Rendering of the AWLI v3 button. 2. The entire OAuth flow when the AWLI v3 button is clicked. Once completed, send the video to LinkedIn via the partner support form. Our Partner Operation team will check the video, and if everything looks good will certify the Apply with LinkedIn Integration",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-certification-overview?view=li-lts-2026-04#video-requirements",
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-certification-overview?view=li-lts-2026-11#video-requirements",
               "https://www.linkedin.com/help/linkedin/ask/dsapi"
             ],
             "Values": []

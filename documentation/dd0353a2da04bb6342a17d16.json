@@ -1,0 +1,721 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipelines",
+  "Title": "Migrate candidate pipeline calls from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/protocol-version",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate candidate pipeline calls from REST.li to REST",
+      "Anchor": "migrate-candidate-pipeline-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate CRM candidate pipeline updates and deletions from REST.li to REST. Update your request builder and response parser; the change is not only a version-header replacement.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate candidate pipeline calls from REST.li to REST",
+      "Anchor": "migrate-candidate-pipeline-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate candidate pipeline calls from REST.li to REST",
+      "Anchor": "migrate-candidate-pipeline-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST framework migration by July 31, 2028. This deadline does not extend API version support; support for the April 2026 version ends in April 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "The examples compare REST.li requests using LinkedIn-Version: 202604 with REST requests using LinkedIn-Version: 202611. Both use a client-credentials token. REST calls place keys and values in JSON bodies. REST.li calls use the ids query parameter and entities map.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Item",
+        "REST.li",
+        "REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PUT /rest/candidatePipelines?ids=List(...)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/candidatePipelines:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use envelopes with key and value.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DELETE /rest/candidatePipelines?ids=List(...)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/candidatePipelines:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Put keys in the body.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Results",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keyed results and errors maps",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[] with key and success or error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correlate results by key, and check each result even when the HTTP status is 200.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "The result row describes the response root. Field paths are defined in Compare request fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "In REST.li calls, ids carries the compound keys, and matching key strings index entities. Percent-encode the URN values in the URL and matching compound-key strings, as required by REST.li protocol 2.0. Keep the compound-key commas and parentheses as delimiters. In REST calls, keep these fields in the JSON body; do not put envelopes or keys in the URL.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "REST.li",
+        "REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202604",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json for update bodies.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json for both operations.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "X-RestLi-Protocol-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "2.0.0 in the examples.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not used in the REST examples.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "x-restli-method",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "batch_update or batch_delete.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not used in the REST examples.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Use the REST reference for field requirements. The integrationContext value must not exceed 40 characters. Do not infer stored-field values from a success acknowledgement.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare update requests",
+      "Anchor": "compare-update-requests",
+      "SectionPath": [
+        "Compare update requests"
+      ],
+      "Text": "These example requests create or update the same candidate pipeline.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request",
+      "SectionPath": [
+        "Compare update requests",
+        "REST.li request"
+      ],
+      "Text": "curl --request PUT \\\n  \u0027https://api.linkedin.com/rest/candidatePipelines?ids=List((externalCandidateId:candidate-example,externalPipelineId:pipeline-example,integrationContext:urn%3Ali%3Aorganization%3A123))\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202604\u0027 \\\n  --header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n  --header \u0027x-restli-method: batch_update\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022entities\u0022: {\n    \u0022(externalCandidateId:candidate-example,externalPipelineId:pipeline-example,integrationContext:urn%3Ali%3Aorganization%3A123)\u0022: {\n      \u0022dispositionReason\u0022: \u0022Moved to interview\u0022,\n      \u0022sources\u0022: [\n        {\n          \u0022sourceCategory\u0022: \u0022CAREER_SITE\u0022,\n          \u0022sourceDetails\u0022: \u0022Applied through career site\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1790000000000,\n      \u0022externalLastModifiedAt\u0022: 1790000000000\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Compare update requests",
+        "REST request"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/candidatePipelines:batchUpdate\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalCandidateId\u0022: \u0022candidate-example\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n        \u0022externalPipelineId\u0022: \u0022pipeline-example\u0022\n      },\n      \u0022value\u0022: {\n        \u0022dispositionReason\u0022: \u0022Moved to interview\u0022,\n        \u0022sources\u0022: [\n          {\n            \u0022sourceCategory\u0022: \u0022CAREER_SITE\u0022,\n            \u0022sourceDetails\u0022: \u0022Applied through career site\u0022\n          }\n        ],\n        \u0022externalCreatedAt\u0022: 1790000000000,\n        \u0022externalLastModifiedAt\u0022: 1790000000000\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request-1",
+      "SectionPath": [
+        "Compare delete requests",
+        "REST.li request"
+      ],
+      "Text": "curl --request DELETE \\\n  \u0027https://api.linkedin.com/rest/candidatePipelines?ids=List((externalCandidateId:candidate-example,externalPipelineId:pipeline-example,integrationContext:urn%3Ali%3Aorganization%3A123))\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202604\u0027 \\\n  --header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n  --header \u0027x-restli-method: batch_delete\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request-1",
+      "SectionPath": [
+        "Compare delete requests",
+        "REST request"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/candidatePipelines:batchDelete\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalCandidateId\u0022: \u0022candidate-example\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n      \u0022externalPipelineId\u0022: \u0022pipeline-example\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare request fields",
+      "Anchor": "compare-request-fields",
+      "SectionPath": [
+        "Compare request fields"
+      ],
+      "Text": "REST.li key fields belong to the compound key; entity fields are relative to one object in entities. REST paths below are relative to one object in envelopes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compare request fields",
+      "Anchor": "compare-request-fields",
+      "SectionPath": [
+        "Compare request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Candidate ID",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCandidateId: required string in the key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalCandidateId: required nonblank string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the identifier.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Pipeline ID",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalPipelineId: required string in the key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalPipelineId: required nonblank string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the identifier of the synced pipeline.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Customer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext: required organization URN in the key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext: required string, nonblank, at most 40 characters.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved, constrained",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Put the customer organization URN in the JSON key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Disposition",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "dispositionReason: optional string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.dispositionReason: optional string. Omitting it clears the stored value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the current reason on every update.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Sources",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "sources: required array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.sources: required array with 1 to 50 sources.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send at least one source.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Source category",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "sources[].sourceCategory: required string from the categories below.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.sources[].sourceCategory: required string from the same categories; UNKNOWN not accepted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep a listed category for every provided source.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Source details",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "sources[].sourceDetails: required string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.sources[].sourceDetails: required string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the source details in every provided source object.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Created time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCreatedAt: required positive JSON number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt: required integer greater than 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep sending milliseconds as a JSON number greater than 0.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Modified time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalLastModifiedAt: required positive JSON number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt: required integer, at or after externalCreatedAt.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep sending milliseconds as a JSON number at or after the created time.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare request fields",
+      "Anchor": "compare-request-fields",
+      "SectionPath": [
+        "Compare request fields"
+      ],
+      "Text": "Source categories are LINKEDIN, EMAIL, SOCIAL_MEDIA, EVENT, CAREER_SITE, AGENCY, REFERRAL, INTERNAL, JOB_POSTING, and OTHER.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare successful responses",
+      "Anchor": "compare-successful-responses",
+      "SectionPath": [
+        "Compare successful responses"
+      ],
+      "Text": "These example responses acknowledge the same key for an update or deletion. Neither response returns the stored candidate pipeline.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response",
+      "Anchor": "restli-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST.li response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(externalCandidateId:candidate-example,externalPipelineId:pipeline-example,integrationContext:urn%3Ali%3Aorganization%3A123)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalCandidateId\u0022: \u0022candidate-example\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n        \u0022externalPipelineId\u0022: \u0022pipeline-example\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST response"
+      ],
+      "Text": "Parse results and errors maps for REST.li. For REST, read responses and handle either success or error for each returned key. Match each result to the entry you sent by its key. An error result\u0027s key can be missing the same fields your entry was missing.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Both operations accept 1 to 100 entries. A failed entry returns error code 3 in its result inside a 200 OK response. A whole-request failure returns a 4xx or 5xx status with no per-entry results. For each condition, see Error conditions and recovery. Rate limits are unchanged: 100,000 requests per day (UTC) and 10,000 records per minute.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "If a request times out or an entry has no result, resend the same entries. Both actions are idempotent by key. See Safe recovery after a timeout or lost response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Change methods and URLs, move compound keys into the body, and remove REST.li-specific headers.\nKeep the 100-entry cap, skip empty batches, and prevent duplicate keys in each batch.\nMatch every response by compound key. Handle entry errors separately from whole-request failures, including error results whose key is missing fields.\nUse the same compound key for update and delete requests.\nUse a developer application configured for CRM Connect, and send LinkedIn-Version: 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Review the REST reference.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

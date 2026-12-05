@@ -1,0 +1,1476 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions",
+  "Title": "Sync interactions",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-error-handling",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Sync interactions",
+      "Anchor": "sync-interactions",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, sync interactions from your candidate relationship management (CRM) system when you create, update, or delete them. An interaction records contact between a recruiter or company and a candidate, such as an email, a phone call, or an event sign-up. When a customer first activates CRM Connect, sync their historical interaction data.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For caller and parser changes, use Migrate interaction calls from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Use the same CRM customer onboarding as for 202604; no new grant is required. If any organization in the batch is not onboarded for your application, the whole request fails.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Use an authorized client-credentials token for the customer integration. The token provides the calling application identity; do not provide dataProvider.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Keep the existing CRM interaction workflow and CRM access control list (ACL) setup. Those pages describe REST.li calls; use the operations below for the REST request and response shapes. accessRestricted does not replace ACL configuration or assignee synchronization. This API has no read operation to verify stored interactions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Operations",
+      "Anchor": "operations",
+      "SectionPath": [
+        "Operations"
+      ],
+      "Text": "Both operations accept at most 100 entries. Use unique compound keys in each batch; repeated keys fail the whole request with HTTP 400 for both operations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Operations",
+      "Anchor": "operations",
+      "SectionPath": [
+        "Operations"
+      ],
+      "Text": "",
+      "Headers": [
+        "Limit",
+        "Requests per day (UTC)",
+        "Records per minute"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Interactions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100,000",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "10,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "Provide these headers with both JSON requests. Remove X-RestLi-Protocol-Version and x-restli-method from REST calls; the action is part of the URL.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The client-credentials token for the customer integration.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type for the JSON body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "The following example requests address the same interaction. Replace identifiers and values with approved data before running a write.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Create or update interactions",
+      "Anchor": "create-or-update-interactions",
+      "SectionPath": [
+        "Operations",
+        "Create or update interactions"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/interactions:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update interactions",
+      "Anchor": "create-or-update-interactions",
+      "SectionPath": [
+        "Operations",
+        "Create or update interactions"
+      ],
+      "Text": "Provide envelopes in the request body. Each envelope pairs a key with a value. Refer to update request fields, response handling, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Create or update interactions",
+      "Anchor": "create-or-update-interactions",
+      "SectionPath": [
+        "Operations",
+        "Create or update interactions"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/interactions:batchUpdate\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalInteractionId\u0022: \u0022interaction-example\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022\n      },\n      \u0022value\u0022: {\n        \u0022associations\u0022: [\n          {\n            \u0022entityType\u0022: \u0022CANDIDATE\u0022,\n            \u0022externalId\u0022: \u0022candidate-example\u0022\n          },\n          {\n            \u0022entityType\u0022: \u0022PIPELINE\u0022,\n            \u0022externalId\u0022: \u0022pipeline-example\u0022\n          }\n        ],\n        \u0022interactionDirection\u0022: \u0022OUTBOUND\u0022,\n        \u0022interactionType\u0022: \u0022EMAIL\u0022,\n        \u0022subject\u0022: \u0022Introductory email\u0022,\n        \u0022body\u0022: \u0022Shared the senior engineer role.\u0022,\n        \u0022actor\u0022: {\n          \u0022firstName\u0022: \u0022Alex\u0022,\n          \u0022lastName\u0022: \u0022Kim\u0022,\n          \u0022emailAddress\u0022: \u0022alex@example.com\u0022\n        },\n        \u0022accessRestricted\u0022: false,\n        \u0022externalCreatedAt\u0022: \u00221790000000000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete interactions",
+      "Anchor": "delete-interactions",
+      "SectionPath": [
+        "Operations",
+        "Delete interactions"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/interactions:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete interactions",
+      "Anchor": "delete-interactions",
+      "SectionPath": [
+        "Operations",
+        "Delete interactions"
+      ],
+      "Text": "Provide keys in the request body without entity values. Refer to delete request fields, response handling, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete interactions",
+      "Anchor": "delete-interactions",
+      "SectionPath": [
+        "Operations",
+        "Delete interactions"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/interactions:batchDelete\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalInteractionId\u0022: \u0022interaction-example\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Request fields"
+      ],
+      "Text": "An absent body, an empty object, or an omitted, null, or empty collection processes no entries and returns HTTP 200. The exact zero-entry response JSON has not been confirmed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Request fields"
+      ],
+      "Text": "An update replaces the whole interaction. Omitted direction, type, body, actor, or pipeline association clears the existing value. An omitted accessRestricted becomes false.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Update request",
+      "Anchor": "update-request",
+      "SectionPath": [
+        "Request fields",
+        "Update request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entries to create or update. An empty array processes no entries.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Envelope",
+      "Anchor": "envelope",
+      "SectionPath": [
+        "Request fields",
+        "Envelope"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "InteractionKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key that identifies the interaction.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Interaction",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interaction data to create or update.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete request",
+      "Anchor": "delete-request",
+      "SectionPath": [
+        "Request fields",
+        "Delete request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "InteractionKey[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The keys to delete. An empty array processes no entries.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Interaction key",
+      "Anchor": "interaction-key",
+      "SectionPath": [
+        "Request fields",
+        "Interaction key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalInteractionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interaction identifier in your CRM. It must be nonblank, is not trimmed, and has no length limit.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, urn:li:organization:{id}. Other URN types, including urn:li:company:{id}, fail that entry with code 3.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Interaction key",
+      "Anchor": "interaction-key",
+      "SectionPath": [
+        "Request fields",
+        "Interaction key"
+      ],
+      "Text": "The same externalInteractionId under a different integrationContext is a different key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Interaction key",
+      "Anchor": "interaction-key",
+      "SectionPath": [
+        "Request fields",
+        "Interaction key"
+      ],
+      "Text": "Keep existing INTERACTION ACL entity IDs: externalInteractionId identifies the same CRM interaction as tcrmInteractionId, without remapping. Deleting a candidate or pipeline through the partner APIs does not delete interactions or their ACL entries.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Interaction",
+      "Anchor": "interaction",
+      "SectionPath": [
+        "Request fields",
+        "Interaction"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "associations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Association[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The records this interaction belongs to. Provide exactly one CANDIDATE association and at most one PIPELINE association.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "interactionDirection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OUTBOUND means the recruiter initiated contact; INBOUND means the other party initiated contact. Omit the field for no direction. Explicit UNKNOWN or an unlisted value fails the whole request with HTTP 400.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "interactionType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interaction type. Refer to interaction types. Omit the field or use OTHER when no listed type fits; either stores no type. Explicit UNKNOWN or an unlisted value fails the whole request with HTTP 400.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions?view=li-lts-2026-11#interaction-types"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "subject",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A short title or summary of the interaction. A blank value is rejected.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "body",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The optional interaction details, such as notes or email content. The value must be nonblank when provided.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "occurredAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time the interaction took place. Provide milliseconds as a decimal string; JSON numbers and leading zeros are also accepted. Refer to the timestamp rules below.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The recruiter associated with the interaction. Provide both names or neither, and a valid email address when provided.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "accessRestricted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The flag that restricts access through the existing CRM ACL workflow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The creation time in your CRM. Provide milliseconds as a decimal string; JSON numbers and leading zeros are also accepted. Refer to the timestamp rules below.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last-modified time in your CRM. Provide milliseconds as a decimal string; JSON numbers and leading zeros are also accepted. Refer to the timestamp rules below.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Interaction",
+      "Anchor": "interaction",
+      "SectionPath": [
+        "Request fields",
+        "Interaction"
+      ],
+      "Text": "The following defaults describe omitted input fields, not a read-back of stored fields. Successful responses do not return the stored interaction.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Interaction",
+      "Anchor": "interaction",
+      "SectionPath": [
+        "Request fields",
+        "Interaction"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Default",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "interactionDirection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The omitted field stores no direction.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "interactionType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The omitted field stores no type. OTHER also stores no type.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "accessRestricted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "false",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The omitted flag uses false.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Interaction",
+      "Anchor": "interaction",
+      "SectionPath": [
+        "Request fields",
+        "Interaction"
+      ],
+      "Text": "Provide whole milliseconds since the Unix epoch as decimal JSON strings. JSON numbers and leading zeros are also accepted. Negative, blank, or unsigned-64 out-of-range strings fail the whole request with HTTP 400. Values above 9223372036854775807 fail the entry with code 3. externalCreatedAt must be greater than zero. occurredAt and externalLastModifiedAt accept zero; LinkedIn validates but does not store them.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Association",
+      "Anchor": "association",
+      "SectionPath": [
+        "Request fields",
+        "Association"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "entityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The associated record type, CANDIDATE or PIPELINE. UNKNOWN or an unlisted value fails the whole request with HTTP 400.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The associated candidate or pipeline identifier in your CRM. A blank value is rejected.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Actor",
+      "Anchor": "actor",
+      "SectionPath": [
+        "Request fields",
+        "Actor"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The recruiter\u0027s first name, if provided.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The recruiter\u0027s last name, if provided.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "emailAddress",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The recruiter\u0027s email address, if provided.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Interaction types",
+      "Anchor": "interaction-types",
+      "SectionPath": [
+        "Request fields",
+        "Interaction types"
+      ],
+      "Text": "",
+      "Headers": [
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "EMAIL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interaction was by email.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "INMAIL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interaction was by InMail.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "PHONE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interaction was by phone call.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SMS",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interaction was by SMS.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ATTENDED_IN_PERSON_EVENT",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate attended an in-person recruiting event.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ATTENDED_ONLINE_EVENT",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate attended an online recruiting event.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "EVENT_SIGN_UP",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate signed up to attend an online or in-person event.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ENGAGED_WITH_ADVERTISEMENT",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate clicked or left an impression on an advertisement.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ENGAGED_ON_SOCIAL_MEDIA",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate engaged with the company on a social media platform outside of LinkedIn.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ENGAGED_WITH_COMPANY_WEBSITE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate visited the company website or careers page.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "OTHER",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No listed type fits. LinkedIn stores no type.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle responses",
+      "Anchor": "handle-responses",
+      "SectionPath": [
+        "Handle responses"
+      ],
+      "Text": "Read each object in responses and match its compound key to the input. Response order can differ from request order. Each result contains either success: {} or error, not the stored entity. A successful HTTP exchange does not mean every entry succeeded.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Handle responses",
+        "Response example"
+      ],
+      "Text": "Example success response for either operation:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Handle responses",
+        "Response example"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalInteractionId\u0022: \u0022interaction-example\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch response fields",
+      "Anchor": "batch-response-fields",
+      "SectionPath": [
+        "Handle responses",
+        "Batch response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Presence",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Result[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry results. Correlate them by compound key, not list order.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Result fields",
+      "Anchor": "result-fields",
+      "SectionPath": [
+        "Handle responses",
+        "Result fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Presence",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ResponseInteractionKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always set",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The key for this result. A validation error can echo an incomplete submitted key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "On success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The empty success acknowledgement. No entity is returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntryError",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "On failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error, instead of success.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Entry error fields",
+      "Anchor": "entry-error-fields",
+      "SectionPath": [
+        "Handle responses",
+        "Entry error fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Presence",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The canonical entry error code, not an HTTP status.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error message. Do not depend on its exact wording.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry error fields",
+      "Anchor": "entry-error-fields",
+      "SectionPath": [
+        "Handle responses",
+        "Entry error fields"
+      ],
+      "Text": "ResponseInteractionKey uses the same field names and string types as the request\u0027s InteractionKey. An entry rejected for a missing key field can echo that incomplete submitted key. Do not require both fields while parsing an error result; both remain required in valid request entries.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors",
+      "Anchor": "handle-errors",
+      "SectionPath": [
+        "Handle errors"
+      ],
+      "Text": "HTTP 200 returns keyed entry results. Missing key fields and a missing or incomplete update value fail that entry with code 3; key conversion does not reject the whole batch. A backend failure returns entry code 13.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors",
+      "Anchor": "handle-errors",
+      "SectionPath": [
+        "Handle errors"
+      ],
+      "Text": "Malformed JSON, invalid enum values, more than 100 entries, and repeated keys in either operation fail the whole request with HTTP 400. Whole-request failures normally return JSON containing numeric status and string message, with Content-Type: application/json. Gateway failures also include x-restli-gateway-error: true, serviceErrorCode, and code. A failure body can differ during deployment; act on HTTP status, not message text. Entry messages can name REST.li fields, such as notes or recruiterFirstName; do not match on their wording.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors",
+      "Anchor": "handle-errors",
+      "SectionPath": [
+        "Handle errors"
+      ],
+      "Text": "Do not resend a 400 unchanged. Retry an entry code 13 or a missing result with the latest data for those keys and backoff. After a 5xx, timeout, or dropped connection, resend the latest data for every key in the batch with backoff. Send updates for a key sequentially, never older data after newer data. An update replaces the interaction, and deleting a missing key succeeds. Exactly-once processing is not guaranteed. This API has no read operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors",
+      "Anchor": "handle-errors",
+      "SectionPath": [
+        "Handle errors"
+      ],
+      "Text": "The quota accounting scope, quota-exceeded status and retry headers, and customer-onboarding-failure status remain unconfirmed.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

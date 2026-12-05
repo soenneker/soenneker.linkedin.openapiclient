@@ -1,21 +1,21 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders",
   "Title": "Retrieve Recruiter Contract Seatholders",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -29,7 +29,7 @@
       "Section": "Retrieve Recruiter Contract Seatholders",
       "Anchor": "retrieve-recruiter-contract-seatholders",
       "SectionPath": [],
-      "Text": "A LinkedIn Recruiter seat contains a LinkedIn user who is licensed for specific roles within LinkedIn Recruiter. To utilize the Recruiter Prospect Interaction APIs, you will need the Recruiter Contract seatholder details in order to properly attribute the InMails and Prospect Notes to the end users in your application.",
+      "Text": "As a LinkedIn partner, retrieve Recruiter contract seatholders to attribute InMail messages and prospect notes to users in your application. A LinkedIn Recruiter seat represents a user licensed for specific Recruiter roles.",
       "Headers": [],
       "Rows": []
     },
@@ -39,24 +39,6 @@
       "Anchor": "retrieve-recruiter-contract-seatholders",
       "SectionPath": [],
       "Text": "All API requests require authorization . Additionally, API requests return paged results; details on paging through results can be found here.",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "text",
-      "Section": "Retrieve Recruiter Contract Seatholders",
-      "Anchor": "retrieve-recruiter-contract-seatholders",
-      "SectionPath": [],
-      "Text": "Note",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "text",
-      "Section": "Retrieve Recruiter Contract Seatholders",
-      "Anchor": "retrieve-recruiter-contract-seatholders",
-      "SectionPath": [],
-      "Text": "Person URN should be used to match the ATS user to Recruiter seatholders. The ID returned in this call refers to the Seat ID, which is referenced in the other Recruiter Prospect Interaction API calls as a Seat URN (e.g. urn:li:seat:123456789).",
       "Headers": [],
       "Rows": []
     },
@@ -92,14 +74,41 @@
       "Section": "Retrieve Recruiter Contract Seatholders",
       "Anchor": "retrieve-recruiter-contract-seatholders",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "In 202604, send both start and count to paginate results. If you omit either parameter, the finder returns all matching seats in one response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve Recruiter Contract Seatholders",
+      "Anchor": "retrieve-recruiter-contract-seatholders",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve Recruiter Contract Seatholders",
+      "Anchor": "retrieve-recruiter-contract-seatholders",
+      "SectionPath": [],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve Recruiter Contract Seatholders",
+      "Anchor": "retrieve-recruiter-contract-seatholders",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -111,19 +120,7 @@
       "Rows": [
         [
           {
-            "Text": "v2/seatsV2",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "100,000",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "rest/seatsV2",
+            "Text": "/seatsV2",
             "Links": [],
             "Values": []
           },
@@ -138,7 +135,7 @@
     {
       "Kind": "text",
       "Section": "Retrieve seatholders",
-      "Anchor": "retrieve-seatholders",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve seatholders"
       ],
@@ -149,7 +146,7 @@
     {
       "Kind": "text",
       "Section": "Retrieve seatholders",
-      "Anchor": "retrieve-seatholders",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve seatholders"
       ],
@@ -160,7 +157,7 @@
     {
       "Kind": "text",
       "Section": "Retrieve seatholders",
-      "Anchor": "retrieve-seatholders",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve seatholders"
       ],
@@ -171,7 +168,7 @@
     {
       "Kind": "code",
       "Section": "Retrieve seatholders",
-      "Anchor": "retrieve-seatholders",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve seatholders"
       ],
@@ -334,7 +331,7 @@
         "Retrieve seatholders",
         "Sample Response"
       ],
-      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022firstName\u0022: \u0022testFirst1\u0022,\n            \u0022lastName\u0022: \u0022testLast1\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a1b2c3d4\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636035,\n            \u0022email\u0022: \u0022test1@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }            \n        },\n        {\n            \u0022firstName\u0022: \u0022testFirst2\u0022,\n            \u0022lastName\u0022: \u0022testLast2\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a2b3c4d5\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636055,\n            \u0022email\u0022: \u0022test2@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022testFirst3\u0022,\n            \u0022lastName\u0022: \u0022testLast3\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a3b4c5d6\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636075,\n            \u0022email\u0022: \u0022test3@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022testFirst4\u0022,\n            \u0022lastName\u0022: \u0022testLast4\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a4b5c6d7\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636095,\n            \u0022email\u0022: \u0022test4@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022testFirst5\u0022,\n            \u0022lastName\u0022: \u0022testLast5\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a5b7c9d0\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636105,\n            \u0022email\u0022: \u0022test5@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        }\n    ],\n    \u0022metadata\u0022: \u0022seatsV2\u0022,\n    \u0022paging\u0022: {\n        \u0022total\u0022: 10,\n        \u0022count\u0022: 5,\n        \u0022start\u0022: 0,\n        \u0022links\u0022: [\n            {\n                \u0022rel\u0022: \u0022next\u0022,\n                \u0022href\u0022: \u0022/v2/seatsV2?contracts=urn%3Ali%3Acontract%3A123456789\u0026count=5\u0026q=attributes\u0026start=5\u0022,\n                \u0022type\u0022: \u0022application/json\u0022\n            }\n        ]\n    }        \n}",
+      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022firstName\u0022: \u0022John\u0022,\n            \u0022lastName\u0022: \u0022Doe\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a1b2c3d4\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636035,\n            \u0022email\u0022: \u0022john.doe@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }            \n        },\n        {\n            \u0022firstName\u0022: \u0022Jane\u0022,\n            \u0022lastName\u0022: \u0022Doe\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a2b3c4d5\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636055,\n            \u0022email\u0022: \u0022jane.doe@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022John\u0022,\n            \u0022lastName\u0022: \u0022Smith\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a3b4c5d6\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636075,\n            \u0022email\u0022: \u0022john.smith@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022Jane\u0022,\n            \u0022lastName\u0022: \u0022Smith\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a4b5c6d7\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636095,\n            \u0022email\u0022: \u0022jane.smith@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022Alex\u0022,\n            \u0022lastName\u0022: \u0022Doe\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a5b7c9d0\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636105,\n            \u0022email\u0022: \u0022alex.doe@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        }\n    ],\n    \u0022metadata\u0022: \u0022seatsV2\u0022,\n    \u0022paging\u0022: {\n        \u0022total\u0022: 10,\n        \u0022count\u0022: 5,\n        \u0022start\u0022: 0,\n        \u0022links\u0022: [\n            {\n                \u0022rel\u0022: \u0022next\u0022,\n                \u0022href\u0022: \u0022/v2/seatsV2?contracts=urn%3Ali%3Acontract%3A123456789\u0026count=5\u0026q=attributes\u0026start=5\u0022,\n                \u0022type\u0022: \u0022application/json\u0022\n            }\n        ]\n    }        \n}",
       "Headers": [],
       "Rows": []
     },
@@ -422,11 +419,1114 @@
       ]
     },
     {
-      "Kind": "code",
-      "Section": "Migrated Fields from Seats to SeatsV2",
-      "Anchor": "",
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
       "SectionPath": [
-        "Migrated Fields from Seats to SeatsV2"
+        "Before you begin"
+      ],
+      "Text": "For existing callers, review the REST.li to REST migration guide.\nObtain an access token through the OAuth 2.0 client credentials flow.\nConfirm your integration\u0027s access to the finder.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Permissions",
+      "Anchor": "permissions",
+      "SectionPath": [
+        "Before you begin",
+        "Permissions"
+      ],
+      "Text": "Your integration needs either Recruiter System Connect (RSC) or CRM Connect access to call this finder. Either grant alone is sufficient.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Permissions",
+      "Anchor": "permissions",
+      "SectionPath": [
+        "Before you begin",
+        "Permissions"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Required access"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET /rest/seatsV2:findByAttributes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC or CRM Connect",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OAuth 2.0 access token",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The authentication credential for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type, required when a request has a body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Before you begin",
+        "Throttle limits"
+      ],
+      "Text": "GET /rest/seatsV2:findByAttributes shares the legacy seatsV2 quota of 100,000 requests per day (UTC).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Find seatholders with REST",
+      "Anchor": "find-seatholders-with-rest",
+      "SectionPath": [
+        "Find seatholders with REST"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/seatsV2:findByAttributes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Find seatholders with REST",
+      "Anchor": "find-seatholders-with-rest",
+      "SectionPath": [
+        "Find seatholders with REST"
+      ],
+      "Text": "The finder retrieves seats on one or more contracts, with an optional state filter. Use repeated, URL-encoded contracts and states parameters and dotted paging.start and paging.count parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Find seatholders with REST",
+      "Anchor": "find-seatholders-with-rest",
+      "SectionPath": [
+        "Find seatholders with REST"
+      ],
+      "Text": "This request has no body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Find seatholders with REST",
+      "Anchor": "find-seatholders-with-rest",
+      "SectionPath": [
+        "Find seatholders with REST"
+      ],
+      "Text": "For existing REST.li callers, follow Migrate seatsV2 from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Find seatholders with REST",
+      "Anchor": "find-seatholders-with-rest",
+      "SectionPath": [
+        "Find seatholders with REST"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Find seatholders with REST",
+      "Anchor": "find-seatholders-with-rest",
+      "SectionPath": [
+        "Find seatholders with REST"
+      ],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Find seatholders with REST",
+      "Anchor": "find-seatholders-with-rest",
+      "SectionPath": [
+        "Find seatholders with REST"
+      ],
+      "Text": "The following examples show a finder request and response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example finder request",
+      "Anchor": "example-finder-request",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Example finder request"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2:findByAttributes?contracts=urn%3Ali%3Acontract%3A12345\u0026states=ACTIVE\u0026paging.start=0\u0026paging.count=2\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request parameters",
+      "Anchor": "api-request-parameters",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "API request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The zero-based result offset.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "0",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The maximum number of seats to return. If you omit this parameter or set it to zero or a negative value, the API returns all matching seats.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All matching seats",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This finder ignores the cache key. Omit it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Ignored",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "contracts",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The contract URNs (urn:li:contract:{id}). Provide at least one URN. The API rejects requests with missing or empty contracts.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No default; provide at least one URN",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "states",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The optional state filter. If you omit it or provide an empty list, the API does not filter by state. Accepted values are ACTIVE, INACTIVE, INVITED, and PARKED. Do not use the response-only UNKNOWN as a filter.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "API request parameters",
+      "Anchor": "api-request-parameters",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "API request parameters"
+      ],
+      "Text": "Repeat contracts for each contract and states for each state. URL-encode each value; do not put JSON in the URL. The paging object is an optional container for the dotted paging.* query parameters, not a request body. The request has no path key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API request parameters",
+      "Anchor": "api-request-parameters",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "API request parameters"
+      ],
+      "Text": "The finder uses offset paging with no next-page links. Advance paging.start by the returned paging.count and keep the requested page size fixed. When paging.total is present, stop when start \u002B count \u003E= total. For a positive requested page size, stop when the returned count is smaller than that requested size. Send both paging.start and paging.count on every request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example finder response",
+      "Anchor": "example-finder-response",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response",
+        "Example finder response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 1,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022firstName\u0022: \u0022Example\u0022,\n      \u0022lastName\u0022: \u0022User\u0022,\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:exampleToken\u0022,\n      \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022seatRoles\u0022: [\n        \u0022ADMIN_SEAT\u0022\n      ],\n      \u0022seatId\u0022: \u0022123456789\u0022,\n      \u0022email\u0022: \u0022example@example.com\u0022,\n      \u0022createdAt\u0022: {\n        \u0022time\u0022: \u00221759276800000\u0022,\n        \u0022actor\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:12345,67890)\u0022,\n        \u0022impersonator\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:12345,67890)\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example finder response",
+      "Anchor": "example-finder-response",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response",
+        "Example finder response"
+      ],
+      "Text": "When no seats match, the finder returns HTTP 200 with \u0022values\u0022: [] and \u0022total\u0022: 0. Empty seatRoles is returned as an explicit [].",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Example finder response",
+      "Anchor": "example-finder-response",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response",
+        "Example finder response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The returned offset and number of seats in the page, with the total when available. The response does not include next-page links or a separate metadata collection.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ResponsePagingContext object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The matching seats, or an empty array [] when there are no matches.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Seat object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Example finder response",
+      "Anchor": "example-finder-response",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response",
+        "Example finder response"
+      ],
+      "Text": "Refer to the response schemas for paging and seat fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "ResponsePagingContext schema",
+      "Anchor": "responsepagingcontext-schema",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response schemas",
+        "ResponsePagingContext schema"
+      ],
+      "Text": "The paging response contains the offset, the number of returned seats, the total when available, and cacheKey, which is always an empty string.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ResponsePagingContext schema",
+      "Anchor": "responsepagingcontext-schema",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response schemas",
+        "ResponsePagingContext schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested offset, or zero when paging is omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of seats in the returned page.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The total matching seats. Do not assume that zero means the total was provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always an empty string (\u0022\u0022). This finder does not use cache keys; ignore the value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Seat schema",
+      "Anchor": "seat-schema",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response schemas",
+        "Seat schema"
+      ],
+      "Text": "A read-only seat on a Recruiter contract.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Seat schema",
+      "Anchor": "seat-schema",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response schemas",
+        "Seat schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The seatholder\u0027s first name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The seatholder\u0027s last name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "contract",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The contract URN of the returned seat.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The associated member URN for this seatholder, encoded as a person URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "state",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The activation state. An unrecognized source state returns UNKNOWN, which is not an accepted request filter. Values: UNKNOWN, ACTIVE, INACTIVE, INVITED, PARKED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "seatRoles",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The recognized contract-level roles. Unrecognized roles are omitted. Returned as an empty array [] when the seat has no recognized roles. Values: ADMIN_SEAT, SOURCER_SEAT, SMB_SEAT, JOB_MANAGER_SEAT, HIRING_MANAGER_SEAT, REPORT_ADMIN, CS_ADMIN, SOURCER_ADD_PROSPECT, SOURCER_EDIT_PROSPECT, TALENT_PIPELINE_SEAT, PURCHASE_ADDONS, AGENCY2_SEAT, MINI_SEAT, EXTENDED_HIRING_MANAGER, REFERRAL_SCALE_SEAT, REFERRAL_STRATEGIC_SEAT, REFERRAL_FULL_SEAT, UNLIMITED_LI_SEARCH_SEAT, CONNECTIFIER_CORP_SEAT, CONNECTIFIER_STAFF_SEAT, AUTOMATED_SOURCING_SEAT, SOURCER_RECRUITER_USER_TYPE, SOURCER_HIRING_MANAGER_USER_TYPE, HP_SOURCER_SEAT, HP_MANAGER_SEAT, HP_EMPLOYEE_SEAT, HP_RECRUITER_SEARCHER_SEAT, HP_SMB_SEARCHER_SEAT, HP_CANDIDATE_PIPELINE_SEARCHER_SEAT, HP_RPS_SEARCHER_SEAT, HP_RECRUITER_LITE_SEARCHER_SEAT, HP_ADMIN_SEAT, HP_REQUISITION_APPROVER_SEAT, HP_REQUISITION_EXPORTER_SEAT, HP_REQUISITION_IMPORTER_SEAT, CCP_ADMIN_SEAT, HP_PUBLIC_NOTE_VIEWER, HP_PURCHASER_ADMIN_SEAT, HP_LTI_CORE_USER, HP_LTI_SEARCHER, HP_TALENT_AGENT_OWNER, HP_ONLINE_JOB_SEAT, HP_RPS_3_SEARCHER_SEAT, HP_RECRUITER_PLUS_SEARCHER_SEAT.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "seatId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unsigned 64-bit seat ID, serialized as a string. This identifies the seat, not the person identified by member.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "email",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The seat\u0027s primary email address.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The created time for this seat.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "AuditStamp object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "AuditStamp schema",
+      "Anchor": "auditstamp-schema-1",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response schemas",
+        "AuditStamp schema"
+      ],
+      "Text": "Creation audit information. Individual properties appear only when provided.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "AuditStamp schema",
+      "Anchor": "auditstamp-schema-1",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Response schemas",
+        "AuditStamp schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The creation time in milliseconds since the Unix epoch (UTC), encoded as a string representing an unsigned 64-bit integer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The actor URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "impersonator",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The impersonator URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Errors"
+      ],
+      "Text": "Handle the following HTTP statuses for API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Errors"
+      ],
+      "Text": "The response Content-Type can differ from application/json.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "Status",
+        "When",
+        "Example response body"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "200 OK",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request succeeded, including when no seats match. A contract your integration cannot access returns 200 with an empty values array; the finder does not reveal contract existence through 403 or 404.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Finder response with values and paging.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "contracts is missing or empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022: \u0022At least one contract is required\u0022, \u0022status\u0022: \u00223\u0022}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A contract URN is malformed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022: \u0022Unsupported contract URN format: not-a-contract\u0022, \u0022status\u0022: \u00223\u0022}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn-Version is invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022status\u0022: 400, \u0022code\u0022: \u0022INVALID_VERSION\u0022, \u0022message\u0022: \u0022API versions should have date format as YYYYMM or YYYYMM.RR where RR is the revision\u0022}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 Unauthorized",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth access token is missing or invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022status\u0022: 401, \u0022serviceErrorCode\u0022: 65600, \u0022code\u0022: \u0022INVALID_ACCESS_TOKEN\u0022, \u0022message\u0022: \u0022Invalid access token\u0022}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Errors"
+      ],
+      "Text": "400 and 401 responses indicate client errors. Correct the request or token\nbefore retrying.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find seatholders with REST",
+        "Errors"
       ],
       "Text": "GET https://api.linkedin.com/rest/seatsV2?q=attributes",
       "Headers": [],
@@ -435,9 +1535,9 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
-        "Migrated Fields from Seats to SeatsV2",
+        "Find seatholders with REST",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2?q=attributes\u0026count=2\u0026start=0\u0026contracts=urn%3Ali%3Acontract%3A12345\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202512\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
@@ -447,9 +1547,9 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
-        "Migrated Fields from Seats to SeatsV2",
+        "Find seatholders with REST",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2?q=attributes\u0026count=2\u0026start=0\u0026contracts=urn%3Ali%3Acontract%3A12345\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202602\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
@@ -459,9 +1559,9 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
-        "Migrated Fields from Seats to SeatsV2",
+        "Find seatholders with REST",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2?q=attributes\u0026count=2\u0026start=0\u0026contracts=urn%3Ali%3Acontract%3A12345\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202603\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
@@ -471,9 +1571,9 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
-        "Migrated Fields from Seats to SeatsV2",
+        "Find seatholders with REST",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2?q=attributes\u0026count=2\u0026start=0\u0026contracts=urn%3Ali%3Acontract%3A12345\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
@@ -483,21 +1583,21 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-1",
+      "Anchor": "",
       "SectionPath": [
-        "Migrated Fields from Seats to SeatsV2",
+        "Find seatholders with REST",
         "Sample Response"
       ],
-      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 2,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/json\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A12345\u0026count=2\u0026q=attributes\u0026start=2\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022metadata\u0022: {\n    \u0022count\u0022: 2,\n    \u0022start\u0022: 0,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/x-protobuf2\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A283683741\u0026count=2\u0026q=attributes\u0026start=2\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseApplicationUsage:(urn:li:enterpriseApplication:enterprisePlatform,APPLICATION_INSTANCE_MOVE)\u0022,\n        \u0022time\u0022: 1631726149000\n      },\n      \u0022seatRoles\u0022: [],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:abcde\u0022,\n      \u0022seatId\u0022: 245951016,\n      \u0022state\u0022: \u0022INACTIVE\u0022,\n      \u0022email\u0022: \u0022test1@linkedin.com\u0022\n    },\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:106286740,168473366)\u0022,\n        \u0022time\u0022: 1754598917809\n      },\n      \u0022seatRoles\u0022: [\n        \u0022HP_SOURCER_SEAT\u0022,\n        \u0022SOURCER_SEAT\u0022,\n        \u0022HP_ADMIN_SEAT\u0022,\n        \u0022HP_PUBLIC_NOTE_VIEWER\u0022,\n        \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n        \u0022SOURCER_ADD_PROSPECT\u0022,\n        \u0022SOURCER_EDIT_PROSPECT\u0022,\n        \u0022ADMIN_SEAT\u0022\n      ],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:xyzwv\u0022,\n      \u0022seatId\u0022: 1544674653,\n      \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022email\u0022: \u0022test2@linkedin.com\u0022\n    }\n  ]\n}",
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 2,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/json\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A12345\u0026count=2\u0026q=attributes\u0026start=2\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022metadata\u0022: {\n    \u0022count\u0022: 2,\n    \u0022start\u0022: 0,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/x-protobuf2\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A283683741\u0026count=2\u0026q=attributes\u0026start=2\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseApplicationUsage:(urn:li:enterpriseApplication:enterprisePlatform,APPLICATION_INSTANCE_MOVE)\u0022,\n        \u0022time\u0022: 1631726149000\n      },\n      \u0022seatRoles\u0022: [],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:abcde\u0022,\n      \u0022seatId\u0022: 245951016,\n      \u0022state\u0022: \u0022INACTIVE\u0022,\n      \u0022email\u0022: \u0022john.doe@example.com\u0022\n    },\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:106286740,168473366)\u0022,\n        \u0022time\u0022: 1754598917809\n      },\n      \u0022seatRoles\u0022: [\n        \u0022HP_SOURCER_SEAT\u0022,\n        \u0022SOURCER_SEAT\u0022,\n        \u0022HP_ADMIN_SEAT\u0022,\n        \u0022HP_PUBLIC_NOTE_VIEWER\u0022,\n        \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n        \u0022SOURCER_ADD_PROSPECT\u0022,\n        \u0022SOURCER_EDIT_PROSPECT\u0022,\n        \u0022ADMIN_SEAT\u0022\n      ],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:xyzwv\u0022,\n      \u0022seatId\u0022: 1544674653,\n      \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022email\u0022: \u0022jane.doe@example.com\u0022\n    }\n  ]\n}",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Response Body Fields",
-      "Anchor": "response-body-fields",
+      "Anchor": "",
       "SectionPath": [
-        "Migrated Fields from Seats to SeatsV2",
+        "Find seatholders with REST",
         "Response Body Fields"
       ],
       "Text": "",
@@ -698,7 +1798,7 @@
           {
             "Text": "AuditStamp",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders?view=li-lts-2026-04#auditstamp-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders?view=li-lts-2026-11#auditstamp-schema"
             ],
             "Values": []
           },
@@ -713,9 +1813,9 @@
     {
       "Kind": "table",
       "Section": "AuditStamp Schema",
-      "Anchor": "auditstamp-schema-1",
+      "Anchor": "",
       "SectionPath": [
-        "Migrated Fields from Seats to SeatsV2",
+        "Find seatholders with REST",
         "AuditStamp Schema"
       ],
       "Text": "",

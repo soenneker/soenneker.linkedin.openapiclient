@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification",
   "Title": "Recruiter System Connect - Certification",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
@@ -178,7 +177,7 @@
           {
             "Text": "The unique rule ID and the check type. Refer to Check types.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-04#check-types"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-11#check-types"
             ],
             "Values": []
           }

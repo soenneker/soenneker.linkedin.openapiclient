@@ -45,7 +45,6 @@ namespace Soenneker.LinkedIn.OpenApiClient.TalentCrmConnect.V2.AtsIntegrations
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
-        /// <exception cref="global::Soenneker.LinkedIn.OpenApiClient.Models.TalentCrmConnectVerifyCustomerSatsIntegrationsDefaultResponse">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> GetAsync(Action<RequestConfiguration<global::Soenneker.LinkedIn.OpenApiClient.TalentCrmConnect.V2.AtsIntegrations.AtsIntegrationsRequestBuilder.AtsIntegrationsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -56,11 +55,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.TalentCrmConnect.V2.AtsIntegrations
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
-            {
-                { "XXX", global::Soenneker.LinkedIn.OpenApiClient.Models.TalentCrmConnectVerifyCustomerSatsIntegrationsDefaultResponse.CreateFromDiscriminatorValue },
-            };
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, new global::System.Collections.Generic.Dictionary<string, global::Microsoft.Kiota.Abstractions.Serialization.ParsableFactory<global::Microsoft.Kiota.Abstractions.Serialization.IParsable>> { { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue }, { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue } }, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Builds and executes requests for operations under \talent-crm-connect\v2\atsIntegrations\integrationContext=urn:li:contract:{contractId}&amp;integrationType=CAS_PROFILE&amp;tenantType=RECRUITER&amp;dataProvider=ATS
@@ -158,7 +153,6 @@ namespace Soenneker.LinkedIn.OpenApiClient.TalentCrmConnect.V2.AtsIntegrations
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>

@@ -1,0 +1,720 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+  "Title": "Migrate conversation events from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate conversation events from REST.li to REST",
+      "Anchor": "migrate-conversation-events-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to move your InMail history integration from the REST.li conversationEvents finder to the REST finder in API version 202611. Update the request, the paging loop, and the response parser together.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate conversation events from REST.li to REST",
+      "Anchor": "migrate-conversation-events-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate conversation events from REST.li to REST",
+      "Anchor": "migrate-conversation-events-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Both requests have no body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Item",
+        "REST.li",
+        "REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Method and URL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET https://api.linkedin.com/v2/conversationEvents?q=criteria",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET https://api.linkedin.com/rest/conversationEvents:findByCriteria",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Change the URL and remove q=criteria.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Version header",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not shown in the REST.li examples",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn-Version: 202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the version header on every request.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "REST.li",
+        "REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "viewer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Seat URN, required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Seat URN, required. Other URN types are rejected.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Inclusive lower bound, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Inclusive lower bound, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange.end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Documented as an exclusive upper bound, but the finder returned events delivered at exactly this time. Optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Inclusive upper bound, optional. An event delivered at exactly this time is returned.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No runtime change. If you followed the exclusive wording, deduplicate events at the window boundary by id.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Time range order",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not documented",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "timeRange.start must not be later than timeRange.end.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check the range before you send the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "threadUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Documented as an optional thread filter on the CRM Connect page, but the finder had no threadUrn parameter and didn\u0027t filter by thread",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not supported. The finder rejects requests that include threads or participants.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove threadUrn and other thread filters from the request. To read one thread, filter the returned events by threadUrn.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "start and count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.pageSize and paging.pageToken",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Replace offset paging with cursor paging.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "Both examples request the same seat, time window, and page size.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request",
+      "SectionPath": [
+        "Compare requests",
+        "REST.li request"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/v2/conversationEvents\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --data-urlencode \u0027q=criteria\u0027 \\\n  --data-urlencode \u0027viewer=urn:li:seat:123456789\u0027 \\\n  --data-urlencode \u0027timeRange.start=1790000000000\u0027 \\\n  --data-urlencode \u0027timeRange.end=1790043200000\u0027 \\\n  --data-urlencode \u0027count=25\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Compare requests",
+        "REST request"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/conversationEvents:findByCriteria\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027viewer=urn:li:seat:123456789\u0027 \\\n  --data-urlencode \u0027timeRange.start=1790000000000\u0027 \\\n  --data-urlencode \u0027timeRange.end=1790043200000\u0027 \\\n  --data-urlencode \u0027paging.pageSize=25\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Field changes",
+      "Anchor": "field-changes",
+      "SectionPath": [
+        "Field changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Item",
+        "REST.li",
+        "REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Event collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Change the collection key. Treat a missing values field as no events.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Paging metadata",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.start, paging.count, paging.total, and paging.links",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.nextPageToken only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stop reading total and links.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Order",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not documented",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Newest delivered first, in a fixed order across pages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t sort by createdAt to rebuild delivery order. createdAt is the compose time.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Field changes",
+      "Anchor": "field-changes",
+      "SectionPath": [
+        "Field changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "createdAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number; always returned; compose-time milliseconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Decimal String; always returned; same value/unit",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Changed serialization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Parse as a 64-bit integer without precision loss; don\u0027t use compose time to rebuild delivery order.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; always returned",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; always returned; stable across pages/calls",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Deduplicate by id.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "author",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; always returned; seat/person and other identity URNs were possible",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; always returned; same identity mapping",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Documentation correction",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Store the URN as returned; don\u0027t convert other identity types to person/seat URNs.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "recipients",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]; previously documented required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]; can be missing or empty; other participant URNs",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Clarified presence",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle absence/empty lists and preserve identity types.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "content, subject, body, body.text",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Previously documented required; empty content/subject/body could be omitted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object/String fields; optional when no value; no-text text is omitted, not an empty string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Clarified presence",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle each missing nested field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "content key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "com.linkedin.messaging.events.MailContent",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same exact key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retain dotted key, not nested-name splitting.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "threadUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; always returned; urn:li:messagingThread:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; always returned; same format",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare responses",
+      "Anchor": "compare-responses",
+      "SectionPath": [
+        "Compare responses"
+      ],
+      "Text": "These examples request the same seat, time window, and page size, and return the same single event. The REST.li example omits paging links.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response",
+      "Anchor": "restli-response",
+      "SectionPath": [
+        "Compare responses",
+        "REST.li response"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022author\u0022: \u0022urn:li:seat:123456789\u0022,\n      \u0022content\u0022: {\n        \u0022com.linkedin.messaging.events.MailContent\u0022: {\n          \u0022body\u0022: {\n            \u0022text\u0022: \u0022Hello, I\u0027d like to tell you about an open role.\u0022\n          },\n          \u0022subject\u0022: \u0022Example role\u0022\n        }\n      },\n      \u0022createdAt\u0022: 1790030000000,\n      \u0022id\u0022: \u0022S6234533985997901824_1000\u0022,\n      \u0022recipients\u0022: [\n        \u0022urn:li:person:a1b2c3d4e5\u0022\n      ],\n      \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n    }\n  ],\n  \u0022paging\u0022: {\n    \u0022count\u0022: 25,\n    \u0022start\u0022: 0,\n    \u0022total\u0022: 1\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare responses",
+        "REST response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022nextPageToken\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022id\u0022: \u0022S6234533985997901824_1000\u0022,\n      \u0022author\u0022: \u0022urn:li:seat:123456789\u0022,\n      \u0022recipients\u0022: [\n        \u0022urn:li:person:a1b2c3d4e5\u0022\n      ],\n      \u0022content\u0022: {\n        \u0022com.linkedin.messaging.events.MailContent\u0022: {\n          \u0022subject\u0022: \u0022Example role\u0022,\n          \u0022body\u0022: {\n            \u0022text\u0022: \u0022Hello, I\u0027d like to tell you about an open role.\u0022\n          }\n        }\n      },\n      \u0022createdAt\u0022: \u00221790030000000\u0022,\n      \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Paging",
+      "Anchor": "paging",
+      "SectionPath": [
+        "Paging"
+      ],
+      "Text": "Replace the offset loop with a cursor loop:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Paging",
+      "Anchor": "paging",
+      "SectionPath": [
+        "Paging"
+      ],
+      "Text": "Request the first page without paging.pageToken.\nSend the next request with the same viewer and timeRange, and set paging.pageToken to the returned nextPageToken.\nStop when nextPageToken is missing or empty.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Paging",
+      "Anchor": "paging",
+      "SectionPath": [
+        "Paging"
+      ],
+      "Text": "A page can contain fewer events than paging.pageSize, or none, while more events remain. Don\u0027t stop on a short or empty page. When a page has no events, values is omitted. paging.pageSize defaults to 25, 0 is treated as 25, and values above 2000 are reduced to 2000.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Paging",
+      "Anchor": "paging",
+      "SectionPath": [
+        "Paging"
+      ],
+      "Text": "A token is valid only for the viewer and timeRange it was issued for. You can change paging.pageSize between pages. Events delivered after you request the first page appear only when you request the first page again.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Errors"
+      ],
+      "Text": "The REST finder fails as a whole and returns no events. The response has an HTTP error status and a JSON body with status and message; act on the status rather than parsing message. REST.li returned 404 for a seat that doesn\u0027t exist. REST returns 403, the same as for a seat your application can\u0027t read, so don\u0027t use the response to check whether a seat exists. REST also adds a 400 for very large mailboxes. For each status and what to do, refer to Errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Change the URL, remove q=criteria, and send LinkedIn-Version: 202611.\nRemove threadUrn and other thread filters. Filter returned events by threadUrn when you need one thread.\nReplace offset paging with the cursor loop in Paging.\nParse values, read createdAt as a string, accept any URN in author and recipients, and handle missing fields.\nInclude events delivered at exactly timeRange.end, and deduplicate events by id across overlapping windows.\nTest a window with several pages, a window with no events, a seat your application can\u0027t read, and an invalid pageToken before rollout.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "The REST reference describes every parameter and response field.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

@@ -1,0 +1,824 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+  "Title": "Migrate integration configurations from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-configurations-api",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-types",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate integration configurations from REST.li to REST",
+      "Anchor": "migrate-integration-configurations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate integrationConfigurations reads and writes from REST.li to REST for API version 202611. Change the method, route, request body, and response parser together.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate integration configurations from REST.li to REST",
+      "Anchor": "migrate-integration-configurations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate integration configurations from REST.li to REST",
+      "Anchor": "migrate-integration-configurations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This framework deadline does not extend API-version support.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate integration configurations from REST.li to REST",
+      "Anchor": "migrate-integration-configurations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Read the API reference first for field requirements, examples, and failure handling. Keep the existing customer authorization and program onboarding steps.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Map the operations",
+      "Anchor": "map-the-operations",
+      "SectionPath": [
+        "Map the operations"
+      ],
+      "Text": "",
+      "Headers": [
+        "Task",
+        "REST.li call (LinkedIn-Version: 202604)",
+        "REST call (LinkedIn-Version: 202611)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Read settings",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/integrationConfigurations with ids[0].\u2026 query parameters",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/integrationConfigurations:batchGet with keys in the body",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Create or replace settings",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PUT /rest/integrationConfigurations with ids[0].\u2026 query parameters, X-RestLi-Method: batch_update, and an entities map",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/integrationConfigurations:batchUpdate with an envelopes array",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Move compound keys into JSON",
+      "Anchor": "move-compound-keys-into-json",
+      "SectionPath": [
+        "Move compound keys into JSON"
+      ],
+      "Text": "The REST.li calls send each key as URL-encoded ids[0].\u2026 query parameters. The REST calls send a JSON key object with the same four fields: integrationContext, tenantType, integrationType, and configurationName.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Move compound keys into JSON",
+      "Anchor": "move-compound-keys-into-json",
+      "SectionPath": [
+        "Move compound keys into JSON"
+      ],
+      "Text": "The value keeps its shape, configurationValue.string. It isn\u0027t renamed to stringValue. Change the version and the calls together; the REST operations return 404 with LinkedIn-Version: 202604.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests and responses",
+      "Anchor": "compare-requests-and-responses",
+      "SectionPath": [
+        "Compare requests and responses"
+      ],
+      "Text": "These examples use the same key and value in both interfaces. The REST.li examples use the protocol 1.0 form from Integration types: ids[0].\u2026 query parameters and no X-Restli-Protocol-Version header. In the REST.li write result, 204 is the status for that key, and the HTTP status is 200. For the REST response fields, refer to Configuration response fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li request",
+      "Anchor": "before-restli-request",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Read settings",
+        "Before: REST.li request"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/integrationConfigurations?ids[0].integrationContext=urn%3Ali%3Aorganization%3A1234\u0026ids[0].integrationType=ONE_CLICK_EXPORT\u0026ids[0].tenantType=RECRUITER\u0026ids[0].configurationName=CALLBACK_URL\nAuthorization: Bearer {token}\nLinkedIn-Version: 202604",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST request",
+      "Anchor": "after-rest-request",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Read settings",
+        "After: REST request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrationConfigurations:batchGet\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022keys\u0022: [\n    {\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n      \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022,\n      \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li result body",
+      "Anchor": "before-restli-result-body",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Read settings",
+        "Before: REST.li result body"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022configurationName=CALLBACK_URL\u0026integrationContext=urn%3Ali%3Aorganization%3A1234\u0026integrationType=ONE_CLICK_EXPORT\u0026tenantType=RECRUITER\u0022: {\n      \u0022configurationValue\u0022: {\n        \u0022string\u0022: \u0022https://ats.example.com/customers/1234/exports\u0022\n      }\n    }\n  },\n  \u0022statuses\u0022: {},\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST result body",
+      "Anchor": "after-rest-result-body",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Read settings",
+        "After: REST result body"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022\n      },\n      \u0022value\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022,\n        \u0022configurationValue\u0022: {\n          \u0022string\u0022: \u0022https://ats.example.com/customers/1234/exports\u0022\n        }\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li request",
+      "Anchor": "before-restli-request-1",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Create or replace a setting",
+        "Before: REST.li request"
+      ],
+      "Text": "PUT https://api.linkedin.com/rest/integrationConfigurations?ids[0].integrationContext=urn%3Ali%3Aorganization%3A1234\u0026ids[0].integrationType=ONE_CLICK_EXPORT\u0026ids[0].tenantType=RECRUITER\u0026ids[0].configurationName=CALLBACK_URL\nAuthorization: Bearer {token}\nLinkedIn-Version: 202604\nX-RestLi-Method: batch_update\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022integrationContext=urn%3Ali%3Aorganization%3A1234\u0026integrationType=ONE_CLICK_EXPORT\u0026tenantType=RECRUITER\u0026configurationName=CALLBACK_URL\u0022: {\n      \u0022configurationValue\u0022: {\n        \u0022string\u0022: \u0022https://ats.example.com/customers/1234/exports\u0022\n      }\n    }\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST request",
+      "Anchor": "after-rest-request-1",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Create or replace a setting",
+        "After: REST request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrationConfigurations:batchUpdate\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022\n      },\n      \u0022value\u0022: {\n        \u0022configurationValue\u0022: {\n          \u0022string\u0022: \u0022https://ats.example.com/customers/1234/exports\u0022\n        }\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li result body",
+      "Anchor": "before-restli-result-body-1",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Create or replace a setting",
+        "Before: REST.li result body"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022configurationName=CALLBACK_URL\u0026integrationContext=urn%3Ali%3Aorganization%3A1234\u0026integrationType=ONE_CLICK_EXPORT\u0026tenantType=RECRUITER\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST result body",
+      "Anchor": "after-rest-result-body-1",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Create or replace a setting",
+        "After: REST result body"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare fields and presence",
+      "Anchor": "compare-fields-and-presence",
+      "SectionPath": [
+        "Compare fields and presence"
+      ],
+      "Text": "The REST calls keep the same key fields and value. No field gets a new default value. Send a JSON body as shown in the examples. An empty body, {}, or a missing or empty collection returns 200 with an empty responses array. For a bodyless read, send Content-Length: 0.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compare fields and presence",
+      "Anchor": "compare-fields-and-presence",
+      "SectionPath": [
+        "Compare fields and presence"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; Encoded compound-key component",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; JSON key member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Representation changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the assigned customer organization or contract URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; Compound-key component",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; JSON key member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Representation changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the assigned tenant value; there is no new default.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; Compound-key component",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; JSON key member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Representation changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the assigned integration type; an enum value does not grant access.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "configurationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; Fourth compound-key component",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; key.configurationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Representation changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the nonempty, program-supported setting name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "configurationValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required in each provided write value; Entity field",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required in each provided write value; envelopes[].value.configurationValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Type and member unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep this object; there is no missing-value default.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "configurationValue.string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required for this value variant; Union member string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required for this value variant; JSON member string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Type and member unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the JSON field string, not stringValue.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch and envelope comparison",
+      "Anchor": "batch-and-envelope-comparison",
+      "SectionPath": [
+        "Compare fields and presence",
+        "Batch and envelope comparison"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "REST.li representation",
+        "REST representation",
+        "Type",
+        "Required",
+        "Caller change"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Read batch",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ids[0].\u2026 query parameters",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "keys array",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move up to 100 keys into the body. Duplicate keys count toward the limit and are read once. If keys is missing or empty, the response is 200 with no rows.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Write batch",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ids[0].\u2026 query parameters and an entities map",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes array",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move up to 100 envelopes into the body, and send each key once. If envelopes is missing or empty, nothing is written and the response is 200 with no rows.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Returned key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "On each returned row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Match rows by key, not position.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "errors map",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Instead of the successful branch",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read code and message as row errors. The HTTP status is 200.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Read duplicates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keys collected as a set",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Duplicate keys collapse",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "See read-batch requirements",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Duplicate keys count toward the limit and are read once.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Write duplicates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keyed entity map",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Duplicate keys reject the request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "See write-batch requirements",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Deduplicate keys before sending envelopes.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch and envelope comparison",
+      "Anchor": "batch-and-envelope-comparison",
+      "SectionPath": [
+        "Compare fields and presence",
+        "Batch and envelope comparison"
+      ],
+      "Text": "A read value has configurationValue.string, like the REST.li result. In REST, value also repeats the four key fields. Match rows by key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Update result handling",
+      "Anchor": "update-result-handling",
+      "SectionPath": [
+        "Update result handling"
+      ],
+      "Text": "",
+      "Headers": [
+        "REST.li representation",
+        "REST representation",
+        "Client change"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Keyed results and errors maps",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses array with a key on each row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Index results by the compound key, not array position.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Successful write result with a numeric status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "success: {} on a write row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check the result branch rather than looking for a legacy 204 entry status.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Returned entity in a read result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value on a read row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the entity from value, not success.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Legacy entry error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "error.code and error.message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep entry codes separate from the HTTP status. Do not port HTTP retry rules by numeric equality.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Update result handling",
+      "Anchor": "update-result-handling",
+      "SectionPath": [
+        "Update result handling"
+      ],
+      "Text": "In both interfaces, a key with no stored setting returns no row. Don\u0027t rely on the order of rows. The REST responses array is always present, including when it is empty. For the row fields, refer to Process results and failures.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Use the organization URN or contract URN from customer onboarding as integrationContext. A member URN or blank value returns 400. Use the same context consistently.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Duplicate read keys count toward the limit of 100 and are read once. Duplicate update keys reject the whole request with 400 before any write. A missing configurationValue or its string member fails only that row in a 200 response. A missing or invalid key, or a missing write value, fails the whole request before any write.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "LinkedIn writes settings for each integration separately. After an update gets 400 for a value that a setting doesn\u0027t accept, or 500, 503, or 504, some settings can already be written. Read settings back with batchGet before sending an update again, including after a timeout or lost response. Retry 429, 500, 503, and 504 responses to reads with exponential backoff. Handle whole-request HTTP statuses separately from row error codes; error bodies and message text aren\u0027t stable. Refer to Response codes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Each application can make up to 5,000 calls a day to these REST operations, counted separately from REST.li calls to integrationConfigurations. The limit resets at midnight UTC. Calls return 429 after the daily limit is reached, until the reset. The response has no Retry-After header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Validate before switching",
+      "Anchor": "validate-before-switching",
+      "SectionPath": [
+        "Validate before switching"
+      ],
+      "Text": "Confirm the accepted version and application access before switching. In an approved test environment, read a setting created with REST.li using :batchGet and compare the values.\nUpdate request builders to send four-part JSON keys in keys for reads and envelopes[].key for writes. Send only configurationValue in each write value and retain its string member.\nUpdate response parsers to match responses[] by key. Distinguish read value, write success, and entry error; recognize that a read key with no row has no stored setting.\nTest request builders at the 100-item boundary and with 101 items. Include duplicate read keys, duplicate write keys, missing key fields, and missing configuration values. Check that 101 items return 400, including duplicate read keys. Test {} and empty arrays for 200 with no rows and no writes.\nTest parsers with successful rows, entry errors, and absent rows. Handle whole-request failure separately, including a failure after another integration group has written settings.\nRetry 429, 500, 503, and 504 responses to reads with exponential backoff. After an update fails or times out, read the settings back before sending the update again. Monitor request failures and stored values during rollout.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

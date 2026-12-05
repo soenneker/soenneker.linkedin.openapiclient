@@ -1,11 +1,10 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications",
   "Title": "Sync Applications",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/query-tunneling",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/migrations/query-tunneling-migration",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
@@ -20,10 +19,9 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -55,14 +53,23 @@
       "Section": "Sync Applications",
       "Anchor": "sync-applications",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Applications",
+      "Anchor": "sync-applications",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -129,7 +136,7 @@
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -162,7 +169,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -173,7 +180,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -184,7 +191,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -195,7 +202,7 @@
     {
       "Kind": "code",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -206,7 +213,7 @@
     {
       "Kind": "code",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -217,7 +224,7 @@
     {
       "Kind": "code",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -228,7 +235,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -239,7 +246,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -250,7 +257,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -261,7 +268,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -272,7 +279,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -283,7 +290,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -294,7 +301,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -305,7 +312,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -316,7 +323,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -327,7 +334,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -338,7 +345,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -349,7 +356,7 @@
     {
       "Kind": "text",
       "Section": "Sync Applications",
-      "Anchor": "sync-applications-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications"
       ],
@@ -360,7 +367,7 @@
     {
       "Kind": "table",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields"
@@ -598,7 +605,7 @@
     {
       "Kind": "table",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields"
@@ -686,7 +693,7 @@
           {
             "Text": "Flag indicating whether the application is restricted by ACL. If true, the application is only accessible to a set of Recruiter users specified via ACLs. If false, the application is accessible to all Recruiter users. (Default value: false). NOTE: This field is not applicable from October 2025 version and above.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/acl-overview?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/acl-overview?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -882,7 +889,7 @@
     {
       "Kind": "table",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields"
@@ -1164,7 +1171,7 @@
     {
       "Kind": "text",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1177,7 +1184,7 @@
     {
       "Kind": "text",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1190,7 +1197,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1203,7 +1210,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1216,7 +1223,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1229,7 +1236,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1242,7 +1249,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1255,7 +1262,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1268,7 +1275,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1281,7 +1288,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1294,7 +1301,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1307,7 +1314,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1320,7 +1327,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1333,7 +1340,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1346,7 +1353,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1359,7 +1366,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1372,7 +1379,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1385,7 +1392,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1398,7 +1405,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1411,7 +1418,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1424,7 +1431,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1437,7 +1444,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1450,7 +1457,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1463,7 +1470,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1476,7 +1483,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1489,7 +1496,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1502,7 +1509,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1515,7 +1522,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1528,7 +1535,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1541,7 +1548,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1554,7 +1561,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1567,7 +1574,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1580,7 +1587,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -1593,7 +1600,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sync Applications",
         "API Request Body Fields",
@@ -2020,6 +2027,1623 @@
         "Sample Response Body"
       ],
       "Text": "HTTP/2 201 \ncache-control: no-cache, no-store\npragma: no-cache\nexpires: Thu, 01 Jan 1970 00:00:00 GMT\nlocation: /AAYUAgCvAAkAAQAAAAJFyLgwRkz_TmebRMrAixANdQ.txt\nx-li-uuid: HP2pABxWiRI1FsAisAAA==\ndate: Thu, 17 Jun 2021 09:56:58 GMT\ncontent-length: 0",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Response Body",
+      "Anchor": "",
+      "SectionPath": [
+        "Resume Upload",
+        "Upload Resume File",
+        "Sample Response Body"
+      ],
+      "Text": "As a LinkedIn partner, use these REST batch operations to create, update, and delete applications from your applicant tracking system (ATS).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Follow Migrate applications from REST.li to REST when updating existing callers.\nObtain an access token through the OAuth 2.0 client credentials flow, using your customer\u0027s application client ID and client secret.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "These headers apply to both batch operations:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version for these requests.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The content type of the request body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch update applications",
+      "Anchor": "batch-update-applications",
+      "SectionPath": [
+        "Batch update applications"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/applications:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch update applications",
+      "Anchor": "batch-update-applications",
+      "SectionPath": [
+        "Batch update applications"
+      ],
+      "Text": "Create or update up to 100 applications in one call. Each envelope pairs an application key with its data. Match results by key, not array position. A successful entry doesn\u0027t return the application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Batch update applications",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applications:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:2414183\u0022\n      },\n      \u0022value\u0022: {\n        \u0022externalCandidateId\u0022: \u0022CAND123\u0022,\n        \u0022externalCreatedAt\u0022: \u00221484864187000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221484864187000\u0022,\n        \u0022accessRestricted\u0022: false,\n        \u0022externalJobRequisitionId\u0022: \u0022JOBR123\u0022,\n        \u0022externalJobPostingName\u0022: \u0022Senior Tester\u0022,\n        \u0022candidateEmail\u0022: \u0022bar@example.com\u0022,\n        \u0022firstName\u0022: \u0022John\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022,\n        \u0022source\u0022: \u0022Referral\u0022\n      }\n    },\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL456\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:2414183\u0022\n      },\n      \u0022value\u0022: {\n        \u0022externalCandidateId\u0022: \u0022CAND456\u0022,\n        \u0022externalCreatedAt\u0022: \u00221484864187000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221484864187000\u0022,\n        \u0022externalJobRequisitionId\u0022: \u0022JOBR456\u0022,\n        \u0022externalJobPostingName\u0022: \u0022Senior Manager\u0022,\n        \u0022candidateEmail\u0022: \u0022foo@example.com\u0022,\n        \u0022dispositionReason\u0022: \u0022Position filled\u0022,\n        \u0022firstName\u0022: \u0022Jane\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022,\n        \u0022source\u0022: \u0022Job Board\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields"
+      ],
+      "Text": "Identify each application by its external application ID and the customer\u0027s organization URN. Send a JSON body with the following array:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The applications to create or update, at most 100 per call. An empty list writes nothing and returns an empty responses list.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Envelope item",
+      "Anchor": "envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Envelope item"
+      ],
+      "Text": "Each envelopes[] item pairs an application key with its data.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Envelope item",
+      "Anchor": "envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Envelope item"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying the application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application data to create or update.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Application",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Key within an envelope item",
+      "Anchor": "key-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Key within an envelope item"
+      ],
+      "Text": "These fields belong to each envelopes[].key. Together, they uniquely identify the synced application within LinkedIn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Key within an envelope item",
+      "Anchor": "key-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Key within an envelope item"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job application identifier in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN, in the form urn:li:organization:{id}, with a numeric ID.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Application value within an envelope item",
+      "Anchor": "application-value-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Application value within an envelope item"
+      ],
+      "Text": "These fields belong to each envelopes[].value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application value within an envelope item",
+      "Anchor": "application-value-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Application value within an envelope item"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application value within an envelope item",
+      "Anchor": "application-value-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Application value within an envelope item"
+      ],
+      "Text": "Updates replace the whole record. Provide all available fields, not just changed fields. Omitting a field clears its stored value; accessRestricted has the default false.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application value within an envelope item",
+      "Anchor": "application-value-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Application value within an envelope item"
+      ],
+      "Text": "The Default column describes what happens when you omit a field. Required input means that you must provide the field; it isn\u0027t filled in automatically.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Application value within an envelope item",
+      "Anchor": "application-value-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Application value within an envelope item"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s unique identifier in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Cleared on omission",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The creation time in milliseconds since the Unix epoch, greater than zero. Send a JSON number or a string of digits representing an unsigned 64-bit integer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required input",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last modification time in milliseconds since the Unix epoch, greater than zero and greater than or equal to externalCreatedAt. Send a JSON number or a string of digits representing an unsigned 64-bit integer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required input",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalJobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier of the job requisition being applied to. Provide a nonblank value with a minimum length of one.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required input",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalJobPostingName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The name of the job being applied to. Minimum length is one.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required input",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "candidateEmail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The email address entered on the application, matching X@X.X. LinkedIn uses it to match ATS candidates with members. If unavailable, matching uses the candidate\u0027s name, job title, and company.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required if available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Cleared on omission",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "dispositionReason",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The reason the candidate wasn\u0027t hired. Version 202611 stores this value; 202604 ignored it. Omission or explicit null clears it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or null",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Cleared on omission",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s first name. Provide at least one nonempty name; don\u0027t send null or empty names.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required unless lastName is provided",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Cleared on omission",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s last name. Provide at least one nonempty name; don\u0027t send null or empty names.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required unless firstName is provided",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Cleared on omission",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application\u0027s origin in your ATS, such as Referral or Job Board. Minimum length is one.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required input",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "accessRestricted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access-restriction flag, with default false. This field isn\u0027t applicable from October 2025 onward. Send false or omit it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "false",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Application value within an envelope item",
+      "Anchor": "application-value-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Application value within an envelope item"
+      ],
+      "Text": "The name rule is a request requirement, not an enforced validation check. Both REST.li and REST currently accept missing, null, or empty names without a name-validation error. Omitted or null names clear the stored value; \u0022\u0022 is stored as empty.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application value within an envelope item",
+      "Anchor": "application-value-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Application value within an envelope item"
+      ],
+      "Text": "For dispositionReason, a number or object fails the whole request with HTTP 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application value within an envelope item",
+      "Anchor": "application-value-within-an-envelope-item",
+      "SectionPath": [
+        "Batch update applications",
+        "Request fields",
+        "Application value within an envelope item"
+      ],
+      "Text": "Use the external* field names in requests. Neither atsJobPostingId nor externalJobPostingId is supported. Refer to the field-name mapping if you used the ats* labels in older documentation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example successful response",
+      "Anchor": "example-successful-response",
+      "SectionPath": [
+        "Batch update applications",
+        "Response",
+        "Example successful response"
+      ],
+      "Text": "An HTTP 200 response returns one result per envelope. Inspect every result for an entry error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example successful response",
+      "Anchor": "example-successful-response",
+      "SectionPath": [
+        "Batch update applications",
+        "Response",
+        "Example successful response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:2414183\u0022\n      },\n      \u0022success\u0022: {}\n    },\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL456\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:2414183\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example mixed response",
+      "Anchor": "example-mixed-response",
+      "SectionPath": [
+        "Batch update applications",
+        "Response",
+        "Example mixed response"
+      ],
+      "Text": "If the second envelope omits externalJobRequisitionId, the first can succeed while the second fails:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example mixed response",
+      "Anchor": "example-mixed-response",
+      "SectionPath": [
+        "Batch update applications",
+        "Response",
+        "Example mixed response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:2414183\u0022\n      },\n      \u0022success\u0022: {}\n    },\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL456\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:2414183\u0022\n      },\n      \u0022error\u0022: {\n        \u0022code\u0022: 3,\n        \u0022message\u0022: \u0022Entry at index 1 (externalApplicationId=APPL456): externalJobRequisitionId is required to be passed in the payload\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response fields",
+      "Anchor": "response-fields",
+      "SectionPath": [
+        "Batch update applications",
+        "Response",
+        "Response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results for the processed envelopes. An empty input list returns {\u0022responses\u0022:[]}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual update result[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch update individual response schema",
+      "Anchor": "batch-update-individual-response-schema",
+      "SectionPath": [
+        "Batch update applications",
+        "Response",
+        "Batch update individual response schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application key identifying this result, with externalApplicationId and integrationContext.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationKey",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The empty success marker. Exactly one of success or error is present.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry failure containing code and message. Exactly one of success or error is present.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Update errors",
+      "Anchor": "update-errors",
+      "SectionPath": [
+        "Batch update applications",
+        "Update errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "Failure scope",
+        "Condition",
+        "Caller action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "More than 100 envelopes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Split into batches of at most 100. Nothing in the oversized batch is written.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An invalid organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use urn:li:organization:{id} with a numeric ID and resend. Nothing in the batch is written.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing externalJobRequisitionId.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide a nonblank requisition identifier for the failed entry.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Update errors",
+      "Anchor": "update-errors",
+      "SectionPath": [
+        "Batch update applications",
+        "Update errors"
+      ],
+      "Text": "Entry messages include the input index and key. Don\u0027t match message text as a stable error identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update errors",
+      "Anchor": "update-errors",
+      "SectionPath": [
+        "Batch update applications",
+        "Update errors"
+      ],
+      "Text": "For HTTP failures and recovery, refer to batch responses and errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch delete applications",
+      "Anchor": "batch-delete-applications",
+      "SectionPath": [
+        "Batch delete applications"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/applications:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch delete applications",
+      "Anchor": "batch-delete-applications",
+      "SectionPath": [
+        "Batch delete applications"
+      ],
+      "Text": "Delete up to 100 applications by key. The operation also deletes application notes, stages, interview feedback, resumes, and attachments; no separate delete calls are needed for those records. Missing related records are skipped. If related-data deletion fails, the entry returns an error and the application is kept; resend that key. Refer to the REST.li deletion workflow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example delete request",
+      "Anchor": "example-delete-request",
+      "SectionPath": [
+        "Batch delete applications",
+        "Example delete request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applications:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalApplicationId\u0022: \u0022APPL123\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022\n    },\n    {\n      \u0022externalApplicationId\u0022: \u0022APPL456\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete request fields",
+      "Anchor": "delete-request-fields",
+      "SectionPath": [
+        "Batch delete applications",
+        "Delete request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application keys to delete, at most 100 per call. An empty list deletes nothing and returns an empty responses list.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationKey[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete request fields",
+      "Anchor": "delete-request-fields",
+      "SectionPath": [
+        "Batch delete applications",
+        "Delete request fields"
+      ],
+      "Text": "Each keys[] item contains:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete request fields",
+      "Anchor": "delete-request-fields",
+      "SectionPath": [
+        "Batch delete applications",
+        "Delete request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job application identifier in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN, in the form urn:li:organization:{id}, with a numeric ID.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example delete response",
+      "Anchor": "example-delete-response",
+      "SectionPath": [
+        "Batch delete applications",
+        "Delete response",
+        "Example delete response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022\n      },\n      \u0022success\u0022: {}\n    },\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL456\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete response fields",
+      "Anchor": "delete-response-fields",
+      "SectionPath": [
+        "Batch delete applications",
+        "Delete response",
+        "Delete response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results for the delete operation. An empty input list returns {\u0022responses\u0022:[]}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual delete result[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch delete individual response schema",
+      "Anchor": "batch-delete-individual-response-schema",
+      "SectionPath": [
+        "Batch delete applications",
+        "Delete response",
+        "Batch delete individual response schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application key identifying this result, with externalApplicationId and integrationContext.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationKey",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The empty success marker. Exactly one of success or error is present.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry failure containing code and message. Exactly one of success or error is present.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete errors",
+      "Anchor": "delete-errors",
+      "SectionPath": [
+        "Batch delete applications",
+        "Delete errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "Failure scope",
+        "Condition",
+        "Caller action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "More than 100 keys.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Split into batches of at most 100. Nothing in the oversized batch is deleted.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An invalid organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use urn:li:organization:{id} with a numeric ID and resend. Nothing in the batch is deleted.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete errors",
+      "Anchor": "delete-errors",
+      "SectionPath": [
+        "Batch delete applications",
+        "Delete errors"
+      ],
+      "Text": "Deleting a nonexistent application returns success for that key. Other keys continue processing, so resending a delete is safe.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch responses and errors",
+      "Anchor": "batch-responses-and-errors",
+      "SectionPath": [
+        "Batch responses and errors"
+      ],
+      "Text": "An HTTP 200 response means the request was processed, not that every entry succeeded. Match each result by both fields of key, not array position. Each entry contains exactly one of success or error directly beside key; there is no separate result wrapper.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry errors",
+      "Anchor": "entry-errors",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Entry errors"
+      ],
+      "Text": "The Status object contains only code and message:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Entry errors",
+      "Anchor": "entry-errors",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Entry errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The canonical status code, not an HTTP status. For example, 3 means INVALID_ARGUMENT and 5 means NOT_FOUND. These examples describe the code system, not an exhaustive list emitted by these operations.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The developer-facing English error message. Don\u0027t match its exact text.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry errors",
+      "Anchor": "entry-errors",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Entry errors"
+      ],
+      "Text": "Correct failed entries before resending their latest data. Send each key once per batch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry errors",
+      "Anchor": "entry-errors",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Entry errors"
+      ],
+      "Text": "Both operations accept keys from different organizations if your application is integrated with every organization in the batch. If any organization isn\u0027t integrated, the whole request fails with HTTP 401; nothing is written or deleted, and no per-entry results are returned.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "A whole-request failure returns a non-200 HTTP status without a responses array. The response uses Content-Type: application/json and a JSON body with numeric status (the HTTP status code) and string message:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "{\u0022status\u0022: 400, \u0022message\u0022: \u0022...\u0022}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "The body can differ in rare cases. Act on the HTTP status without depending on the body or matching message text. No Retry-After header is sent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Cause",
+        "Caller action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid JSON, a wrong field type, more than 100 items, or an invalid organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the request before resending. Nothing in the batch was written.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing or invalid access token, or any organization in the batch isn\u0027t integrated with your application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix authentication or the customer integration before resending. Nothing in the batch is written or deleted.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application lacks permission for the operation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix permissions before resending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, 504, or no response",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Server error, API unavailability, timeout, or dropped connection. Some entries might have completed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the latest data or delete request for every affected key with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "For updates, never resend an older application after a newer version for the same key. There is no idempotency key or automatic retry, and retries don\u0027t guarantee exactly-once processing.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "The daily limit for rest/applications remains 1,000,000 requests per UTC day, with no specified records-per-minute limit.",
       "Headers": [],
       "Rows": []
     },

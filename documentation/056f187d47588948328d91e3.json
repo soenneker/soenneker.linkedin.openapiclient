@@ -1,0 +1,1058 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/application-secret-management",
+  "Title": "Manage application secrets",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/application-secret-management",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/application-secret-management",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/developer-applications-security",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Manage application secrets",
+      "Anchor": "manage-application-secrets",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use the developerApplicationsSecurity API to roll and remove the client secrets of your developer applications. You can manage the secret of your own application, the secret of a child application that you own, and the secret that your child applications share.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "To move an existing REST.li integration, review the REST.li to REST migration guide.\nFor the REST.li calls, refer to Application Secret Management. Legacy /v2/developerApplicationsSecurity routes remain available during the migration window.\nObtain an OAuth 2.0 access token through the client credentials flow (2-legged OAuth) using the credentials of your calling parent developer application. LinkedIn Partner Engineering must enable Application Secret Management for that application. All four REST actions require a parent application caller. Omit childDeveloperApplication to manage the calling parent application\u0027s own secret, or provide childDeveloperApplication to manage one of its child applications.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "LinkedIn identifies the calling application from the access token. Don\u0027t send the URN of the calling application in the request body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "An application can have up to two active secrets at the same time so you can rotate credentials without downtime: roll to create a second active secret, update your services to use the new secret, and then remove the old secret. If the application already has two secrets, a roll fails. Remove one secret first, then roll again. A remove fails when the application has only one secret.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Treat client secrets as passwords. Don\u0027t log them, and don\u0027t share them in support requests. The examples on this page use placeholders. Store each newly rolled secret immediately. These actions aren\u0027t idempotent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token of the calling application.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type of the request body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Actions",
+      "Anchor": "actions",
+      "SectionPath": [
+        "Before you begin",
+        "Actions"
+      ],
+      "Text": "",
+      "Headers": [
+        "Action",
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Roll an application secret",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/application-secret-management?view=li-lts-2026-11#roll-an-application-secret"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/developerApplicationsSecurity:rollDeveloperApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Remove an application secret",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/application-secret-management?view=li-lts-2026-11#remove-an-application-secret"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/developerApplicationsSecurity:removeDeveloperApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Roll the shared child application secret",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/application-secret-management?view=li-lts-2026-11#roll-the-shared-child-application-secret"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/developerApplicationsSecurity:rollSharedChildApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Remove a shared child application secret",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/application-secret-management?view=li-lts-2026-11#remove-a-shared-child-application-secret"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/developerApplicationsSecurity:removeSharedChildApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Roll an application secret",
+      "Anchor": "roll-an-application-secret",
+      "SectionPath": [
+        "Roll an application secret"
+      ],
+      "Text": "Creates a new client secret for the calling application. A parent application can roll the secret of one of its child applications instead by sending childDeveloperApplication.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Roll an application secret",
+      "Anchor": "roll-an-application-secret",
+      "SectionPath": [
+        "Roll an application secret"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/developerApplicationsSecurity:rollDeveloperApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request",
+      "Anchor": "request",
+      "SectionPath": [
+        "Roll an application secret",
+        "Request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "childDeveloperApplication",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URN of a child application owned by the calling parent application. The child application must not use a shared secret. Omit this field to roll the secret of the calling application. A blank value is treated as omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "urn:li:developerApplication:{child_application_id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request: roll the secret of the calling application",
+      "Anchor": "example-request-roll-the-secret-of-the-calling-application",
+      "SectionPath": [
+        "Roll an application secret",
+        "Example request: roll the secret of the calling application"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/developerApplicationsSecurity:rollDeveloperApplicationSecret\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request: roll the secret of a child application",
+      "Anchor": "example-request-roll-the-secret-of-a-child-application",
+      "SectionPath": [
+        "Roll an application secret",
+        "Example request: roll the secret of a child application"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/developerApplicationsSecurity:rollDeveloperApplicationSecret\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022childDeveloperApplication\u0022: \u0022urn:li:developerApplication:{child_application_id}\u0022\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Roll an application secret",
+        "Response"
+      ],
+      "Text": "Returns HTTP 200 OK with value.client_secret always present. The response doesn\u0027t return the client ID.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Roll an application secret",
+        "Response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value.client_secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The new client secret.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Roll an application secret",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022value\u0022: {\n    \u0022client_secret\u0022: \u0022{client_secret}\u0022\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Remove an application secret",
+      "Anchor": "remove-an-application-secret",
+      "SectionPath": [
+        "Remove an application secret"
+      ],
+      "Text": "Removes one client secret from the calling application. A parent application can remove a secret from one of its child applications instead by sending childDeveloperApplication.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Remove an application secret",
+      "Anchor": "remove-an-application-secret",
+      "SectionPath": [
+        "Remove an application secret"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/developerApplicationsSecurity:removeDeveloperApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request",
+      "Anchor": "request-1",
+      "SectionPath": [
+        "Remove an application secret",
+        "Request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The client secret to remove. Cannot be empty or whitespace-only.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "childDeveloperApplication",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URN of a child application owned by the calling parent application. Omit this field to remove a secret from the calling application. A blank or whitespace-only value is treated as omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "urn:li:developerApplication:{child_application_id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Remove an application secret",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/developerApplicationsSecurity:removeDeveloperApplicationSecret\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022childDeveloperApplication\u0022: \u0022urn:li:developerApplication:{child_application_id}\u0022,\n  \u0022secret\u0022: \u0022{secret_to_remove}\u0022\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Remove an application secret",
+        "Example request"
+      ],
+      "Text": "To remove a secret from the calling application, send only the secret field.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response-1",
+      "SectionPath": [
+        "Remove an application secret",
+        "Response"
+      ],
+      "Text": "Returns HTTP 200 OK with an empty JSON object ({}).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Roll the shared child application secret",
+      "Anchor": "roll-the-shared-child-application-secret",
+      "SectionPath": [
+        "Roll the shared child application secret"
+      ],
+      "Text": "Creates a new client secret that all child applications of the calling parent application share. Use this action only when your child applications share one secret. Send an empty JSON object ({}). This action takes no request fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Roll the shared child application secret",
+      "Anchor": "roll-the-shared-child-application-secret",
+      "SectionPath": [
+        "Roll the shared child application secret"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/developerApplicationsSecurity:rollSharedChildApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request-1",
+      "SectionPath": [
+        "Roll the shared child application secret",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/developerApplicationsSecurity:rollSharedChildApplicationSecret\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response-2",
+      "SectionPath": [
+        "Roll the shared child application secret",
+        "Response"
+      ],
+      "Text": "Returns HTTP 200 OK with value.client_secret always present.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response",
+      "Anchor": "response-2",
+      "SectionPath": [
+        "Roll the shared child application secret",
+        "Response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value.client_secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The new shared client secret.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response-1",
+      "SectionPath": [
+        "Roll the shared child application secret",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022value\u0022: {\n    \u0022client_secret\u0022: \u0022{client_secret}\u0022\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Remove a shared child application secret",
+      "Anchor": "remove-a-shared-child-application-secret",
+      "SectionPath": [
+        "Remove a shared child application secret"
+      ],
+      "Text": "Removes one shared client secret from the child applications of the calling parent application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Remove a shared child application secret",
+      "Anchor": "remove-a-shared-child-application-secret",
+      "SectionPath": [
+        "Remove a shared child application secret"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/developerApplicationsSecurity:removeSharedChildApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request",
+      "Anchor": "request-2",
+      "SectionPath": [
+        "Remove a shared child application secret",
+        "Request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The shared client secret to remove. Cannot be empty or whitespace-only.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request-2",
+      "SectionPath": [
+        "Remove a shared child application secret",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/developerApplicationsSecurity:removeSharedChildApplicationSecret\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022secret\u0022: \u0022{secret_to_remove}\u0022\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response-3",
+      "SectionPath": [
+        "Remove a shared child application secret",
+        "Response"
+      ],
+      "Text": "Returns HTTP 200 OK with an empty JSON object ({}).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Error conditions and recovery"
+      ],
+      "Text": "The following conditions return an error. Some ownership and secret-state errors return 500 Internal Server Error, so read the error message before you retry.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Error conditions and recovery"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Condition",
+        "Action",
+        "Error message"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version header is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A version must be present. Please specify a version by adding the LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "secret is missing, empty, or whitespace-only.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove an application secret, remove a shared child application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "secret must not be blank",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "childDeveloperApplication doesn\u0027t start with urn:li:developerApplication:.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Roll an application secret, remove an application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unsupported developer application URN format: {value}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ID in childDeveloperApplication isn\u0027t a number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Roll an application secret, remove an application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid developer application URN - ID portion must be a long: {value}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The calling parent application doesn\u0027t have a shared child application secret.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Roll a shared child application secret, remove a shared child application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Parent application urn {parent_urn} doesn\u0027t have shared child secret enabled",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 Unauthorized",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing, expired, or invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty oauth2 access token or Invalid access token",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403 Forbidden",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The calling application isn\u0027t enabled for Application Secret Management.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not enough permissions to access: {resource}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404 Not Found",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application in childDeveloperApplication doesn\u0027t exist.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Roll an application secret, remove an application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DeveloperApplication with id [{id}] does not exist.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429 Too Many Requests",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Rate limit exceeded. Refer to Rate limits.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Rate limit error",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500 Internal Server Error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application in childDeveloperApplication isn\u0027t a child application, or it isn\u0027t a child of the calling application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Roll an application secret, remove an application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Contains Developer application does not belong to this parent or Developer application is not of type child",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500 Internal Server Error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The secret state doesn\u0027t allow the action: rolling when two secrets already exist, removing when only one secret remains, removing a secret that doesn\u0027t exist, or rolling an individual secret for a child application that uses a shared secret.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Begins with Error performing action {action}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500 / 503",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An unexpected or temporary error occurs while LinkedIn processes the request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Internal error processing {action}, where {action} is the action name, such as rollDeveloperApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Safe recovery after a timeout or lost response",
+      "Anchor": "safe-recovery-after-a-timeout-or-lost-response",
+      "SectionPath": [
+        "Error conditions and recovery",
+        "Safe recovery after a timeout or lost response"
+      ],
+      "Text": "Roll actions: Don\u0027t retry a roll after a timeout. The roll may have succeeded, which leaves the application with two active secrets, and another roll fails until you remove one. Remove the previous secret only after you store the new secret and confirm that it authenticates. If the new secret was lost, contact LinkedIn Partner Engineering.\nRemove actions: A removed secret can continue to authenticate for a short time after the remove succeeds. If a remove times out, wait, and then check whether the secret still authenticates. Retrying the removal of a secret that\u0027s already removed returns 500 Internal Server Error.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

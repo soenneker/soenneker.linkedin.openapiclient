@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus",
   "Title": "Check Job Operation Task Status",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/migrations/query-tunneling-migration",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
@@ -26,6 +25,8 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds-job-posting-guidelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-posting-tasks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
@@ -44,7 +45,7 @@
       "Section": "Check Job Operation Task Status",
       "Anchor": "check-job-operation-task-status",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
       "Headers": [],
       "Rows": []
     },
@@ -53,33 +54,1012 @@
       "Section": "Check Job Operation Task Status",
       "Anchor": "check-job-operation-task-status",
       "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check Job Operation Task Status",
+      "Anchor": "check-job-operation-task-status",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this API to check the status of an asynchronous job posting operation, such as a create, update, renew, or close. Each submission returns a task ID. The full task URN is urn:li:simpleJobPostingTask:{id}.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "If you call the REST.li simpleJobPostingTasks API today, follow Migrate simple job posting tasks from REST.li to REST.\nUse an OAuth 2.0 access token obtained through the client credentials flow (2-legged OAuth).\nYour application must have access to the Job Posting product. Authentication alone doesn\u0027t give access to this API.\nA task ID stays readable for 30 days after the operation is submitted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "The examples use API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The format of the request body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "Don\u0027t send the REST.li X-Restli-Protocol-Version header. This API doesn\u0027t accept it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Task status values",
+      "Anchor": "task-status-values",
+      "SectionPath": [
+        "Before you begin",
+        "Task status values"
+      ],
+      "Text": "",
+      "Headers": [
+        "Status",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "IN_PROGRESS",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The operation is still being processed. Check again later.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SUCCEEDED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The operation completed successfully.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "FAILED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The operation didn\u0027t complete successfully. Read errorMessage, errorCode, and errorType.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "RETRY_ENQUEUED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The operation didn\u0027t complete and will be processed again. Check again later.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "PROCESSED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The operation was processed, but the job might not be posted right away. For some cases this is the final status.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Task status values",
+      "Anchor": "task-status-values",
+      "SectionPath": [
+        "Before you begin",
+        "Task status values"
+      ],
+      "Text": "Handle status values not listed here without failing your integration. A FAILED task is a successful read: it appears in results, not in errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Multi-location jobs",
+      "Anchor": "multi-location-jobs",
+      "SectionPath": [
+        "Before you begin",
+        "Multi-location jobs"
+      ],
+      "Text": "When a job uses alternate locations, LinkedIn can create a separate task for each location. A read of the parent task can return child task URNs such as urn:li:simpleJobPostingTask:{id}-1 and urn:li:simpleJobPostingTask:{id}-2 as separate keys, each with its own status, location, and errorMessage. The parent URN might not appear as a key. Treat each task URN as an opaque, complete string, and don\u0027t derive a parent from a child URN.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Get tasks",
+      "Anchor": "get-tasks",
+      "SectionPath": [
+        "Get tasks"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/simpleJobPostingTasks:batchGet",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Get tasks",
+      "Anchor": "get-tasks",
+      "SectionPath": [
+        "Get tasks"
+      ],
+      "Text": "Use this read to get up to 100 tasks. Send the task IDs in a JSON body. Each key holds the task ID, not the full URN. The response returns each task in the same field format as the REST.li API.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request",
+      "Anchor": "request",
+      "SectionPath": [
+        "Get tasks",
+        "Request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/simpleJobPostingTasks:batchGet\nLinkedIn-Version: 202611\nContent-Type: application/json",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Get tasks",
+        "Example request"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/simpleJobPostingTasks:batchGet\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n    \u0022keys\u0022: [\n      { \u0022simpleJobPostingTaskId\u0022: \u00223e695b1e-e44d-4044-a669-60c4fb0f5358\u0022 },\n      { \u0022simpleJobPostingTaskId\u0022: \u00223cea51a6-5394-439f-83ec-59a06117967b\u0022 }\n    ]\n  }\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request body",
+      "Anchor": "request-body",
+      "SectionPath": [
+        "Get tasks",
+        "Request body"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tasks to read. Send 0 to 100 keys. Duplicate keys are allowed and share one entry in the response.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "TaskKey object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "TaskKey schema",
+      "Anchor": "taskkey-schema",
+      "SectionPath": [
+        "Get tasks",
+        "Request body",
+        "TaskKey schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "simpleJobPostingTaskId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The task ID, without the urn:li:simpleJobPostingTask: prefix.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Get tasks",
+        "Response"
+      ],
+      "Text": "The response has the same batch format as the REST.li API. Results and errors are keyed by full task URN, even though the request uses task IDs. If the body is missing or empty, or keys is omitted, null, or an empty list, the response has empty results, statuses, and errors objects:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Get tasks",
+        "Response"
+      ],
+      "Text": "{\n  \u0022statuses\u0022: {},\n  \u0022results\u0022: {},\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Get tasks",
+        "Response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "results",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Tasks that were read, keyed by full task URN. Child task URNs appear as separate keys.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map of task URN to SimpleJobPostingTask",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11#simplejobpostingtask-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "statuses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always an empty object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errors",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Tasks that couldn\u0027t be read, keyed by full task URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map of task URN to BatchError",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11#batcherror-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Get tasks",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022urn:li:simpleJobPostingTask:3e695b1e-e44d-4044-a669-60c4fb0f5358\u0022: {\n      \u0022id\u0022: \u0022urn:li:simpleJobPostingTask:3e695b1e-e44d-4044-a669-60c4fb0f5358\u0022,\n      \u0022status\u0022: \u0022IN_PROGRESS\u0022,\n      \u0022externalJobPostingId\u0022: \u00221234\u0022\n    }\n  },\n  \u0022statuses\u0022: {},\n  \u0022errors\u0022: {\n    \u0022urn:li:simpleJobPostingTask:3cea51a6-5394-439f-83ec-59a06117967b\u0022: {\n      \u0022status\u0022: 404,\n      \u0022message\u0022: \u0022Simple job posting task not found\u0022\n    }\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Get tasks",
+        "Errors"
+      ],
+      "Text": "The whole request fails and returns no results when keys has more than 100 entries. Send at most 100 keys.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Get tasks",
+        "Errors"
+      ],
+      "Text": "A task that can\u0027t be read is returned in errors while the other tasks are returned in results:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Get tasks",
+        "Errors"
+      ],
+      "Text": "A task that doesn\u0027t exist has status 404 and the message Simple job posting task not found.\nA key with an empty simpleJobPostingTaskId doesn\u0027t fail the request. It\u0027s returned under the key urn:li:simpleJobPostingTask: with status 400 and the message Invalid simple job posting task URN.\nOther per-task failures have the message Task backend request failed and an HTTP status in status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleJobPostingTask schema",
+      "Anchor": "simplejobpostingtask-schema",
+      "SectionPath": [
+        "Schemas",
+        "SimpleJobPostingTask schema"
+      ],
+      "Text": "This schema describes each task in the results map. Optional fields are omitted when they have no value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleJobPostingTask schema",
+      "Anchor": "simplejobpostingtask-schema",
+      "SectionPath": [
+        "Schemas",
+        "SimpleJobPostingTask schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The full task URN, in the format urn:li:simpleJobPostingTask:{id}. For multi-location jobs, child task URNs can have suffixes such as -1 and -2.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The task status. Refer to Task status values.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11#task-status-values"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobPosting",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job posting URN, in the format urn:li:jobPosting:{id}, for a task that resulted in a job posting.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorMessage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A description of why the task failed. Present only for a failed task.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A code for why the task failed. Present only for a failed task.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The party responsible for the failure: PARTNER_ERROR, LINKEDIN_ERROR, or CUSTOMER_ERROR. Absent for succeeded and processed tasks.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job\u0027s ID in your system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The location your customer submitted for this job.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "derivedJobCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of jobs derived from this request, such as the jobs created for multiple locations.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "additionalStatusDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "More status details. Absent when the task failed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "AdditionalStatusDetails object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11#additionalstatusdetails-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "AdditionalStatusDetails schema",
+      "Anchor": "additionalstatusdetails-schema",
+      "SectionPath": [
+        "Schemas",
+        "AdditionalStatusDetails schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "linkedInApplyStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The status of the job\u0027s LinkedIn Apply setup.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedInApplyStatus object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11#linkedinapplystatus-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "LinkedInApplyStatus schema",
+      "Anchor": "linkedinapplystatus-schema",
+      "SectionPath": [
+        "Schemas",
+        "LinkedInApplyStatus schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn Apply status. Uses the values in Task status values.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11#task-status-values"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A code for why LinkedIn Apply setup failed. Present only when it failed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer (64-bit)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorMessage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A description of why LinkedIn Apply setup failed. Present only when it failed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchError schema",
+      "Anchor": "batcherror-schema",
+      "SectionPath": [
+        "Schemas",
+        "BatchError schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The HTTP status code for this task, such as 400 or 404.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A description of the error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchError schema",
+      "Anchor": "batcherror-schema",
+      "SectionPath": [
+        "Schemas",
+        "BatchError schema"
+      ],
       "Text": "After creating job postings, you can use the task ids from the response to track the status of the creation of the job postings. Typically the job creation process should take no longer than five minutes and it is suggested that you validate the completion of the job creation at least five minutes after your initial call to confirm there were no issues during job creation. The task IDs returned will have a lifespan of 30 days. Possible status values returned are: IN_PROGRESS, SUCCEEDED or FAILED and PROCESSED. Task Id is also returned after UPDATE, RENEW or CLOSE job operations.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Check Job Operation Task Status",
-      "Anchor": "check-job-operation-task-status",
-      "SectionPath": [],
+      "Section": "BatchError schema",
+      "Anchor": "batcherror-schema",
+      "SectionPath": [
+        "Schemas",
+        "BatchError schema"
+      ],
       "Text": "Important",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Check Job Operation Task Status",
-      "Anchor": "check-job-operation-task-status",
-      "SectionPath": [],
+      "Section": "BatchError schema",
+      "Anchor": "batcherror-schema",
+      "SectionPath": [
+        "Schemas",
+        "BatchError schema"
+      ],
       "Text": "Task URN multiplexing for multi-location jobs.\nWhen a job uses alternate locations, LinkedIn may create derived subtasks for each location. The POST response returns a single parent task URN (e.g., urn:li:simpleJobPostingTask:\u003Cuuid\u003E), but a subsequent GET on simpleJobPostingTasks may return additional URNs with numeric suffixes such as urn:li:simpleJobPostingTask:\u003Cuuid\u003E-1, urn:li:simpleJobPostingTask:\u003Cuuid\u003E-2, etc. Each suffixed URN represents a separate location and has its own status, location, and errorMessage \u2014 derived tasks can succeed or fail independently. Always treat the task URN as a complete string and URL-encode the full value in the ids query parameter. Refer to the multiplexed job sample response below for an example.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
-      "Section": "Check Job Operation Task Status",
-      "Anchor": "check-job-operation-task-status",
-      "SectionPath": [],
+      "Section": "BatchError schema",
+      "Anchor": "batcherror-schema",
+      "SectionPath": [
+        "Schemas",
+        "BatchError schema"
+      ],
       "Text": "",
       "Headers": [
         "STATUS",
@@ -176,18 +1156,24 @@
     },
     {
       "Kind": "text",
-      "Section": "Check Job Operation Task Status",
-      "Anchor": "check-job-operation-task-status",
-      "SectionPath": [],
+      "Section": "BatchError schema",
+      "Anchor": "batcherror-schema",
+      "SectionPath": [
+        "Schemas",
+        "BatchError schema"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Check Job Operation Task Status",
-      "Anchor": "check-job-operation-task-status",
-      "SectionPath": [],
+      "Section": "BatchError schema",
+      "Anchor": "batcherror-schema",
+      "SectionPath": [
+        "Schemas",
+        "BatchError schema"
+      ],
       "Text": "The PROCESSED status indicates that customer\u0027s jobs are still being posted from an XML feed or career site. This status will appear during the stage when LinkedIn is evaluating the customer\u0027s job criteria to be migrated to API job postings.",
       "Headers": [],
       "Rows": []
@@ -195,7 +1181,7 @@
     {
       "Kind": "text",
       "Section": "Authentication",
-      "Anchor": "authentication",
+      "Anchor": "",
       "SectionPath": [
         "Authentication"
       ],
@@ -206,7 +1192,7 @@
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -233,7 +1219,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Endpoint"
       ],
@@ -244,7 +1230,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Endpoint"
       ],
@@ -255,7 +1241,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Response Body"
       ],
@@ -266,7 +1252,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Response Body"
       ],
@@ -277,7 +1263,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Response Body"
       ],
@@ -288,7 +1274,7 @@
     {
       "Kind": "code",
       "Section": "Sample response body for multiplexed job",
-      "Anchor": "sample-response-body-for-multiplexed-job",
+      "Anchor": "",
       "SectionPath": [
         "Sample Response Body",
         "Sample response body for multiplexed job"
@@ -300,7 +1286,7 @@
     {
       "Kind": "text",
       "Section": "Sample response body for multiplexed job",
-      "Anchor": "sample-response-body-for-multiplexed-job",
+      "Anchor": "",
       "SectionPath": [
         "Sample Response Body",
         "Sample response body for multiplexed job"
@@ -312,7 +1298,7 @@
     {
       "Kind": "text",
       "Section": "Sample response body for multiplexed job",
-      "Anchor": "sample-response-body-for-multiplexed-job",
+      "Anchor": "",
       "SectionPath": [
         "Sample Response Body",
         "Sample response body for multiplexed job"
@@ -324,7 +1310,7 @@
     {
       "Kind": "table",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -473,7 +1459,7 @@
     {
       "Kind": "text",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -484,7 +1470,7 @@
     {
       "Kind": "text",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -495,7 +1481,7 @@
     {
       "Kind": "text",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -506,7 +1492,7 @@
     {
       "Kind": "text",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -517,7 +1503,7 @@
     {
       "Kind": "text",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -528,7 +1514,7 @@
     {
       "Kind": "code",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -539,7 +1525,7 @@
     {
       "Kind": "code",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -550,7 +1536,7 @@
     {
       "Kind": "text",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -561,7 +1547,7 @@
     {
       "Kind": "text",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -572,7 +1558,7 @@
     {
       "Kind": "text",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -583,7 +1569,7 @@
     {
       "Kind": "code",
       "Section": "SimpleJobPostingTask Field Schema",
-      "Anchor": "simplejobpostingtask-field-schema",
+      "Anchor": "",
       "SectionPath": [
         "SimpleJobPostingTask Field Schema"
       ],
@@ -594,7 +1580,7 @@
     {
       "Kind": "text",
       "Section": "Error Codes",
-      "Anchor": "error-codes",
+      "Anchor": "",
       "SectionPath": [
         "Error Codes"
       ],
@@ -605,7 +1591,7 @@
     {
       "Kind": "text",
       "Section": "Error Codes",
-      "Anchor": "error-codes",
+      "Anchor": "",
       "SectionPath": [
         "Error Codes"
       ],
@@ -616,7 +1602,7 @@
     {
       "Kind": "table",
       "Section": "Error Codes",
-      "Anchor": "error-codes",
+      "Anchor": "",
       "SectionPath": [
         "Error Codes"
       ],

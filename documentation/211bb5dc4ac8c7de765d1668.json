@@ -1,11 +1,10 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module2",
   "Title": "Module 2 - Sync Data from ATS to LinkedIn",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/error-handling",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
@@ -492,7 +491,7 @@
           {
             "Text": "\u2022 The unique values for all synced fields appear in the In-ATS indicator in Recruiter search results and the profile page of the matched candidate.\u2022 The correct LinkedIn profile appears in the ATS Profile Widget.\u2022 The partner stores the person URN in their ATS.\u2022 No error is observed in the LinkedIn API access log.\u2022 Any field not being received at LinkedIn is noted and flagged for approval.Related documentation: Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -528,8 +527,8 @@
           {
             "Text": "\u2022 For a private or anonymous candidate on an active integration, ensure you send the candidate and application with all identifying information scrubbed.\u2022 Ensure the scrubbed candidate or application data does not appear anywhere in the LinkedIn system.\u2022 Ensure you correctly honor the privacy requirements for private and anonymous candidates.\u2022 Resumes and attachments must never be sent for private or anonymous candidates \u2014 this exclusion applies both to the initial historical sync and to all subsequent syncs. For every other (non-private) candidate, resumes or attachments are synced normally at all times (validated in the Resumes section).Related documentation: Sync Documents",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module2?view=li-lts-2026-04#resumes",
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module2?view=li-lts-2026-11#resumes",
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1899,7 +1898,7 @@
           {
             "Text": "\u2022 Sync data with missing required fields and show how data errors are handled and surfaced to the customer, and how the customer fixes them.\u2022 For unexpected errors (4XX and 5XX), describe the retry logic and logging used to identify and report issues; provide a call-and-response log (including response headers) for debugging customer-support issues.\u2022 If any request in a batch fails even when the HTTP response is 200, log the failure for the entire request (request body, headers, response headers, response body) with an example link.\u2022 Track the count or rate of 4XX and 5XX responses you receive \u2014 especially during the charter phase \u2014 and review it as part of beta-exit sign-off.Related documentation: Error Handling",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/error-handling?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/error-handling?view=li-lts-2026-11"
             ],
             "Values": []
           }

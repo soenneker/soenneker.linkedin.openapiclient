@@ -1,0 +1,599 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-geo-locations",
+  "Title": "Migrate job posting geographic locations from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-\u0026-location-lookup",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-companies",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-geo-locations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-posting-tasks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting geographic locations from REST.li to REST",
+      "Anchor": "migrate-job-posting-geographic-locations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your jobPostingGeoLocations integration from REST.li to the REST location search in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting geographic locations from REST.li to REST",
+      "Anchor": "migrate-job-posting-geographic-locations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting geographic locations from REST.li to REST",
+      "Anchor": "migrate-job-posting-geographic-locations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support; support for the April 2026 comparison version ends in April 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting geographic locations from REST.li to REST",
+      "Anchor": "migrate-job-posting-geographic-locations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The migration changes the search route and the response collection, not just the version header. Refer to Search locations for request and response definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET /rest/jobPostingGeoLocations?q=search",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/jobPostingGeoLocations:search",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Use LinkedIn-Version: 202611 for the REST search. The request has no body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Query parameters"
+      ],
+      "Text": "Move the finder selection from q=search into the :search route. The location and locale parameters keep their names.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST.li query parameters",
+      "Anchor": "restli-query-parameters",
+      "SectionPath": [
+        "Query parameters",
+        "REST.li query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "q",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String (search)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locale",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "en_US",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query parameters",
+        "REST query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locale",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "en_US",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query parameters",
+        "REST query parameters"
+      ],
+      "Text": "In the REST search, a missing, empty, or whitespace-only location is rejected. Leading and trailing spaces are trimmed. locale accepts a language tag such as en_US or en-US. An empty, whitespace-only, or malformed locale is rejected.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query parameters",
+        "REST query parameters"
+      ],
+      "Text": "The locale parameter controls the language used for returned locationName values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "The REST.li example uses the existing documented California and en_US baseline. The REST example searches for Paris with fr_FR, matching the verified response excerpt below.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li",
+      "Anchor": "before-restli",
+      "SectionPath": [
+        "Before and after requests",
+        "Before: REST.li"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/jobPostingGeoLocations?q=search\u0026location=California\u0026locale=en_US\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST",
+      "Anchor": "after-rest",
+      "SectionPath": [
+        "Before and after requests",
+        "After: REST"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/jobPostingGeoLocations:search?location=Paris\u0026locale=fr_FR\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Field changes: REST.li vs REST",
+      "Anchor": "field-changes-restli-vs-rest",
+      "SectionPath": [
+        "Field changes: REST.li vs REST"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "geoUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in the documented baseline",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required; urn:li:geo:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same documented identifier",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retain geoUrn; don\u0027t substitute an organization URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional in the documented baseline",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No documented change",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle results without a name.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li",
+      "Anchor": "before-restli-1",
+      "SectionPath": [
+        "Before and after responses",
+        "Before: REST.li"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022geoUrn\u0022: \u0022urn:li:geo:102095887\u0022,\n      \u0022locationName\u0022: \u0022California, United States\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "After: REST",
+      "Anchor": "after-rest-1",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST"
+      ],
+      "Text": "A successful search returns HTTP 200 with the application/json media type. Matching results are returned in values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "After: REST",
+      "Anchor": "after-rest-1",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST"
+      ],
+      "Text": "The following response excerpt shows one result for location=Paris\u0026locale=fr_FR.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST",
+      "Anchor": "after-rest-1",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST"
+      ],
+      "Text": "{\n  \u0022values\u0022: [\n    {\n      \u0022geoUrn\u0022: \u0022urn:li:geo:106383538\u0022,\n      \u0022locationName\u0022: \u0022Ville de Paris, \u00CEle-de-France, France\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "",
+      "Headers": [
+        "Response area",
+        "Before: REST.li",
+        "After: REST",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Location collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Update the collection your response parser reads.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "No matches",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An empty elements array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values is empty or absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Treat a missing values field as no matches.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Paging information",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "REST.li collection paging.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No paging information.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove any dependency on paging fields.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "The REST search is a single read that succeeds or fails as a whole. A rejected location or locale fails the request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Condition",
+        "Example response body"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The location parameter is empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022:\u0022Location parameter must not be empty\u0022,\u0022status\u0022:400}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The locale isn\u0027t supported.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022:\u0022Locale parameter is not supported\u0022,\u0022status\u0022:400}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "Correct the request before you retry. Refer to Errors in the lookup reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Plan the migration",
+      "Anchor": "plan-the-migration",
+      "SectionPath": [
+        "Plan the migration"
+      ],
+      "Text": "Review Search locations and confirm your application\u0027s access in an approved test environment.\nReplace GET /rest/jobPostingGeoLocations?q=search with GET /rest/jobPostingGeoLocations:search and set LinkedIn-Version: 202611.\nKeep location and locale as query parameters. Send a nonempty location, and send locale only as a well-formed language tag.\nUpdate response parsing from elements to values. Treat a missing values field as no matches, and handle results without locationName.\nTest a matching search, a search with no matches, a search with and without locale, and requests with an empty location or a malformed locale.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

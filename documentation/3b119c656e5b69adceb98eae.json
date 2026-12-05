@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module5",
   "Title": "Module 5 - Data Deletion",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
@@ -294,8 +293,8 @@
           {
             "Text": "\u2022 After deleting the candidate note(s), they are removed from the Enhanced In-ATS Indicator.\u2022 After deleting the candidate, the Enhanced In-ATS Indicator for that candidate is removed.\u2022 Each delete returns a per-entity 204, and upon success all copies of the data are deleted.Related documentation: Delete candidate notes, delete candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-candidate-notes",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-candidates"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-candidate-notes",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-candidates"
             ],
             "Values": []
           }
@@ -314,7 +313,7 @@
           {
             "Text": "\u2022 The candidate is deleted from LinkedIn and the Enhanced In-ATS Indicator for that candidate is removed.\u2022 Upon success, all copies of the candidate data are deleted.Related documentation: Delete candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-candidates"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-candidates"
             ],
             "Values": []
           }
@@ -349,10 +348,10 @@
           {
             "Text": "\u2022 After deleting each related entity (notes, stages, interview feedback, attachments), it is removed from the Enhanced In-ATS Indicator.\u2022 Each delete returns a per-entity 204, and upon success all copies of the data are deleted.Related documentation: Delete application notes, delete application stages, delete application interview feedback, delete attachments",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-application-notes",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-application-stages",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-application-interview-feedback",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-attachments"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-application-notes",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-application-stages",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-application-interview-feedback",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-attachments"
             ],
             "Values": []
           }
@@ -371,7 +370,7 @@
           {
             "Text": "\u2022 The application is deleted from LinkedIn and the Enhanced In-ATS Indicator for that application is removed.\u2022 Upon success, all copies of the application data are deleted.Related documentation: Delete applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-applications"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-applications"
             ],
             "Values": []
           }
@@ -417,7 +416,7 @@
           {
             "Text": "\u2022 The partner uses (or has a concrete plan to migrate to) the versioned rest/ DELETE APIs with the correct LinkedIn-Version header.\u2022 This is the same versioning requirement tracked in Module 6 (RSC-601-001).Related documentation: API versioning",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -486,8 +485,8 @@
           {
             "Text": "\u2022 After deleting the stage(s), they no longer appear for that requisition.\u2022 After deleting the requisition, it is removed from LinkedIn (One Click Export dropdown and any Connected Project).\u2022 Each delete returns a per-entity 204, and upon success all copies of the data are deleted.Related documentation: Delete job requisition stages, delete job requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-job-requisition-stages",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-job-requisitions"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-job-requisition-stages",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-job-requisitions"
             ],
             "Values": []
           }
@@ -506,7 +505,7 @@
           {
             "Text": "\u2022 The requisition is deleted from LinkedIn and is no longer selectable in One Click Export or Connected Projects.\u2022 Upon success, all copies of the requisition data are deleted.Related documentation: Delete job requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-job-requisitions"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-job-requisitions"
             ],
             "Values": []
           }
@@ -541,7 +540,7 @@
           {
             "Text": "\u2022 The stage is deleted from LinkedIn and no longer appears for that requisition.\u2022 Upon success, all copies of the stage data are deleted.Related documentation: Delete job requisition stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04#delete-job-requisition-stages"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11#delete-job-requisition-stages"
             ],
             "Values": []
           }

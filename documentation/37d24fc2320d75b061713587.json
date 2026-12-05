@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
   "Title": "Sync Application Notes",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
@@ -16,10 +15,8 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -51,7 +48,16 @@
       "Section": "Sync Application Notes",
       "Anchor": "sync-application-notes",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Application Notes",
+      "Anchor": "sync-application-notes",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
@@ -184,7 +190,7 @@
           {
             "Text": "Actor",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes?view=li-lts-2026-04#actor-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes?view=li-lts-2026-11#actor-schema"
             ],
             "Values": []
           },
@@ -325,7 +331,7 @@
         "Create and Update Application Notes",
         "Sample Request"
       ],
-      "Text": "{\n  \u0022entities\u0022: {\n    \u0022APPL_NOTE123\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022note\u0022: \u0022Lorem Ipsum.\u0022,\n      \u0022author\u0022: {\n        \u0022firstName\u0022: \u0022John\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      }\n    },\n    \u0022APPL_NOTE456\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022note\u0022: \u0022Lorem Ipsum moreum.\u0022,\n      \u0022author\u0022: {\n        \u0022firstName\u0022: \u0022Jane\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      }\n    }\n  }\n}",
+      "Text": "{\n  \u0022entities\u0022: {\n    \u0022APPL_NOTE123\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022note\u0022: \u0022Application reviewed; schedule an initial interview.\u0022,\n      \u0022author\u0022: {\n        \u0022firstName\u0022: \u0022John\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      }\n    },\n    \u0022APPL_NOTE456\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022note\u0022: \u0022Initial interview completed; awaiting interviewer feedback.\u0022,\n      \u0022author\u0022: {\n        \u0022firstName\u0022: \u0022Jane\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      }\n    }\n  }\n}",
       "Headers": [],
       "Rows": []
     },
@@ -542,7 +548,7 @@
           {
             "Text": "Actor",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes?view=li-lts-2026-04#actor-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes?view=li-lts-2026-11#actor-schema"
             ],
             "Values": []
           },

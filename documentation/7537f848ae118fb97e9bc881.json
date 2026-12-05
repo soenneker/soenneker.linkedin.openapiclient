@@ -1,15 +1,13 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview",
   "Title": "CRM ACL Overview",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-bind-customer-users",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-error-handling",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-recruiter-seatholders",
@@ -20,11 +18,32 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
   "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "CRM ACL Overview",
+      "Anchor": "crm-acl-overview",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "CRM ACL Overview",
+      "Anchor": "crm-acl-overview",
+      "SectionPath": [],
+      "Text": "For pipeline updates, use the Sync pipelines reference and REST.li to REST migration guide. accessRestricted does not replace ACL configuration or assignee synchronization.",
+      "Headers": [],
+      "Rows": []
+    },
     {
       "Kind": "text",
       "Section": "CRM ACL Overview",
@@ -57,7 +76,16 @@
       "Section": "CRM ACL Overview",
       "Anchor": "crm-acl-overview",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "CRM ACL Overview",
+      "Anchor": "crm-acl-overview",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
@@ -219,6 +247,17 @@
       "Rows": []
     },
     {
+      "Kind": "text",
+      "Section": "Securable Entity Types",
+      "Anchor": "securable-entity-types",
+      "SectionPath": [
+        "Securable Entity Types"
+      ],
+      "Text": "For the existing CRM entity definitions, use the REST.li entity-type table. For REST pipeline request fields, use the Sync pipelines reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
       "Kind": "table",
       "Section": "Securable Entity Types",
       "Anchor": "securable-entity-types",
@@ -237,7 +276,7 @@
           {
             "Text": "CRM Pipeline",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -261,7 +300,7 @@
           {
             "Text": "CRM Interaction",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -315,7 +354,7 @@
           {
             "Text": "Link",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acls?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acls?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -339,7 +378,7 @@
           {
             "Text": "Link",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -363,7 +402,7 @@
           {
             "Text": "Link",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees?view=li-lts-2026-04#retrieve-acl-assignees-by-acl-api-endpoint"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees?view=li-lts-2026-11#retrieve-acl-assignees-by-acl-api-endpoint"
             ],
             "Values": []
           },
@@ -405,7 +444,7 @@
           {
             "Text": "Link",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acls?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acls?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -429,7 +468,7 @@
           {
             "Text": "Link",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -463,6 +502,58 @@
       "Rows": []
     },
     {
+      "Kind": "text",
+      "Section": "3. Sync Restricted Records",
+      "Anchor": "3-sync-restricted-records",
+      "SectionPath": [
+        "3. Sync Restricted Records"
+      ],
+      "Text": "For pipeline updates, use POST /rest/pipelines:batchUpdate and its accessRestricted field. Keep the existing ACL configuration and assignee synchronization.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "3. Sync Restricted Records",
+      "Anchor": "3-sync-restricted-records",
+      "SectionPath": [
+        "3. Sync Restricted Records"
+      ],
+      "Text": "",
+      "Headers": [
+        "Reference",
+        "Endpoint",
+        "Methods",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Sync interactions",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "/rest/interactions:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The accessRestricted field defines whether an interaction requires access control to view.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
       "Kind": "table",
       "Section": "3. Sync Restricted Records",
       "Anchor": "3-sync-restricted-records",
@@ -481,7 +572,7 @@
           {
             "Text": "Link",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -505,7 +596,7 @@
           {
             "Text": "Link",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions?view=li-lts-2026-11"
             ],
             "Values": []
           },

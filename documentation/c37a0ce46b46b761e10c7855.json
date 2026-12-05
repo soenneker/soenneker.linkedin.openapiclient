@@ -1,22 +1,24 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields",
   "Title": "Apply Connect - Required Fields",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations",
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-apply-connect-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
@@ -53,10 +55,45 @@
       "Rows": []
     },
     {
+      "Kind": "text",
+      "Section": "Job posting fields",
+      "Anchor": "job-posting-fields",
+      "SectionPath": [
+        "Job posting fields"
+      ],
+      "Text": "The REST model includes job identifiers, content, company and location fields, plus onsiteApplyConfiguration. Apply Connect required field combinations are not confirmed; fields marked Required in earlier versions are not confirmed requirements for this version.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Job posting fields",
+      "Anchor": "job-posting-fields",
+      "SectionPath": [
+        "Job posting fields"
+      ],
+      "Text": "Use the posting schema for JSON types and Create Apply Connect jobs for submission preparation. Represent listedAt as a JSON string, not a number.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Other integration fields",
+      "Anchor": "other-integration-fields",
+      "SectionPath": [
+        "Other integration fields"
+      ],
+      "Text": "The following rows apply to non-posting APIs, not to the REST posting request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
       "Kind": "table",
-      "Section": "Apply Connect - Required Fields",
-      "Anchor": "apply-connect---required-fields",
-      "SectionPath": [],
+      "Section": "Other integration fields",
+      "Anchor": "other-integration-fields",
+      "SectionPath": [
+        "Other integration fields"
+      ],
       "Text": "",
       "Headers": [
         "Category",
@@ -70,7 +107,7 @@
           {
             "Text": "ATS Integrations API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -99,7 +136,7 @@
           {
             "Text": "ATS Integrations API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -128,36 +165,7 @@
           {
             "Text": "ATS Integrations API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "dataProvider",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "The data provider value. Use ATS.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "string",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "ATS Integrations API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -184,48 +192,19 @@
         ],
         [
           {
-            "Text": "SimpleJobPostings API",
+            "Text": "Simple job posting tasks API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11\u0026preserve-view=true#get-tasks"
             ],
             "Values": []
           },
           {
-            "Text": "integrationContext",
+            "Text": "keys[].simpleJobPostingTaskId",
             "Links": [],
             "Values": []
           },
           {
-            "Text": "The organization this job posting is created for. Must be in the format urn:li:organization:1234.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "URN",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "SimpleJobPostings API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "externalJobPostingId",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "The unique job ID within the applicant tracking system.",
+            "Text": "The task ID without the urn:li:simpleJobPostingTask: prefix, provided in each key in the JSON request body.",
             "Links": [],
             "Values": []
           },
@@ -235,241 +214,7 @@
             "Values": []
           },
           {
-            "Text": "Yes",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "SimpleJobPostings API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "title",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "The title of this job posting.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "String (Max 200 Characters)",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "SimpleJobPostings API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "description",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "The custom description of the job posting.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "String",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "SimpleJobPostings API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "location",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "The geographic location of the job position. Must be in the format \u0022CITY,STATE\u0022 or \u0022CITY,COUNTRY\u0022.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "String",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "SimpleJobPostings API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "jobPostingOperationType",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "The operation on the job posting. Available operation options are: CREATE, UPDATE, RENEW, CLOSE.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Enum",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "SimpleJobPostings API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "companyApplyUrl",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "The URL to redirect applicants to apply for the job.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "String",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "SimpleJobPostings API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "listedAt",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "The date the job posting was added to the partner\u0027s system.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Epoch in Milliseconds (UTC)",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "SimpleJobPostings API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "onsiteApplyConfiguration",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#onsiteapplyconfiguration-fields"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "The information required to enable onsite job applications on LinkedIn.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "String",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes, for Apply Connect.",
-            "Links": [],
-            "Values": []
-          }
-        ],
-        [
-          {
-            "Text": "SimpleJobPostingTasks API",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-04"
-            ],
-            "Values": []
-          },
-          {
-            "Text": "ids",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "The unique ID for a simple job posting task.",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Urn",
-            "Links": [],
-            "Values": []
-          },
-          {
-            "Text": "Yes",
+            "Text": "Yes, within each provided key.",
             "Links": [],
             "Values": []
           }
@@ -478,7 +223,7 @@
           {
             "Text": "JobApplicationLifecycleActions API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -488,7 +233,7 @@
             "Values": []
           },
           {
-            "Text": "The LinkedIn job application ID for which an action has been taken.",
+            "Text": "The LinkedIn job application URN, in the form urn:li:jobApplication:{id}.",
             "Links": [],
             "Values": []
           },
@@ -507,7 +252,7 @@
           {
             "Text": "JobApplicationLifecycleActions API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -517,7 +262,7 @@
             "Values": []
           },
           {
-            "Text": "The action taken on the given job application. Possible enum values: APPLICATION_VIEWED, RESUME_DOWNLOADED, or APPLICATION_REJECTED.",
+            "Text": "The action taken on the job application. Valid values are APPLICATION_VIEWED, RESUME_DOWNLOADED, APPLICATION_REJECTED, SCREENED, INTERVIEWED, or HIRED.",
             "Links": [],
             "Values": []
           },
@@ -536,7 +281,7 @@
           {
             "Text": "JobApplicationLifecycleActions API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -546,12 +291,12 @@
             "Values": []
           },
           {
-            "Text": "The timestamp for when the action was taken.",
+            "Text": "The time the action was taken, in milliseconds since the Unix epoch (UTC). Send a value greater than zero as a JSON string, for example \u00221604600000017\u0022.",
             "Links": [],
             "Values": []
           },
           {
-            "Text": "Epoch in Milliseconds (UTC)",
+            "Text": "String",
             "Links": [],
             "Values": []
           },
@@ -565,7 +310,7 @@
           {
             "Text": "JobApplicationLifecycleActions API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -575,19 +320,17 @@
             "Values": []
           },
           {
-            "Text": "The integration context. Must be of the form urn:li:organization:12345.",
+            "Text": "The company, organization, or contract URN that identifies the integration context, for example urn:li:organization:12345.",
             "Links": [],
             "Values": []
           },
           {
-            "Text": "OrganizationUrn",
-            "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations?view=li-lts-2026-04"
-            ],
+            "Text": "String",
+            "Links": [],
             "Values": []
           },
           {
-            "Text": "Yes, if received during customer enablement.",
+            "Text": "Yes, if an organization URN is received during customer enablement; otherwise optional.",
             "Links": [],
             "Values": []
           }
@@ -596,7 +339,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -625,7 +368,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -654,7 +397,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -683,7 +426,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -700,7 +443,7 @@
           {
             "Text": "JobPostingStatusDetail",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#jobpostingstatusdetail-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
             ],
             "Values": []
           },
@@ -714,7 +457,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -743,7 +486,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -760,7 +503,7 @@
           {
             "Text": "JobPostingStatusDetail",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#jobpostingstatusdetail-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
             ],
             "Values": []
           },
@@ -774,7 +517,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -803,7 +546,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -820,7 +563,7 @@
           {
             "Text": "JobPostingStatusDetail",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#jobpostingstatusdetail-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
             ],
             "Values": []
           },
@@ -834,7 +577,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -863,7 +606,7 @@
           {
             "Text": "Resync Webhook",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -892,7 +635,7 @@
           {
             "Text": "Resync Webhook",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -921,7 +664,7 @@
           {
             "Text": "Resync Webhook",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -950,7 +693,7 @@
           {
             "Text": "Resync Webhook",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -979,7 +722,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -991,7 +734,7 @@
           {
             "Text": "The LinkedIn job application ID received from the Receive Job Applications API.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1010,7 +753,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -1039,7 +782,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -1068,7 +811,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -1097,7 +840,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -1109,7 +852,7 @@
           {
             "Text": "The integration context value for the customer\u0027s APPLY_CONNECT integration type. This value is provided when the customer enables the integration via the Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1128,7 +871,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -1157,7 +900,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -1169,7 +912,7 @@
           {
             "Text": "The integration context value for the customer\u0027s APPLY_CONNECT integration type. This value is provided when the customer enables the integration via the Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1188,7 +931,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -1217,7 +960,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -1246,7 +989,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -1275,7 +1018,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -1304,7 +1047,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -1316,7 +1059,7 @@
           {
             "Text": "The LinkedIn job application ID received from the Receive Job Applications API.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1335,9 +1078,11 @@
     },
     {
       "Kind": "table",
-      "Section": "Apply Connect - Required Fields",
-      "Anchor": "apply-connect---required-fields",
-      "SectionPath": [],
+      "Section": "Other integration fields",
+      "Anchor": "other-integration-fields",
+      "SectionPath": [
+        "Other integration fields"
+      ],
       "Text": "",
       "Headers": [
         "Category",
@@ -1351,7 +1096,7 @@
           {
             "Text": "ATS Integrations API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1380,7 +1125,1290 @@
           {
             "Text": "ATS Integrations API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization this job posting is created for. Must be in the format urn:li:organization:1234.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "urn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ATS Integrations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "dataProvider",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The data provider value. Use ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ATS Integrations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenantType received during customer enablement.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization this job posting is created for. Must be in the format urn:li:organization:1234.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "URN",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique job ID within the applicant tracking system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "title",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The title of this job posting.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String (Max 200 Characters)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "description",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The custom description of the job posting.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The geographic location of the job position. Must be in the format \u0022CITY,STATE\u0022 or \u0022CITY,COUNTRY\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "jobPostingOperationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The operation on the job posting. Available operation options are: CREATE, UPDATE, RENEW, CLOSE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "companyApplyUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URL to redirect applicants to apply for the job.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "listedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The date the job posting was added to the partner\u0027s system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in Milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "onsiteApplyConfiguration",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#onsiteapplyconfiguration-fields"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "The information required to enable onsite job applications on LinkedIn.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, for Apply Connect.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SimpleJobPostingTasks API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "ids",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique ID for a simple job posting task.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Urn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobApplicationLifecycleActions API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn job application ID for which an action has been taken.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobApplicationLifecycleActions API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "action",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The action taken on the given job application. Possible enum values: APPLICATION_VIEWED, RESUME_DOWNLOADED, or APPLICATION_REJECTED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobApplicationLifecycleActions API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "performedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The timestamp for when the action was taken.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in Milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobApplicationLifecycleActions API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration context. Must be of the form urn:li:organization:12345.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes, if received during customer enablement.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobPostingStatus API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique job posting ID within the partner\u0027s system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobPostingStatus API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "jobPostingUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The link to the job posting on LinkedIn. This is only present if the job is listed on LinkedIn.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be displayed if returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobPostingStatus API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "linkedInApplyStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn Easy Apply status of the job posting. This is one of ENABLED, NOT_ENABLED, IN_PROGRESS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be displayed if returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobPostingStatus API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "linkedInApplyStatusDetail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn Easy Apply status detail.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JobPostingStatusDetail",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be displayed if returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobPostingStatus API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "listingStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The listing state of the job posting. This is one of LISTED, NOT_LISTED, IN_PROGRESS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be displayed if returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobPostingStatus API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "listingStatusDetail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error description for the job, if not listed successfully.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JobPostingStatusDetail",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be displayed if returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobPostingStatus API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "promotionStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The promoted status of the job listing. This is one of PROMOTED, NOT_PROMOTED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be displayed if returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobPostingStatus API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "promotionStatusDetail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The instruction message to manage job promotion.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JobPostingStatusDetail",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be displayed if returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "JobPostingStatus API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "rawLocation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The original location as inputted for this job.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be displayed if returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Resync Webhook",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "developerApplicationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The Developer Application URN for a child app.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be stored to handle processing.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Resync Webhook",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of the callback request. The current supported type includes RESYNC_JOBS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be stored to handle processing.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Resync Webhook",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "syncAllOpenJobs",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This represents whether all open jobs belonging to the Developer Application ID need to be re-synced.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, must be stored to handle processing.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Resync Webhook",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "externalJobPostingIds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The list of unique job IDs within the partner system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes if received and must be stored to handle processing.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Applicant Highlights Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-li-job-application-id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn job application ID received from the Receive Job Applications API.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Urn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, if applicant applied on LinkedIn.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Applicant Highlights Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-ats-job-posting-id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ATS job posting ID. This must be the same as externalJobPostingId in Sync Jobs API. Note: The job posting needs to be LinkedIn Easy Apply enabled for the widget to load for offsite job applications.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No, for LinkedIn onsite applicants. Yes, if applicant applied off LinkedIn on company career site or other job boards.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Applicant Highlights Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-applicant-email",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The applicant\u0027s email address.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, if applicant applied off LinkedIn on company career site or other job boards.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Applicant Highlights Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-li-applicant-profile-url",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The applicant\u0027s LinkedIn profile URL.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, if applicant applied off LinkedIn on company career site or other job boards.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Applicant Highlights Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-integration-context",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration context value for the customer\u0027s APPLY_CONNECT integration type. This value is provided when the customer enables the integration via the Integration Configuration Plugin.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Urn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Full Profile Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-widget-type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The widget type identifier.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Full Profile Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-integration-context",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration context value for the customer\u0027s APPLY_CONNECT integration type. This value is provided when the customer enables the integration via the Integration Configuration Plugin.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Urn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Full Profile Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-ats-job-posting-id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ATS job posting ID. This must be the same as externalJobPostingId in Sync Jobs API. Note: The job posting needs to be LinkedIn Easy Apply enabled for the widget to load for offsite job applications.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No, for LinkedIn onsite applicants. Yes, if applicant applied off LinkedIn on company career site or other job boards.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Full Profile Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-applicant-email",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The applicant\u0027s email address.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, if applicant applied off LinkedIn on company career site or other job boards.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Full Profile Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-li-applicant-profile-url",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The applicant\u0027s LinkedIn profile URL.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, if applicant applied off LinkedIn on company career site or other job boards.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Full Profile Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-width",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ability to override the default width of the widget. Defaults to 800px, minimum value is 500px.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, to override default settings.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Full Profile Plugin",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "data-li-job-application-id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn job application ID received from the Receive Job Applications API.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Urn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, if applicant applied on LinkedIn.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Other integration fields",
+      "Anchor": "other-integration-fields",
+      "SectionPath": [
+        "Other integration fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Category",
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ATS Integrations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "integrationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer-facing name for the integration.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ATS Integrations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1409,7 +2437,7 @@
           {
             "Text": "SimpleJobPostings API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1438,7 +2466,7 @@
           {
             "Text": "ATS Integrations API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1467,7 +2495,7 @@
           {
             "Text": "ATS Integrations API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1496,7 +2524,7 @@
           {
             "Text": "SimpleJobPostings API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1525,7 +2553,7 @@
           {
             "Text": "SimpleJobPostings API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1554,7 +2582,7 @@
           {
             "Text": "SimpleJobPostings API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1583,7 +2611,7 @@
           {
             "Text": "SimpleJobPostings API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1612,7 +2640,7 @@
           {
             "Text": "SimpleJobPostings API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1641,7 +2669,7 @@
           {
             "Text": "SimpleJobPostings API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1670,7 +2698,7 @@
           {
             "Text": "SimpleJobPostings API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1699,14 +2727,14 @@
           {
             "Text": "SimpleJobPostings API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
           {
             "Text": "onsiteApplyConfiguration",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#onsiteapplyconfiguration-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#onsiteapplyconfiguration-fields"
             ],
             "Values": []
           },
@@ -1730,7 +2758,7 @@
           {
             "Text": "SimpleJobPostingTasks API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1759,7 +2787,7 @@
           {
             "Text": "JobApplicationLifecycleActions API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1788,7 +2816,7 @@
           {
             "Text": "JobApplicationLifecycleActions API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1817,7 +2845,7 @@
           {
             "Text": "JobApplicationLifecycleActions API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1846,7 +2874,7 @@
           {
             "Text": "JobApplicationLifecycleActions API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1863,7 +2891,7 @@
           {
             "Text": "OrganizationUrn",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1877,7 +2905,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1906,7 +2934,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1935,7 +2963,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1964,7 +2992,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1981,7 +3009,7 @@
           {
             "Text": "JobPostingStatusDetail",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#jobpostingstatusdetail-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
             ],
             "Values": []
           },
@@ -1995,7 +3023,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2024,7 +3052,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2041,7 +3069,7 @@
           {
             "Text": "JobPostingStatusDetail",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#jobpostingstatusdetail-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
             ],
             "Values": []
           },
@@ -2055,7 +3083,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2084,7 +3112,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2101,7 +3129,7 @@
           {
             "Text": "JobPostingStatusDetail",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#jobpostingstatusdetail-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
             ],
             "Values": []
           },
@@ -2115,7 +3143,7 @@
           {
             "Text": "JobPostingStatus API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2144,7 +3172,7 @@
           {
             "Text": "Resync Webhook",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2173,7 +3201,7 @@
           {
             "Text": "Resync Webhook",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2202,7 +3230,7 @@
           {
             "Text": "Resync Webhook",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2231,7 +3259,7 @@
           {
             "Text": "Resync Webhook",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2260,7 +3288,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -2272,7 +3300,7 @@
           {
             "Text": "The LinkedIn job application ID received from the Receive Job Applications API.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2291,7 +3319,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -2320,7 +3348,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -2349,7 +3377,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -2378,7 +3406,7 @@
           {
             "Text": "Applicant Highlights Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-applicant-highlights-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-applicant-highlights-plugin"
             ],
             "Values": []
           },
@@ -2390,7 +3418,7 @@
           {
             "Text": "The integration context value for the customer\u0027s APPLY_CONNECT integration type. This value is provided when the customer enables the integration via the Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2409,7 +3437,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -2438,7 +3466,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -2450,7 +3478,7 @@
           {
             "Text": "The integration context value for the customer\u0027s APPLY_CONNECT integration type. This value is provided when the customer enables the integration via the Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2469,7 +3497,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -2498,7 +3526,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -2527,7 +3555,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -2556,7 +3584,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -2585,7 +3613,7 @@
           {
             "Text": "Full Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-04#display-full-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins?view=li-lts-2026-11#display-full-profile-plugin"
             ],
             "Values": []
           },
@@ -2597,7 +3625,7 @@
           {
             "Text": "The LinkedIn job application ID received from the Receive Job Applications API.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2621,6 +3649,39 @@
       "SectionPath": [
         "OnsiteApplyConfiguration fields"
       ],
+      "Text": "onsiteApplyConfiguration is an object in a posting. It contains jobApplicationWebhookUrl and questions; use the nested REST request schemas for their definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Question fields",
+      "Anchor": "question-fields",
+      "SectionPath": [
+        "Question fields"
+      ],
+      "Text": "The model represents question sections, custom question sets, question details, and prerequisite answers as nested objects. Don\u0027t copy an earlier question wrapper or assume a missing section produces default questions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Question fields",
+      "Anchor": "question-fields",
+      "SectionPath": [
+        "Question fields"
+      ],
+      "Text": "Which questions are required, accepted question combinations, and default behavior are not confirmed for 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "OnsiteApplyConfiguration fields",
+      "Anchor": "",
+      "SectionPath": [
+        "OnsiteApplyConfiguration fields"
+      ],
       "Text": "Sub-fields for OnsiteApplyConfiguration.",
       "Headers": [],
       "Rows": []
@@ -2628,7 +3689,7 @@
     {
       "Kind": "table",
       "Section": "OnsiteApplyConfiguration fields",
-      "Anchor": "onsiteapplyconfiguration-fields",
+      "Anchor": "",
       "SectionPath": [
         "OnsiteApplyConfiguration fields"
       ],
@@ -2649,8 +3710,8 @@
           {
             "Text": "This field is required for Apply Connect. The URL where you will receive job applications from LinkedIn in near-realtime for this job posting. Note: Any URL that is passed into this field must be capable of passing the Webhook Endpoint Validation Flow.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2670,7 +3731,7 @@
     {
       "Kind": "table",
       "Section": "SimpleTalentQuestion fields",
-      "Anchor": "simpletalentquestion-fields",
+      "Anchor": "",
       "SectionPath": [
         "SimpleTalentQuestion fields"
       ],
@@ -2696,7 +3757,7 @@
           {
             "Text": "ContactInformationQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#contactinformationquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#contactinformationquestions-fields"
             ],
             "Values": []
           },
@@ -2720,7 +3781,7 @@
           {
             "Text": "ResumeQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#resumequestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#resumequestions-fields"
             ],
             "Values": []
           },
@@ -2744,7 +3805,7 @@
           {
             "Text": "CoverLetterQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#coverletterquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#coverletterquestions-fields"
             ],
             "Values": []
           },
@@ -2768,7 +3829,7 @@
           {
             "Text": "WorkQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#workquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#workquestions-fields"
             ],
             "Values": []
           },
@@ -2792,7 +3853,7 @@
           {
             "Text": "EducationQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#educationquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#educationquestions-fields"
             ],
             "Values": []
           },
@@ -2816,7 +3877,7 @@
           {
             "Text": "VoluntarySelfIdentificationQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#voluntaryselfidentificationquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#voluntaryselfidentificationquestions-fields"
             ],
             "Values": []
           },
@@ -2853,7 +3914,7 @@
     {
       "Kind": "table",
       "Section": "ContactInformationQuestions fields",
-      "Anchor": "contactinformationquestions-fields",
+      "Anchor": "",
       "SectionPath": [
         "ContactInformationQuestions fields"
       ],
@@ -2879,7 +3940,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -2903,7 +3964,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -2927,7 +3988,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -2942,7 +4003,7 @@
     {
       "Kind": "table",
       "Section": "ResumeQuestions fields",
-      "Anchor": "resumequestions-fields",
+      "Anchor": "",
       "SectionPath": [
         "ResumeQuestions fields"
       ],
@@ -2968,7 +4029,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -2992,7 +4053,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -3007,7 +4068,7 @@
     {
       "Kind": "table",
       "Section": "CoverLetterQuestions fields",
-      "Anchor": "coverletterquestions-fields",
+      "Anchor": "",
       "SectionPath": [
         "CoverLetterQuestions fields"
       ],
@@ -3033,7 +4094,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3057,7 +4118,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3081,7 +4142,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -3096,7 +4157,7 @@
     {
       "Kind": "table",
       "Section": "WorkQuestions fields",
-      "Anchor": "workquestions-fields",
+      "Anchor": "",
       "SectionPath": [
         "WorkQuestions fields"
       ],
@@ -3122,7 +4183,7 @@
           {
             "Text": "WorkExperienceQuestionSet",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#workexperiencequestionset-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#workexperiencequestionset-fields"
             ],
             "Values": []
           },
@@ -3137,7 +4198,7 @@
     {
       "Kind": "table",
       "Section": "WorkExperienceQuestionSet fields",
-      "Anchor": "workexperiencequestionset-fields",
+      "Anchor": "",
       "SectionPath": [
         "WorkExperienceQuestionSet fields"
       ],
@@ -3207,7 +4268,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3231,7 +4292,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3255,7 +4316,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3279,7 +4340,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3303,7 +4364,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3327,7 +4388,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -3342,7 +4403,7 @@
     {
       "Kind": "table",
       "Section": "EducationQuestions fields",
-      "Anchor": "educationquestions-fields",
+      "Anchor": "",
       "SectionPath": [
         "EducationQuestions fields"
       ],
@@ -3368,7 +4429,7 @@
           {
             "Text": "EducationExperienceQuestionSet",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#educationexperiencequestionset-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#educationexperiencequestionset-fields"
             ],
             "Values": []
           },
@@ -3383,7 +4444,7 @@
     {
       "Kind": "table",
       "Section": "EducationExperienceQuestionSet fields",
-      "Anchor": "educationexperiencequestionset-fields",
+      "Anchor": "",
       "SectionPath": [
         "EducationExperienceQuestionSet fields"
       ],
@@ -3453,7 +4514,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3477,7 +4538,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3501,7 +4562,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3525,7 +4586,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3549,7 +4610,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3573,7 +4634,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -3588,7 +4649,7 @@
     {
       "Kind": "table",
       "Section": "VoluntarySelfIdentificationQuestions fields",
-      "Anchor": "voluntaryselfidentificationquestions-fields",
+      "Anchor": "",
       "SectionPath": [
         "VoluntarySelfIdentificationQuestions fields"
       ],
@@ -3614,7 +4675,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3638,7 +4699,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3662,7 +4723,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3686,7 +4747,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -3710,7 +4771,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -3725,7 +4786,7 @@
     {
       "Kind": "table",
       "Section": "SimpleTalentQuestionDefinition fields",
-      "Anchor": "simpletalentquestiondefinition-fields",
+      "Anchor": "",
       "SectionPath": [
         "SimpleTalentQuestionDefinition fields"
       ],
@@ -3773,7 +4834,7 @@
           {
             "Text": "SimpleQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#simplequestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#simplequestiondetails-fields"
             ],
             "Values": []
           },
@@ -3832,7 +4893,7 @@
     {
       "Kind": "table",
       "Section": "SimpleQuestionDetails fields",
-      "Anchor": "simplequestiondetails-fields",
+      "Anchor": "",
       "SectionPath": [
         "SimpleQuestionDetails fields"
       ],
@@ -3880,7 +4941,7 @@
           {
             "Text": "DateRangeQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#daterangequestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#daterangequestiondetails-fields"
             ],
             "Values": []
           },
@@ -3926,7 +4987,7 @@
           {
             "Text": "MultipleChoiceQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#multiplechoicequestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#multiplechoicequestiondetails-fields"
             ],
             "Values": []
           },
@@ -3950,7 +5011,7 @@
           {
             "Text": "NumericQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#numericquestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#numericquestiondetails-fields"
             ],
             "Values": []
           },
@@ -3987,7 +5048,7 @@
     {
       "Kind": "table",
       "Section": "QuestionRequirement enum values",
-      "Anchor": "questionrequirement-enum-values",
+      "Anchor": "",
       "SectionPath": [
         "QuestionRequirement enum values"
       ],
@@ -4038,7 +5099,7 @@
     {
       "Kind": "table",
       "Section": "DateRangeQuestionDetails fields",
-      "Anchor": "daterangequestiondetails-fields",
+      "Anchor": "",
       "SectionPath": [
         "DateRangeQuestionDetails fields"
       ],
@@ -4077,7 +5138,7 @@
     {
       "Kind": "table",
       "Section": "PrerequisiteQuestionResponse fields",
-      "Anchor": "prerequisitequestionresponse-fields",
+      "Anchor": "",
       "SectionPath": [
         "PrerequisiteQuestionResponse fields"
       ],
@@ -4103,7 +5164,7 @@
           {
             "Text": "PrerequisiteQuestionIdentifier",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#prerequisitequestionidentifier-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#prerequisitequestionidentifier-fields"
             ],
             "Values": []
           },
@@ -4127,7 +5188,7 @@
           {
             "Text": "PrerequisiteAnswerValue",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#prerequisiteanswervalue-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#prerequisiteanswervalue-fields"
             ],
             "Values": []
           },
@@ -4142,7 +5203,7 @@
     {
       "Kind": "table",
       "Section": "PrerequisiteQuestionIdentifier fields",
-      "Anchor": "prerequisitequestionidentifier-fields",
+      "Anchor": "",
       "SectionPath": [
         "PrerequisiteQuestionIdentifier fields"
       ],
@@ -4181,7 +5242,7 @@
     {
       "Kind": "table",
       "Section": "PrerequisiteAnswerValue fields",
-      "Anchor": "prerequisiteanswervalue-fields",
+      "Anchor": "",
       "SectionPath": [
         "PrerequisiteAnswerValue fields"
       ],
@@ -4207,7 +5268,7 @@
           {
             "Text": "MultipleChoiceAnswerValue",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#multiplechoiceanswervalue-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#multiplechoiceanswervalue-fields"
             ],
             "Values": []
           },
@@ -4222,7 +5283,7 @@
     {
       "Kind": "table",
       "Section": "MultipleChoiceQuestionDetails fields",
-      "Anchor": "multiplechoicequestiondetails-fields",
+      "Anchor": "",
       "SectionPath": [
         "MultipleChoiceQuestionDetails fields"
       ],
@@ -4248,7 +5309,7 @@
           {
             "Text": "MultipleChoiceAnswerOption[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#multiplechoiceansweroption-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#multiplechoiceansweroption-fields"
             ],
             "Values": []
           },
@@ -4263,7 +5324,7 @@
     {
       "Kind": "table",
       "Section": "MultipleChoiceAnswerOption fields",
-      "Anchor": "multiplechoiceansweroption-fields",
+      "Anchor": "",
       "SectionPath": [
         "MultipleChoiceAnswerOption fields"
       ],
@@ -4324,7 +5385,7 @@
     {
       "Kind": "table",
       "Section": "MultipleChoiceAnswerValue fields",
-      "Anchor": "multiplechoiceanswervalue-fields",
+      "Anchor": "",
       "SectionPath": [
         "MultipleChoiceAnswerValue fields"
       ],
@@ -4363,7 +5424,7 @@
     {
       "Kind": "table",
       "Section": "FavorableMultipleChoiceAnswer fields",
-      "Anchor": "favorablemultiplechoiceanswer-fields",
+      "Anchor": "",
       "SectionPath": [
         "FavorableMultipleChoiceAnswer fields"
       ],
@@ -4402,7 +5463,7 @@
     {
       "Kind": "table",
       "Section": "NumericQuestionDetails fields",
-      "Anchor": "numericquestiondetails-fields",
+      "Anchor": "",
       "SectionPath": [
         "NumericQuestionDetails fields"
       ],
@@ -4555,7 +5616,7 @@
           {
             "Text": "CompanyDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-04#companydetails-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields?view=li-lts-2026-11#companydetails-field-schema"
             ],
             "Values": []
           },

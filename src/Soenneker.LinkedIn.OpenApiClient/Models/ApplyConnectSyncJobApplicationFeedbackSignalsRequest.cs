@@ -31,7 +31,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
             else if (parseNode.GetChildNode("performedAt") is { } nullNodePerformedAt && nullNodePerformedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PerformedAt = null;
         }
 
-        /// <summary>The action which was taken on the given job application. Possible enum values: APPLICATION_VIEWED, RESUME_DOWNLOADED, APPLICATION_REJECTED, SCREENED, INTERVIEWED, or HIRED.Documented type: EnumRequirement: Yes</summary>
+        /// <summary>The action property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Action { get => _explicitNullValueAction; set { _explicitNullValueAction = value; AdditionalData?.Remove("action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("action"); else _explicitNullProperties?.Remove("action"); } }
@@ -84,15 +84,8 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         private string _explicitNullValuePartnerJobCode = default!;
 #endif
         /// <summary>The performedAt property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.ApplyConnectSyncJobApplicationFeedbackSignalsRequestPerformedAt? PerformedAt { get => _explicitNullValuePerformedAt; set { _explicitNullValuePerformedAt = value; AdditionalData?.Remove("performedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performedAt"); else _explicitNullProperties?.Remove("performedAt"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.ApplyConnectSyncJobApplicationFeedbackSignalsRequestPerformedAt? _explicitNullValuePerformedAt = default!;
-#nullable restore
-#else
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.ApplyConnectSyncJobApplicationFeedbackSignalsRequestPerformedAt PerformedAt { get => _explicitNullValuePerformedAt; set { _explicitNullValuePerformedAt = value; AdditionalData?.Remove("performedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performedAt"); else _explicitNullProperties?.Remove("performedAt"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.ApplyConnectSyncJobApplicationFeedbackSignalsRequestPerformedAt _explicitNullValuePerformedAt = default!;
-#endif
+        public int? PerformedAt { get => _explicitNullValuePerformedAt; set { _explicitNullValuePerformedAt = value; AdditionalData?.Remove("performedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("performedAt"); else _explicitNullProperties?.Remove("performedAt"); } }
+        private int? _explicitNullValuePerformedAt = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.LinkedIn.OpenApiClient.Models.ApplyConnectSyncJobApplicationFeedbackSignalsRequest"/> and sets the default values.
         /// </summary>
@@ -123,7 +116,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
                 { "jobApplicationId", n => { JobApplicationId = n.GetStringValue(); } },
                 { "memberIdentifier", n => { MemberIdentifier = n.GetStringValue(); } },
                 { "partnerJobCode", n => { PartnerJobCode = n.GetStringValue(); } },
-                { "performedAt", n => { PerformedAt = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.ApplyConnectSyncJobApplicationFeedbackSignalsRequestPerformedAt>(global::Soenneker.LinkedIn.OpenApiClient.Models.ApplyConnectSyncJobApplicationFeedbackSignalsRequestPerformedAt.CreateFromDiscriminatorValue); } },
+                { "performedAt", n => { PerformedAt = n.GetIntValue(); } },
             };
         }
         /// <summary>
@@ -138,7 +131,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
             writer.WriteStringValue("jobApplicationId", JobApplicationId);
             writer.WriteStringValue("memberIdentifier", MemberIdentifier);
             writer.WriteStringValue("partnerJobCode", PartnerJobCode);
-            writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.ApplyConnectSyncJobApplicationFeedbackSignalsRequestPerformedAt>("performedAt", PerformedAt);
+            writer.WriteIntValue("performedAt", PerformedAt);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

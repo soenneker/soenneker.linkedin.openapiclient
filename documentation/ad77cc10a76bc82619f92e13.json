@@ -1,11 +1,10 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications",
   "Title": "Job Status Change Notifications",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema",
@@ -202,7 +201,7 @@
           {
             "Text": "JobPostingInfo",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-04#jobpostinginfo-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-11#jobpostinginfo-field-schema"
             ],
             "Values": []
           },
@@ -270,7 +269,7 @@
           {
             "Text": "JobPostingStatusDetail",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-04#jobpostingstatusdetail-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
             ],
             "Values": []
           },
@@ -316,7 +315,7 @@
           {
             "Text": "JobPostingStatusDetail",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-04#jobpostingstatusdetail-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
             ],
             "Values": []
           },
@@ -362,7 +361,7 @@
           {
             "Text": "JobPostingStatusDetail",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-04#jobpostingstatusdetail-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-11#jobpostingstatusdetail-field-schema"
             ],
             "Values": []
           },
@@ -425,7 +424,7 @@
           {
             "Text": "CompanyDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-04#companydetails-field-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-11#companydetails-field-schema"
             ],
             "Values": []
           },
@@ -1158,7 +1157,7 @@
           {
             "Text": "Webhook validation failed. Usually means challengeResponse != Hex-encoded(HMACSHA256(challengeCode, clientSecret)). Webhook Validation",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation?view=li-lts-2026-11"
             ],
             "Values": []
           },

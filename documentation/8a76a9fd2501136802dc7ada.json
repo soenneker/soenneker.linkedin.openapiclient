@@ -1,32 +1,30 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines",
   "Title": "Sync Pipelines",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/query-tunneling",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/shared/breaking-change-policy",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/migrations/query-tunneling-migration",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-error-handling",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-resumes",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning-announcement"
@@ -37,6 +35,37 @@
       "Section": "Sync Pipelines",
       "Anchor": "sync-pipelines",
       "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Pipelines",
+      "Anchor": "sync-pipelines",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner migrating pipeline sync, use the Sync pipelines reference and REST.li to REST migration guide. Keep historical sync and ACL setup, but use the reference for REST requests and keyed results. The April REST.li workflow remains available for comparison.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update pipelines",
+      "Anchor": "create-or-update-pipelines",
+      "SectionPath": [
+        "Create or update pipelines"
+      ],
+      "Text": "Complete CRM customer onboarding and use the same client-credentials authentication as your existing CRM Connect integration. Keep CRM ACL setup.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update pipelines",
+      "Anchor": "create-or-update-pipelines",
+      "SectionPath": [
+        "Create or update pipelines"
+      ],
       "Text": "Pipelines (or the equivalent in your system) should be synced to the Middleware Platform whenever they are created or updated in your CRM. We define a pipeline as any feature that is used for nurturing and sourcing candidates. Other terms for pipeline include talent pool and folder. When a customer activates CRM Connect for the first time, you must sync all of their historical data to LinkedIn to power the integration.",
       "Headers": [],
       "Rows": []
@@ -44,7 +73,7 @@
     {
       "Kind": "text",
       "Section": "Prerequisites and Requirements",
-      "Anchor": "prerequisites-and-requirements",
+      "Anchor": "",
       "SectionPath": [
         "Prerequisites and Requirements"
       ],
@@ -55,7 +84,7 @@
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -88,7 +117,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -99,7 +128,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -110,7 +139,7 @@
     {
       "Kind": "code",
       "Section": "Sync Pipelines API Endpoint",
-      "Anchor": "sync-pipelines-api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Sync Pipelines API Endpoint"
       ],
@@ -121,7 +150,7 @@
     {
       "Kind": "table",
       "Section": "Sync Pipelines API Query String Parameters",
-      "Anchor": "sync-pipelines-api-query-string-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Sync Pipelines API Query String Parameters"
       ],
@@ -204,11 +233,23 @@
     {
       "Kind": "text",
       "Section": "Sync Pipelines via Batch Update",
-      "Anchor": "sync-pipelines-via-batch-update",
+      "Anchor": "",
       "SectionPath": [
         "Sync Pipelines via Batch Update"
       ],
       "Text": "Perform HTTP PUT on the /tcrmPipelines endpoint to send talent CRM pipelines to LinkedIn. Batch requests require the x-restli-method: batch_update header. Multiple records can be sent in a single API request as indicated in the example below.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Pipelines Request Body Fields",
+      "Anchor": "sync-pipelines-request-body-fields",
+      "SectionPath": [
+        "Sync Pipelines via Batch Update",
+        "Sync Pipelines Request Body Fields"
+      ],
+      "Text": "Use the REST request fields for pipeline updates. accessRestricted does not replace ACL configuration or assignee synchronization.",
       "Headers": [],
       "Rows": []
     },
@@ -237,7 +278,7 @@
           {
             "Text": "Flag indicating whether the pipeline is restricted by ACL. If true, the pipeline is only accessible to a set of Recruiter users specified via ACLs. If false, the pipeline is accessible to all Recruiter users. (Default value: false)",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -502,7 +543,7 @@
     {
       "Kind": "code",
       "Section": "Sample Sync Pipelines API Request",
-      "Anchor": "sample-sync-pipelines-api-request",
+      "Anchor": "",
       "SectionPath": [
         "Sync Pipelines via Batch Update",
         "Sample Sync Pipelines API Request"
@@ -514,11 +555,22 @@
     {
       "Kind": "code",
       "Section": "Sample Sync PipelinesAPI Response",
-      "Anchor": "sample-sync-pipelinesapi-response",
+      "Anchor": "",
       "SectionPath": [
         "Sample Sync PipelinesAPI Response"
       ],
       "Text": "{\n    \u0022results\u0022: {\n        \u0022dataProvider=PARTNER\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0026tcrmPipelineId=tcrmPipelineid300\u0022: {\n            \u0022status\u0022: 204\n        },\n        \u0022dataProvider=PARTNER\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0026tcrmPipelineId=tcrmPipelineid400\u0022: {\n            \u0022status\u0022: 204\n        }\n    },\n    \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete Pipelines",
+      "Anchor": "delete-pipelines",
+      "SectionPath": [
+        "Delete Pipelines"
+      ],
+      "Text": "Use POST /rest/pipelines:batchDelete with keys in the JSON body.",
       "Headers": [],
       "Rows": []
     },
@@ -536,7 +588,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Pipelines Request",
-      "Anchor": "sample-delete-pipelines-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Pipelines",
         "Sample Delete Pipelines Request"
@@ -548,7 +600,7 @@
     {
       "Kind": "text",
       "Section": "Sample Delete Pipeline Response Body",
-      "Anchor": "sample-delete-pipeline-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Delete Pipelines",
         "Sample Delete Pipeline Response Body"
@@ -560,7 +612,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Pipeline Response Body",
-      "Anchor": "sample-delete-pipeline-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Delete Pipelines",
         "Sample Delete Pipeline Response Body"

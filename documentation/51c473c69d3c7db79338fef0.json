@@ -1,55 +1,98 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages",
-  "Title": "Sync Candidate Pipeline Stage Information",
-  "Version": "li-lts-2026-04",
+  "Title": "Sync Candidate Pipeline Stage",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-error-handling",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-resumes",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipeline-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
   "Blocks": [
     {
       "Kind": "text",
-      "Section": "Sync Candidate Pipeline Stage Information",
-      "Anchor": "sync-candidate-pipeline-stage-information",
+      "Section": "Sync Candidate Pipeline Stage",
+      "Anchor": "sync-candidate-pipeline-stage",
       "SectionPath": [],
+      "Text": "As a LinkedIn partner using CRM Connect, sync and delete candidate pipeline stages from your CRM with /candidatePipelineStages. A candidate pipeline stage records that one candidate reached one pipeline stage.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Candidate Pipeline Stage",
+      "Anchor": "sync-candidate-pipeline-stage",
+      "SectionPath": [],
+      "Text": "Sync a candidate pipeline stage whenever a candidate\u0027s stage changes inside a pipeline in your CRM. When a customer first activates CRM Connect, complete CRM customer onboarding, then sync all of their historical candidate pipeline stage data.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "To move an existing REST.li integration, review the REST.li to REST migration guide.\nUse a client-credentials token from a developer application configured for CRM Connect.\nUse the same externalPipelineStageId values that you send with pipeline stages.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
       "Text": "The Candidate Pipeline Stages endpoint represents information about a candidate that is specific to a single pipeline and stage change. A candidate\u0027s pipeline information should be synced to the Middleware Platform whenever a candidate stage changes inside a pipeline in your CRM. When a customer activates CRM Connect for the first time, you must sync all of their historical data to LinkedIn to power the integration.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Sync Candidate Pipeline Stage Information",
-      "Anchor": "sync-candidate-pipeline-stage-information",
-      "SectionPath": [],
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Sync Candidate Pipeline Stage Information",
-      "Anchor": "sync-candidate-pipeline-stage-information",
-      "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
@@ -109,9 +152,1140 @@
       "Rows": []
     },
     {
+      "Kind": "text",
+      "Section": "Operations",
+      "Anchor": "operations",
+      "SectionPath": [
+        "Operations"
+      ],
+      "Text": "Each request is a batch of entries. In a create or update request, each envelope (a key and its value) is one entry. In a delete request, each key is one entry. LinkedIn validates each entry separately and returns one result per entry. Both operations accept at most 100 entries. An empty batch returns no results. Use unique compound keys in a batch; duplicate keys fail the whole request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Operations",
+      "Anchor": "operations",
+      "SectionPath": [
+        "Operations"
+      ],
+      "Text": "A JSON request body is required for both operations. An empty JSON object ({}) is treated as an empty batch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "Provide these headers with both JSON requests.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The client-credentials token for the customer integration.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type for the JSON body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "The following example requests address the same candidate pipeline stage. Replace identifiers and values with approved data before running a write.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Create or update candidate pipeline stages",
+      "Anchor": "create-or-update-candidate-pipeline-stages",
+      "SectionPath": [
+        "Operations",
+        "Create or update candidate pipeline stages"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/candidatePipelineStages:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update candidate pipeline stages",
+      "Anchor": "create-or-update-candidate-pipeline-stages",
+      "SectionPath": [
+        "Operations",
+        "Create or update candidate pipeline stages"
+      ],
+      "Text": "Provide envelopes in the request body. Each envelope pairs a key with a value. Refer to update request fields, response handling, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Create or update candidate pipeline stages",
+      "Anchor": "create-or-update-candidate-pipeline-stages",
+      "SectionPath": [
+        "Operations",
+        "Create or update candidate pipeline stages"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/candidatePipelineStages:batchUpdate\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalCandidatePipelineStageId\u0022: \u0022candidate-stage-example\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022\n      },\n      \u0022value\u0022: {\n        \u0022externalCandidateId\u0022: \u0022candidate-example\u0022,\n        \u0022externalPipelineId\u0022: \u0022pipeline-example\u0022,\n        \u0022externalPipelineStageId\u0022: \u0022stage-example\u0022,\n        \u0022externalCreatedAt\u0022: 1790000000000,\n        \u0022externalLastModifiedAt\u0022: 1790000000000\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete candidate pipeline stages",
+      "Anchor": "delete-candidate-pipeline-stages",
+      "SectionPath": [
+        "Operations",
+        "Delete candidate pipeline stages"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/candidatePipelineStages:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete candidate pipeline stages",
+      "Anchor": "delete-candidate-pipeline-stages",
+      "SectionPath": [
+        "Operations",
+        "Delete candidate pipeline stages"
+      ],
+      "Text": "Provide keys in the request body without entity values. Refer to delete request fields, response handling, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete candidate pipeline stages",
+      "Anchor": "delete-candidate-pipeline-stages",
+      "SectionPath": [
+        "Operations",
+        "Delete candidate pipeline stages"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/candidatePipelineStages:batchDelete\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalCandidatePipelineStageId\u0022: \u0022candidate-stage-example\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Update request",
+      "Anchor": "update-request",
+      "SectionPath": [
+        "Request fields",
+        "Update request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entries to create or update. An empty array returns 200 OK with an empty responses list.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Envelope",
+      "Anchor": "envelope",
+      "SectionPath": [
+        "Request fields",
+        "Envelope"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidatePipelineStageKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key that identifies the candidate pipeline stage.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidatePipelineStage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate pipeline stage data to create or update.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete request",
+      "Anchor": "delete-request",
+      "SectionPath": [
+        "Request fields",
+        "Delete request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidatePipelineStageKey[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The keys to delete. An empty array returns 200 OK with an empty responses list.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Candidate pipeline stage key",
+      "Anchor": "candidate-pipeline-stage-key",
+      "SectionPath": [
+        "Request fields",
+        "Candidate pipeline stage key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalCandidatePipelineStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate pipeline stage identifier in your CRM. It must not be empty or contain only whitespace. Maximum 100 characters.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, for example urn:li:organization:123.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Candidate pipeline stage",
+      "Anchor": "candidate-pipeline-stage",
+      "SectionPath": [
+        "Request fields",
+        "Candidate pipeline stage"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate identifier in your CRM. It must not be empty or contain only whitespace. Maximum 100 characters.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalPipelineId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The pipeline identifier in your CRM. It must not be empty or contain only whitespace. Maximum 100 characters.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalPipelineStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The pipeline stage identifier in your CRM. Use the ID that you send with pipeline stages. It must not be empty or contain only whitespace. Maximum 100 characters.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer (int64)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The creation time in milliseconds since the Unix epoch. It must be greater than 0.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer (int64)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last-modified time in milliseconds since the Unix epoch. LinkedIn doesn\u0027t store this value.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle responses",
+      "Anchor": "handle-responses",
+      "SectionPath": [
+        "Handle responses"
+      ],
+      "Text": "The response contains one result for each entry in the request. Match each result to its entry by compound key. Results can be in a different order from the request. Each result contains either success: {} or error, and doesn\u0027t include the stored entity. A 200 OK response can include entry errors, so check every result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Handle responses",
+        "Response example"
+      ],
+      "Text": "Example success response for either operation:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Handle responses",
+        "Response example"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalCandidatePipelineStageId\u0022: \u0022candidate-stage-example\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch response fields",
+      "Anchor": "batch-response-fields",
+      "SectionPath": [
+        "Handle responses",
+        "Batch response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Presence",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Result[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry results. Correlate them by compound key.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Result fields",
+      "Anchor": "result-fields",
+      "SectionPath": [
+        "Handle responses",
+        "Result fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Presence",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ResponseCandidatePipelineStageKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always set",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The key for this result. The key exactly as you sent it.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "On success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The empty success acknowledgement. No entity is returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntryError",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "On failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error. Present when success is absent.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Entry error fields",
+      "Anchor": "entry-error-fields",
+      "SectionPath": [
+        "Handle responses",
+        "Entry error fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Presence",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error code. 3 means the entry failed validation.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error message. Do not depend on its exact wording.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry error fields",
+      "Anchor": "entry-error-fields",
+      "SectionPath": [
+        "Handle responses",
+        "Entry error fields"
+      ],
+      "Text": "ResponseCandidatePipelineStageKey uses the same field names and string types as the request\u0027s CandidatePipelineStageKey. Each result\u0027s key is the key exactly as you sent it. If an entry fails because a key field is missing, that field is also missing from the result\u0027s key. Make sure your code can read a result with missing key fields and match it to the entry you sent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Error conditions and recovery"
+      ],
+      "Text": "The following conditions return an error. An entry error returns 200 OK, and only the affected entry\u0027s result contains an error object with code: 3. LinkedIn still processes the other entries. All other errors fail the whole request, and LinkedIn processes no entries. Read the error message to identify the condition.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Error conditions and recovery"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Condition",
+        "Action",
+        "Error message"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "200 OK (entry error)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A key field (externalCandidatePipelineStageId or integrationContext) is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n}: {field} is required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext isn\u0027t a valid organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Contains Unsupported integration context URN format",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A value field is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update candidate pipeline stages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n}: {field} is required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCandidatePipelineStageId is empty or contains only whitespace.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Contains should not be empty or should not be blank, such as tcrmCandidatePipelineStageId should not be blank",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCandidateId, externalPipelineId, or externalPipelineStageId is empty or contains only whitespace.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update candidate pipeline stages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Contains should not be empty or should not be blank, such as tcrmPipelineId should not be empty",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCreatedAt isn\u0027t greater than 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update candidate pipeline stages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Contains tcrmCreatedAt should not be less than or equal to 0",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version header is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A version must be present. Please specify a version by adding the LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request body isn\u0027t valid JSON.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Request body could not be converted to data map",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The batch has more than 100 entries.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Batch size {n} exceeds maximum of 100",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Two or more entries have the same key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Duplicate candidatePipelineStage keys are not allowed in a single batch request",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 Unauthorized",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing, expired, or invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty oauth2 access token or Invalid access token",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 Unauthorized",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The developer application isn\u0027t onboarded as a CRM for the organization in an entry\u0027s integrationContext.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Request failed because \u003Cdeveloper application\u003E has not been onboarded as CRM for \u003CintegrationContext\u003E",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403 Forbidden",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The calling application isn\u0027t configured for CRM Connect.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not enough permissions to access: {resource}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500 / 503",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An unexpected or temporary error occurs while LinkedIn processes the request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Internal error processing {action}, where {action} is the action name, such as batchUpdateCandidatePipelineStages",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Safe recovery after a timeout or lost response",
+      "Anchor": "safe-recovery-after-a-timeout-or-lost-response",
+      "SectionPath": [
+        "Error conditions and recovery",
+        "Safe recovery after a timeout or lost response"
+      ],
+      "Text": "Create or update: Both actions are idempotent by key. If a request times out or an entry has no result, resend the same entries. The stored record matches the last value you send.\nDelete: Deleting a key that doesn\u0027t exist returns success. If a delete times out, resend the same keys.\nEntry errors: Correct the entry and resend only that entry. LinkedIn already processed the other entries in the batch.\n500 / 503: Retry with exponential backoff. Don\u0027t retry 400, 401, or 403 errors until you correct the request.\n401 for CRM onboarding: Don\u0027t retry until the customer completes CRM onboarding for that organization. Remove that organization\u0027s entries and resend the rest.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
       "Kind": "code",
       "Section": "Sync Candidate Pipeline Stages API Endpoint",
-      "Anchor": "sync-candidate-pipeline-stages-api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages API Endpoint"
       ],
@@ -122,7 +1296,7 @@
     {
       "Kind": "code",
       "Section": "Sync Candidate Pipeline Stages API Endpoint",
-      "Anchor": "sync-candidate-pipeline-stages-api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages API Endpoint"
       ],
@@ -133,7 +1307,7 @@
     {
       "Kind": "table",
       "Section": "Candidate Pipeline Stages API Query String Parameters",
-      "Anchor": "candidate-pipeline-stages-api-query-string-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Candidate Pipeline Stages API Query String Parameters"
       ],
@@ -216,7 +1390,7 @@
     {
       "Kind": "table",
       "Section": "Candidate Pipeline Stages API Query String Parameters",
-      "Anchor": "candidate-pipeline-stages-api-query-string-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Candidate Pipeline Stages API Query String Parameters"
       ],
@@ -277,7 +1451,7 @@
     {
       "Kind": "text",
       "Section": "Sync Candidate Pipeline Stages via Batch Update",
-      "Anchor": "sync-candidate-pipeline-stages-via-batch-update",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages via Batch Update"
       ],
@@ -288,7 +1462,7 @@
     {
       "Kind": "text",
       "Section": "Sync Candidate Pipeline Stages via Batch Update",
-      "Anchor": "sync-candidate-pipeline-stages-via-batch-update",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages via Batch Update"
       ],
@@ -299,7 +1473,7 @@
     {
       "Kind": "table",
       "Section": "Sync Candidate Pipeline Stages API Request Body Fields",
-      "Anchor": "sync-candidate-pipeline-stages-api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages via Batch Update",
         "Sync Candidate Pipeline Stages API Request Body Fields"
@@ -387,7 +1561,7 @@
           {
             "Text": "The unique identifier of the candidate\u0027s stage in the pipeline. Maps to stage id submitted via Pipeline Stages API.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -407,7 +1581,7 @@
     {
       "Kind": "table",
       "Section": "Sync Candidate Pipeline Stages API Request Body Fields",
-      "Anchor": "sync-candidate-pipeline-stages-api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages via Batch Update",
         "Sync Candidate Pipeline Stages API Request Body Fields"
@@ -579,7 +1753,7 @@
     {
       "Kind": "code",
       "Section": "Sample Batch Update Candidate Pipeline Stages API Request",
-      "Anchor": "sample-batch-update-candidate-pipeline-stages-api-request",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages via Batch Update",
         "Sample Batch Update Candidate Pipeline Stages API Request"
@@ -591,7 +1765,7 @@
     {
       "Kind": "code",
       "Section": "Sample Batch Update Candidate Pipeline Stages API Request",
-      "Anchor": "sample-batch-update-candidate-pipeline-stages-api-request",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages via Batch Update",
         "Sample Batch Update Candidate Pipeline Stages API Request"
@@ -603,7 +1777,7 @@
     {
       "Kind": "code",
       "Section": "Sample Batch Update Candidate Pipeline Stages API Request",
-      "Anchor": "sample-batch-update-candidate-pipeline-stages-api-request",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages via Batch Update",
         "Sample Batch Update Candidate Pipeline Stages API Request"
@@ -615,7 +1789,7 @@
     {
       "Kind": "code",
       "Section": "Sample Batch Update Candidate Pipeline Stages API Response",
-      "Anchor": "sample-batch-update-candidate-pipeline-stages-api-response",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages via Batch Update",
         "Sample Batch Update Candidate Pipeline Stages API Response"
@@ -627,7 +1801,7 @@
     {
       "Kind": "code",
       "Section": "Sample Batch Update Candidate Pipeline Stages API Response",
-      "Anchor": "sample-batch-update-candidate-pipeline-stages-api-response",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidate Pipeline Stages via Batch Update",
         "Sample Batch Update Candidate Pipeline Stages API Response"
@@ -639,7 +1813,7 @@
     {
       "Kind": "text",
       "Section": "Delete Candidate Pipeline Stages",
-      "Anchor": "delete-candidate-pipeline-stages",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Pipeline Stages"
       ],
@@ -650,7 +1824,7 @@
     {
       "Kind": "text",
       "Section": "Delete Candidate Pipeline Stages",
-      "Anchor": "delete-candidate-pipeline-stages",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Pipeline Stages"
       ],
@@ -661,7 +1835,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidate Pipeline Stages Request",
-      "Anchor": "sample-delete-candidate-pipeline-stages-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Pipeline Stages",
         "Sample Delete Candidate Pipeline Stages Request"
@@ -673,7 +1847,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidate Pipeline Stages Request",
-      "Anchor": "sample-delete-candidate-pipeline-stages-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Pipeline Stages",
         "Sample Delete Candidate Pipeline Stages Request"
@@ -685,7 +1859,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidate Pipeline Stages Request",
-      "Anchor": "sample-delete-candidate-pipeline-stages-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Pipeline Stages",
         "Sample Delete Candidate Pipeline Stages Request"
@@ -697,7 +1871,7 @@
     {
       "Kind": "text",
       "Section": "Sample Delete Candidate Pipeline Stages Response",
-      "Anchor": "sample-delete-candidate-pipeline-stages-response",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Pipeline Stages",
         "Sample Delete Candidate Pipeline Stages Response"
@@ -709,7 +1883,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidate Pipeline Stages Response",
-      "Anchor": "sample-delete-candidate-pipeline-stages-response",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Pipeline Stages",
         "Sample Delete Candidate Pipeline Stages Response"
@@ -721,7 +1895,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidate Pipeline Stages Response",
-      "Anchor": "sample-delete-candidate-pipeline-stages-response",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Pipeline Stages",
         "Sample Delete Candidate Pipeline Stages Response"

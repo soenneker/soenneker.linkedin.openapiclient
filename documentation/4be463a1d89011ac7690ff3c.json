@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-cert-module3",
   "Title": "Module 3 - Create and Manage Jobs",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
@@ -217,7 +216,7 @@
           {
             "Text": "Demonstrate retrieving the current job posting status and displaying status in the ATS. Check Job Posting Status API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11"
             ],
             "Values": []
           }

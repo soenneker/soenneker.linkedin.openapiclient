@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
   "Title": "Job Posting API - Development Tools",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema",
@@ -92,7 +91,7 @@
           {
             "Text": "1. Request Access2. If your partnership request gets approved, LinkedIn\u0027s Business Development point of contact reaches out to you and proceeds with a contract 3. Please create a developer application on LinkedIn\u0027s Developer platform and submit a support case using the partner support form requesting to provision access 4. LinkedIn will provision your developer application that should be used for testing and also create and provide necessary test environment artifacts. These details are shared with you as a response to your support case 5. After the provisioning request is submitted, LinkedIn takes three days time to complete the same",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview?view=li-lts-2026-04#development-milestones",
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview?view=li-lts-2026-11#development-milestones",
               "https://developer.linkedin.com/",
               "https://www.linkedin.com/help/linkedin/ask/dsapi"
             ],
@@ -108,7 +107,7 @@
           {
             "Text": "1. Partner developers and project managers should go through Job Posting API and set up and discuss timelines with the LinkedIn Business Development team to start development2. They should also use this time to get any questions and doubts resolved by submitting a support case using the partner support form",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview?view=li-lts-2026-04",
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview?view=li-lts-2026-11",
               "https://www.linkedin.com/help/linkedin/ask/dsapi"
             ],
             "Values": []
@@ -123,9 +122,9 @@
           {
             "Text": "1. Develop functionality for Job Posting API2. Ensure that integration adheres to Foundation Schema. In case you are building an extension on top of the Foundation Schema, please ensure development against specific schema extension definitions 3. Ensure to test out all Certification use cases as applicable to your integration 4. This should approximately take one month of development effort",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-postings-certification?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-postings-certification?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -321,7 +320,7 @@
           {
             "Text": "Contract id present in contract urn of type urn:li:contract:id. This is required only if you are also building with Promoted Jobs Extension Schema else can be left blank",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema?view=li-lts-2026-04#promoted-jobs-extension-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema?view=li-lts-2026-11#promoted-jobs-extension-schema"
             ],
             "Values": []
           }

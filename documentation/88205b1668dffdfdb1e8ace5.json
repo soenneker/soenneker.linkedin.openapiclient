@@ -1,0 +1,1580 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+  "Title": "Migrate job posting status calls from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting status calls from REST.li to REST",
+      "Anchor": "migrate-job-posting-status-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate job posting status reads from REST.li to REST with LinkedIn-Version: 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting status calls from REST.li to REST",
+      "Anchor": "migrate-job-posting-status-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting status calls from REST.li to REST",
+      "Anchor": "migrate-job-posting-status-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028. This framework deadline does not extend API-version support. The separate RSC job requisition migration is also due July 31, 2028 and applies only to private RSC requisitions moving from simpleJobPostings to jobRequisitions. Public job postings remain on simpleJobPostings.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting status calls from REST.li to REST",
+      "Anchor": "migrate-job-posting-status-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The operation remains read-only. Change the method, move identifiers into the request body, and update response parsing. The REST.li comparison uses the 202604 baseline.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET /rest/jobPostingStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobPostingStatus:batchGet",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Use LinkedIn-Version: 202611 for the REST requests. Requests using an inactive API version return HTTP 426. Send Content-Type: application/json when providing a REST request body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Request fields"
+      ],
+      "Text": "Move job identifiers from the REST.li ids query parameters to the REST keys array in the POST request body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Request fields"
+      ],
+      "Text": "The REST request body is optional. On an active API version, omitting it returns HTTP 200 with {\u0022responses\u0022:[]} after caller identity checks. Authentication and the version header remain required. Provide keys in a JSON body to retrieve job statuses. The request has no path or query parameters and no nested public request objects.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The external job posting identifiers to read. Send up to 100 IDs, exactly as posted; matching is case-sensitive and IDs are not trimmed. Omission, null, or an empty array returns {\u0022responses\u0022:[]} after caller and partner checks. The API removes duplicate IDs before lookup.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "partner",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The partner URN. Omission, null, or an empty or whitespace-only string uses your authenticated partner identity. A nonempty value is trimmed. A malformed URN returns HTTP 400; another partner\u0027s URN returns HTTP 403.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Request fields"
+      ],
+      "Text": "Authentication remains required. Remove empty identifier strings before sending; they return NOT_LISTED with business error 1050. Numbers or objects inside keys return HTTP 400. Do not send null items or a string in place of the array. The status schemas and field comparisons below describe responses, not fields to submit in the request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST.li and REST request comparison",
+      "Anchor": "restli-and-rest-request-comparison",
+      "SectionPath": [
+        "Request fields",
+        "REST.li and REST request comparison"
+      ],
+      "Text": "",
+      "Headers": [
+        "Input",
+        "REST.li request",
+        "REST request"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Job identifiers",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Repeated ids query parameters on GET /rest/jobPostingStatus.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The keys array in the JSON body of POST /rest/jobPostingStatus:batchGet.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Partner identity",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The optional partner query parameter; a different partner\u0027s URN is ignored.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The optional partner body field; a different partner\u0027s URN fails the whole request with HTTP 403. Omit or correct a stale value before migrating.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li and REST request comparison",
+      "Anchor": "restli-and-rest-request-comparison",
+      "SectionPath": [
+        "Request fields",
+        "REST.li and REST request comparison"
+      ],
+      "Text": "The following example shows the REST request body:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li and REST request comparison",
+      "Anchor": "restli-and-rest-request-comparison",
+      "SectionPath": [
+        "Request fields",
+        "REST.li and REST request comparison"
+      ],
+      "Text": "{\n  \u0022keys\u0022: [\n    \u0022job-1234\u0022,\n    \u0022job-missing\u0022,\n    \u0022job-empty-row\u0022\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "Both examples read the same three job identifiers and omit partner, which uses the authenticated partner identity. Repeat ids for each REST.li identifier and URL-encode its value. Put REST identifiers in the JSON keys array, not the URL.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li",
+      "Anchor": "before-restli",
+      "SectionPath": [
+        "Before and after requests",
+        "Before: REST.li"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/jobPostingStatus\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027 \\\n  --data-urlencode \u0027ids=job-1234\u0027 \\\n  --data-urlencode \u0027ids=job-missing\u0027 \\\n  --data-urlencode \u0027ids=job-empty-row\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST",
+      "Anchor": "after-rest",
+      "SectionPath": [
+        "Before and after requests",
+        "After: REST"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/jobPostingStatus:batchGet\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    \u0022job-1234\u0022,\n    \u0022job-missing\u0022,\n    \u0022job-empty-row\u0022\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "After: REST",
+      "Anchor": "after-rest",
+      "SectionPath": [
+        "Before and after requests",
+        "After: REST"
+      ],
+      "Text": "For response field definitions and when each field is returned, refer to Response schemas.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Response mapping"
+      ],
+      "Text": "The REST.li response uses results, errors, and statuses maps. The REST response uses responses[] entries with a key and exactly one of value or error. Update your parser to read key from each entry, not from the top level.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Response mapping"
+      ],
+      "Text": "Match REST entries by returned key, not request position or count. The API removes duplicate request keys before lookup. Multi-location jobs return one entry for each location, with a ~~ suffix on each key, instead of an entry for the requested parent key. responses is always present in a successful response, including [] for empty results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Response mapping"
+      ],
+      "Text": "A NOT_LISTED value with listingStatusDetail.errorCode set to 1050 is a business status, not an entry error. Entry code 5 with message Job posting status not found represents a returned row without a status payload. Check that job again on your next poll. Both types of outcome are returned within HTTP 200; an entry code is not an HTTP status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types and enum values"
+      ],
+      "Text": "The comparison below describes response fields. REST paths are relative to one responses[] entry; value is that entry\u0027s posting status, not a request wrapper. The REST.li column compares the corresponding job status fields from the explicit baseline, not a legacy top-level value property.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types and enum values"
+      ],
+      "Text": "The REST.li column retains its baseline Required, Optional/defaulted, and Default metadata. REST requirements apply within the containing object, with listed-job and not-listed-job conditions called out separately. Unset optional REST fields are omitted, not sent as null; there are no wire defaults.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types and enum values"
+      ],
+      "Text": "Use jobCampaignUrn in both contracts; only its response-envelope path changes. Older reference examples use jobCampaign, but that spelling does not describe the 202604 comparison contract.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Identifiers and posting source",
+      "Anchor": "identifiers-and-posting-source",
+      "SectionPath": [
+        "Fields, types and enum values",
+        "Identifiers and posting source"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results map key: String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].key: String; Required; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the identifier from the REST entry\u0027s key instead of a REST.li map key; match by key, not position or count.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].externalJobPostingId: String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.externalJobPostingId: String; Required; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the ID from value; it matches the returned entry\u0027s key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.originalExternalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].originalExternalJobPostingId: String; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.originalExternalJobPostingId: String; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retain originating-job identifier handling for multi-location postings, without substituting it for the returned entry\u0027s key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.developerApplicationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].developerApplicationUrn: String; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.developerApplicationUrn: String; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the developer application URN from the entry\u0027s value when present.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobCampaignUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobCampaignUrn: String; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobCampaignUrn: String; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep jobCampaignUrn within the new response envelope. Do not copy the older reference examples\u0027 jobCampaign spelling into this mapping.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.partnerJobCampaign",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].partnerJobCampaign: String; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.partnerJobCampaign: String; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep string parsing; the partner campaign identifier need not be numeric or match the LinkedIn campaign identifier.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingUrl: String; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingUrl: String; Required when listingStatus is LISTED; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the URL from a listed job\u0027s value.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.postingMethod",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].postingMethod: Enum: API, SCRAPED; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.postingMethod: Enum: UNKNOWN, API, SCRAPED; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; UNKNOWN added",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle UNKNOWN when parsing the posting method.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.rawLocation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].rawLocation: String; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.rawLocation: String; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retain the customer\u0027s raw location separately from the standardized jobPostingInfo.location.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Listing, promotion, and Apply statuses",
+      "Anchor": "listing-promotion-and-apply-statuses",
+      "SectionPath": [
+        "Fields, types and enum values",
+        "Listing, promotion, and Apply statuses"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value.listingStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].listingStatus: Enum: LISTED, NOT_LISTED, IN_PROGRESS; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.listingStatus: Enum: UNKNOWN, LISTED, NOT_LISTED, IN_PROGRESS; Required; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; UNKNOWN added",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle UNKNOWN as status unavailable and distinguish NOT_LISTED business status from an entry error.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.promotionStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].promotionStatus: Enum: PROMOTED, NOT_PROMOTED; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.promotionStatus: Enum: UNKNOWN, PROMOTED, NOT_PROMOTED; Required when listingStatus is LISTED; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; UNKNOWN added",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle UNKNOWN when parsing promotion status.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.linkedInApplyStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].linkedInApplyStatus: Enum: ENABLED, NOT_ENABLED, IN_PROGRESS; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.linkedInApplyStatus: Enum: UNKNOWN, ENABLED, NOT_ENABLED, IN_PROGRESS; Required when listingStatus is LISTED; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; UNKNOWN added",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle UNKNOWN when parsing LinkedIn Apply status.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Status details",
+      "Anchor": "status-details",
+      "SectionPath": [
+        "Fields, types and enum values",
+        "Status details"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value.listingStatusDetail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].listingStatusDetail: Object; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.listingStatusDetail: Object; Required when listingStatus is NOT_LISTED; otherwise optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read listing details separately from the entry\u0027s error branch. Handle in-progress details when returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.listingStatusDetail.errorCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].listingStatusDetail.errorCode: Integer; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.listingStatusDetail.errorCode: Integer; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retain integer business-error handling, including 1050; a closed job can have only a status message.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.listingStatusDetail.errorType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].listingStatusDetail.errorType: Enum: PARTNER_ERROR, LINKEDIN_ERROR, CUSTOMER_ERROR; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.listingStatusDetail.errorType: Enum: UNKNOWN, PARTNER_ERROR, LINKEDIN_ERROR, CUSTOMER_ERROR; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; UNKNOWN added",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle absent error types and UNKNOWN, separately from entry errors.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.listingStatusDetail.statusMessage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].listingStatusDetail.statusMessage: String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.listingStatusDetail.statusMessage: String; Required; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the message within returned listing details.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.promotionStatusDetail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].promotionStatusDetail: Object; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.promotionStatusDetail: Object; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read promotion details when present; retain informational messages as well as errors.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.promotionStatusDetail.errorCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].promotionStatusDetail.errorCode: Integer; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.promotionStatusDetail.errorCode: Integer; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep integer promotion-error handling separate from the entry\u0027s error.code.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.promotionStatusDetail.errorType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].promotionStatusDetail.errorType: Enum: PARTNER_ERROR, LINKEDIN_ERROR, CUSTOMER_ERROR; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.promotionStatusDetail.errorType: Enum: UNKNOWN, PARTNER_ERROR, LINKEDIN_ERROR, CUSTOMER_ERROR; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; UNKNOWN added",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle UNKNOWN in promotion error details, separately from entry errors.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.promotionStatusDetail.statusMessage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].promotionStatusDetail.statusMessage: String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.promotionStatusDetail.statusMessage: String; Required; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the message within returned promotion details; it can be informational rather than an error.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.linkedInApplyStatusDetail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].linkedInApplyStatusDetail: Object; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.linkedInApplyStatusDetail: Object; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Display LinkedIn Apply details when returned; the field is absent once Apply is enabled.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.linkedInApplyStatusDetail.errorCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].linkedInApplyStatusDetail.errorCode: Integer; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.linkedInApplyStatusDetail.errorCode: Integer; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep integer business-error handling separate from the entry\u0027s error.code.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.linkedInApplyStatusDetail.errorType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].linkedInApplyStatusDetail.errorType: Enum: PARTNER_ERROR, LINKEDIN_ERROR, CUSTOMER_ERROR; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.linkedInApplyStatusDetail.errorType: Enum: UNKNOWN, PARTNER_ERROR, LINKEDIN_ERROR, CUSTOMER_ERROR; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; UNKNOWN added",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle UNKNOWN in LinkedIn Apply error details, separately from entry errors.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.linkedInApplyStatusDetail.statusMessage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].linkedInApplyStatusDetail.statusMessage: String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.linkedInApplyStatusDetail.statusMessage: String; Required; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the message within returned Apply details; do not use its text as an error identifier.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Posting information",
+      "Anchor": "posting-information",
+      "SectionPath": [
+        "Fields, types and enum values",
+        "Posting information"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value.jobPostingInfo",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo: Object; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo: Object; Required when listingStatus is LISTED; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read posting information for listed jobs; handle its optional members separately.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingInfo.listedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.listedAt: Number (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.listedAt: String; Required; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; wire type changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the REST listing time from a JSON string containing milliseconds since the Unix epoch (UTC), not a JSON number. Preserve unsigned 64-bit integer precision.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingInfo.expireAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.expireAt: Number (64-bit integer); Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.expireAt: String; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; wire type changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the REST expiration time from a JSON string containing milliseconds since the Unix epoch (UTC), not a JSON number. Preserve unsigned 64-bit integer precision.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingInfo.title",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.title: String; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.title: String; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the title when returned; do not require it.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingInfo.location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.location: String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.location: String; Required; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the standardized location within posting information.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingInfo.alternateLocations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.alternateLocations: Array of string; Optional/defaulted; Default: []",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.alternateLocations: Array of string; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Parse up to seven additional locations beyond the primary location. Handle an omitted field or empty array without inferring a wire default.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingInfo.visibilityTag",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.visibilityTag: Enum: PRIVATE, TEST, PARTNER, COMPANY, PUBLIC; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.visibilityTag: Enum: UNKNOWN, PRIVATE, TEST, PARTNER, COMPANY, PUBLIC; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed; UNKNOWN added",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle UNKNOWN in the response. Use the audience definitions in the reference.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11\u0026preserve-view=true#jobpostinginfo-schema"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingInfo.companyDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.companyDetails: Object; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.companyDetails: Object; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read company information when present within value.jobPostingInfo.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Company details",
+      "Anchor": "company-details",
+      "SectionPath": [
+        "Fields, types and enum values",
+        "Company details"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value.jobPostingInfo.companyDetails.company",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.companyDetails.company: String; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.companyDetails.company: String; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retain string parsing for the organization URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingInfo.companyDetails.companyName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.companyDetails.companyName: String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.companyDetails.companyName: String; Required; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the company name within returned company details.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobPostingInfo.companyDetails.companyPage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].jobPostingInfo.companyDetails.companyPage: String; Optional/defaulted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].value.jobPostingInfo.companyDetails.companyPage: String; Optional; no wire default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope path changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle an absent company-page URL, including URL-generation failure.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after responses",
+      "Anchor": "before-and-after-responses",
+      "SectionPath": [
+        "Before and after responses"
+      ],
+      "Text": "These excerpts show the same listed job from the reference example. They omit the other jobs and this job\u0027s URL, campaign, location, company, promotion, and Apply fields. The REST.li example retains empty statuses and errors maps to show the envelope change.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li response",
+      "Anchor": "before-restli-response",
+      "SectionPath": [
+        "Before and after responses",
+        "Before: REST.li response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022job-1234\u0022: {\n      \u0022externalJobPostingId\u0022: \u0022job-1234\u0022,\n      \u0022listingStatus\u0022: \u0022LISTED\u0022,\n      \u0022jobPostingInfo\u0022: {\n        \u0022listedAt\u0022: 1694015408000,\n        \u0022expireAt\u0022: 1710615358000\n      }\n    }\n  },\n  \u0022statuses\u0022: {},\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST response",
+      "Anchor": "after-rest-response",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: \u0022job-1234\u0022,\n      \u0022value\u0022: {\n        \u0022externalJobPostingId\u0022: \u0022job-1234\u0022,\n        \u0022listingStatus\u0022: \u0022LISTED\u0022,\n        \u0022jobPostingInfo\u0022: {\n          \u0022listedAt\u0022: \u00221694015408000\u0022,\n          \u0022expireAt\u0022: \u00221710615358000\u0022\n        }\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "After: REST response",
+      "Anchor": "after-rest-response",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST response"
+      ],
+      "Text": "Read the job from an entry\u0027s value, using its key for correlation. Parse listedAt and expireAt as string-encoded integers without losing their millisecond precision.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Send up to 100 job IDs per request. This is the supported batch size, not a guarantee that larger requests are rejected. The REST.li URL-size limits do not apply to IDs carried in the JSON body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Much larger requests can fail with 413, 500, or 504. Repeating those oversized requests does not resolve the failure; split them into requests of up to 100 IDs.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Successful requests return HTTP 200 with Content-Type: application/json, including business-status and entry-error outcomes. Read responses only on 200. Whole-request failures do not contain responses, and their body formats vary; handle them by HTTP status rather than requiring a fixed error-body schema. Refer to the reference\u0027s Status definition and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Malformed partner values return HTTP 400, and another partner\u0027s URN returns HTTP 403. REST.li ignored a mismatched partner, so remove or correct it before switching.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "The read-only request is safe to retry. Retry throttling and transient 500, 503, or 504 failures with exponential backoff and jitter; no Retry-After header is returned. For repeated failures caused by oversized requests, split the batch instead. If the daily quota is exhausted, wait until midnight UTC. Do not retry 400, 403, 404, 413, or 426 without correcting the request or version availability. On 401, obtain a new token and retry once.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Each application can make up to 1,000,000 calls a day. The limit resets at midnight UTC. REST.li and REST calls are counted separately.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Plan the migration",
+      "Anchor": "plan-the-migration",
+      "SectionPath": [
+        "Plan the migration"
+      ],
+      "Text": "Complete these caller and parser changes before rollout:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Plan the migration",
+      "Anchor": "plan-the-migration",
+      "SectionPath": [
+        "Plan the migration"
+      ],
+      "Text": "Identify the external job posting IDs your caller currently sends as ids.\nChange the route and method, and move ids into the JSON keys array. Omit partner or send the authenticated partner\u0027s URN in the body; a previously ignored mismatch now fails with 403. Use only a confirmed supported LinkedIn-Version value.\nReplace map decoding with keyed responses[] handling. Preserve business-status handling separately from entry errors, handle absent optional fields, and parse timestamp strings without losing integer precision.\nOn an active version, test an omitted request body, omitted, null, and empty keys, duplicate IDs, and omitted or blank partner. Check malformed partner 400 and mismatched partner 403 responses. Test multi-location child keys, NOT_LISTED/1050 values, and entry code 5 separately from HTTP errors.\nKeep requests within the supported 100-ID batch size and implement the status-specific recovery guidance.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Plan the migration",
+      "Anchor": "plan-the-migration",
+      "SectionPath": [
+        "Plan the migration"
+      ],
+      "Text": "To continue using or return to REST.li, use GET /rest/jobPostingStatus with a supported REST.li version. Do not send LinkedIn-Version: 202611 with that REST.li request.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

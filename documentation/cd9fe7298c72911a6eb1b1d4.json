@@ -1,14 +1,14 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/acl-overview",
   "Title": "ACL Overview",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/acl-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/bind-customer-users",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-configurations-api",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-types",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
@@ -106,7 +106,7 @@
     {
       "Kind": "text",
       "Section": "sample request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "1. Configure Customer Entity Visibility Defaults",
         "sample request"
@@ -118,7 +118,7 @@
     {
       "Kind": "code",
       "Section": "sample request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "1. Configure Customer Entity Visibility Defaults",
         "sample request"
@@ -130,7 +130,7 @@
     {
       "Kind": "text",
       "Section": "sample request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "1. Configure Customer Entity Visibility Defaults",
         "sample request"
@@ -142,7 +142,7 @@
     {
       "Kind": "code",
       "Section": "sample request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "1. Configure Customer Entity Visibility Defaults",
         "sample request"
@@ -154,7 +154,7 @@
     {
       "Kind": "text",
       "Section": "sample request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "1. Configure Customer Entity Visibility Defaults",
         "sample request"
@@ -166,7 +166,7 @@
     {
       "Kind": "text",
       "Section": "sample request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "1. Configure Customer Entity Visibility Defaults",
         "sample request"
@@ -178,7 +178,7 @@
     {
       "Kind": "text",
       "Section": "sample request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "1. Configure Customer Entity Visibility Defaults",
         "sample request"
@@ -190,12 +190,96 @@
     {
       "Kind": "text",
       "Section": "sample request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "1. Configure Customer Entity Visibility Defaults",
         "sample request"
       ],
       "Text": "We will hide entities without entityAcl records by default. Do not create (or do delete) this configuration if this behavior is desired for the customer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "sample request",
+      "Anchor": "",
+      "SectionPath": [
+        "1. Configure Customer Entity Visibility Defaults",
+        "sample request"
+      ],
+      "Text": "Use the Integration configurations API to configure visibility defaults for an existing customer integration. Use the integration context and tenant assigned during customer onboarding. Configure each relevant integration type separately.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "sample request",
+      "Anchor": "",
+      "SectionPath": [
+        "1. Configure Customer Entity Visibility Defaults",
+        "sample request"
+      ],
+      "Text": "This example sets RSC job posting visibility for a ONE_CLICK_EXPORT integration. Use the configuration name and integration type assigned by your program for other settings.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "1. Configure Customer Entity Visibility Defaults",
+        "Sample request"
+      ],
+      "Text": "http\n\n\ncurl",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "1. Configure Customer Entity Visibility Defaults",
+        "Sample request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrationConfigurations:batchUpdate\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022JOB_POSTING_VIEWERS\u0022\n      },\n      \u0022value\u0022: {\n        \u0022configurationValue\u0022: {\n          \u0022string\u0022: \u0022ALL_PRODUCT_USERS\u0022\n        }\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "1. Configure Customer Entity Visibility Defaults",
+        "Sample request"
+      ],
+      "Text": "curl --request POST \u0027https://api.linkedin.com/rest/integrationConfigurations:batchUpdate\u0027 \\\n  --header \u0027Authorization: Bearer {token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022JOB_POSTING_VIEWERS\u0022\n      },\n      \u0022value\u0022: {\n        \u0022configurationValue\u0022: {\n          \u0022string\u0022: \u0022ALL_PRODUCT_USERS\u0022\n        }\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "1. Configure Customer Entity Visibility Defaults",
+        "Sample request"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "1. Configure Customer Entity Visibility Defaults",
+        "Sample request"
+      ],
+      "Text": "By default, LinkedIn hides entities without ACL records. Set ALL_PRODUCT_USERS only if the customer\u0027s policy allows entities without ACL records to be visible to all product users. The REST operations described here do not delete configuration settings.",
       "Headers": [],
       "Rows": []
     },

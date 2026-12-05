@@ -1,21 +1,22 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation",
   "Title": "Exported Application Evaluation",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-receive-push-notifications",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -26,8 +27,17 @@
   "Blocks": [
     {
       "Kind": "text",
+      "Section": "Exported Application Evaluation",
+      "Anchor": "exported-application-evaluation",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use the identifier from an export notification to retrieve an application evaluation. This section describes the REST.li API.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
       "Section": "Receive Exported Application Evaluation",
-      "Anchor": "receive-exported-application-evaluation",
+      "Anchor": "",
       "SectionPath": [
         "Receive Exported Application Evaluation"
       ],
@@ -38,7 +48,7 @@
     {
       "Kind": "text",
       "Section": "Receive Exported Application Evaluation",
-      "Anchor": "receive-exported-application-evaluation",
+      "Anchor": "",
       "SectionPath": [
         "Receive Exported Application Evaluation"
       ],
@@ -49,18 +59,29 @@
     {
       "Kind": "text",
       "Section": "Receive Exported Application Evaluation",
-      "Anchor": "receive-exported-application-evaluation",
+      "Anchor": "",
       "SectionPath": [
         "Receive Exported Application Evaluation"
       ],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
       "Section": "Receive Exported Application Evaluation",
-      "Anchor": "receive-exported-application-evaluation",
+      "Anchor": "",
+      "SectionPath": [
+        "Receive Exported Application Evaluation"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Receive Exported Application Evaluation",
+      "Anchor": "",
       "SectionPath": [
         "Receive Exported Application Evaluation"
       ],
@@ -71,7 +92,7 @@
     {
       "Kind": "code",
       "Section": "Receive Exported Application Evaluation",
-      "Anchor": "receive-exported-application-evaluation",
+      "Anchor": "",
       "SectionPath": [
         "Receive Exported Application Evaluation"
       ],
@@ -82,7 +103,7 @@
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -115,7 +136,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -126,7 +147,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -137,7 +158,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -148,7 +169,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -159,7 +180,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -171,7 +192,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -183,7 +204,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -195,7 +216,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -207,7 +228,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -219,7 +240,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -231,7 +252,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -243,7 +264,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -255,7 +276,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -267,7 +288,7 @@
     {
       "Kind": "table",
       "Section": "API Response Schema",
-      "Anchor": "api-response-schema",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "API Response Schema"
@@ -293,7 +314,7 @@
           {
             "Text": "ApplicationEvaluation",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-04#applicationevaluation-response-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11#applicationevaluation-response-schema"
             ],
             "Values": []
           }
@@ -305,7 +326,7 @@
             "Values": []
           },
           {
-            "Text": "The reference for atsJobApplicationId string in case of RSC (offsite).",
+            "Text": "The ID of the application in your ATS.",
             "Links": [],
             "Values": []
           },
@@ -405,7 +426,7 @@
     {
       "Kind": "table",
       "Section": "ApplicationEvaluation Response Schema",
-      "Anchor": "applicationevaluation-response-schema",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "ApplicationEvaluation Response Schema"
@@ -487,7 +508,7 @@
           {
             "Text": "CandidateCriteriaExplanation[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-04#candidatecriteriaexplanation-response-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11#candidatecriteriaexplanation-response-schema"
             ],
             "Values": []
           }
@@ -506,7 +527,7 @@
           {
             "Text": "CandidateCriteriaExplanation[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-04#candidatecriteriaexplanation-response-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11#candidatecriteriaexplanation-response-schema"
             ],
             "Values": []
           }
@@ -635,7 +656,7 @@
     {
       "Kind": "table",
       "Section": "CandidateCriteriaExplanation Response Schema",
-      "Anchor": "candidatecriteriaexplanation-response-schema",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "CandidateCriteriaExplanation Response Schema"
@@ -707,7 +728,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "CandidateCriteriaExplanation Response Schema",
@@ -720,20 +741,20 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "CandidateCriteriaExplanation Response Schema",
         "Sample Response Body"
       ],
-      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 10,\n    \u0022links\u0022: []\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022atsApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n      \u0022source\u0022: \u0022LinkedIn\u0022,\n      \u0022applicationEvaluation\u0022: {\n        \u0022summary\u0022: \u0022Ranran has over 8 years of experience in software engineering and holds a Master\u0027s and Bachelor\u0027s degree in Computer Science.\u0022,\n        \u0022evaluationClassification\u0022: \u0022TOP_FIT\u0022,\n        \u0022totalCriteriaCount\u0022: 2,\n        \u0022totalCriteriaMatchCount\u0022: 2,\n        \u0022preferredCriteriaExplanations\u0022: [\n          {\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022criteria\u0022: \u0022Bachelor\u0027s or Master\u0027s Degree in Computer Science or related technical discipline, or related practical experience.\u0022\n          }\n        ],\n        \u0022requiredCriteriaCount\u0022: 1,\n        \u0022preferredCriteriaMatchCount\u0022: 1,\n        \u0022requiredCriteriaMatchCount\u0022: 1,\n        \u0022evaluatedAt\u0022: 1748454105,\n        \u0022requiredCriteriaExplanations\u0022: [\n          {\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022criteria\u0022: \u00222-5 years of experience in software engineering.\u0022\n          }\n        ],\n        \u0022preferredCriteriaCount\u0022: 1,\n        \u0022evaluationProfileUrl\u0022:\u0022http://www.linkedin.com/profile/12345\u0022\n      },\n      \u0022jobRequisitionId\u0022: \u002203cd778e-7247-464b-b215-30b5b5e9e165\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022\n    }\n  ]\n}",
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 10,\n    \u0022links\u0022: []\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022atsApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n      \u0022source\u0022: \u0022LinkedIn\u0022,\n      \u0022applicationEvaluation\u0022: {\n        \u0022summary\u0022: \u0022Ranran has over 8 years of experience in software engineering and holds a Master\u0027s and Bachelor\u0027s degree in Computer Science.\u0022,\n        \u0022evaluationClassification\u0022: \u0022TOP_FIT\u0022,\n        \u0022totalCriteriaCount\u0022: 2,\n        \u0022totalCriteriaMatchCount\u0022: 2,\n        \u0022preferredCriteriaExplanations\u0022: [\n          {\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022criteria\u0022: \u0022Bachelor\u0027s or Master\u0027s Degree in Computer Science or related technical discipline, or related practical experience.\u0022\n          }\n        ],\n        \u0022requiredCriteriaCount\u0022: 1,\n        \u0022preferredCriteriaMatchCount\u0022: 1,\n        \u0022requiredCriteriaMatchCount\u0022: 1,\n        \u0022evaluatedAt\u0022: 1748454105000,\n        \u0022requiredCriteriaExplanations\u0022: [\n          {\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022criteria\u0022: \u00222-5 years of experience in software engineering.\u0022\n          }\n        ],\n        \u0022preferredCriteriaCount\u0022: 1,\n        \u0022evaluationProfileUrl\u0022:\u0022http://www.linkedin.com/profile/12345\u0022\n      },\n      \u0022jobRequisitionId\u0022: \u002203cd778e-7247-464b-b215-30b5b5e9e165\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022\n    }\n  ]\n}",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "CandidateCriteriaExplanation Response Schema",
@@ -746,13 +767,1771 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "CandidateCriteriaExplanation Response Schema",
         "Sample Response Body"
       ],
       "Text": "Be sure to check the response for error statuses corresponding to the exported evaluation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Response Body",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "CandidateCriteriaExplanation Response Schema",
+        "Sample Response Body"
+      ],
+      "Text": "As a LinkedIn partner, retrieve an exported application evaluation using the identifier from its push notification. Both REST operations use API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For existing callers, follow the REST.li to REST migration guide.\nGet an access token with the client credentials flow. Use the token for the application that received the notification.\nGet the identifier from an application evaluation push notification. The identifier expires 24 hours after the notification is sent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests Per Day (UTC)",
+        "Records Per Minute"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "rest/exportedApplicationEvaluation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100,000",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "N/A",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "These limits apply to both operations on this page.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "An application is evaluated at most once every 24 hours.\nIf the underlying job changes, related applications might be evaluated again and sent to the ATS partner.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve an evaluation by key",
+      "Anchor": "retrieve-an-evaluation-by-key",
+      "SectionPath": [
+        "Retrieve an evaluation by key"
+      ],
+      "Text": "Put the notification identifier in the URL path. This operation returns the evaluation in value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "By-key endpoint",
+      "Anchor": "by-key-endpoint",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key endpoint"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/exportedApplicationEvaluation/{key}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "By-key request headers",
+      "Anchor": "by-key-request-headers",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version for these REST operations.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key request headers",
+      "Anchor": "by-key-request-headers",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key request headers"
+      ],
+      "Text": "These are the only required headers. Stop sending X-Restli-Protocol-Version. This request has no body, so it doesn\u0027t need Content-Type.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key request",
+      "Anchor": "by-key-request",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key request"
+      ],
+      "Text": "Replace the example identifier with the notification identifier, URL-encoded as one path segment.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "By-key request",
+      "Anchor": "by-key-request",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key request"
+      ],
+      "Text": "curl -X GET \u0027https://api.linkedin.com/rest/exportedApplicationEvaluation/AQGq2Vw8m1xZ4kR7tP0sLbN3cY6uJ9eH\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "By-key request",
+      "Anchor": "by-key-request",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier from the application evaluation push notification. Send it exactly as received. It can\u0027t be blank, expires 24 hours after the notification, and works only with a token for the application that received it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key request",
+      "Anchor": "by-key-request",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key request"
+      ],
+      "Text": "This operation has no query fields or paging controls. The same identifier can be read again until it expires.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key response",
+      "Anchor": "by-key-response",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key response"
+      ],
+      "Text": "A successful request returns 200 OK with the evaluation in value, as shown in this example response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "By-key response",
+      "Anchor": "by-key-response",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key response"
+      ],
+      "Text": "{\n  \u0022value\u0022: {\n    \u0022applicationEvaluation\u0022: {\n      \u0022summary\u0022: \u0022Ranran has over 8 years of experience in software engineering and holds a Master\u0027s and Bachelor\u0027s degree in Computer Science.\u0022,\n      \u0022evaluationClassification\u0022: \u0022TOP_FIT\u0022,\n      \u0022evaluatedAt\u0022: \u00221748454105000\u0022,\n      \u0022requiredCriteriaExplanations\u0022: [\n        {\n          \u0022criteria\u0022: \u00222-5 years of experience in software engineering.\u0022,\n          \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n          \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n        }\n      ],\n      \u0022preferredCriteriaExplanations\u0022: [\n        {\n          \u0022criteria\u0022: \u0022Bachelor\u0027s or Master\u0027s Degree in Computer Science or related technical discipline, or related practical experience.\u0022,\n          \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n          \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n        }\n      ],\n      \u0022requiredCriteriaCount\u0022: 1,\n      \u0022requiredCriteriaMatchCount\u0022: 1,\n      \u0022preferredCriteriaCount\u0022: 1,\n      \u0022preferredCriteriaMatchCount\u0022: 1,\n      \u0022totalCriteriaCount\u0022: 2,\n      \u0022totalCriteriaMatchCount\u0022: 2,\n      \u0022evaluationProfileUrl\u0022: \u0022http://www.linkedin.com/profile/12345\u0022\n    },\n    \u0022externalApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n    \u0022externalJobRequisitionId\u0022: \u002203cd778e-7247-464b-b215-30b5b5e9e165\u0022,\n    \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n    \u0022source\u0022: \u0022LinkedIn\u0022\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "By-key response",
+      "Anchor": "by-key-response",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The exported application evaluation. A missing evaluation returns 404.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ExportedApplicationEvaluation",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11#exported-application-evaluation-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "By-key response",
+      "Anchor": "by-key-response",
+      "SectionPath": [
+        "Retrieve an evaluation by key",
+        "By-key response"
+      ],
+      "Text": "For failure handling, refer to Errors and retries.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve an evaluation by request identifier",
+      "Anchor": "retrieve-an-evaluation-by-request-identifier",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier"
+      ],
+      "Text": "Send the notification identifier as requestId. This is a single-record lookup, not a general search. It returns exactly one evaluation in values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Finder endpoint",
+      "Anchor": "finder-endpoint",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder endpoint"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/exportedApplicationEvaluation:findByRequest?requestId={requestId}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Finder request headers",
+      "Anchor": "finder-request-headers",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version for these REST operations.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder request headers",
+      "Anchor": "finder-request-headers",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder request headers"
+      ],
+      "Text": "These are the only required headers. Stop sending X-Restli-Protocol-Version. This request has no body, so it doesn\u0027t need Content-Type.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder request",
+      "Anchor": "finder-request",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder request"
+      ],
+      "Text": "Replace the example identifier with the notification identifier. --data-urlencode encodes it as the query value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Finder request",
+      "Anchor": "finder-request",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder request"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/exportedApplicationEvaluation:findByRequest\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027requestId=AQGq2Vw8m1xZ4kR7tP0sLbN3cY6uJ9eH\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Finder request",
+      "Anchor": "finder-request",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "requestId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier from the application evaluation push notification. Send it exactly as received. It can\u0027t be blank, expires 24 hours after the notification, and works only with a token for the application that received it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder request",
+      "Anchor": "finder-request",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder request"
+      ],
+      "Text": "Don\u0027t send paging parameters. They have no effect, and a bare start or count can be rejected with 400. The response always contains one evaluation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder response",
+      "Anchor": "finder-response",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder response"
+      ],
+      "Text": "A successful request returns 200 OK with one evaluation in values. If no evaluation is found, the request returns 404, not an empty list.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder response",
+      "Anchor": "finder-response",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder response"
+      ],
+      "Text": "This example response shows the fixed paging values, including the empty cacheKey.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Finder response",
+      "Anchor": "finder-response",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 1,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022applicationEvaluation\u0022: {\n        \u0022summary\u0022: \u0022Ranran has over 8 years of experience in software engineering and holds a Master\u0027s and Bachelor\u0027s degree in Computer Science.\u0022,\n        \u0022evaluationClassification\u0022: \u0022TOP_FIT\u0022,\n        \u0022evaluatedAt\u0022: \u00221748454105000\u0022,\n        \u0022requiredCriteriaExplanations\u0022: [\n          {\n            \u0022criteria\u0022: \u00222-5 years of experience in software engineering.\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n          }\n        ],\n        \u0022preferredCriteriaExplanations\u0022: [\n          {\n            \u0022criteria\u0022: \u0022Bachelor\u0027s or Master\u0027s Degree in Computer Science or related technical discipline, or related practical experience.\u0022,\n            \u0022criteriaClassification\u0022: \u0022Meets\u0022,\n            \u0022explanationSource\u0022: \u0022LinkedIn\u0022\n          }\n        ],\n        \u0022requiredCriteriaCount\u0022: 1,\n        \u0022requiredCriteriaMatchCount\u0022: 1,\n        \u0022preferredCriteriaCount\u0022: 1,\n        \u0022preferredCriteriaMatchCount\u0022: 1,\n        \u0022totalCriteriaCount\u0022: 2,\n        \u0022totalCriteriaMatchCount\u0022: 2,\n        \u0022evaluationProfileUrl\u0022: \u0022http://www.linkedin.com/profile/12345\u0022\n      },\n      \u0022externalApplicationId\u0022: \u0022efe0ca59-f52d-42b7-9036-b834fb3675dd\u0022,\n      \u0022externalJobRequisitionId\u0022: \u002203cd778e-7247-464b-b215-30b5b5e9e165\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022source\u0022: \u0022LinkedIn\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Finder response",
+      "Anchor": "finder-response",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The fixed paging metadata. start is 0, count and total are 1, and cacheKey is \u0022\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ResponsePagingContext",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11#response-paging-context-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The list containing exactly one evaluation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ExportedApplicationEvaluation[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11#exported-application-evaluation-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder response",
+      "Anchor": "finder-response",
+      "SectionPath": [
+        "Retrieve an evaluation by request identifier",
+        "Finder response"
+      ],
+      "Text": "For failure handling, refer to Errors and retries.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response schemas",
+      "Anchor": "response-schemas",
+      "SectionPath": [
+        "Response schemas"
+      ],
+      "Text": "These schemas describe response fields, not request-body fields. Both operations return the same evaluation fields; only the finder returns paging.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response paging context",
+      "Anchor": "response-paging-context",
+      "SectionPath": [
+        "Response schemas",
+        "Response paging context"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The offset of the returned evaluation. Always 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of returned items. Always 1.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The total number of items. Always 1.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The cache key. Always \u0022\u0022; ignore it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Exported application evaluation",
+      "Anchor": "exported-application-evaluation-1",
+      "SectionPath": [
+        "Response schemas",
+        "Exported application evaluation"
+      ],
+      "Text": "Each evaluation contains one application-reference pair. RSC (offsite) applications use externalApplicationId and externalJobRequisitionId. Apply Connect (onsite) applications use jobApplicationId and externalJobPostingId. The two pairs aren\u0027t combined. Fields marked No are omitted when they don\u0027t apply.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Exported application evaluation",
+      "Anchor": "exported-application-evaluation-1",
+      "SectionPath": [
+        "Response schemas",
+        "Exported application evaluation"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "applicationEvaluation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s evaluation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationEvaluation",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11#application-evaluation-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application ID in your ATS that you sent when syncing through RSC. Returned only for RSC applications, with externalJobRequisitionId.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalJobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The external RSC job requisition reference for the application. Returned only for RSC applications, with externalApplicationId.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The Apply Connect application URN, for example urn:li:jobApplication:{application_id}. Returned only for Apply Connect applications, with externalJobPostingId.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The external job reference in your system. Returned only for Apply Connect applications, with jobApplicationId.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN, for example urn:li:organization:1234.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The source of the application evaluation, for example LinkedIn.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Application evaluation",
+      "Anchor": "application-evaluation",
+      "SectionPath": [
+        "Response schemas",
+        "Application evaluation"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "summary",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s evaluation brief.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "evaluatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The evaluation time as an unsigned 64-bit integer value serialized as a string, containing UTC milliseconds since the Unix epoch, for example \u00221748454105000\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "evaluationClassification",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The overall fit for the role. Values are TOP_FIT, MIGHT_BE_FIT, MIGHT_NOT_BE_FIT, and UNKNOWN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requiredCriteriaExplanations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The required-qualification explanations. Returned as [] when empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidateCriteriaExplanation[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11#candidate-criteria-explanation-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "preferredCriteriaExplanations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The preferred-qualification explanations. Returned as [] when empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidateCriteriaExplanation[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11#candidate-criteria-explanation-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requiredCriteriaCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of required qualifications. Returned as 0 when zero.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requiredCriteriaMatchCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of required qualifications the candidate matches. Returned as 0 when zero.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "preferredCriteriaCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of preferred qualifications. Returned as 0 when zero.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "preferredCriteriaMatchCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of preferred qualifications the candidate matches. Returned as 0 when zero.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "totalCriteriaCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The total number of qualifications. Returned as 0 when zero.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "totalCriteriaMatchCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The total number of qualifications the candidate matches. Returned as 0 when zero.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "evaluationProfileUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s Recruiter profile URL in the evaluation project. Omitted when unavailable.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Candidate criteria explanation",
+      "Anchor": "candidate-criteria-explanation",
+      "SectionPath": [
+        "Response schemas",
+        "Candidate criteria explanation"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "criteria",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The hiring-intent criterion for this explanation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "criteriaClassification",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s fit for this criterion. Values are Meets, Does not meet, and Unknown.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "explanationSource",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The explanation source. Returned only when the classification is Meets and a source is available. Values are LinkedIn, ATS for RSC applications, CRM for Apply Connect applications, and Unknown.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error response bodies",
+      "Anchor": "error-response-bodies",
+      "SectionPath": [
+        "Error response bodies"
+      ],
+      "Text": "Act on the HTTP status code. Use the JSON body for logging and troubleshooting; don\u0027t parse message, because its wording can change.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error response bodies",
+      "Anchor": "error-response-bodies",
+      "SectionPath": [
+        "Error response bodies"
+      ],
+      "Text": "Gateway errors for authentication, access, version, and throttling include x-restli-gateway-error: true. Their JSON status is the HTTP status number. The following example shows a gateway error body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Error response bodies",
+      "Anchor": "error-response-bodies",
+      "SectionPath": [
+        "Error response bodies"
+      ],
+      "Text": "{\n  \u0022status\u0022: 401,\n  \u0022serviceErrorCode\u0022: 65600,\n  \u0022code\u0022: \u0022INVALID_ACCESS_TOKEN\u0022,\n  \u0022message\u0022: \u0022Invalid access token\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error response bodies",
+      "Anchor": "error-response-bodies",
+      "SectionPath": [
+        "Error response bodies"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The HTTP status code.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "serviceErrorCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn error code. Not included in every error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The short error name. Not included in every error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error description.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error response bodies",
+      "Anchor": "error-response-bodies",
+      "SectionPath": [
+        "Error response bodies"
+      ],
+      "Text": "Errors from this API use the numeric HTTP status code and a message. For example, a missing evaluation returns HTTP 404 with this JSON body:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Error response bodies",
+      "Anchor": "error-response-bodies",
+      "SectionPath": [
+        "Error response bodies"
+      ],
+      "Text": "{\n  \u0022status\u0022: 404,\n  \u0022message\u0022: \u0022No export request found for the given request id\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error response bodies",
+      "Anchor": "error-response-bodies",
+      "SectionPath": [
+        "Error response bodies"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The HTTP status code.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error description. Its wording can change.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error response bodies",
+      "Anchor": "error-response-bodies",
+      "SectionPath": [
+        "Error response bodies"
+      ],
+      "Text": "Error responses use Content-Type: application/json and don\u0027t include grpc-status or grpc-message headers. In rare cases, such as during a deployment, an error can have a different body. Act on the HTTP status code without depending on the body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "The following outcomes apply to both the by-key and finder operations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier is missing, blank, or invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the notification identifier exactly as received. Don\u0027t retry unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 or 426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The version header is missing or unsupported.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send LinkedIn-Version: 202611.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing, invalid, or expired.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get a new access token, then retry.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier belongs to another application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the token for the application that received the notification. Don\u0027t retry unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application doesn\u0027t have access to this API.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t retry. Check your application\u0027s access.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The evaluation is missing, expired, or no longer available.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t retry. Wait for the next notification.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URL doesn\u0027t match either operation, for example the REST.li form ?q=request. This also returns JSON with status: 404, so the HTTP status alone doesn\u0027t distinguish it from a missing evaluation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the URL shown for the operation. Don\u0027t distinguish the errors by parsing message.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application reached its daily request limit.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry after the limit resets. The limit is counted per UTC day.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API encountered an internal error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "503",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API is temporarily unavailable.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request timed out.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "Both operations are read-only. Repeat reads are allowed until the identifier expires. Use the status-specific recovery action above; retry safety doesn\u0027t make an expired identifier valid.",
       "Headers": [],
       "Rows": []
     }

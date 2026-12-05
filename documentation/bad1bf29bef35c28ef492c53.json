@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds-development-guide",
   "Title": "Development Guide",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/experience-level-codes",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes-v2",
@@ -345,7 +344,7 @@
           {
             "Text": "Description of job responsibilities. Requires a minimum of 100 characters to be considered as valid. Accepts a limited set of HTML tags",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds-development-guide?view=li-lts-2026-04#formatting-guidelines"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds-development-guide?view=li-lts-2026-11#formatting-guidelines"
             ],
             "Values": []
           },
@@ -554,7 +553,7 @@
           {
             "Text": "String Code from Country Codes",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -695,7 +694,7 @@
           {
             "Text": "Numeric Industry ID from Industry Codes",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes-v2?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes-v2?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -724,7 +723,7 @@
           {
             "Text": "String Code from Experience Level Codes",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/experience-level-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/experience-level-codes?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -780,7 +779,7 @@
           {
             "Text": "String Code from Job Function Codes",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-function-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-function-codes?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -809,7 +808,7 @@
           {
             "Text": "String Code from Job Type Codes",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-type-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-type-codes?view=li-lts-2026-11"
             ],
             "Values": []
           }

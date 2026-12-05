@@ -1,0 +1,537 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+  "Title": "Migrate InMail stub profile calls from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate InMail stub profile calls from REST.li to REST",
+      "Anchor": "migrate-inmail-stub-profile-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your InMail stub profile finder from REST.li to REST. Update the route, query encoding, and response parser together.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate InMail stub profile calls from REST.li to REST",
+      "Anchor": "migrate-inmail-stub-profile-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate InMail stub profile calls from REST.li to REST",
+      "Anchor": "migrate-inmail-stub-profile-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST framework migration by July 31, 2028. This deadline does not extend API-version support; support for the April 2026 version ends in April 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "The REST.li comparison uses April 2026 (202604); the REST examples use 202611. Both requests have no body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request and response changes",
+      "Anchor": "request-and-response-changes",
+      "SectionPath": [
+        "Request and response changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Item",
+        "REST.li",
+        "REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Finder",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/mailStubs?q=contract",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/mailStubs:findByContract",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove q=contract.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Owners",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "One List(...) parameter: owners=List(urn%3Ali%3Aseat%3A123,urn%3Ali%3Aseat%3A456)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "One parameter for each seat: owners=urn%3Ali%3Aseat%3A123\u0026owners=urn%3Ali%3Aseat%3A456",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send one owners parameter for each seat, up to 100.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Top-level start and count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Top-level start and count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not change these to nested paging.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Date filters",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional start and end times in epoch milliseconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Nonnegative start and end times; the start must not exceed the end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Validate the times before sending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Profiles",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Change the collection key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Creation time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements[].createdAt: JSON number",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values[].createdAt: decimal JSON string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Update timestamp parsing; keep milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Top-level total and paging.total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change: both surfaces return the same paging hint, not a count of matching profiles. Don\u0027t use it to stop paging.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Response metadata",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.links",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "context and paging.cacheKey; no links",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Build the next request from start and count. Ignore context and cacheKey.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Profile fields",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "firstName, lastName, member, seat, createdAt, email, phone, location, position (title, company), headline, and profileUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same fields",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the employer from position.company; neither API returns companyName. Retain consent and distinguish the person URN from the Recruiter seat URN.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request and response changes",
+      "Anchor": "request-and-response-changes",
+      "SectionPath": [
+        "Request and response changes"
+      ],
+      "Text": "Within each profile, REST.li always includes phone.number when phone is present. In REST, phone.number is optional, so check for it even when phone is present.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "Both examples use the same contract, seats, dates, and paging window. REST.li sends one owners=List(...) parameter with each URN encoded and the List(, ,, and ) delimiters left as they are, so the REST.li example uses --data for it. REST sends one owners parameter for each seat. The other values are URL-encoded with --data-urlencode.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request",
+      "SectionPath": [
+        "Compare requests",
+        "REST.li request"
+      ],
+      "Text": "curl --get \\\n  \u0027https://api.linkedin.com/rest/mailStubs\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202604\u0027 \\\n  --header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n  --data-urlencode \u0027q=contract\u0027 \\\n  --data-urlencode \u0027contract=urn:li:contract:123\u0027 \\\n  --data \u0027owners=List(urn%3Ali%3Aseat%3A123,urn%3Ali%3Aseat%3A456)\u0027 \\\n  --data-urlencode \u0027createdDateStart=1790000000000\u0027 \\\n  --data-urlencode \u0027createdDateEnd=1790086400000\u0027 \\\n  --data-urlencode \u0027start=0\u0027 \\\n  --data-urlencode \u0027count=10\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Compare requests",
+        "REST request"
+      ],
+      "Text": "curl --get \\\n  \u0027https://api.linkedin.com/rest/mailStubs:findByContract\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027contract=urn:li:contract:123\u0027 \\\n  --data-urlencode \u0027owners=urn:li:seat:123\u0027 \\\n  --data-urlencode \u0027owners=urn:li:seat:456\u0027 \\\n  --data-urlencode \u0027createdDateStart=1790000000000\u0027 \\\n  --data-urlencode \u0027createdDateEnd=1790086400000\u0027 \\\n  --data-urlencode \u0027start=0\u0027 \\\n  --data-urlencode \u0027count=10\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare responses",
+      "Anchor": "compare-responses",
+      "SectionPath": [
+        "Compare responses"
+      ],
+      "Text": "These examples show the same profile. REST.li returns paging.links and paging.total. REST returns context, paging.cacheKey, paging.total, and a top-level total. The createdAt value and its millisecond units are unchanged; only the JSON type changes. Optional profile fields without a value are omitted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response",
+      "Anchor": "restli-response",
+      "SectionPath": [
+        "Compare responses",
+        "REST.li response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 10,\n    \u0022links\u0022: [],\n    \u0022total\u0022: 1\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022firstName\u0022: \u0022Alex\u0022,\n      \u0022lastName\u0022: \u0022Example\u0022,\n      \u0022member\u0022: \u0022urn:li:person:example-person\u0022,\n      \u0022seat\u0022: \u0022urn:li:seat:123\u0022,\n      \u0022createdAt\u0022: 1790000000000,\n      \u0022location\u0022: {\n        \u0022locationName\u0022: \u0022Example city\u0022,\n        \u0022countryCode\u0022: \u0022US\u0022\n      },\n      \u0022position\u0022: {\n        \u0022title\u0022: \u0022Engineer\u0022,\n        \u0022company\u0022: \u0022Example company\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare responses",
+        "REST response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 10,\n    \u0022total\u0022: 1,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022firstName\u0022: \u0022Alex\u0022,\n      \u0022lastName\u0022: \u0022Example\u0022,\n      \u0022member\u0022: \u0022urn:li:person:example-person\u0022,\n      \u0022seat\u0022: \u0022urn:li:seat:123\u0022,\n      \u0022createdAt\u0022: \u00221790000000000\u0022,\n      \u0022location\u0022: {\n        \u0022locationName\u0022: \u0022Example city\u0022,\n        \u0022countryCode\u0022: \u0022US\u0022\n      },\n      \u0022position\u0022: {\n        \u0022title\u0022: \u0022Engineer\u0022,\n        \u0022company\u0022: \u0022Example company\u0022\n      }\n    }\n  ],\n  \u0022total\u0022: 1,\n  \u0022context\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Pagination, limits, and errors",
+      "Anchor": "pagination-limits-and-errors",
+      "SectionPath": [
+        "Pagination, limits, and errors"
+      ],
+      "Text": "Each application can make up to 100,000 calls a day. The limit resets at midnight UTC. REST and REST.li requests are counted separately.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Pagination, limits, and errors",
+      "Anchor": "pagination-limits-and-errors",
+      "SectionPath": [
+        "Pagination, limits, and errors"
+      ],
+      "Text": "paging.count is the requested page size, not the number of profiles returned. total and paging.total are paging hints, not exact counts. Start at start=0 and increase start by a positive count until values is empty, not until a page is short. Use a count from 1 to 100. count=0 returns no profiles, and very large pages can fail with a 500 error on every attempt.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Pagination, limits, and errors",
+      "Anchor": "pagination-limits-and-errors",
+      "SectionPath": [
+        "Pagination, limits, and errors"
+      ],
+      "Text": "Requests where start plus count exceeds 20,000 return 400. For larger searches, follow Retrieve all profiles. Split creation-time windows, not just owners, and account for delayed search results. Profiles have no defined order. More than 20,000 profiles in the same millisecond cannot all be retrieved.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Pagination, limits, and errors",
+      "Anchor": "pagination-limits-and-errors",
+      "SectionPath": [
+        "Pagination, limits, and errors"
+      ],
+      "Text": "Change the URL and version together. The REST.li URL with a REST version returns 426, and :findByContract with 202604 returns 404. Handle errors by HTTP status code; don\u0027t parse error bodies or depend on their media type. For status-specific corrective actions and exponential-backoff guidance, follow Handle errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Validation changes",
+      "Anchor": "validation-changes",
+      "SectionPath": [
+        "Pagination, limits, and errors",
+        "Validation changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Request",
+        "REST.li (202604)",
+        "REST (202611)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "createdDateStart later than createdDateEnd",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Negative createdDateEnd",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "An undefined query parameter",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Empty count=",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "200, defaulting to 10",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count=\u002B5",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Retain OAuth authentication, member consent, contract selection, and seat attribution.\nChange the finder URL, version header, and owner-list encoding as shown in the paired requests. Retain top-level paging and the exclusive upper date bound.\nParse values and string createdAt timestamps. Ignore context and paging.cacheKey; don\u0027t use either total field to count matching profiles or stop paging.\nCheck that the request builder repeats owners, rejects malformed owners, negative bounds, inverted dates, and windows where start plus count exceeds 20,000. Check that the parser reads the same timestamp value from a JSON number and string.\nTest omitted count separately from count=0, empty and short pages, multiple pages, adjacent date windows, equal start and end times, and the 20,000-profile boundary. Use a positive count for retrieval. Stop on empty values, not a short page; split windows before exceeding the search limit.\nHandle the documented HTTP statuses and monitor results and failures during rollout. For scheduled synchronization, overlap creation-time windows and skip already stored profiles by member, seat, and createdAt.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "The REST reference describes response fields and validation rules. This change doesn\u0027t add access, setup, consent, or certification requirements: REST.li and REST calls go through the same checks.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

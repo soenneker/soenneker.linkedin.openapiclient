@@ -1,19 +1,22 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events",
   "Title": "Receive Push Events",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile",
@@ -28,18 +31,104 @@
   "Blocks": [
     {
       "Kind": "text",
-      "Section": "Receive Push Events",
-      "Anchor": "receive-push-events",
-      "SectionPath": [],
+      "Section": "Exported application stage notifications",
+      "Anchor": "exported-application-stage-notifications",
+      "SectionPath": [
+        "Exported application stage notifications"
+      ],
+      "Text": "As a LinkedIn partner integrating with Recruiter System Connect, use an EXPORT_APPLICATION_STAGE push notification to retrieve an application stage change exported to your applicant tracking system (ATS).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Exported application stage notifications",
+      "Anchor": "exported-application-stage-notifications",
+      "SectionPath": [
+        "Exported application stage notifications"
+      ],
+      "Text": "The notification contains these fields:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Exported application stage notifications",
+      "Anchor": "exported-application-stage-notifications",
+      "SectionPath": [
+        "Exported application stage notifications"
+      ],
+      "Text": "id: The identifier to provide unchanged as the {key} path parameter when you retrieve the exported application stage change. The id is URL-safe Base64.\ntype: The event type, EXPORT_APPLICATION_STAGE.\nexpiresAt: The time when the identifier expires, 24 hours after the notification is sent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Exported application stage notifications",
+      "Anchor": "exported-application-stage-notifications",
+      "SectionPath": [
+        "Exported application stage notifications"
+      ],
+      "Text": "Use the id before expiresAt. Authenticate the retrieval request with an access token from the client credentials flow for the application that received the notification. An id issued to another application returns 403.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Set up stage-change notifications",
+      "Anchor": "set-up-stage-change-notifications",
+      "SectionPath": [
+        "Exported application stage notifications",
+        "Set up stage-change notifications"
+      ],
+      "Text": "After LinkedIn enables this event for your customer and application, set APP_STAGE_CB_URL on the customer\u0027s IN_ATS_INDICATOR integration with tenant type RECRUITER during RSC customer configuration. Use the integrationConfigurations request shown in Application evaluation customer configuration, with APP_STAGE_CB_URL in place of EVAL_CALLBACK_URL. Don\u0027t register this callback in the Developer Portal. Saving the callback configuration does not replace event enablement.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Set up stage-change notifications",
+      "Anchor": "set-up-stage-change-notifications",
+      "SectionPath": [
+        "Exported application stage notifications",
+        "Set up stage-change notifications"
+      ],
+      "Text": "Your callback URL must:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Set up stage-change notifications",
+      "Anchor": "set-up-stage-change-notifications",
+      "SectionPath": [
+        "Exported application stage notifications",
+        "Set up stage-change notifications"
+      ],
+      "Text": "Use HTTPS and support webhook endpoint validation. Saving the callback configuration validates the URL; a failed check rejects the URL.\nVerify X-LI-Signature on every notification.\nReturn a 2xx acknowledgment. Any other response is treated as a failed delivery and retried.\nDeduplicate notifications by payload id. Failed deliveries are retried with the same payload and id, unlike candidate-export retries.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Set up stage-change notifications",
+      "Anchor": "set-up-stage-change-notifications",
+      "SectionPath": [
+        "Exported application stage notifications",
+        "Set up stage-change notifications"
+      ],
       "Text": "LinkedIn Middleware has enabled the ability for developer applications to subscribe to changes made by their customers in LinkedIn products in real time. When the subscribed event happens, a HTTP POST request will be sent to the callback URL registered by the developer for the customer. This will allow developers to receive data only when changes happen and no longer continuously poll the LinkedIn APIs to determine any changes.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Receive Push Events",
-      "Anchor": "receive-push-events",
-      "SectionPath": [],
+      "Section": "Set up stage-change notifications",
+      "Anchor": "set-up-stage-change-notifications",
+      "SectionPath": [
+        "Exported application stage notifications",
+        "Set up stage-change notifications"
+      ],
       "Text": "When an action is taken within a LinkedIn product which corresponds to the specific event type, a push notification will be sent to the developer\u2019s registered callback URL. This notification will provide a unique identifier corresponding to the event within LinkedIn. This ID can then be used by your application to make a secondary API call to retrieve more data and information about the specific event.",
       "Headers": [],
       "Rows": []
@@ -47,7 +136,7 @@
     {
       "Kind": "text",
       "Section": "Registering a Developer Application",
-      "Anchor": "registering-a-developer-application",
+      "Anchor": "",
       "SectionPath": [
         "Getting Started",
         "Registering a Developer Application"
@@ -59,7 +148,7 @@
     {
       "Kind": "text",
       "Section": "Setting up Callback URLs",
-      "Anchor": "setting-up-callback-urls",
+      "Anchor": "",
       "SectionPath": [
         "Getting Started",
         "Setting up Callback URLs"
@@ -71,7 +160,7 @@
     {
       "Kind": "text",
       "Section": "Registering your URLs",
-      "Anchor": "registering-your-urls",
+      "Anchor": "",
       "SectionPath": [
         "Getting Started",
         "Registering your URLs"
@@ -83,7 +172,7 @@
     {
       "Kind": "text",
       "Section": "Registering your URLs",
-      "Anchor": "registering-your-urls",
+      "Anchor": "",
       "SectionPath": [
         "Getting Started",
         "Registering your URLs"
@@ -95,7 +184,7 @@
     {
       "Kind": "text",
       "Section": "Validating the Request",
-      "Anchor": "validating-the-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Validating the Request"
@@ -107,7 +196,7 @@
     {
       "Kind": "text",
       "Section": "Validating the Request",
-      "Anchor": "validating-the-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Validating the Request"
@@ -119,7 +208,7 @@
     {
       "Kind": "text",
       "Section": "Validating the Request",
-      "Anchor": "validating-the-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Validating the Request"
@@ -131,7 +220,7 @@
     {
       "Kind": "text",
       "Section": "Validating the Request",
-      "Anchor": "validating-the-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Validating the Request"
@@ -143,7 +232,7 @@
     {
       "Kind": "text",
       "Section": "Validating the Request",
-      "Anchor": "validating-the-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Validating the Request"
@@ -155,7 +244,7 @@
     {
       "Kind": "text",
       "Section": "Validating the Request",
-      "Anchor": "validating-the-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Validating the Request"
@@ -167,7 +256,7 @@
     {
       "Kind": "text",
       "Section": "Validating the Request",
-      "Anchor": "validating-the-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Validating the Request"
@@ -179,7 +268,7 @@
     {
       "Kind": "text",
       "Section": "Validating the Request",
-      "Anchor": "validating-the-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Validating the Request"
@@ -191,7 +280,7 @@
     {
       "Kind": "code",
       "Section": "Validating the Request",
-      "Anchor": "validating-the-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Validating the Request"
@@ -203,7 +292,7 @@
     {
       "Kind": "table",
       "Section": "Request Body Fields",
-      "Anchor": "request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Request Body Fields"
@@ -287,7 +376,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Sample Request"
@@ -299,7 +388,7 @@
     {
       "Kind": "text",
       "Section": "Response Codes",
-      "Anchor": "response-codes",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Response Codes"
@@ -311,7 +400,7 @@
     {
       "Kind": "table",
       "Section": "Response Codes",
-      "Anchor": "response-codes",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Response Codes"
@@ -379,7 +468,7 @@
     {
       "Kind": "text",
       "Section": "Retry Logic",
-      "Anchor": "retry-logic",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Retry Logic"
@@ -391,7 +480,7 @@
     {
       "Kind": "table",
       "Section": "Retry Logic",
-      "Anchor": "retry-logic",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Retry Logic"
@@ -419,7 +508,7 @@
     {
       "Kind": "text",
       "Section": "Retry Logic",
-      "Anchor": "retry-logic",
+      "Anchor": "",
       "SectionPath": [
         "Receiving Push Notifications",
         "Retry Logic"

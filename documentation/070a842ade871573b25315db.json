@@ -1,15 +1,13 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/create-jobs",
   "Title": "Create Jobs",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
-    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/close-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/create-jobs",
@@ -19,6 +17,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-module4-upgrade-downgrade",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-premium-api-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/update-renew-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-faq",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-overview",
@@ -26,6 +25,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds-job-posting-guidelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
@@ -37,32 +37,242 @@
       "Section": "Create Jobs",
       "Anchor": "create-jobs",
       "SectionPath": [],
+      "Text": "As a LinkedIn partner, use jobPostingOperationType: CREATE to describe a new job posting. Assign an externalJobPostingId from your system so you can identify the job in later operations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Create Jobs",
+      "Anchor": "create-jobs",
+      "SectionPath": [],
+      "Text": "The request shapes below describe the REST model. Business-required fields remain unconfirmed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Review the posting reference for request and response definitions.\nUse an access token from the OAuth 2.0 client credentials flow.\nYour application also needs API access.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API overview",
+      "Anchor": "api-overview",
+      "SectionPath": [
+        "API overview"
+      ],
+      "Text": "Prepare the posting fields, send them in a batch, and keep the submission result separate from the job\u0027s eventual posting status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "API overview",
+        "API endpoint"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/simpleJobPostings:batchCreate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "API overview",
+        "API endpoint"
+      ],
+      "Text": "For a batch, use POST /rest/simpleJobPostings:batchCreate with an object containing an elements array. The model describes a maximum of 100 postings per batch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "API overview",
+        "API endpoint"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/simpleJobPostings:batchCreate\nAuthorization: Bearer {access_token}\nLinkedIn-Version: 202611\nContent-Type: application/json",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "API overview",
+        "API endpoint"
+      ],
+      "Text": "Don\u0027t use X-Restli-Method: batch_create to select this REST operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request for basic jobs",
+      "Anchor": "sample-request-for-basic-jobs",
+      "SectionPath": [
+        "Sample request for basic jobs"
+      ],
+      "Text": "The following illustrative batch contains one posting with listingType: BASIC. It shows field names, enum spelling, and JSON types; it is not a minimal accepted request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request for basic jobs",
+      "Anchor": "sample-request-for-basic-jobs",
+      "SectionPath": [
+        "Sample request for basic jobs"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022externalJobPostingId\u0022: \u0022example-job-1\u0022,\n      \u0022jobPostingOperationType\u0022: \u0022CREATE\u0022,\n      \u0022company\u0022: \u0022urn:li:company:1234\u0022,\n      \u0022title\u0022: \u0022Software engineer\u0022,\n      \u0022description\u0022: \u0022Design, develop, and maintain software services. Work with the engineering team to improve reliability and deliver customer features.\u0022,\n      \u0022companyApplyUrl\u0022: \u0022https://careers.example.com/jobs/example-job-1\u0022,\n      \u0022listedAt\u0022: \u00221794787200000\u0022,\n      \u0022location\u0022: \u0022San Francisco, CA, US\u0022,\n      \u0022workplaceTypes\u0022: [\n        \u0022HYBRID\u0022\n      ],\n      \u0022employmentStatus\u0022: \u0022FULL_TIME\u0022,\n      \u0022listingType\u0022: \u0022BASIC\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request for basic jobs",
+      "Anchor": "sample-request-for-basic-jobs",
+      "SectionPath": [
+        "Sample request for basic jobs"
+      ],
+      "Text": "Represent 64-bit values such as listedAt as JSON strings. Use ONSITE, REMOTE, or HYBRID for workplaceTypes, not the legacy display labels.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Submit one job",
+      "Anchor": "submit-one-job",
+      "SectionPath": [
+        "Sample request for basic jobs",
+        "Submit one job"
+      ],
+      "Text": "To submit one posting, send an elements array with one posting object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Prepare promoted jobs",
+      "Anchor": "prepare-promoted-jobs",
+      "SectionPath": [
+        "Prepare promoted jobs"
+      ],
+      "Text": "The model also contains listingType: PREMIUM, contract, and posterEmail. These fields do not establish eligibility to post into paid job slots. Review the premium job workflow before adapting your integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Internal-only posting scope",
+      "Anchor": "internal-only-posting-scope",
+      "SectionPath": [
+        "Internal-only posting scope"
+      ],
+      "Text": "The model contains an INTERNAL availability value, but this does not establish support for internal-only posting or private job requisitions. Don\u0027t use it as a replacement for a separately approved requisition integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response and errors",
+      "Anchor": "response-and-errors",
+      "SectionPath": [
+        "Response and errors"
+      ],
+      "Text": "Use the response model and error guidance for batch submissions. Match each result to the request element at the same array position, not by job ID. A submission is not confirmation that the job is listed or closed. Task polling uses a separate API.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Next steps",
+      "Anchor": "next-steps",
+      "SectionPath": [
+        "Next steps"
+      ],
+      "Text": "Review request fields before building your payload.\nUse Update and renew jobs or Close jobs for later operations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Next steps",
+      "Anchor": "next-steps",
+      "SectionPath": [
+        "Next steps"
+      ],
       "Text": "To create a job, post the job by providing unique externalJobPostingId value and set the jobPostingOperationType as CREATE.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Create Jobs",
-      "Anchor": "create-jobs",
-      "SectionPath": [],
+      "Section": "Next steps",
+      "Anchor": "next-steps",
+      "SectionPath": [
+        "Next steps"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Create Jobs",
-      "Anchor": "create-jobs",
-      "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Section": "Next steps",
+      "Anchor": "next-steps",
+      "SectionPath": [
+        "Next steps"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Next steps",
+      "Anchor": "next-steps",
+      "SectionPath": [
+        "Next steps"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
       "Section": "API Overview",
-      "Anchor": "api-overview",
+      "Anchor": "",
       "SectionPath": [
         "API Overview"
       ],
@@ -73,7 +283,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Endpoint"
@@ -85,7 +295,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Endpoint"
@@ -97,7 +307,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Endpoint"
@@ -109,7 +319,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Authorization"
@@ -121,7 +331,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Authorization"
@@ -133,7 +343,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Authorization"
@@ -145,7 +355,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Authorization"
@@ -157,7 +367,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Authorization"
@@ -169,7 +379,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -180,7 +390,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -191,7 +401,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -202,7 +412,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -213,7 +423,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -224,7 +434,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -235,7 +445,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -246,7 +456,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -257,7 +467,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -268,7 +478,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Basic Jobs",
-      "Anchor": "sample-request-for-basic-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Basic Jobs"
       ],
@@ -279,7 +489,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Promoted Jobs",
-      "Anchor": "sample-request-for-promoted-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Promoted Jobs"
       ],
@@ -290,7 +500,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Promoted Jobs",
-      "Anchor": "sample-request-for-promoted-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Promoted Jobs"
       ],
@@ -301,7 +511,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Promoted Jobs",
-      "Anchor": "sample-request-for-promoted-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Promoted Jobs"
       ],
@@ -312,7 +522,7 @@
     {
       "Kind": "code",
       "Section": "API Header",
-      "Anchor": "api-header",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Promoted Jobs",
         "API Header"
@@ -324,7 +534,7 @@
     {
       "Kind": "code",
       "Section": "API Header",
-      "Anchor": "api-header",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Promoted Jobs",
         "API Header"
@@ -336,7 +546,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Promoted Jobs",
         "Sample Request Body"
@@ -348,7 +558,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Promoted Jobs",
         "Sample Request Body"
@@ -360,7 +570,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Promoted Jobs",
         "Sample Request Body"
@@ -372,7 +582,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Promoted Jobs",
         "Sample Request Body"
@@ -384,7 +594,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Internal Only Jobs",
-      "Anchor": "sample-request-for-internal-only-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs"
       ],
@@ -395,7 +605,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Internal Only Jobs",
-      "Anchor": "sample-request-for-internal-only-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs"
       ],
@@ -406,7 +616,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Internal Only Jobs",
-      "Anchor": "sample-request-for-internal-only-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs"
       ],
@@ -417,7 +627,7 @@
     {
       "Kind": "code",
       "Section": "API Header",
-      "Anchor": "api-header-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "API Header"
@@ -429,7 +639,7 @@
     {
       "Kind": "code",
       "Section": "API Header",
-      "Anchor": "api-header-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "API Header"
@@ -441,7 +651,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Request Body"
@@ -453,7 +663,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Request Body"
@@ -465,7 +675,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Request Body"
@@ -477,7 +687,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Request Body"
@@ -489,7 +699,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -501,7 +711,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -513,7 +723,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -525,7 +735,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -537,7 +747,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -549,7 +759,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -561,7 +771,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -573,7 +783,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -585,7 +795,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -597,7 +807,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -609,7 +819,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -621,7 +831,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -633,7 +843,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -645,7 +855,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -657,7 +867,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -669,7 +879,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -681,7 +891,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Internal Only Jobs",
         "Sample Response Body"
@@ -704,7 +914,7 @@
     {
       "Kind": "text",
       "Section": "API Error Details",
-      "Anchor": "api-error-details",
+      "Anchor": "",
       "SectionPath": [
         "API Error Details"
       ],
@@ -715,7 +925,7 @@
     {
       "Kind": "table",
       "Section": "API Error Details",
-      "Anchor": "api-error-details",
+      "Anchor": "",
       "SectionPath": [
         "API Error Details"
       ],
@@ -1133,7 +1343,7 @@
           {
             "Text": "Pay for performance contract customers need to enable toggle for posting of promoted jobs with a LinkedIn recommended budget using the Job Posting API (Partner Integrations)",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview?view=li-lts-2026-11"
             ],
             "Values": []
           }

@@ -1,0 +1,533 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+  "Title": "Migrate exported-candidate calls from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/retrieve-crm-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate exported-candidate calls from REST.li to REST",
+      "Anchor": "migrate-exported-candidate-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate candidate-export retrieval from the REST.li finder to the REST finder in API version 202611. Update the request URL, paging parameters, and response parser together.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate exported-candidate calls from REST.li to REST",
+      "Anchor": "migrate-exported-candidate-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate exported-candidate calls from REST.li to REST",
+      "Anchor": "migrate-exported-candidate-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST framework migration by July 31, 2028. This deadline does not extend API version support; support for the April 2026 version ends in April 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls, headers, and field changes",
+      "Anchor": "calls-headers-and-field-changes",
+      "SectionPath": [
+        "Calls, headers, and field changes"
+      ],
+      "Text": "The comparison uses REST.li version 202604 and REST version 202611. Both requests use OAuth bearer-token authentication and have no body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls, headers, and field changes",
+      "Anchor": "calls-headers-and-field-changes",
+      "SectionPath": [
+        "Calls, headers, and field changes"
+      ],
+      "Text": "The collection and paging metadata rows use full response paths. Other response field paths are relative to one exported candidate. The finder and query-parameter rows describe the request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls, headers, and field changes",
+      "Anchor": "calls-headers-and-field-changes",
+      "SectionPath": [
+        "Calls, headers, and field changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Item",
+        "REST.li",
+        "REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Finder",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/exportedCandidates?q=request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/exportedCandidates:findByRequest",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove q=request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Export ID",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Use the identifier from the export notification.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "start, count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.start, paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Rename the query parameters. Flat start and count return 400. Values must be non-negative integers; paging.count accepts up to 100. Currently, each request returns one record.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read exported candidates from values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Paging metadata",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.start, paging.count, paging.links",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.start, paging.count, paging.total, paging.cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stop reading links. count is the number returned. Ignore total (currently 0) and cacheKey.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Export time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestedAt: JSON number",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestedAt: unsigned 64-bit integer serialized as a string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Parse the string without changing UTC millisecond units or losing integer precision.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required nonblank source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required nonblank source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. The value is nonblank, for example LINKEDIN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Location and dates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Location object; startedOn and endedOn date objects that always include year, month, and day, with 0 for an unknown part",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same field names and object shapes; month and day are omitted when unknown",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the existing mappings. If month or day is absent, that date part is unknown.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Date year",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "year is always present in a date object; 0 when unknown",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same: year is always present in a date object; 0 when unknown",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Profile arrays",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "currentEmployerNames is always returned; emailAddresses, positions, educations, and skills are omitted when empty",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All five arrays are always returned; an array with no values is returned as []",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read an empty array as no values. A parser that treats a missing array as empty needs no change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Optional scalars",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "yearsOfExperience, notes, and other optional values returned when set",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Omitted when absent",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "If an optional field is absent, its value is unknown.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Reference-entity field presence",
+      "Anchor": "reference-entity-field-presence",
+      "SectionPath": [
+        "Calls, headers, and field changes",
+        "Reference-entity field presence"
+      ],
+      "Text": "These paths are relative to one exported candidate. The April (202604) reference tables mark both fields as optional; the November (202611) response requires both fields. This documented difference does not confirm a change in API behavior.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Reference-entity field presence",
+      "Anchor": "reference-entity-field-presence",
+      "SectionPath": [
+        "Calls, headers, and field changes",
+        "Reference-entity field presence"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li documentation",
+        "After: REST response requirement",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "referenceEntityId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "referenceEntityId: String, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "referenceEntityId: String, required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the required identifier and keep the association with the ATS requisition or CRM pipeline.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "referenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "referenceEntityType: ReferenceEntityType, optional; REQUISITION or PIPELINE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "referenceEntityType: String, required; REQUISITION or PIPELINE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the required type to interpret referenceEntityId; retain both supported values.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "The REST.li and REST examples use the same request identifier, offset, and page size. --data-urlencode encodes each query value. Replace {request_id} with the identifier from an export notification.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request",
+      "SectionPath": [
+        "Compare requests",
+        "REST.li request"
+      ],
+      "Text": "curl --get \\\n  \u0027https://api.linkedin.com/rest/exportedCandidates\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202604\u0027 \\\n  --data-urlencode \u0027q=request\u0027 \\\n  --data-urlencode \u0027requestId={request_id}\u0027 \\\n  --data-urlencode \u0027start=0\u0027 \\\n  --data-urlencode \u0027count=10\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Compare requests",
+        "REST request"
+      ],
+      "Text": "curl --get \\\n  \u0027https://api.linkedin.com/rest/exportedCandidates:findByRequest\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027requestId={request_id}\u0027 \\\n  --data-urlencode \u0027paging.start=0\u0027 \\\n  --data-urlencode \u0027paging.count=10\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare responses",
+      "Anchor": "compare-responses",
+      "SectionPath": [
+        "Compare responses"
+      ],
+      "Text": "These example responses show excerpts of the same pipeline export. Both omit additional profile details for brevity. The REST excerpt omits five required arrays: candidate.currentEmployerNames, candidate.emailAddresses, candidate.positions, candidate.educations, and candidate.skills. A complete REST response includes these arrays, even when they are empty. The REST.li excerpt also omits paging.links, paging.total, and the required candidate.currentEmployerNames array. The response fields describe the full REST response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response",
+      "Anchor": "restli-response",
+      "SectionPath": [
+        "Compare responses",
+        "REST.li response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 10\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022candidate\u0022: {\n        \u0022member\u0022: \u0022urn:li:person:example-candidate\u0022,\n        \u0022firstName\u0022: \u0022Alex\u0022,\n        \u0022lastName\u0022: \u0022Example\u0022,\n        \u0022profileUrl\u0022: \u0022https://www.linkedin.com/in/example-member/\u0022\n      },\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n      \u0022referenceEntityId\u0022: \u0022pipeline-example\u0022,\n      \u0022referenceEntityType\u0022: \u0022PIPELINE\u0022,\n      \u0022requestedAt\u0022: 1790000000000,\n      \u0022requester\u0022: {\n        \u0022member\u0022: \u0022urn:li:person:example-requester\u0022,\n        \u0022firstName\u0022: \u0022Sam\u0022,\n        \u0022lastName\u0022: \u0022Example\u0022\n      },\n      \u0022source\u0022: \u0022LINKEDIN\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare responses",
+        "REST response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 0,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022candidate\u0022: {\n        \u0022member\u0022: \u0022urn:li:person:example-candidate\u0022,\n        \u0022firstName\u0022: \u0022Alex\u0022,\n        \u0022lastName\u0022: \u0022Example\u0022,\n        \u0022profileUrl\u0022: \u0022https://www.linkedin.com/in/example-member/\u0022\n      },\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n      \u0022referenceEntityId\u0022: \u0022pipeline-example\u0022,\n      \u0022referenceEntityType\u0022: \u0022PIPELINE\u0022,\n      \u0022requestedAt\u0022: \u00221790000000000\u0022,\n      \u0022requester\u0022: {\n        \u0022member\u0022: \u0022urn:li:person:example-requester\u0022,\n        \u0022firstName\u0022: \u0022Sam\u0022,\n        \u0022lastName\u0022: \u0022Example\u0022\n      },\n      \u0022source\u0022: \u0022LINKEDIN\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare responses",
+        "REST response"
+      ],
+      "Text": "The REST response paging.count is the number of records returned in this response. paging.total is currently returned as 0; don\u0027t use it to decide whether to read values or to stop paging. Advance paging.start by the returned count and stop when values is empty.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and error handling",
+      "Anchor": "limits-and-error-handling",
+      "SectionPath": [
+        "Limits and error handling"
+      ],
+      "Text": "paging.count accepts up to 100; currently, each request returns one record. The request ID expires 24 hours after the export notification is sent, unchanged from the REST.li finder. Handle an error response as a failed request. Refer to Handle errors for HTTP statuses, example error bodies, and retry guidance.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Keep notification registration, request-ID handling, customer verification, and associations with ATS requisitions or CRM pipelines in place.\nChange the finder URL and dotted paging names. Verify that your request builder URL-encodes the request identifier and keeps the request body empty.\nUse the paired responses to test parsing values and string timestamps. Check that the timestamp represents the same instant and that customer and reference-entity associations are preserved.\nTest your parser with omitted optional fields, including date month and day values and yearsOfExperience, and with nonempty values when paging.total is zero. If an optional field is absent, its value is unknown. Test offset advancement using the returned paging.count, and stop when values is empty. paging.total is currently 0, so don\u0027t use it as a stopping condition.\nBefore rollout, verify access and compare a fresh export in an approved test environment. Exercise omitted paging, an explicit paging.count=0, blank identifiers, expired identifiers, and unrecognized flat start or count parameters. Confirm that error responses aren\u0027t treated as empty exports.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Refer to the REST reference for Recruiter System Connect or CRM Connect for request and response definitions.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

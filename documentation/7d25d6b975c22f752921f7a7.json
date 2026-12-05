@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview",
   "Title": "Apply with LinkedIn with Verifications",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-verifications",
@@ -222,7 +221,7 @@
       "SectionPath": [
         "Step 2: Sync jobs"
       ],
-      "Text": "Follow the job posting guidance in Job Posting API overview and Sync job postings before you enable verification sharing. In practice, that means:",
+      "Text": "Sync jobs with the job posting API before you enable verification sharing. In practice, that means:",
       "Headers": [],
       "Rows": []
     },
@@ -233,7 +232,7 @@
       "SectionPath": [
         "Step 2: Sync jobs"
       ],
-      "Text": "Sync the job and its screening questions through the existing Apply Connect integration.\nKeep the job listed on LinkedIn and resolvable through the same companyJobCode that you pass to the AWLI widget. This value must match the job\u0027s externalJobPostingId in the synced posting.\nSet onsiteApplyOptOut to true so the job stays off-site and applicants get a single apply path.",
+      "Text": "Sync the job and its screening questions through your Apply Connect integration. Send the questions and the opt-out setting in onsiteApplyConfiguration.\nKeep the job listed on LinkedIn and resolvable through the same companyJobCode that you pass to the AWLI widget. This value must match the job\u0027s externalJobPostingId in the synced posting.\nSet onsiteApplyConfiguration.onsiteApplyOptOut to true so the job stays off-site and applicants get a single apply path.",
       "Headers": [],
       "Rows": []
     },
@@ -241,6 +240,111 @@
       "Kind": "table",
       "Section": "Step 2: Sync jobs",
       "Anchor": "step-2-sync-jobs",
+      "SectionPath": [
+        "Step 2: Sync jobs"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Default",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "onsiteApplyConfiguration.onsiteApplyOptOut",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When true, LinkedIn does not enable LinkedIn Easy Apply for this job, and the job stays off-site while Apply Connect is enabled. When false or omitted, enabling Apply Connect switches the job to LinkedIn Easy Apply.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Step 2: Sync jobs",
+      "Anchor": "step-2-sync-jobs",
+      "SectionPath": [
+        "Step 2: Sync jobs"
+      ],
+      "Text": "onsiteApplyOptOut is a request field. Submit postings through simpleJobPostings:batchCreate, including when you send one posting. You can\u0027t read the value back through this API.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Step 2: Sync jobs",
+      "Anchor": "step-2-sync-jobs",
+      "SectionPath": [
+        "Step 2: Sync jobs"
+      ],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Step 2: Sync jobs",
+      "Anchor": "step-2-sync-jobs",
+      "SectionPath": [
+        "Step 2: Sync jobs"
+      ],
+      "Text": "The verification payload is only released for jobs that are successfully synced and matched by companyJobCode. If the job is missing, hidden, or not resolvable, verification data is intentionally omitted even when the applicant qualifies.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Step 2: Sync jobs",
+      "Anchor": "",
+      "SectionPath": [
+        "Step 2: Sync jobs"
+      ],
+      "Text": "Verification data is bound to a job, not just to a customer app. If the job is not synced, LinkedIn still returns the applicant profile but omits verification data and returns JOB_NOT_SYNCED.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Step 2: Sync jobs",
+      "Anchor": "",
+      "SectionPath": [
+        "Step 2: Sync jobs"
+      ],
+      "Text": "Follow the job posting guidance in Job Posting API overview and Sync job postings before you enable verification sharing. In practice, that means:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Step 2: Sync jobs",
+      "Anchor": "",
+      "SectionPath": [
+        "Step 2: Sync jobs"
+      ],
+      "Text": "Sync the job and its screening questions through the existing Apply Connect integration.\nKeep the job listed on LinkedIn and resolvable through the same companyJobCode that you pass to the AWLI widget. This value must match the job\u0027s externalJobPostingId in the synced posting.\nSet onsiteApplyOptOut to true so the job stays off-site and applicants get a single apply path.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Step 2: Sync jobs",
+      "Anchor": "",
       "SectionPath": [
         "Step 2: Sync jobs"
       ],
@@ -279,7 +383,7 @@
     {
       "Kind": "text",
       "Section": "Step 2: Sync jobs",
-      "Anchor": "step-2-sync-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Step 2: Sync jobs"
       ],
@@ -290,7 +394,7 @@
     {
       "Kind": "text",
       "Section": "Step 2: Sync jobs",
-      "Anchor": "step-2-sync-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Step 2: Sync jobs"
       ],
@@ -621,7 +725,7 @@
           {
             "Text": "This field contains detailed verification metadata for the completed verifications. Refer to the Verification data schema.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/verification-data-schema?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/verification-data-schema?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1298,7 +1402,7 @@
           {
             "Text": "Was the Apply with LinkedIn widget in conversion mode implemented on the completion page?",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-plugin?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-plugin?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1363,7 +1467,7 @@
           {
             "Text": "Was the Apply with LinkedIn widget in conversion mode implemented on the completion page?",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-plugin?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-plugin?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1383,7 +1487,7 @@
         "Step 6: Complete certification and testing",
         "Sync job postings and opt out of LinkedIn Easy Apply"
       ],
-      "Text": "See Step 2: Sync jobs for the companyJobCode and onsiteApplyOptOut fields.",
+      "Text": "See Step 2: Sync jobs for the companyJobCode and onsiteApplyConfiguration.onsiteApplyOptOut fields.",
       "Headers": [],
       "Rows": []
     },
@@ -1391,6 +1495,69 @@
       "Kind": "table",
       "Section": "Sync job postings and opt out of LinkedIn Easy Apply",
       "Anchor": "sync-job-postings-and-opt-out-of-linkedin-easy-apply",
+      "SectionPath": [
+        "Step 6: Complete certification and testing",
+        "Sync job postings and opt out of LinkedIn Easy Apply"
+      ],
+      "Text": "",
+      "Headers": [
+        "Rule",
+        "Test Case",
+        "Expected Result"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "AWLI-008",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Demo syncing a job through simpleJobPostings and confirm its externalJobPostingId matches the companyJobCode passed to the AWLI widget",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job is listed and resolvable on LinkedIn, and the widget successfully matches the job by companyJobCode",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "AWLI-009",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Demo syncing a job through simpleJobPostings with onsiteApplyConfiguration.onsiteApplyOptOut set to true",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn Easy Apply is not offered for the job, and applicants only see the Apply with LinkedIn path",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync job postings and opt out of LinkedIn Easy Apply",
+      "Anchor": "",
+      "SectionPath": [
+        "Step 6: Complete certification and testing",
+        "Sync job postings and opt out of LinkedIn Easy Apply"
+      ],
+      "Text": "See Step 2: Sync jobs for the companyJobCode and onsiteApplyOptOut fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Sync job postings and opt out of LinkedIn Easy Apply",
+      "Anchor": "",
       "SectionPath": [
         "Step 6: Complete certification and testing",
         "Sync job postings and opt out of LinkedIn Easy Apply"
@@ -2421,7 +2588,7 @@
           {
             "Text": "Verify the status of the integration request and check onboardingStatus. Use Verify customer integrations to verify the status.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#verify-customer-integrations"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#verify-customer-integrations"
             ],
             "Values": []
           }
@@ -2531,7 +2698,7 @@
           {
             "Text": "Regenerate a new access token Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#api-authorization"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#api-authorization"
             ],
             "Values": []
           }
@@ -2560,7 +2727,7 @@
           {
             "Text": "Regenerate a new access token.Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#api-authorization"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#api-authorization"
             ],
             "Values": []
           }
@@ -2589,7 +2756,7 @@
           {
             "Text": "Make sure the customer has initiated an Apply with LinkedIn integration request through the ATS Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#display-the-ats-integration-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#display-the-ats-integration-configuration-plugin"
             ],
             "Values": []
           }
@@ -2862,7 +3029,7 @@
           {
             "Text": "Ensure that the customer has initiated an Apply with LinkedIn integration request through the ATS Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#display-the-ats-integration-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#display-the-ats-integration-configuration-plugin"
             ],
             "Values": []
           }
@@ -2891,7 +3058,7 @@
           {
             "Text": "Ensure that you pass the correct integrationContext value in the request parameter. The integrationContext value is returned by the ATS Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#display-the-ats-integration-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#display-the-ats-integration-configuration-plugin"
             ],
             "Values": []
           }
@@ -2920,7 +3087,7 @@
           {
             "Text": "1.Ensure that you provide all the mandatory fields in the request parameter and provide correct values to the fields 2. Refer to API Request Parameter section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#api-request-parameters-1"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#api-request-parameters-1"
             ],
             "Values": []
           }
@@ -2949,7 +3116,7 @@
           {
             "Text": "Regenerate a new access token.Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#api-authorization-1"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#api-authorization-1"
             ],
             "Values": []
           }
@@ -2978,7 +3145,7 @@
           {
             "Text": "Regenerate a new access token.Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#api-authorization-1"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#api-authorization-1"
             ],
             "Values": []
           }
@@ -3145,7 +3312,7 @@
           {
             "Text": "Unique job posting id within the company\u0027s system. This value is used by LinkedIn to identify the job and for tracking purposes. If you use other integrations like RSC, PJP, AC to sync jobs to LinkedIn please ensure that this field is same as externalJobPostingId in Job Posting Schema",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -3164,7 +3331,7 @@
           {
             "Text": "A value in the format of urn:li:organization:{ID}, ATS partners retrieve this after the customer has completed customer application configuration. Customers directly integrating with AWLI can refer to this help center article to find their company ID for urn:li:organization:{ID}",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-04#step-1-configure-customer-applications",
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin-with-verifications/apply-with-linkedin-verifications-overview?view=li-lts-2026-11#step-1-configure-customer-applications",
               "https://www.linkedin.com/help/linkedin/answer/a415420"
             ],
             "Values": []

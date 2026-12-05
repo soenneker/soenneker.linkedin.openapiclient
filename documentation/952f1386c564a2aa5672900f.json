@@ -1,0 +1,1064 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/interactions",
+  "Title": "Migrate interaction calls from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/protocol-version",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate interaction calls from REST.li to REST",
+      "Anchor": "migrate-interaction-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate CRM interaction updates and deletions from REST.li to REST. Update your request builder and response parser; the change is not only a version-header replacement.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate interaction calls from REST.li to REST",
+      "Anchor": "migrate-interaction-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate interaction calls from REST.li to REST",
+      "Anchor": "migrate-interaction-calls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST framework migration by July 31, 2028. This deadline does not extend API-version support; support for API version 202604 ends in April 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "The examples compare REST.li requests using LinkedIn-Version: 202604 with REST requests using LinkedIn-Version: 202611. Both use a client-credentials token. REST calls place keys and values in JSON bodies rather than the REST.li ids query parameter and entities map.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Item",
+        "REST.li",
+        "REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PUT /rest/tcrmInteractions?ids=List(...)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/interactions:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use envelopes with key and value.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DELETE /rest/tcrmInteractions?ids=List(...)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/interactions:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Put keys in the body.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Results",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keyed results and errors maps",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[] with key and success or error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correlate by key, not order or HTTP status alone.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "The result row describes the response root. Field paths are defined in Compare request fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "In REST.li calls, ids carries the compound keys, and matching key strings index entities. Percent-encode the URN values in the URL and matching compound-key strings, as required by REST.li protocol 2.0. Keep the compound-key commas and parentheses as delimiters. In REST calls, keep these fields in the JSON body; do not put envelopes or keys in the URL.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "REST.li",
+        "REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202604",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json for update bodies.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json for both operations.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "X-RestLi-Protocol-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "2.0.0 in the examples.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not used in the REST examples.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "x-restli-method",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "batch_update or batch_delete.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not used in the REST examples.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Use the REST reference for field requirements. Do not infer stored-field values from a success acknowledgement.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare update requests",
+      "Anchor": "compare-update-requests",
+      "SectionPath": [
+        "Compare update requests"
+      ],
+      "Text": "These example requests create or update the same interaction.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request",
+      "SectionPath": [
+        "Compare update requests",
+        "REST.li request"
+      ],
+      "Text": "curl --request PUT \\\n  \u0027https://api.linkedin.com/rest/tcrmInteractions?ids=List((dataProvider:PARTNER,integrationContext:urn%3Ali%3Aorganization%3A123,tcrmInteractionId:interaction-example))\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202604\u0027 \\\n  --header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n  --header \u0027x-restli-method: batch_update\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022entities\u0022: {\n    \u0022(dataProvider:PARTNER,integrationContext:urn%3Ali%3Aorganization%3A123,tcrmInteractionId:interaction-example)\u0022: {\n      \u0022tcrmCandidateId\u0022: \u0022candidate-example\u0022,\n      \u0022tcrmPipelineId\u0022: \u0022pipeline-example\u0022,\n      \u0022interactionDirection\u0022: \u0022TO\u0022,\n      \u0022interactionTypeCategory\u0022: \u0022EMAIL\u0022,\n      \u0022interactionTypeDescription\u0022: \u0022Introductory email\u0022,\n      \u0022notes\u0022: \u0022Shared the senior engineer role.\u0022,\n      \u0022recruiterFirstName\u0022: \u0022Alex\u0022,\n      \u0022recruiterLastName\u0022: \u0022Kim\u0022,\n      \u0022recruiterEmailAddress\u0022: \u0022alex@example.com\u0022,\n      \u0022accessRestricted\u0022: false,\n      \u0022tcrmCreatedAt\u0022: 1790000000000\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Compare update requests",
+        "REST request"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/interactions:batchUpdate\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalInteractionId\u0022: \u0022interaction-example\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022\n      },\n      \u0022value\u0022: {\n        \u0022associations\u0022: [\n          {\n            \u0022entityType\u0022: \u0022CANDIDATE\u0022,\n            \u0022externalId\u0022: \u0022candidate-example\u0022\n          },\n          {\n            \u0022entityType\u0022: \u0022PIPELINE\u0022,\n            \u0022externalId\u0022: \u0022pipeline-example\u0022\n          }\n        ],\n        \u0022interactionDirection\u0022: \u0022OUTBOUND\u0022,\n        \u0022interactionType\u0022: \u0022EMAIL\u0022,\n        \u0022subject\u0022: \u0022Introductory email\u0022,\n        \u0022body\u0022: \u0022Shared the senior engineer role.\u0022,\n        \u0022actor\u0022: {\n          \u0022firstName\u0022: \u0022Alex\u0022,\n          \u0022lastName\u0022: \u0022Kim\u0022,\n          \u0022emailAddress\u0022: \u0022alex@example.com\u0022\n        },\n        \u0022accessRestricted\u0022: false,\n        \u0022externalCreatedAt\u0022: \u00221790000000000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request-1",
+      "SectionPath": [
+        "Compare delete requests",
+        "REST.li request"
+      ],
+      "Text": "curl --request DELETE \\\n  \u0027https://api.linkedin.com/rest/tcrmInteractions?ids=List((dataProvider:PARTNER,integrationContext:urn%3Ali%3Aorganization%3A123,tcrmInteractionId:interaction-example))\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202604\u0027 \\\n  --header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n  --header \u0027x-restli-method: batch_delete\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request-1",
+      "SectionPath": [
+        "Compare delete requests",
+        "REST request"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/interactions:batchDelete\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalInteractionId\u0022: \u0022interaction-example\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare request fields",
+      "Anchor": "compare-request-fields",
+      "SectionPath": [
+        "Compare request fields"
+      ],
+      "Text": "REST.li key fields belong to the compound key; entity fields are relative to one object in entities. REST paths below are relative to one object in envelopes. Both protocols use milliseconds since the Unix epoch. REST updates replace the entire interaction: omitting direction, type, body, actor, or the pipeline association clears that value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compare request fields",
+      "Anchor": "compare-request-fields",
+      "SectionPath": [
+        "Compare request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Interaction ID",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "tcrmInteractionId: required string in the key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalInteractionId: required nonblank string; not trimmed; no length limit.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retain the identifier, including existing INTERACTION ACL entity IDs; no remapping is needed.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Customer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext: required customer URN; organization or company form.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext: required organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Narrowed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use urn:li:organization:{id}; other forms fail the entry with code 3.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Application identity",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "dataProvider: required PARTNER alias in the key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Derived from authentication; no request field.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Removed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove dataProvider from the REST key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Candidate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "tcrmCandidateId: required string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.associations[]: exactly one CANDIDATE, whose externalId is a nonblank string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Restructured",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Put the candidate ID in the candidate association\u0027s externalId.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Pipeline",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "tcrmPipelineId: optional string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.associations[]: at most one PIPELINE, whose externalId is a nonblank string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Restructured",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Include it only when present; omission clears the previous pipeline association.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Association type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Represented by the candidate/pipeline field name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.associations[].entityType: required string, CANDIDATE or PIPELINE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Added discriminator",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send only the listed values; UNKNOWN and unlisted values fail the whole request with HTTP 400.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Direction",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "interactionDirection: optional string, TO or FROM.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interactionDirection: optional string, OUTBOUND or INBOUND; omission stores no direction.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map TO to OUTBOUND and FROM to INBOUND. Omit for no direction; explicit UNKNOWN fails the whole request with HTTP 400.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "interactionTypeCategory: optional string from the shared types below.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interactionType: optional string; shared types plus OTHER; omission or OTHER stores no type.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed, extended",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retain listed types. Omit or send OTHER for no listed type; explicit UNKNOWN fails the whole request with HTTP 400.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Subject",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "interactionTypeDescription: required string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.subject: required nonblank string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move the text to subject; LinkedIn stores it in the same underlying field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Notes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "notes: optional string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.body: optional string; nonblank when provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Rename the field; omission clears the previous body.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Recruiter container",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional flat recruiter fields.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.actor: optional object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Restructured",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move recruiter fields into actor; omission clears the previous actor.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Recruiter first name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "recruiterFirstName: optional string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.actor.firstName: optional string, paired with lastName.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Restructured",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide both names or neither.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Recruiter last name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "recruiterLastName: optional string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.actor.lastName: optional string, paired with firstName.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Restructured",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide both names or neither.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Recruiter email",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "recruiterEmailAddress: optional email address.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.actor.emailAddress: optional valid email address.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Restructured",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move the email into actor.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Created time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "tcrmCreatedAt: required JSON number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt: required decimal string; integer JSON numbers and leading zeros also accepted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Renamed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Prefer strings; use a value greater than zero and at most 9223372036854775807.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Occurred time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No corresponding field.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.occurredAt: optional decimal string; integer JSON numbers and leading zeros also accepted. Zero is accepted; the value is validated but not stored.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Added, not stored",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Omit unless needed; do not rely on storage.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Modified time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No corresponding field.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt: optional decimal string; integer JSON numbers and leading zeros also accepted. Zero is accepted; the value is validated but not stored.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Added, not stored",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Omit unless needed; do not rely on storage.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ACL flag",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "accessRestricted: optional boolean, default false.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.accessRestricted: optional boolean, default false.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retain ACL setup. Omission resets the flag to false.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare request fields",
+      "Anchor": "compare-request-fields",
+      "SectionPath": [
+        "Compare request fields"
+      ],
+      "Text": "Shared interaction types are EMAIL, INMAIL, PHONE, SMS, ATTENDED_IN_PERSON_EVENT, ATTENDED_ONLINE_EVENT, EVENT_SIGN_UP, ENGAGED_WITH_ADVERTISEMENT, ENGAGED_ON_SOCIAL_MEDIA, and ENGAGED_WITH_COMPANY_WEBSITE.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare request fields",
+      "Anchor": "compare-request-fields",
+      "SectionPath": [
+        "Compare request fields"
+      ],
+      "Text": "For all three timestamps, negative, blank, or unsigned-64 out-of-range strings fail the whole request with HTTP 400. Values above 9223372036854775807 fail the entry with code 3. No ordering rule is established here.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare request fields",
+      "Anchor": "compare-request-fields",
+      "SectionPath": [
+        "Compare request fields"
+      ],
+      "Text": "Deleting a candidate or pipeline through the partner APIs does not delete interactions or their ACL entries. This behavior is unchanged from REST.li.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare successful responses",
+      "Anchor": "compare-successful-responses",
+      "SectionPath": [
+        "Compare successful responses"
+      ],
+      "Text": "These example responses acknowledge the same key for an update or deletion. Neither response returns the stored interaction.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response",
+      "Anchor": "restli-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST.li response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(dataProvider:PARTNER,integrationContext:urn%3Ali%3Aorganization%3A123,tcrmInteractionId:interaction-example)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalInteractionId\u0022: \u0022interaction-example\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST response"
+      ],
+      "Text": "Parse results and errors maps for REST.li. For REST, read responses and handle either success or error for each returned key. A validation failure can echo an incomplete key; treat it as a failure, not a success. Don\u0027t correlate results by array position.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Both operations accept at most 100 entries. Send unique keys in update and delete batches.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "",
+      "Headers": [
+        "Limit",
+        "Requests per day (UTC)",
+        "Records per minute"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Interactions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100,000",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "10,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "An absent body, an empty object, or an omitted, null, or empty collection processes no entries and returns HTTP 200. The exact zero-entry response JSON has not been confirmed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "HTTP 200 returns keyed entry results. Missing key fields and a missing or incomplete update value fail that entry with code 3; key conversion does not reject the whole batch. A backend failure returns entry code 13.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Malformed JSON, invalid enum values, more than 100 entries, and repeated keys in either operation fail the whole request with HTTP 400. Whole-request failures normally return JSON containing numeric status and string message, with Content-Type: application/json. Gateway failures also include x-restli-gateway-error: true, serviceErrorCode, and code. A failure body can differ during deployment; act on HTTP status, not message text. Entry messages can name REST.li fields, such as notes or recruiterFirstName; do not match on their wording.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Do not resend a 400 unchanged. Retry an entry code 13 or a missing result with the latest data for those keys and backoff. After a 5xx, timeout, or dropped connection, resend the latest data for every key in the batch with backoff. Send updates for a key sequentially, never older data after newer data. An update replaces the interaction, and deleting a missing key succeeds. Exactly-once processing is not guaranteed. This API has no read operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "The quota accounting scope, quota-exceeded status and retry headers, and customer-onboarding-failure status remain unconfirmed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Change methods and URLs, move compound keys into the body, and remove REST.li-specific headers.\nApply the field mappings above. Keep the 100-entry cap and prevent duplicate keys in each update and delete batch.\nMatch every response by compound key. Handle entry errors separately from whole-request failures.\nTest your request builder locally with the same interaction ID for update and deletion. Check that each interaction has exactly one candidate association, mapped directions use OUTBOUND or INBOUND or the field is omitted, timestamps remain milliseconds but become JSON strings, and dataProvider is absent.\nTest your response parser with reordered keyed results, an entry error, an incomplete echoed key, and a missing result. Do not treat an HTTP success or a success marker as stored-field verification.\nConfirm application access and accepted version before running approved create, update, and delete scenarios. Establish failure and retry handling before rollout; no new read-back API is available.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Review the REST reference and preserve existing CRM ACL setup.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
   "Title": "API version migrations",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
@@ -70,14 +69,14 @@
           {
             "Text": "202604",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202604"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202604"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202604-latest"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202604-latest"
             ],
             "Values": []
           }
@@ -96,15 +95,15 @@
           {
             "Text": "202603",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202603"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202603"
             ],
             "Values": []
           },
           {
             "Text": "RSC | CRM Connect",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202603",
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes?view=li-lts-2026-04#version-202603"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202603",
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes?view=li-lts-2026-11#version-202603"
             ],
             "Values": []
           }
@@ -123,14 +122,14 @@
           {
             "Text": "202602",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202602"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202602"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202602"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202602"
             ],
             "Values": []
           }
@@ -149,14 +148,14 @@
           {
             "Text": "202512",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202512"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202512"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202512"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202512"
             ],
             "Values": []
           }
@@ -175,14 +174,14 @@
           {
             "Text": "202511",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202511"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202511"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202511"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202511"
             ],
             "Values": []
           }
@@ -201,14 +200,14 @@
           {
             "Text": "202510",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202510"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202510"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202510"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202510"
             ],
             "Values": []
           }
@@ -227,14 +226,14 @@
           {
             "Text": "202508.02",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-20250802"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-20250802"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-20250802"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-20250802"
             ],
             "Values": []
           }
@@ -253,14 +252,14 @@
           {
             "Text": "202508",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202508"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202508"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202508"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202508"
             ],
             "Values": []
           }
@@ -279,14 +278,14 @@
           {
             "Text": "202507",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202507"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202507"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202507"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202507"
             ],
             "Values": []
           }
@@ -305,14 +304,14 @@
           {
             "Text": "202504",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202504"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202504"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202504"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202504"
             ],
             "Values": []
           }
@@ -331,41 +330,19 @@
           {
             "Text": "202501",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-04#version-202501"
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations?view=li-lts-2026-11#version-202501"
             ],
             "Values": []
           },
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202501"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202501"
             ],
             "Values": []
           }
         ]
       ]
-    },
-    {
-      "Kind": "text",
-      "Section": "Migration timeline",
-      "Anchor": "migration-timeline",
-      "SectionPath": [
-        "Migration timeline"
-      ],
-      "Text": "Note",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "text",
-      "Section": "Migration timeline",
-      "Anchor": "migration-timeline",
-      "SectionPath": [
-        "Migration timeline"
-      ],
-      "Text": "All endpoints introduced or updated in earlier versions remain fully supported in the latest API version (202604). Use the latest LinkedIn-Version header to access the most recent features while retaining compatibility with all previously versioned endpoints.",
-      "Headers": [],
-      "Rows": []
     },
     {
       "Kind": "text",

@@ -1,0 +1,1405 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/delete-integrations",
+  "Title": "Delete ATS integrations",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-integration-types",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/delete-integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-types",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Delete ATS integrations",
+      "Anchor": "delete-ats-integrations",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete ATS integrations",
+      "Anchor": "delete-ats-integrations",
+      "SectionPath": [],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete ATS integrations",
+      "Anchor": "delete-ats-integrations",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Details",
+      "Anchor": "",
+      "SectionPath": [
+        "API Details"
+      ],
+      "Text": "As partners, use this method for development applications only and not for production applications.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API Endpoints",
+      "Anchor": "",
+      "SectionPath": [
+        "API Endpoints"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/integrations?ids=List((integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:IN_ATS_INDICATOR,tenantType:RECRUITER))",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API Endpoints",
+      "Anchor": "",
+      "SectionPath": [
+        "API Endpoints"
+      ],
+      "Text": "DELETE https://api.linkedin.com/v2/atsIntegrations/integrationContext=urn:li:organization:1234567\u0026integrationType=IN_ATS_INDICATOR\u0026tenantType=RECRUITER\u0026dataProvider=ATS",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "API Authorization"
+      ],
+      "Text": "This API is governed by OAuth 2 authorization and you must pass an access token of type Bearer in your request as Authorization header.\nThe access token is obtained via OAuth 2 Client Credentials flow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "API Authorization"
+      ],
+      "Text": "OAuth Application: You must use your Customer Application\u0027s Client ID and Client Secret to obtain this access token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API Request Headers",
+      "Anchor": "",
+      "SectionPath": [
+        "API Request Headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {accessToken}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202602",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "X-Restli-Protocol-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "2.0.0",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API Request Headers",
+      "Anchor": "",
+      "SectionPath": [
+        "API Request Headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {accessToken}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202603",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "X-Restli-Protocol-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "2.0.0",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API Request Headers",
+      "Anchor": "",
+      "SectionPath": [
+        "API Request Headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {accessToken}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202604",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "X-Restli-Protocol-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "2.0.0",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API Request Headers",
+      "Anchor": "",
+      "SectionPath": [
+        "API Request Headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {accessToken}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API Request Parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "API Request Parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use your ATS tenant type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization or contract ID for this integration The format should be urn:li:organization:{id} or urn:li:contract:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use customer\u0027s integration type. See here for possible values.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-types?view=li-lts-2026-11#integration-types"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample Delete Request",
+      "Anchor": "",
+      "SectionPath": [
+        "Sample Delete Request"
+      ],
+      "Text": "curl --location --request DELETE \u0027https://api.linkedin.com/rest/integrations?ids=List((integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:PROFILE_PLUGIN,tenantType:RECRUITER))\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--header \u0027LinkedIn-Version: 202602\u0027 \\\n--header \u0027X-Restli-Protocol-Version: 2.0.0\u0027 \\\n--header \u0027Content-Type: application/json\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample Delete Request",
+      "Anchor": "",
+      "SectionPath": [
+        "Sample Delete Request"
+      ],
+      "Text": "curl --location --request DELETE \u0027https://api.linkedin.com/rest/integrations?ids=List((integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:PROFILE_PLUGIN,tenantType:RECRUITER))\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--header \u0027LinkedIn-Version: 202603\u0027 \\\n--header \u0027X-Restli-Protocol-Version: 2.0.0\u0027 \\\n--header \u0027Content-Type: application/json\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample Delete Request",
+      "Anchor": "",
+      "SectionPath": [
+        "Sample Delete Request"
+      ],
+      "Text": "curl --location --request DELETE \u0027https://api.linkedin.com/rest/integrations?ids=List((integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:PROFILE_PLUGIN,tenantType:RECRUITER))\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-Restli-Protocol-Version: 2.0.0\u0027 \\\n--header \u0027Content-Type: application/json\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Delete Request",
+      "Anchor": "",
+      "SectionPath": [
+        "Sample Delete Request"
+      ],
+      "Text": "Delete an IN_ATS_INDICATOR integration:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample Delete Request",
+      "Anchor": "",
+      "SectionPath": [
+        "Sample Delete Request"
+      ],
+      "Text": "DELETE https://api.linkedin.com/v2/atsIntegrations/integrationContext=urn:li:organization:1234567\u0026integrationType=IN_ATS_INDICATOR\u0026tenantType=RECRUITER\u0026dataProvider=ATS",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Delete Request",
+      "Anchor": "",
+      "SectionPath": [
+        "Sample Delete Request"
+      ],
+      "Text": "Delete a ONE_CLICK_EXPORT integration:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample Delete Request",
+      "Anchor": "",
+      "SectionPath": [
+        "Sample Delete Request"
+      ],
+      "Text": "DELETE https://api.linkedin.com/v2/atsIntegrations/integrationContext=urn:li:organization:1234567\u0026integrationType=ONE_CLICK_EXPORT\u0026tenantType=RECRUITER\u0026dataProvider=ATS",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample Delete Response",
+      "Anchor": "",
+      "SectionPath": [
+        "Sample Delete Response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:PROFILE_PLUGIN,tenantType:RECRUITER)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Delete Response",
+      "Anchor": "",
+      "SectionPath": [
+        "Sample Delete Response"
+      ],
+      "Text": "The API will return 204 for successful delete call.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Integrations REST operations",
+      "Anchor": "integrations-rest-operations",
+      "SectionPath": [
+        "Integrations REST operations"
+      ],
+      "Text": "Delete integrations only for development applications, not production applications. Deletion uses the same customer application\u0027s token. It removes the integration\u0027s configurations, then the integration. This API can\u0027t restore a deleted integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete REST authorization and request headers",
+      "Anchor": "delete-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete REST authorization and request headers"
+      ],
+      "Text": "Use the customer application\u0027s client-credentials access token. Both application API access and an integration created during onboarding are required. An application without API access receives 403. Make calls server-side and in real time; don\u0027t resend an enabled integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete REST authorization and request headers",
+      "Anchor": "delete-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete REST authorization and request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer application access token, formatted as Bearer {token}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version in YYYYMM format, such as 202611.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type for a JSON request body. Use application/json for POST operations.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Conditional: required when sending a JSON body",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete REST authorization and request headers",
+      "Anchor": "delete-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete REST authorization and request headers"
+      ],
+      "Text": "Each POST accepts an optional JSON body with up to 100 items in keys or envelopes. No body, {}, a missing or null array, and an empty array each return 200 with {\u0022context\u0022: {}, \u0022responses\u0022: []} and do no work. A null body or invalid JSON fails with 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete REST authorization and request headers",
+      "Anchor": "delete-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete REST authorization and request headers"
+      ],
+      "Text": "Caution",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete REST authorization and request headers",
+      "Anchor": "delete-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete REST authorization and request headers"
+      ],
+      "Text": "Generate the token with the customer application\u0027s client ID and secret. Make these calls server-side and in real time, never from browser code. Leave enabled integrations out of update batches.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete REST authorization and request headers",
+      "Anchor": "delete-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete REST authorization and request headers"
+      ],
+      "Text": "Each application can make up to 5,000 calls a day to these REST operations, counted separately from REST.li calls to integrations. The limit resets at midnight UTC. Calls return 429 after the daily limit is reached, until the reset.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete integration key",
+      "Anchor": "delete-integration-key",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete REST authorization and request headers",
+        "Delete integration key"
+      ],
+      "Text": "Provide these three fields in each integration key. The containing array has separate presence requirements in the operation\u0027s request fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete integration key",
+      "Anchor": "delete-integration-key",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete REST authorization and request headers",
+        "Delete integration key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s context from onboarding, urn:li:organization:{id} or urn:li:contract:{id}, where {id} is a number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenant for the integration. Supported values in this contract are RECRUITER and JOBS; use the value assigned to your integration.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feature assigned to the customer integration. Use the program\u0027s documented integration type, such as ONE_CLICK_EXPORT for RSC or CRM_ONE_CLICK_EXPORT for CRM.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete integration key",
+      "Anchor": "delete-integration-key",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete REST authorization and request headers",
+        "Delete integration key"
+      ],
+      "Text": "Refer to integration types and CRM integration types for program-specific combinations. LinkedIn doesn\u0027t validate tenantType and integrationType combinations. For a key not created for your application, batchGet returns no row, an update returns an error row with code 5, and a delete returns success without deleting anything.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete development integrations",
+      "Anchor": "delete-development-integrations",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete development integrations"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/integrations:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete development integrations",
+      "Anchor": "delete-development-integrations",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete development integrations"
+      ],
+      "Text": "Warning",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete development integrations",
+      "Anchor": "delete-development-integrations",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete development integrations"
+      ],
+      "Text": "Delete integrations only for development applications, not production applications. Deletion uses the same token and needs no additional permission or setup. Deleting an integration also deletes its associated data. It removes the integration\u0027s configurations, then the integration. This API can\u0027t restore a deleted integration. Refer to integration deletion.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete development integrations",
+      "Anchor": "delete-development-integrations",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete development integrations"
+      ],
+      "Text": "Tip",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete development integrations",
+      "Anchor": "delete-development-integrations",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete development integrations"
+      ],
+      "Text": "During development, we recommend keeping no more than 10\u201315 integrations on your development contract to avoid issues with the APIs. Most production customers have 1\u20132 enabled integrations. If your development contract has more than 10\u201315 integrations, submit a support case using the partner support form with the list of integrations to delete.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete request example",
+      "Anchor": "delete-request-example",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete development integrations",
+        "Delete request example"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrations:batchDelete\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022keys\u0022: [\n    {\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n      \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete request fields",
+      "Anchor": "delete-request-fields",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete development integrations",
+        "Delete request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The development integrations to delete, up to 100. Send each key once. With no keys, the response has no rows.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration key[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete response example",
+      "Anchor": "delete-response-example",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete development integrations",
+        "Delete response example"
+      ],
+      "Text": "This example response shows one successful deletion.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete response example",
+      "Anchor": "delete-response-example",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete development integrations",
+        "Delete response example"
+      ],
+      "Text": "{\n  \u0022context\u0022: {},\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete process results and failures",
+      "Anchor": "delete-process-results-and-failures",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete process results and failures"
+      ],
+      "Text": "Match each batch result to its submitted key, not its array position. Read rows use value or error; write rows use success or error. A success: {} acknowledges only that row. A read has no row for a key that isn\u0027t found or couldn\u0027t be read. Read a missing key again before treating it as absent. Writes return one row per key, except an update for REPORTING_INSIGHTS, which changes nothing and returns no row.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete process results and failures",
+      "Anchor": "delete-process-results-and-failures",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete process results and failures"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results returned for this batch.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Result[]",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key associated with the result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration key",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The returned entity for a successful read. It is absent for writes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The acknowledgment for a successful write. It is an empty object, absent for reads.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The failure for this result, rather than a whole-request HTTP error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error code. Do not interpret it as an HTTP status.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The explanation of the entry failure.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete process results and failures",
+      "Anchor": "delete-process-results-and-failures",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete process results and failures"
+      ],
+      "Text": "Each returned row is constructed with a key and one result branch: value or error for reads, success or error for writes. The result key identifies the submitted input, including a key that failed entry validation. Every 200 batch response includes \u0022context\u0022: {} and responses, which is [] when there are no rows. Successful write rows always contain \u0022success\u0022: {}. Error rows contain code and message. Entity fields without a stored value are omitted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete process results and failures",
+      "Anchor": "delete-process-results-and-failures",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete process results and failures"
+      ],
+      "Text": "A whole-request 4xx writes nothing. After a 5xx or timeout, some keys might have been written. Batches aren\u0027t all-or-nothing and writes aren\u0027t exactly-once. Reads can show the earlier state for a few minutes after a write. Wait a few minutes, read the keys with batchGet, and then:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete process results and failures",
+      "Anchor": "delete-process-results-and-failures",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete process results and failures"
+      ],
+      "Text": "For updates, resend only keys still REQUESTED or with the wrong name. Don\u0027t resend an ENABLED key; it fails the whole request with 400. Resending an accepted update can send another INTEGRATION_STATUS_CHANGE notification.\nFor deletes, resend keys still returned and keys with an error row; their configurations might already be gone. A repeated delete returns success even if the integration no longer exists.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete process results and failures",
+      "Anchor": "delete-process-results-and-failures",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete process results and failures"
+      ],
+      "Text": "A key gets an error row with code 3 for a blank or malformed context, a non-numeric organization ID, a missing key field, or a patch containing onboardingStatus. Correct that key or patch before resending it. A missing read row does not distinguish absence from a failed read; it is not proof of deletion.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete request errors",
+      "Anchor": "delete-request-errors",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete process results and failures",
+        "Delete request errors"
+      ],
+      "Text": "If the whole request fails, the API returns one of the following HTTP errors. Branch on the HTTP status, not the response body. Errors for single keys are returned in error rows, as described above.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete request errors",
+      "Anchor": "delete-request-errors",
+      "SectionPath": [
+        "Integrations REST operations",
+        "Delete process results and failures",
+        "Delete request errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP Status",
+        "Cause",
+        "Resolution"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "VERSION_MISSING: the LinkedIn-Version header is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add the LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ILLEGAL_ARGUMENT: the request body is null or isn\u0027t valid JSON.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send a JSON body, for example {\u0022keys\u0022: [...]}.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has more than 100 keys or envelopes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send no more than 100 in each request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A key is repeated in the keys or envelopes array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send each key once.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An envelope in a :batchPartialUpdate request has no patch, or patch is null.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add a patch to each envelope.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A :batchPartialUpdate request includes an integration that the customer already enabled.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Leave enabled integrations out of the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext is a member URN, or a contract URN whose ID isn\u0027t a number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the urn:li:organization:{id} or urn:li:contract:{id} value from onboarding.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "tenantType or integrationType isn\u0027t one of the documented values, for example a lowercase value or UNKNOWN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the values from onboarding, in uppercase.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has an unknown query parameter, for example start or count on :findByRequest.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send only the documented query parameters.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestId is missing, blank or isn\u0027t an id from a push notification.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the id from the push notification, unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EMPTY_ACCESS_TOKEN or INVALID_ACCESS_TOKEN: the access token is missing, expired or not valid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get a new token with the client credentials flow, then retry once.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "On :findByRequest, LinkedIn sent the requestId to another application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the token of the application that got the push notification.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Your application doesn\u0027t have the required permissions.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the customer application\u0027s credentials. If the error continues, contact your LinkedIn partner manager.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The method, path or version is wrong, for example a GET request to :batchGet, q=request sent to :findByRequest, or an earlier version such as 202604.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the method and URL shown for the operation, with LinkedIn-Version: 202611.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NONEXISTENT_VERSION: the LinkedIn-Version value isn\u0027t active for this request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use an active version enabled for your integration. Don\u0027t retry an inactive version unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "TOO_MANY_REQUESTS: your application reached a call limit.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff. After the daily limit is reached, requests fail until the limit resets at midnight UTC. The response has no Retry-After header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An error or a timeout on LinkedIn.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry reads with exponential backoff. For an update or a delete, read the keys back before you resend anything. If the same request keeps failing, send fewer keys, and only send requestId values returned by LinkedIn, unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    }
+  ]
+}

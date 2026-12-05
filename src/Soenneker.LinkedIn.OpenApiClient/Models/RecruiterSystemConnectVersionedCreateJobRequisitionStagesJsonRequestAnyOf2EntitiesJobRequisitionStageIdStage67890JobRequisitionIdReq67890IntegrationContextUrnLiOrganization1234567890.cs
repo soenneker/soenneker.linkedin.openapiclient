@@ -33,13 +33,13 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Time at which the stage was created in the partner system. This is epoch timestamp in milliseconds (UTC) and should not be a future time.Documented type: UTC Epoch MillisecondsRequirement: Required</summary>
-        public long? ExternalCreatedAt { get => _explicitNullValueExternalCreatedAt; set { _explicitNullValueExternalCreatedAt = value; AdditionalData?.Remove("externalCreatedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalCreatedAt"); else _explicitNullProperties?.Remove("externalCreatedAt"); } }
-        private long? _explicitNullValueExternalCreatedAt = default!;
-        /// <summary>Time at which the stage was last modified in the partner system. This is epoch timestamp in milliseconds (UTC) and should not be a future timeDocumented type: UTC Epoch MillisecondsRequirement: Required</summary>
-        public long? ExternalLastModifiedAt { get => _explicitNullValueExternalLastModifiedAt; set { _explicitNullValueExternalLastModifiedAt = value; AdditionalData?.Remove("externalLastModifiedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalLastModifiedAt"); else _explicitNullProperties?.Remove("externalLastModifiedAt"); } }
-        private long? _explicitNullValueExternalLastModifiedAt = default!;
-        /// <summary>Name of the stage in partner system.Documented type: StringRequirement: Required</summary>
+        /// <summary>The externalCreatedAt property</summary>
+        public int? ExternalCreatedAt { get => _explicitNullValueExternalCreatedAt; set { _explicitNullValueExternalCreatedAt = value; AdditionalData?.Remove("externalCreatedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalCreatedAt"); else _explicitNullProperties?.Remove("externalCreatedAt"); } }
+        private int? _explicitNullValueExternalCreatedAt = default!;
+        /// <summary>The externalLastModifiedAt property</summary>
+        public int? ExternalLastModifiedAt { get => _explicitNullValueExternalLastModifiedAt; set { _explicitNullValueExternalLastModifiedAt = value; AdditionalData?.Remove("externalLastModifiedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalLastModifiedAt"); else _explicitNullProperties?.Remove("externalLastModifiedAt"); } }
+        private int? _explicitNullValueExternalLastModifiedAt = default!;
+        /// <summary>The stageName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StageName { get => _explicitNullValueStageName; set { _explicitNullValueStageName = value; AdditionalData?.Remove("stageName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageName"); else _explicitNullProperties?.Remove("stageName"); } }
@@ -49,10 +49,10 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string StageName { get => _explicitNullValueStageName; set { _explicitNullValueStageName = value; AdditionalData?.Remove("stageName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageName"); else _explicitNullProperties?.Remove("stageName"); } }
         private string _explicitNullValueStageName = default!;
 #endif
-        /// <summary>Order/Sequence of the stage in job requisition pipeline in partner system.Documented type: IntegerRequirement: Required</summary>
+        /// <summary>The stageOrder property</summary>
         public int? StageOrder { get => _explicitNullValueStageOrder; set { _explicitNullValueStageOrder = value; AdditionalData?.Remove("stageOrder"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageOrder"); else _explicitNullProperties?.Remove("stageOrder"); } }
         private int? _explicitNullValueStageOrder = default!;
-        /// <summary>Status of job requisition stage. Available options are: ACTIVE, INACTIVE. Default value is ACTIVE if not applicable.Documented type: StringRequirement: Optional</summary>
+        /// <summary>The stageStatus property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StageStatus { get => _explicitNullValueStageStatus; set { _explicitNullValueStageStatus = value; AdditionalData?.Remove("stageStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageStatus"); else _explicitNullProperties?.Remove("stageStatus"); } }
@@ -62,7 +62,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string StageStatus { get => _explicitNullValueStageStatus; set { _explicitNullValueStageStatus = value; AdditionalData?.Remove("stageStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageStatus"); else _explicitNullProperties?.Remove("stageStatus"); } }
         private string _explicitNullValueStageStatus = default!;
 #endif
-        /// <summary>This denotes the “type” of stage. Eg. is it a pre_application stage, interview stage etc. This should be provided if partner&apos;s stageName can be grouped into one of the provided options. Available options are: PRE_APPLICATION, CONTACTED, APPLIED, SCREEN, INTERVIEW, REFERENCE_CHECK, OFFER, PRE_HIRE, HIRED, DISPOSITIONED, SHORTLISTED, HIRING_MANAGER_REVIEW, UNKNOWN. Default value is UNKNOWN if not applicable.Documented type: StringRequirement: Optional</summary>
+        /// <summary>The stageType property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StageType { get => _explicitNullValueStageType; set { _explicitNullValueStageType = value; AdditionalData?.Remove("stageType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageType"); else _explicitNullProperties?.Remove("stageType"); } }
@@ -97,8 +97,8 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(6)
             {
-                { "externalCreatedAt", n => { ExternalCreatedAt = n.GetLongValue(); } },
-                { "externalLastModifiedAt", n => { ExternalLastModifiedAt = n.GetLongValue(); } },
+                { "externalCreatedAt", n => { ExternalCreatedAt = n.GetIntValue(); } },
+                { "externalLastModifiedAt", n => { ExternalLastModifiedAt = n.GetIntValue(); } },
                 { "stageName", n => { StageName = n.GetStringValue(); } },
                 { "stageOrder", n => { StageOrder = n.GetIntValue(); } },
                 { "stageStatus", n => { StageStatus = n.GetStringValue(); } },
@@ -112,8 +112,8 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteLongValue("externalCreatedAt", ExternalCreatedAt);
-            writer.WriteLongValue("externalLastModifiedAt", ExternalLastModifiedAt);
+            writer.WriteIntValue("externalCreatedAt", ExternalCreatedAt);
+            writer.WriteIntValue("externalLastModifiedAt", ExternalLastModifiedAt);
             writer.WriteStringValue("stageName", StageName);
             writer.WriteIntValue("stageOrder", StageOrder);
             writer.WriteStringValue("stageStatus", StageStatus);

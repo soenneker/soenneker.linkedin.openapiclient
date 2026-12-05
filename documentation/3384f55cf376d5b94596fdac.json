@@ -1,0 +1,942 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+  "Title": "Migrate attachments from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate attachments from REST.li to REST",
+      "Anchor": "migrate-attachments-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate attachment batch update and delete calls from REST.li to REST in API version 202611. Refer to the attachment reference for request and response definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate attachments from REST.li to REST",
+      "Anchor": "migrate-attachments-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate attachments from REST.li to REST",
+      "Anchor": "migrate-attachments-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate attachments from REST.li to REST",
+      "Anchor": "migrate-attachments-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The migration changes routes, request bodies, and response parsing. Uploading file bytes remains a separate workflow; these batch operations manage attachment metadata and existing file references.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate attachments from REST.li to REST",
+      "Anchor": "migrate-attachments-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate attachments from REST.li to REST",
+      "Anchor": "migrate-attachments-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Send internalAttachmentUrn as a URN string, as in REST.li. Send timestamps as JSON strings, as in the examples, or keep sending JSON numbers, as in REST.li.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migration preparation",
+      "Anchor": "migration-preparation",
+      "SectionPath": [
+        "Migration preparation"
+      ],
+      "Text": "Obtain a real uploaded file reference before syncing attachment metadata.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migration preparation",
+      "Anchor": "migration-preparation",
+      "SectionPath": [
+        "Migration preparation"
+      ],
+      "Text": "The upload workflow is unchanged: POST /v2/hireMediaUrl returns 201 with the signed URL in x-linkedin-id; POST the file bytes to that URL. The upload returns 201 with a location header. Remove its leading / and prefix it with urn:li:ambryBlob: to form the file reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "PUT /rest/attachments",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/attachments:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "DELETE /rest/attachments",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/attachments:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Send Authorization, LinkedIn-Version: 202611, and Content-Type: application/json for the REST calls. Stop sending x-restli-method and X-Restli-Protocol-Version on those calls.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request changes",
+      "Anchor": "request-changes",
+      "SectionPath": [
+        "Request changes"
+      ],
+      "Text": "Move compound keys from REST.li request parameters into the JSON body. Updates require envelopes, each with both key and value; deletes require keys. Every key and metadata field is required within its containing object. Both arrays are required but can be empty; an empty batch does nothing and returns no results. Refer to Batch error handling for the complete input outcomes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request changes",
+      "Anchor": "request-changes",
+      "SectionPath": [
+        "Request changes"
+      ],
+      "Text": "Keep the associated entity identifier, organization, attachment identifier, entity type, and attachment type in the compound key. Send internalAttachmentUrn as the same URN string used in REST.li, in the form urn:li:ambryBlob:{id}. Timestamps accept JSON integers or strings of digits containing milliseconds since the Unix epoch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "The update pair retains the same attachment identifiers, file name, file reference, and timestamps. The deletion pair retains the same compound key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "Both REST.li examples use LinkedIn-Version: 202604.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Update: REST.li",
+      "Anchor": "update-restli",
+      "SectionPath": [
+        "Before and after requests",
+        "Update: REST.li"
+      ],
+      "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/attachments?ids[0].externalReferenceEntityId=application-001\u0026ids[0].externalAttachmentId=attachment-001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A123456\u0026ids[0].externalReferenceEntityType=APPLICATION\u0026ids[0].attachmentType=RESUME\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027{\n    \u0022entities\u0022: {\n      \u0022externalReferenceEntityId=application-001\u0026externalAttachmentId=attachment-001\u0026integrationContext=urn%3Ali%3Aorganization%3A123456\u0026externalReferenceEntityType=APPLICATION\u0026attachmentType=RESUME\u0022:\n       {\n        \u0022externalFileName\u0022: \u0022resume.pdf\u0022,\n        \u0022internalAttachmentUrn\u0022: \u0022urn:li:ambryBlob:{blobId}\u0022,\n        \u0022fileType\u0022: \u0022PDF\u0022,\n        \u0022externalCreatedAt\u0022: 1757552826000,\n        \u0022externalLastModifiedAt\u0022: 1757552826000\n      }\n    }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Update: REST",
+      "Anchor": "update-rest",
+      "SectionPath": [
+        "Before and after requests",
+        "Update: REST"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/attachments:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalReferenceEntityId\u0022: \u0022application-001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022,\n        \u0022externalAttachmentId\u0022: \u0022attachment-001\u0022,\n        \u0022externalReferenceEntityType\u0022: \u0022APPLICATION\u0022,\n        \u0022attachmentType\u0022: \u0022RESUME\u0022\n      },\n      \u0022value\u0022: {\n        \u0022externalFileName\u0022: \u0022resume.pdf\u0022,\n        \u0022fileType\u0022: \u0022PDF\u0022,\n        \u0022internalAttachmentUrn\u0022: \u0022urn:li:ambryBlob:{blobId}\u0022,\n        \u0022externalCreatedAt\u0022: \u00221757552826000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221757552826000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete: REST.li",
+      "Anchor": "delete-restli",
+      "SectionPath": [
+        "Before and after requests",
+        "Delete: REST.li"
+      ],
+      "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/attachments?ids[0].externalReferenceEntityId=application-001\u0026ids[0].externalAttachmentId=attachment-001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A123456\u0026ids[0].externalReferenceEntityType=APPLICATION\u0026ids[0].attachmentType=RESUME\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete: REST",
+      "Anchor": "delete-rest",
+      "SectionPath": [
+        "Before and after requests",
+        "Delete: REST"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/attachments:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalReferenceEntityId\u0022: \u0022application-001\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022,\n      \u0022externalAttachmentId\u0022: \u0022attachment-001\u0022,\n      \u0022externalReferenceEntityType\u0022: \u0022APPLICATION\u0022,\n      \u0022attachmentType\u0022: \u0022RESUME\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "The paths below are relative to an update envelope\u0027s key or value. For deletion, the same key fields appear in each keys item. Every request field is required. The required top-level arrays can be empty. Nested requirements apply within their containing request object; they do not describe response-field requirements.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key.attachmentType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.attachmentType; Enum: RESUME; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.attachmentType; String; RESUME. Required in each key for both operations.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep RESUME in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.externalAttachmentId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalAttachmentId; String; Required; maximum 50 characters",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalAttachmentId; String. Required; can\u0027t be blank; maximum 50 characters.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the identifier in the key. Validate its length locally; no specific overlength error is guaranteed.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.externalReferenceEntityId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalReferenceEntityId; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalReferenceEntityId; String. Required; can\u0027t be blank.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the associated application identifier in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.externalReferenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalReferenceEntityType; Enum: APPLICATION, CANDIDATE; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalReferenceEntityType; String; APPLICATION only for partner requests. Required in each key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send APPLICATION. The historical enum declaration does not authorize a candidate workflow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext; String. Required in each key; one organization per call, connected to your application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the organization URN in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.attachmentType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.attachmentType; Not sent in the body; part of the key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Keep it in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalAttachmentId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalAttachmentId; Not sent in the body; part of the key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Keep it in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt; Number (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt; Integer or string of digits; Required; positive UTC epoch milliseconds, not in the future.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep a JSON integer or send a string of digits.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalFileName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalFileName; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalFileName; String. Required; can\u0027t be blank.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the file name in value.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt; Number (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt; Integer or string of digits; Required; positive UTC epoch milliseconds, not in the future or earlier than externalCreatedAt.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep a JSON integer or send a string of digits.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalReferenceEntityId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalReferenceEntityId; Not sent in the body; part of the key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Keep it in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalReferenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalReferenceEntityType; Not sent in the body; part of the key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Keep it in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.fileType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.fileType; Enum: TXT, DOC, DOCX, PDF; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.fileType; String; TXT, DOC, DOCX, PDF. Required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send an uppercase listed value. Don\u0027t send UNKNOWN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.integrationContext; Not sent in the body; part of the key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Keep it in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.internalAttachmentUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.internalAttachmentUrn; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.internalAttachmentUrn; String; Required. Use the same urn:li:ambryBlob:{id} value as in REST.li.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use a real upload reference. A malformed URN fails the whole request. A fabricated reference can fail deletion with entry code 13 on every attempt.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "APPLICATION is the only partner request value in both REST.li and REST. The historical CANDIDATE enum declaration does not authorize a partner candidate workflow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after responses",
+      "Anchor": "before-and-after-responses",
+      "SectionPath": [
+        "Before and after responses"
+      ],
+      "Text": "Each pair shows one successful entry for the same attachment. Identifiers are aligned with the requests above. The examples compare response bodies, not whole-request HTTP statuses.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Update: REST.li response",
+      "Anchor": "update-restli-response",
+      "SectionPath": [
+        "Before and after responses",
+        "Update: REST.li response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(attachmentType:RESUME,externalAttachmentId:attachment-001,externalReferenceEntityId:application-001,externalReferenceEntityType:APPLICATION,integrationContext:urn:li:organization:123456)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Update: REST response",
+      "Anchor": "update-rest-response",
+      "SectionPath": [
+        "Before and after responses",
+        "Update: REST response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalReferenceEntityId\u0022: \u0022application-001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022,\n        \u0022externalAttachmentId\u0022: \u0022attachment-001\u0022,\n        \u0022externalReferenceEntityType\u0022: \u0022APPLICATION\u0022,\n        \u0022attachmentType\u0022: \u0022RESUME\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete: REST.li response",
+      "Anchor": "delete-restli-response",
+      "SectionPath": [
+        "Before and after responses",
+        "Delete: REST.li response"
+      ],
+      "Text": "{\n\u0022results\u0022:\n{\u0022attachmentType=RESUME\u0026externalAttachmentId=attachment-001\u0026externalReferenceEntityId=application-001\u0026externalReferenceEntityType=APPLICATION\u0026integrationContext=urn%3Ali%3Aorganization%3A123456\u0022:{\u0022status\u0022:204}\n},\n\u0022errors\u0022:{}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete: REST response",
+      "Anchor": "delete-rest-response",
+      "SectionPath": [
+        "Before and after responses",
+        "Delete: REST response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalReferenceEntityId\u0022: \u0022application-001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022,\n        \u0022externalAttachmentId\u0022: \u0022attachment-001\u0022,\n        \u0022externalReferenceEntityType\u0022: \u0022APPLICATION\u0022,\n        \u0022attachmentType\u0022: \u0022RESUME\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "",
+      "Headers": [
+        "REST.li",
+        "REST",
+        "Parser change"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "results and errors maps keyed by serialized identity",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses array with a key object per entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Match each result by key, not request position. Results from attachment processing appear first, followed by entries that failed conversion before processing.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Successful entry with status: 204",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Successful entry with success: {}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the empty success marker; do not expect an attachment entity or a result wrapper.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errors map",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry error with code and message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the entry error schema. Canonical entry codes are not HTTP statuses.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-11\u0026preserve-view=true#entry-error-schema"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "A completed batch contains the required responses array, with one result per submitted entry. Each result includes all five key fields and exactly one of success and error. Empty batches return no results. Deleting a missing attachment returns success.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "Completed batches return HTTP 200, including mixed and empty batches. Empty batches return {\u0022responses\u0022:[]}.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "Whole-request errors use Content-Type: application/json, a numeric HTTP status, and message. Act on HTTP status, not message text; rare failures can return a different body. A whole-request 4xx has no responses array and writes or deletes nothing.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "Invalid JSON, an unlisted or incorrectly cased enum value, or more than 100 items fail the whole request with HTTP 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "Missing bodies or collections, null collections, and empty arrays are treated as empty batches. Continue to send the required collections and fields rather than relying on this fallback. Null fields are treated as omitted; no stored metadata is preserved. Invalid keys or malformed file URNs fail the whole request. Missing or blank external IDs fail the whole update request, but only the affected delete entry with code 3. Missing update values or metadata, blank filenames, zero timestamps, and reversed timestamp ordering fail the entry with code 3. Negative or nonnumeric timestamps fail the whole request with HTTP 400. Refer to the input-outcome table for the full breakdown.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Both REST batch operations accept up to 100 items, with each key only once. The compared REST.li contract also has a 100-item batch limit. Empty arrays are valid. The REST.li quota is unchanged: 1,000,000 requests per UTC day for rest/attachments. Refer to Throttle limits.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "An update replaces stored metadata for an existing key. Deleting a missing attachment succeeds. A successful delete removes both the record and uploaded file during the call. If the file is already gone, deletion still succeeds. Other file-deletion failures return code 13 and keep the record; resend that key later. No additional retention period is promised.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Fix HTTP 400, 401, or 403 before resending. After a 5xx, timeout, or dropped connection, resend the latest data for every key with backoff. Never resend older data after newer data. Exactly-once processing isn\u0027t guaranteed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "For an entry error, fix code 3 (INVALID_ARGUMENT) before resending that entry. Resend entries with code 13 (INTERNAL) or, for deletes, 14 (UNAVAILABLE) later with backoff. A fabricated file reference can fail deletion repeatedly with 13; use a reference from the upload workflow. A missing attachment returns success, not code 5 (NOT_FOUND).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adoption checklist",
+      "Anchor": "adoption-checklist",
+      "SectionPath": [
+        "Adoption checklist"
+      ],
+      "Text": "Obtain a real file reference through the separate upload workflow before syncing metadata.\nReplace update and deletion calls with the REST routes and headers shown above. Send compound keys in envelopes[].key or keys[], respectively.\nKeep identity fields in the key. Send every required key and metadata field, APPLICATION, RESUME, and an uppercase listed fileType. Verify file-reference and timestamp handling in your integration before rollout.\nUpdate parsers for keyed responses entries and direct success or error members. Keep entry status codes separate from whole-request HTTP statuses.\nTest request builders with zero, one, 100, and 101 items. Accept empty arrays and prevent batches over 100 items. Test missing fields, invalid enums, mixed results, and key-based response correlation.\nIn an approved test environment, exercise actual upload, metadata update, and attachment deletion with a real file reference before rollout. Monitor whole-request failures and individual entry errors separately.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

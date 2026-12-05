@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-cert-module2",
   "Title": "Module 2 - Customer Application Provisioning and Job Board Setup",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/customer-configuration",
@@ -149,7 +148,7 @@
           {
             "Text": "If your ATS needs any specific url domain to be allowed to launch the PJP Onboarding widget, demonstrate that the urls are passed in appropriate manner while creating the child / customer application. Provisioning API",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/provisioning-api?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/provisioning-api?view=li-lts-2026-11"
             ],
             "Values": []
           }

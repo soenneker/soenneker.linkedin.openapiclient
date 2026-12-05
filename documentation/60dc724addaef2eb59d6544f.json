@@ -1,11 +1,10 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module3",
   "Title": "Module 3 - Retrieve Data from LinkedIn",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/query-tunneling",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
@@ -345,7 +344,7 @@
           {
             "Text": "\u2022 Fields consumed through 1CE and from mailStubs are clearly documented in customer-facing documentation.\u2022 LinkedIn understands field usage for 1CE and mailStubs, including which StubProfile fields are and are not incorporated.\u2022 This mapping is a certification prerequisite used for verification by LinkedIn (code review).Related documentation: InMail stub profiles",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -409,7 +408,7 @@
           {
             "Text": "\u2022 After refresh, the chosen LinkedIn profile is still displayed in the Profile Widget.\u2022 The ATS candidate \u2194 LinkedIn profile mapping is updated (person URN attached).Related documentation: Attach a person URN to a candidate",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-04#attach-person-urn-to-candidate"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11#attach-person-urn-to-candidate"
             ],
             "Values": []
           }
@@ -490,7 +489,7 @@
           {
             "Text": "\u2022 Pagination and timeRange.start or timeRange.end are used to retrieve all results (full history of received and sent InMails from Recruiter).\u2022 The InMail appears in the results.\u2022 Both public and private InMail messages are displayed in the ATS. Private InMail content is returned only when the querying user is the sender; public InMails are not sender-filtered.Related documentation: Retrieve InMail History",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -509,7 +508,7 @@
           {
             "Text": "\u2022 Demonstrate the frequency at which you call mailStubs. A new member creates a new record; an existing member updates the existing record (no duplicate) \u2014 including when the second InMail originates from a different Recruiter user.\u2022 All stub-profile field values match (LinkedIn unique identifier, name, title, company, region, email, phone).\u2022 Pagination is used to retrieve all stub profiles.Related documentation: InMail stub profiles",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -544,7 +543,7 @@
           {
             "Text": "\u2022 If you implement seatholder retrieval, you use the versioned seatsV2 API (rest/seatsV2 with the LinkedIn-Version header) with pagination (start and count). A request without pagination parameters returns only 10 records by default.\u2022 You demonstrate through code snippet or screenshot that pagination and the versioned rest/ endpoint with the LinkedIn-Version header are used.\u2022 Person URN is used to match ATS users to Recruiter seatholders.Related documentation: Retrieve Recruiter contract seatholders",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -579,7 +578,7 @@
           {
             "Text": "\u2022 The list of deleted profiles displayed to the customer matches the list retrieved from LinkedIn.\u2022 Any profiles the customer deletes are removed from the ATS.\u2022 LinkedIn-specific fields such as personURN and LinkedIn Profile URL are not saved for a closed candidate.\u2022 Legal obligation: a deleted account can be reactivated within 21 days; after 21 days it is purged into this endpoint. You must query it at least once every 30 days and notify customers they may need to delete data they no longer have a legal basis to process.Related documentation: Retrieve closed candidate profiles",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-04#retrieving-closed-candidate-profiles"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-11#retrieving-closed-candidate-profiles"
             ],
             "Values": []
           }
@@ -642,7 +641,7 @@
           {
             "Text": "\u2022 Demonstrate that the atsIntegration configuration setting for CALLBACK_URL is set.\u2022 [For Connected Projects] Demonstrate the atsIntegration configuration setting for EVAL_CALLBACK_URL is set and the URL is alive. Ensure the ATS can receive and handle a Push Notification with type EXPORT_APPLICATION_EVALUATION whenever a LinkedIn Hiring Assistant Evaluation is made available.Related documentation: Application evaluation customer configuration",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-customer-configuration?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -768,7 +767,7 @@
           {
             "Text": "\u2022 Historical sync uses batched requests.\u2022 Regular sync prefers batching, clubbing same-type API calls per customer.\u2022 Oversized or non-conformant requests use query tunneling.Related documentation: Query Tunneling",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/query-tunneling?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/query-tunneling?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -787,7 +786,7 @@
           {
             "Text": "\u2022 Each RSC push notification type is handled in your code. RSC push notification types include EXPORT_CANDIDATE_PROFILE and INTEGRATION_STATUS_CHANGE.\u2022 Processing is routed correctly for each type, and an unknown type doesn\u2019t break the callback endpoint.Related documentation: Receive Push Events",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events?view=li-lts-2026-11"
             ],
             "Values": []
           }

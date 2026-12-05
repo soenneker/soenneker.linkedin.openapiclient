@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module4",
   "Title": "Module 4 - Sync ACLs",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/acl-overview",
@@ -307,14 +306,14 @@
           {
             "Text": "Map entity ACL and assignee data models (certification prerequisite)1. Produce a field-level mapping of your ATS security-group or role \u2192 the LinkedIn entityAcl schema (entityAclId, entityId, entityType = JOB_REQUISITION, dataProvider = ATS, integrationContext, externalCreatedAt, externalLastModifiedAt).2. Map your user-membership model \u2192 the entityAclAssignee schema (entityAclId, assignee = person URN, dataProvider = ATS, integrationContext, externalCreatedAt, externalLastModifiedAt).3. State how you resolve each user to a person URN (refer to Bind Customer Users).",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/bind-customer-users?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/bind-customer-users?view=li-lts-2026-11"
             ],
             "Values": []
           },
           {
             "Text": "\u2022 Review the mapping between your ATS security-group or role and user-membership models and the LinkedIn entityAcl and entityAclAssignee schemas.\u2022 This mapping is a certification prerequisite used for the LinkedIn testing and verification (code review).Related documentation: ACL overview",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/acl-overview?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/acl-overview?view=li-lts-2026-11"
             ],
             "Values": []
           }

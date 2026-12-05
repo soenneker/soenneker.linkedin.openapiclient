@@ -1,10 +1,10 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes",
   "Title": "Sync Candidate Notes",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
@@ -16,10 +16,9 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -33,32 +32,1723 @@
       "Section": "Sync Candidate Notes",
       "Anchor": "sync-candidate-notes",
       "SectionPath": [],
-      "Text": "Candidate notes should be sent via the Middleware Platform whenever they are created or updated in your ATS. Use both your candidate identifier and note identifier when syncing candidate notes via API.",
+      "Text": "As a LinkedIn partner, use the candidate notes API to create, update, and delete notes from your applicant tracking system (ATS).",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Sync Candidate Notes",
-      "Anchor": "sync-candidate-notes",
-      "SectionPath": [],
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For existing callers, review the REST.li to REST migration guide.\nUse the same OAuth 2.0 client-credentials access token as for your REST.li integration. These operations do not require a new grant. Refer to the client credentials flow for token acquisition.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request body format.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests Per Day (UTC)",
+        "Records Per Minute"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "rest/candidateNotes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "1,000,000",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "N/A",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Sync Candidate Notes",
-      "Anchor": "sync-candidate-notes",
-      "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "Submit batches of no more than 100 records in sequential order.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Create or update candidate notes",
+      "Anchor": "create-or-update-candidate-notes",
+      "SectionPath": [
+        "Create or update candidate notes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/candidateNotes:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update candidate notes",
+      "Anchor": "create-or-update-candidate-notes",
+      "SectionPath": [
+        "Create or update candidate notes"
+      ],
+      "Text": "Create or update up to 100 candidate notes. Each update replaces the stored note, so provide every field you want to keep. Match returned results by key, not position.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Sample request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/candidateNotes:batchUpdate\nLinkedIn-Version: 202611",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Sample request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/candidateNotes:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalCandidateId\u0022: \u0022candidate_20251219_001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n        \u0022externalNoteId\u0022: \u0022note_20251219_0002\u0022\n      },\n      \u0022value\u0022: {\n        \u0022note\u0022: \u0022interview\u0022,\n        \u0022author\u0022: {\n          \u0022firstName\u0022: \u0022Angela\u0022,\n          \u0022lastName\u0022: \u0022Smith\u0022\n        },\n        \u0022externalCreatedAt\u0022: \u00221767735901000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221767735901000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate notes to create or update, one envelope per note. Maximum 100 per call. Send each note key only once per call. An empty list writes nothing and returns no results.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateCandidateNotesRequest.Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Request fields"
+      ],
+      "Text": "Send the JSON object in the request body. This operation has no path or query parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchUpdateCandidateNotes",
+      "Anchor": "nested-request-fields-for-batchupdatecandidatenotes",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Nested request fields for batchUpdateCandidateNotes"
+      ],
+      "Text": "Each provided object or array item must include its required fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchUpdateCandidateNotes",
+      "Anchor": "nested-request-fields-for-batchupdatecandidatenotes",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Nested request fields for batchUpdateCandidateNotes"
+      ],
+      "Text": "Explicit empty strings for note, author.firstName, and author.lastName are accepted and saved as empty values. If author.firstName is present but author.lastName is omitted, the entry succeeds without a last name. Continue to provide both author names as specified below.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchUpdateCandidateNotesRequest.Envelope request schema",
+      "Anchor": "batchupdatecandidatenotesrequestenvelope-request-schema",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Nested request fields for batchUpdateCandidateNotes",
+        "BatchUpdateCandidateNotesRequest.Envelope request schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key that identifies the note.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidateNoteKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The note data.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidateNote",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "CandidateNoteKey request schema for batchUpdateCandidateNotes",
+      "Anchor": "candidatenotekey-request-schema-for-batchupdatecandidatenotes",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Nested request fields for batchUpdateCandidateNotes",
+        "CandidateNoteKey request schema for batchUpdateCandidateNotes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the candidate to which the note belongs within the partner system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN of the customer who owns the note, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the note within the partner system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "CandidateNote request schema for batchUpdateCandidateNotes",
+      "Anchor": "candidatenote-request-schema-for-batchupdatecandidatenotes",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Nested request fields for batchUpdateCandidateNotes",
+        "CandidateNote request schema for batchUpdateCandidateNotes"
+      ],
+      "Text": "Provide candidate and note identifiers in the key, not the value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "CandidateNote request schema for batchUpdateCandidateNotes",
+      "Anchor": "candidatenote-request-schema-for-batchupdatecandidatenotes",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Nested request fields for batchUpdateCandidateNotes",
+        "CandidateNote request schema for batchUpdateCandidateNotes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "note",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The note text about the candidate.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "author",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The person who wrote the note. An update replaces the stored note, so omitting author removes any author stored earlier.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time the note was created in the partner system, in milliseconds since the Unix epoch (UTC). Send a positive 64-bit integer as a JSON string or number. The time cannot be in the future. The API does not provide a default.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time the note was last modified in the partner system, in milliseconds since the Unix epoch (UTC). Send a positive 64-bit integer as a JSON string or number. The time cannot be in the future. The API does not provide a default.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "CandidateNote request schema for batchUpdateCandidateNotes",
+      "Anchor": "candidatenote-request-schema-for-batchupdatecandidatenotes",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Nested request fields for batchUpdateCandidateNotes",
+        "CandidateNote request schema for batchUpdateCandidateNotes"
+      ],
+      "Text": "The API doesn\u0027t compare the two timestamps. An externalLastModifiedAt earlier than externalCreatedAt is accepted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Actor request schema for batchUpdateCandidateNotes",
+      "Anchor": "actor-request-schema-for-batchupdatecandidatenotes",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Nested request fields for batchUpdateCandidateNotes",
+        "Actor request schema for batchUpdateCandidateNotes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The first name of the person who wrote the note.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last name of the person who wrote the note.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "sample-response",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Sample response"
+      ],
+      "Text": "The call returns HTTP 200 with one entry per processed note, even when some entries fail. Each entry contains its key and either success: {} or error, never both. Success doesn\u0027t return the note. Results might not be in request order; match them by key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "sample-response",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Sample response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalCandidateId\u0022: \u0022candidate_20251219_001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n        \u0022externalNoteId\u0022: \u0022note_20251219_0002\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response fields",
+      "Anchor": "response-fields",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results for processed envelopes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateCandidateNotesResponse.BatchUpdateIndividualResponse[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchUpdateCandidateNotesResponse.BatchUpdateIndividualResponse schema",
+      "Anchor": "batchupdatecandidatenotesresponsebatchupdateindividualresponse-schema",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Response fields",
+        "BatchUpdateCandidateNotesResponse.BatchUpdateIndividualResponse schema"
+      ],
+      "Text": "Each result identifies one note and its update outcome.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchUpdateCandidateNotesResponse.BatchUpdateIndividualResponse schema",
+      "Anchor": "batchupdatecandidatenotesresponsebatchupdateindividualresponse-schema",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Response fields",
+        "BatchUpdateCandidateNotesResponse.BatchUpdateIndividualResponse schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying this result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidateNoteKey",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The empty success marker. The response does not return the submitted note. Either success or error is present, but not both.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error details. Either success or error is present, but not both.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Errors"
+      ],
+      "Text": "A batch can return HTTP 200 even when individual entries fail. Inspect every item in responses, match it by key, and handle its error separately from an HTTP failure. An entry\u0027s numeric code is not an HTTP status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Failure scope",
+        "Entry code",
+        "Message or condition",
+        "Cause",
+        "Corrective action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The body can\u0027t be parsed as JSON, a field has the wrong type, the batch exceeds 100 envelopes, or a key is missing a field or has an invalid organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the request before resending. Nothing in the batch is written.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing note or author first name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An envelope omits note, or includes author without firstName.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the envelope and resend the whole batch. Notes for other candidates in the same batch may already be written; resending them is safe because an update replaces the stored note.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 or 403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Authentication or permission failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The token is missing or invalid, or the application lacks permission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix authentication or permissions before resending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, or 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Server error, unavailability, or timeout",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The outcome is unknown for every key in the batch.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the latest data for every affected key with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCreatedAt is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCreatedAt was omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide externalCreatedAt and resend the failed entry.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalLastModifiedAt is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalLastModifiedAt was omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide externalLastModifiedAt and resend the failed entry.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "13 (INTERNAL)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Write failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The note couldn\u0027t be stored.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the failed entry with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Create or update candidate notes",
+        "Errors"
+      ],
+      "Text": "Entry messages start with the input index and key, for example Entry at index 1 (externalNoteId=note_20251219_0003): . Don\u0027t match message text as a stable error identifier. Other entry codes aren\u0027t expected; handle them like 13.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete candidate notes",
+      "Anchor": "delete-candidate-notes",
+      "SectionPath": [
+        "Delete candidate notes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/candidateNotes:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete candidate notes",
+      "Anchor": "delete-candidate-notes",
+      "SectionPath": [
+        "Delete candidate notes"
+      ],
+      "Text": "Delete up to 100 candidate notes identified by their compound keys. Deleting a note that doesn\u0027t exist returns success, so a repeated delete is safe. Match returned results by key, not position.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete candidate notes",
+      "Anchor": "delete-candidate-notes",
+      "SectionPath": [
+        "Delete candidate notes"
+      ],
+      "Text": "A success: {} result means the API accepted the deletion. All copies of the note data are deleted, but some copies are removed asynchronously. The API does not publish a maximum purge delay.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Sample request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/candidateNotes:batchDelete\nLinkedIn-Version: 202611",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Sample request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/candidateNotes:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalCandidateId\u0022: \u0022candidate_20251219_001\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n      \u0022externalNoteId\u0022: \u0022note_20251219_0002\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The keys of the candidate notes to delete. Maximum 100 per call. Send each key only once per call. An empty list deletes nothing and returns no results.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidateNoteKey[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Request fields"
+      ],
+      "Text": "Send the JSON object in the request body. This operation has no path or query parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "CandidateNoteKey request schema for batchDeleteCandidateNotes",
+      "Anchor": "candidatenotekey-request-schema-for-batchdeletecandidatenotes",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Nested request fields for batchDeleteCandidateNotes",
+        "CandidateNoteKey request schema for batchDeleteCandidateNotes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the candidate in the partner ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the candidate note in the partner ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "sample-response-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Sample response"
+      ],
+      "Text": "The call returns HTTP 200 with one entry per processed key, even when some entries fail. Each entry contains its key and either success: {} or error, never both. Success doesn\u0027t return the deleted note. Results might not be in request order; match them by key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "sample-response-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Sample response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalCandidateId\u0022: \u0022candidate_20251219_001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n        \u0022externalNoteId\u0022: \u0022note_20251219_0002\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response fields",
+      "Anchor": "response-fields-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results for the delete operation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchDeleteCandidateNotesResponse.BatchDeleteIndividualResponse[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchDeleteCandidateNotesResponse.BatchDeleteIndividualResponse schema",
+      "Anchor": "batchdeletecandidatenotesresponsebatchdeleteindividualresponse-schema",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Response fields",
+        "BatchDeleteCandidateNotesResponse.BatchDeleteIndividualResponse schema"
+      ],
+      "Text": "Each result identifies one note and its deletion outcome.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchDeleteCandidateNotesResponse.BatchDeleteIndividualResponse schema",
+      "Anchor": "batchdeletecandidatenotesresponsebatchdeleteindividualresponse-schema",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Response fields",
+        "BatchDeleteCandidateNotesResponse.BatchDeleteIndividualResponse schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying this result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CandidateNoteKey",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The empty success marker. The response does not return the deleted note. Either success or error is present, but not both.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error details. Either success or error is present, but not both.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Errors"
+      ],
+      "Text": "A batch can return HTTP 200 even when individual entries fail. Inspect every item in responses, match it by key, and handle its error separately from an HTTP failure. An entry\u0027s numeric code is not an HTTP status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Failure scope",
+        "Entry code",
+        "Message or condition",
+        "Cause",
+        "Corrective action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The body can\u0027t be parsed as JSON, a field has the wrong type, the batch exceeds 100 keys, or a key is missing a field or has an invalid organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the request before resending. Nothing in the batch is deleted.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 or 403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Authentication or permission failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The token is missing or invalid, or the application lacks permission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix authentication or permissions before resending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, or 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Server error, unavailability, or timeout",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The outcome is unknown for every key in the batch. Notes for other candidates may already be deleted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the delete for every affected key with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "13 (INTERNAL)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Delete failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The note couldn\u0027t be deleted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the failed key with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Delete candidate notes",
+        "Errors"
+      ],
+      "Text": "Other entry codes aren\u0027t expected; handle them like 13.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "CandidateNoteKey response schema",
+      "Anchor": "candidatenotekey-response-schema",
+      "SectionPath": [
+        "Shared response fields",
+        "CandidateNoteKey response schema"
+      ],
+      "Text": "A key identifies a note by its candidate identifier, customer organization, and note identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "CandidateNoteKey response schema",
+      "Anchor": "candidatenotekey-response-schema",
+      "SectionPath": [
+        "Shared response fields",
+        "CandidateNoteKey response schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier of the candidate associated with this note in the external system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, in the form urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier assigned to the note by the external provider.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Shared error handling",
+      "Anchor": "shared-error-handling",
+      "SectionPath": [
+        "Shared error handling"
+      ],
+      "Text": "Each failed entry has an error object with code and message. The code is a gRPC status code, not an HTTP status: 3 (INVALID_ARGUMENT) means the entry is invalid, and 13 (INTERNAL) means it couldn\u0027t be processed. Other entry codes aren\u0027t expected; handle them like 13. Use the message for context, not as a stable error identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Shared error handling",
+        "Whole-request errors and retries"
+      ],
+      "Text": "Whole-request failures have no responses array. They return a JSON body with status (the numeric HTTP status code) and message, with Content-Type: application/json. In rare cases, the body can differ. Act on the HTTP status rather than parsing message. No Retry-After header is sent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Shared error handling",
+        "Whole-request errors and retries"
+      ],
+      "Text": "The API processes notes per candidate. A failure during candidate processing can occur after notes for other candidates in the same batch have been written or deleted. Invalid JSON, wrong field types, oversized batches, and invalid keys fail before writes or deletions. Resending the whole batch is safe: an update replaces the stored note, and deleting a note that doesn\u0027t exist returns success. Resend the latest data for each key, not an older version. Use backoff after HTTP 500, 503, 504, a timeout, or a dropped connection. There\u0027s no idempotency key or automatic retry.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Shared error handling",
+        "Whole-request errors and retries"
+      ],
+      "Text": "Candidate notes should be sent via the Middleware Platform whenever they are created or updated in your ATS. Use both your candidate identifier and note identifier when syncing candidate notes via API.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Shared error handling",
+        "Whole-request errors and retries"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Shared error handling",
+        "Whole-request errors and retries"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Shared error handling",
+        "Whole-request errors and retries"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -91,7 +1781,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -102,7 +1792,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -113,7 +1803,7 @@
     {
       "Kind": "text",
       "Section": "Create and Update Candidate Notes",
-      "Anchor": "create-and-update-candidate-notes",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Candidate Notes"
       ],
@@ -124,7 +1814,7 @@
     {
       "Kind": "code",
       "Section": "Create and Update Candidate Notes",
-      "Anchor": "create-and-update-candidate-notes",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Candidate Notes"
       ],
@@ -184,7 +1874,7 @@
           {
             "Text": "Actor",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes?view=li-lts-2026-04#actor-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes?view=li-lts-2026-11#actor-schema"
             ],
             "Values": []
           },
@@ -325,7 +2015,7 @@
         "Create and Update Candidate Notes",
         "Sample Request"
       ],
-      "Text": "{\n  \u0022entities\u0022: {\n    \u0022CAND_NOTE123\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022note\u0022: \u0022Lorem Ipsum.\u0022,\n      \u0022author\u0022: {\n        \u0022firstName\u0022: \u0022John\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      }\n    },\n    \u0022CAND_NOTE456\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022note\u0022: \u0022Lorem Ipsum moreum.\u0022,\n      \u0022author\u0022: {\n        \u0022firstName\u0022: \u0022Jane\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      }\n    }\n  }\n}",
+      "Text": "{\n  \u0022entities\u0022: {\n    \u0022CAND_NOTE123\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022note\u0022: \u0022Candidate is interested in software engineering roles.\u0022,\n      \u0022author\u0022: {\n        \u0022firstName\u0022: \u0022John\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      }\n    },\n    \u0022CAND_NOTE456\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022note\u0022: \u0022Candidate prefers remote opportunities.\u0022,\n      \u0022author\u0022: {\n        \u0022firstName\u0022: \u0022Jane\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      }\n    }\n  }\n}",
       "Headers": [],
       "Rows": []
     },
@@ -431,7 +2121,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameter",
-      "Anchor": "api-request-parameter",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "API Request Parameter"
@@ -515,7 +2205,7 @@
     {
       "Kind": "table",
       "Section": "Request Body Fields",
-      "Anchor": "request-body-fields-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "Request Body Fields"
@@ -542,7 +2232,7 @@
           {
             "Text": "Actor",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes?view=li-lts-2026-04#actor-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes?view=li-lts-2026-11#actor-schema"
             ],
             "Values": []
           },
@@ -559,7 +2249,7 @@
             "Values": []
           },
           {
-            "Text": "A note about the application.",
+            "Text": "A note about the candidate.",
             "Links": [],
             "Values": []
           },
@@ -623,7 +2313,7 @@
     {
       "Kind": "table",
       "Section": "Actor Schema",
-      "Anchor": "actor-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "Actor Schema"
@@ -757,7 +2447,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-3",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "Sample Request (with query tunneling)"
@@ -769,7 +2459,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-3",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "Sample Request (without query tunneling)"
@@ -781,7 +2471,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "Sample Response"
@@ -865,7 +2555,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-7",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "Sample Request (with query tunneling)"
@@ -877,7 +2567,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-7",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "Sample Request (without query tunneling)"
@@ -889,7 +2579,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-2",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "Sample Response"

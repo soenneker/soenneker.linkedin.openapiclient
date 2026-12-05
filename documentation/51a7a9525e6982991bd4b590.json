@@ -1,28 +1,45 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-recruiter-seatholders",
   "Title": "Retrieve Recruiter Contract Seatholders - CRM Connect",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-error-handling",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-history",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-recruiter-seatholders",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
   "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Retrieve Recruiter Contract Seatholders - CRM Connect",
+      "Anchor": "retrieve-recruiter-contract-seatholders---crm-connect",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner using CRM Connect, retrieve Recruiter contract seatholders with GET /rest/seatsV2:findByAttributes and LinkedIn-Version: 202611. CRM Connect access alone is sufficient for this finder.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve Recruiter Contract Seatholders - CRM Connect",
+      "Anchor": "retrieve-recruiter-contract-seatholders---crm-connect",
+      "SectionPath": [],
+      "Text": "Follow Migrate seatsV2 from REST.li to REST for request and response changes. Use the shared Seats API reference for filters, paging, returned identifiers, and errors.",
+      "Headers": [],
+      "Rows": []
+    },
     {
       "Kind": "text",
       "Section": "Retrieve Recruiter Contract Seatholders - CRM Connect",
@@ -46,7 +63,16 @@
       "Section": "Retrieve Recruiter Contract Seatholders - CRM Connect",
       "Anchor": "retrieve-recruiter-contract-seatholders---crm-connect",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve Recruiter Contract Seatholders - CRM Connect",
+      "Anchor": "retrieve-recruiter-contract-seatholders---crm-connect",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
@@ -98,7 +124,7 @@
     {
       "Kind": "text",
       "Section": "Retrieve seatholders",
-      "Anchor": "retrieve-seatholders",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve seatholders"
       ],
@@ -109,7 +135,7 @@
     {
       "Kind": "text",
       "Section": "Retrieve seatholders",
-      "Anchor": "retrieve-seatholders",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve seatholders"
       ],
@@ -120,7 +146,7 @@
     {
       "Kind": "text",
       "Section": "Retrieve seatholders",
-      "Anchor": "retrieve-seatholders",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve seatholders"
       ],
@@ -131,7 +157,7 @@
     {
       "Kind": "code",
       "Section": "Retrieve seatholders",
-      "Anchor": "retrieve-seatholders",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve seatholders"
       ],
@@ -294,7 +320,7 @@
         "Retrieve seatholders",
         "Sample Response"
       ],
-      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022firstName\u0022: \u0022testFirst1\u0022,\n            \u0022lastName\u0022: \u0022testLast1\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a1b2c3d4\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636035,\n            \u0022email\u0022: \u0022test1@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }            \n        },\n        {\n            \u0022firstName\u0022: \u0022testFirst2\u0022,\n            \u0022lastName\u0022: \u0022testLast2\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a2b3c4d5\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636055,\n            \u0022email\u0022: \u0022test2@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022testFirst3\u0022,\n            \u0022lastName\u0022: \u0022testLast3\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a3b4c5d6\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636075,\n            \u0022email\u0022: \u0022test3@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022testFirst4\u0022,\n            \u0022lastName\u0022: \u0022testLast4\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a4b5c6d7\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636095,\n            \u0022email\u0022: \u0022test4@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022testFirst5\u0022,\n            \u0022lastName\u0022: \u0022testLast5\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a5b7c9d0\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636105,\n            \u0022email\u0022: \u0022test5@linkedin.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        }\n    ],\n    \u0022metadata\u0022: \u0022seatsV2\u0022,\n    \u0022paging\u0022: {\n        \u0022total\u0022: 10,\n        \u0022count\u0022: 5,\n        \u0022start\u0022: 0,\n        \u0022links\u0022: [\n            {\n                \u0022rel\u0022: \u0022next\u0022,\n                \u0022href\u0022: \u0022/v2/seatsV2?contracts=urn%3Ali%3Acontract%3A123456789\u0026count=5\u0026q=attributes\u0026start=5\u0022,\n                \u0022type\u0022: \u0022application/json\u0022\n            }\n        ]\n    }\n}",
+      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022firstName\u0022: \u0022John\u0022,\n            \u0022lastName\u0022: \u0022Doe\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a1b2c3d4\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636035,\n            \u0022email\u0022: \u0022john.doe@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }            \n        },\n        {\n            \u0022firstName\u0022: \u0022Jane\u0022,\n            \u0022lastName\u0022: \u0022Doe\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a2b3c4d5\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636055,\n            \u0022email\u0022: \u0022jane.doe@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022John\u0022,\n            \u0022lastName\u0022: \u0022Smith\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a3b4c5d6\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636075,\n            \u0022email\u0022: \u0022john.smith@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022Jane\u0022,\n            \u0022lastName\u0022: \u0022Smith\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a4b5c6d7\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636095,\n            \u0022email\u0022: \u0022jane.smith@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        },\n        {\n            \u0022firstName\u0022: \u0022Alex\u0022,\n            \u0022lastName\u0022: \u0022Doe\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:123456789\u0022,\n            \u0022member\u0022: \u0022urn:li:person:a5b7c9d0\u0022,\n            \u0022state\u0022: \u0022ACTIVE\u0022,\n            \u0022seatRoles\u0022: [\n                \u0022ADMIN_SEAT\u0022,\n                \u0022SOURCER_ADD_PROSPECT\u0022,\n                \u0022SOURCER_EDIT_PROSPECT\u0022,\n                \u0022SOURCER_SEAT\u0022,\n                \u0022HP_ADMIN_SEAT\u0022,\n                \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n                \u0022HP_SOURCER_SEAT\u0022\n            ],\n            \u0022id\u0022: 142636105,\n            \u0022email\u0022: \u0022alex.doe@example.com\u0022,\n            \u0022created\u0022: {\n                \u0022time\u0022: 1490641864000\n            }              \n        }\n    ],\n    \u0022metadata\u0022: \u0022seatsV2\u0022,\n    \u0022paging\u0022: {\n        \u0022total\u0022: 10,\n        \u0022count\u0022: 5,\n        \u0022start\u0022: 0,\n        \u0022links\u0022: [\n            {\n                \u0022rel\u0022: \u0022next\u0022,\n                \u0022href\u0022: \u0022/v2/seatsV2?contracts=urn%3Ali%3Acontract%3A123456789\u0026count=5\u0026q=attributes\u0026start=5\u0022,\n                \u0022type\u0022: \u0022application/json\u0022\n            }\n        ]\n    }\n}",
       "Headers": [],
       "Rows": []
     },
@@ -384,7 +410,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Sample Request (without query tunneling)"
@@ -396,7 +422,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Sample Request (without query tunneling)"
@@ -408,7 +434,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Sample Request (without query tunneling)"
@@ -420,7 +446,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Sample Request (without query tunneling)"
@@ -432,7 +458,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Sample Request (without query tunneling)"
@@ -444,7 +470,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Sample Request (without query tunneling)"
@@ -456,7 +482,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Sample Request (without query tunneling)"
@@ -468,7 +494,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Sample Request (without query tunneling)"
@@ -480,19 +506,19 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-1",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Sample Response"
       ],
-      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 2,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/json\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A12345\u0026count=2\u0026q=attributes\u0026start=2\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022metadata\u0022: {\n    \u0022count\u0022: 2,\n    \u0022start\u0022: 0,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/x-protobuf2\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A283683741\u0026count=2\u0026q=attributes\u0026start=2\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseApplicationUsage:(urn:li:enterpriseApplication:enterprisePlatform,APPLICATION_INSTANCE_MOVE)\u0022,\n        \u0022time\u0022: 1631726149000\n      },\n      \u0022seatRoles\u0022: [],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:abcde\u0022,\n      \u0022seatId\u0022: 245951016,\n      \u0022state\u0022: \u0022INACTIVE\u0022,\n      \u0022email\u0022: \u0022test1@linkedin.com\u0022\n    },\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:106286740,168473366)\u0022,\n        \u0022time\u0022: 1754598917809\n      },\n      \u0022seatRoles\u0022: [\n        \u0022HP_SOURCER_SEAT\u0022,\n        \u0022SOURCER_SEAT\u0022,\n        \u0022HP_ADMIN_SEAT\u0022,\n        \u0022HP_PUBLIC_NOTE_VIEWER\u0022,\n        \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n        \u0022SOURCER_ADD_PROSPECT\u0022,\n        \u0022SOURCER_EDIT_PROSPECT\u0022,\n        \u0022ADMIN_SEAT\u0022\n      ],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:xyzwv\u0022,\n      \u0022seatId\u0022: 1544674653,\n      \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022email\u0022: \u0022test2@linkedin.com\u0022\n    }\n  ]\n}",
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 2,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/json\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A12345\u0026count=2\u0026q=attributes\u0026start=2\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022metadata\u0022: {\n    \u0022count\u0022: 2,\n    \u0022start\u0022: 0,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/x-protobuf2\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A283683741\u0026count=2\u0026q=attributes\u0026start=2\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseApplicationUsage:(urn:li:enterpriseApplication:enterprisePlatform,APPLICATION_INSTANCE_MOVE)\u0022,\n        \u0022time\u0022: 1631726149000\n      },\n      \u0022seatRoles\u0022: [],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:abcde\u0022,\n      \u0022seatId\u0022: 245951016,\n      \u0022state\u0022: \u0022INACTIVE\u0022,\n      \u0022email\u0022: \u0022john.doe@example.com\u0022\n    },\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:106286740,168473366)\u0022,\n        \u0022time\u0022: 1754598917809\n      },\n      \u0022seatRoles\u0022: [\n        \u0022HP_SOURCER_SEAT\u0022,\n        \u0022SOURCER_SEAT\u0022,\n        \u0022HP_ADMIN_SEAT\u0022,\n        \u0022HP_PUBLIC_NOTE_VIEWER\u0022,\n        \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n        \u0022SOURCER_ADD_PROSPECT\u0022,\n        \u0022SOURCER_EDIT_PROSPECT\u0022,\n        \u0022ADMIN_SEAT\u0022\n      ],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:xyzwv\u0022,\n      \u0022seatId\u0022: 1544674653,\n      \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022email\u0022: \u0022jane.doe@example.com\u0022\n    }\n  ]\n}",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Response Body Fields",
-      "Anchor": "response-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "Response Body Fields"
@@ -695,7 +721,7 @@
           {
             "Text": "AuditStamp",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-recruiter-seatholders?view=li-lts-2026-04#auditstamp-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-recruiter-seatholders?view=li-lts-2026-11#auditstamp-schema"
             ],
             "Values": []
           },
@@ -710,7 +736,7 @@
     {
       "Kind": "table",
       "Section": "AuditStamp Schema",
-      "Anchor": "auditstamp-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Migrated Fields from Seats to SeatsV2",
         "AuditStamp Schema"

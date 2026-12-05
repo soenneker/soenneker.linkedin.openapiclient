@@ -1,17 +1,14 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
   "Title": "RSC Release Notes",
-  "Version": "li-lts-2026-04",
+  "Version": "",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/application-secret-management",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
-    "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-premium-api-jobs",
-    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/bind-customer-users",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration",
@@ -57,8 +54,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-support-resources",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/unified-search",
-    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
-    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement"
   ],
   "Blocks": [
     {
@@ -67,6 +63,17 @@
       "Anchor": "rsc-release-notes",
       "SectionPath": [],
       "Text": "This page documents RSC API changes by version and documentation updates that don\u0027t map to a specific API version. Each update has its own entry. API version identifiers are not documentation publication dates.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Talent REST.li-to-REST migration",
+      "Anchor": "talent-restli-to-rest-migration",
+      "SectionPath": [
+        "Talent REST.li-to-REST migration"
+      ],
+      "Text": "Migrate Talent integrations from REST.li to REST by July 31, 2028. This applies to both unversioned (/v2/) and versioned (/rest/) REST.li APIs. Individual API version sunset dates can be earlier. For endpoint-specific guidance, refer to the Talent APIs migration announcement.",
       "Headers": [],
       "Rows": []
     },
@@ -126,7 +133,7 @@
           {
             "Text": "Upload and sync attachments",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents"
             ],
             "Values": []
           }
@@ -150,7 +157,7 @@
           {
             "Text": "Exported application evaluation",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation"
             ],
             "Values": []
           }
@@ -249,7 +256,7 @@
           {
             "Text": "Sync candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates"
             ],
             "Values": []
           }
@@ -283,7 +290,7 @@
           {
             "Text": "Integration types",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-types?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-types"
             ],
             "Values": []
           }
@@ -317,7 +324,7 @@
           {
             "Text": "Customer configuration",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration"
             ],
             "Values": []
           }
@@ -351,7 +358,7 @@
           {
             "Text": "Recruiter seatholders",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders"
             ],
             "Values": []
           }
@@ -385,7 +392,7 @@
           {
             "Text": "Sync candidate notes",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes"
             ],
             "Values": []
           }
@@ -419,7 +426,7 @@
           {
             "Text": "Sync application notes",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes"
             ],
             "Values": []
           }
@@ -521,7 +528,7 @@
           {
             "Text": "InMail stub profiles",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles"
             ],
             "Values": []
           }
@@ -555,7 +562,7 @@
           {
             "Text": "Sync application interview feedback",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback"
             ],
             "Values": []
           }
@@ -589,7 +596,7 @@
           {
             "Text": "Sync application stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages"
             ],
             "Values": []
           }
@@ -623,7 +630,7 @@
           {
             "Text": "Retrieve exported candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates"
             ],
             "Values": []
           }

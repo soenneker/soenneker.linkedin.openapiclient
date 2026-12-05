@@ -1,18 +1,20 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-lifecycle",
   "Title": "API Jobs Lifecycle",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/close-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/create-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-lifecycle",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-module1-basics",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-module4-upgrade-downgrade",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/update-renew-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-faq",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-release-notes",
@@ -29,23 +31,124 @@
       "Section": "API Jobs Lifecycle",
       "Anchor": "api-jobs-lifecycle",
       "SectionPath": [],
+      "Text": "As a LinkedIn partner, track the requested posting operation separately from the job\u0027s listing state. The REST submission model describes asynchronous tasks, not immediate publication.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Lifecycle of API jobs",
+      "Anchor": "lifecycle-of-api-jobs",
+      "SectionPath": [
+        "Lifecycle of API jobs"
+      ],
+      "Text": "The operation field expresses the intended change:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Lifecycle of API jobs",
+      "Anchor": "lifecycle-of-api-jobs",
+      "SectionPath": [
+        "Lifecycle of API jobs"
+      ],
+      "Text": "CREATE: create a job.\nUPDATE: change an existing job.\nRENEW: request renewal of a listed job.\nCLOSE: close a listed job.\nUPGRADE or DOWNGRADE: request a change between basic and premium listing types.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Lifecycle of API jobs",
+      "Anchor": "lifecycle-of-api-jobs",
+      "SectionPath": [
+        "Lifecycle of API jobs"
+      ],
+      "Text": "Expiration defaults remain unconfirmed for 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "API endpoint"
+      ],
+      "Text": "Use Create jobs, Update and renew jobs, and Close jobs for the REST request shapes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC and Apply Connect",
+      "Anchor": "rsc-and-apply-connect",
+      "SectionPath": [
+        "RSC and Apply Connect"
+      ],
+      "Text": "Keep public posting, private requisition sync, and application delivery as separate workflows. Don\u0027t infer automatic private copies or One Click Export visibility from a posting submission.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Inline upgrade and downgrade",
+      "Anchor": "inline-upgrade-and-downgrade",
+      "SectionPath": [
+        "Inline upgrade and downgrade"
+      ],
+      "Text": "Review Upgrade and downgrade before preparing an operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check the result",
+      "Anchor": "check-the-result",
+      "SectionPath": [
+        "Check the result"
+      ],
+      "Text": "Use the response model and error guidance for batch submissions. Match each result to the request element at the same array position, not by job ID. A submission is not confirmation that the job is listed or closed. Task polling uses a separate API.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check the result",
+      "Anchor": "check-the-result",
+      "SectionPath": [
+        "Check the result"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "API Jobs Lifecycle",
-      "Anchor": "api-jobs-lifecycle",
-      "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Section": "Check the result",
+      "Anchor": "check-the-result",
+      "SectionPath": [
+        "Check the result"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check the result",
+      "Anchor": "check-the-result",
+      "SectionPath": [
+        "Check the result"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -56,7 +159,7 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -67,7 +170,7 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -78,7 +181,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Endpoint"
       ],
@@ -89,7 +192,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Endpoint"
       ],
@@ -100,7 +203,7 @@
     {
       "Kind": "text",
       "Section": "RSC \u0026 Basic Job Post are enabled for a customer",
-      "Anchor": "rsc--basic-job-post-are-enabled-for-a-customer",
+      "Anchor": "",
       "SectionPath": [
         "RSC \u0026 Basic Job Post are enabled for a customer"
       ],
@@ -111,7 +214,7 @@
     {
       "Kind": "text",
       "Section": "RSC \u0026 Premium Job Post are enabled for a customer",
-      "Anchor": "rsc--premium-job-post-are-enabled-for-a-customer",
+      "Anchor": "",
       "SectionPath": [
         "RSC \u0026 Premium Job Post are enabled for a customer"
       ],
@@ -122,7 +225,7 @@
     {
       "Kind": "text",
       "Section": "Inline Upgrade / Downgrade impact on API Jobs \u0026 RSC",
-      "Anchor": "inline-upgrade--downgrade-impact-on-api-jobs--rsc",
+      "Anchor": "",
       "SectionPath": [
         "RSC \u0026 Premium Job Post are enabled for a customer",
         "Inline Upgrade / Downgrade impact on API Jobs \u0026 RSC"
@@ -134,7 +237,7 @@
     {
       "Kind": "text",
       "Section": "Inline Upgrade / Downgrade impact on API Jobs \u0026 RSC",
-      "Anchor": "inline-upgrade--downgrade-impact-on-api-jobs--rsc",
+      "Anchor": "",
       "SectionPath": [
         "RSC \u0026 Premium Job Post are enabled for a customer",
         "Inline Upgrade / Downgrade impact on API Jobs \u0026 RSC"
@@ -146,7 +249,7 @@
     {
       "Kind": "text",
       "Section": "Inline Upgrade / Downgrade impact on API Jobs \u0026 RSC",
-      "Anchor": "inline-upgrade--downgrade-impact-on-api-jobs--rsc",
+      "Anchor": "",
       "SectionPath": [
         "RSC \u0026 Premium Job Post are enabled for a customer",
         "Inline Upgrade / Downgrade impact on API Jobs \u0026 RSC"

@@ -1,13 +1,13 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
   "Title": "Sync Job Requisitions",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/geo",
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/industry",
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/query-tunneling",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/migrations/query-tunneling-migration",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/currency-codes",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes",
@@ -15,6 +15,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-\u0026-location-lookup",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
@@ -24,13 +25,13 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
@@ -41,7 +42,7 @@
       "Section": "Sync Job Requisitions",
       "Anchor": "sync-job-requisitions",
       "SectionPath": [],
-      "Text": "All job requisitions should be sent via the Middleware Platform whenever they are created or updated in your ATS. Use your job requisition identifier when syncing via the API.",
+      "Text": "Sync all job requisitions through the Middleware Platform whenever you create or update them in your ATS. Use the requisition\u0027s identifier from your ATS when syncing through the API.",
       "Headers": [],
       "Rows": []
     },
@@ -59,14 +60,2292 @@
       "Section": "Sync Job Requisitions",
       "Anchor": "sync-job-requisitions",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Job Requisitions",
+      "Anchor": "sync-job-requisitions",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Job Requisitions",
+      "Anchor": "sync-job-requisitions",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, sync job requisitions from your applicant tracking system (ATS) with the REST batch operations in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For an existing REST.li integration, follow Migrate job requisitions from REST.li to REST.\nObtain a bearer access token through the OAuth 2.0 client credentials flow, using your customer\u0027s application client ID and client secret. Send the token in the Authorization header.\nComplete customer configuration and confirm that the customer has enabled the integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch operations",
+      "Anchor": "batch-operations",
+      "SectionPath": [
+        "Batch operations"
+      ],
+      "Text": "Use API version 202611 for these operations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch operations",
+      "Anchor": "batch-operations",
+      "SectionPath": [
+        "Batch operations"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Endpoint",
+        "Request body"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobRequisitions:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The envelopes array pairs each compound key with a requisition.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobRequisitions:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The keys array identifies the requisitions to delete.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch operations",
+      "Anchor": "batch-operations",
+      "SectionPath": [
+        "Batch operations"
+      ],
+      "Text": "Send at most 100 records for one customer organization in each request. Preserve your existing external job requisition identifiers and organization URNs. Send identifiers in JSON rather than query parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch operations",
+      "Anchor": "batch-operations",
+      "SectionPath": [
+        "Batch operations"
+      ],
+      "Text": "Before updating or deleting a requisition created in an earlier batch, confirm that it was created successfully.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Request headers"
+      ],
+      "Text": "Include Authorization: Bearer {access_token}, Content-Type: application/json, and LinkedIn-Version: 202611 in each request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Request headers"
+      ],
+      "Text": "Send calls directly as POST. Don\u0027t send X-HTTP-Method-Override, X-Restli-Protocol-Version, or X-RestLi-Method. Don\u0027t rely on requests without Content-Type being accepted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API request parameters",
+      "Anchor": "api-request-parameters",
+      "SectionPath": [
+        "API request parameters"
+      ],
+      "Text": "Provide both identifiers in each requisition key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request parameters",
+      "Anchor": "api-request-parameters",
+      "SectionPath": [
+        "API request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalJobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition in the partner ATS (maximum 100 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch create or update job requisitions",
+      "Anchor": "batch-create-or-update-job-requisitions",
+      "SectionPath": [
+        "Batch create or update job requisitions"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/jobRequisitions:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch create or update job requisitions",
+      "Anchor": "batch-create-or-update-job-requisitions",
+      "SectionPath": [
+        "Batch create or update job requisitions"
+      ],
+      "Text": "Use this endpoint to create or update job requisitions. Pair each requisition\u0027s key with its value in the envelopes array.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch create or update job requisitions",
+      "Anchor": "batch-create-or-update-job-requisitions",
+      "SectionPath": [
+        "Batch create or update job requisitions"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch create or update job requisitions",
+      "Anchor": "batch-create-or-update-job-requisitions",
+      "SectionPath": [
+        "Batch create or update job requisitions"
+      ],
+      "Text": "Each update replaces the whole requisition. Send every field you want to keep. Omitted optional fields are cleared, except for the documented defaults.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example batch update request",
+      "Anchor": "example-batch-update-request",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Example batch update request"
+      ],
+      "Text": "This example includes all 22 requisition fields documented below, not just the required fields. Replace the sample identifiers, placeholders, and values with your integration\u0027s data. Include parentRequisitionId only when linking to an existing evergreen parent. Use unprefixed enum values, as shown.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example batch update request",
+      "Anchor": "example-batch-update-request",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Example batch update request"
+      ],
+      "Text": "curl --request POST \u0027https://api.linkedin.com/rest/jobRequisitions:batchUpdate\u0027 \\\n--header \u0027Authorization: Bearer {access_token}\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202611\u0027 \\\n--data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalJobRequisitionId\u0022: \u0022REQ-1001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022\n      },\n      \u0022value\u0022: {\n        \u0022accessRestricted\u0022: false,\n        \u0022title\u0022: \u0022Software engineer\u0022,\n        \u0022description\u0022: \u0022{description}\u0022,\n        \u0022externalCreatedAt\u0022: \u00221788220800000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221788307200000\u0022,\n        \u0022targetedStartAt\u0022: \u00221798761600000\u0022,\n        \u0022locations\u0022: [\n          {\n            \u0022locationName\u0022: \u0022Sunnyvale, California, United States\u0022,\n            \u0022locationGeoUrn\u0022: \u0022urn:li:geo:103644278\u0022,\n            \u0022locationType\u0022: \u0022PRIMARY\u0022\n          }\n        ],\n        \u0022basicSkills\u0022: [\n          \u0022{basicSkills}\u0022\n        ],\n        \u0022preferredSkills\u0022: [\n          \u0022{preferredSkills}\u0022\n        ],\n        \u0022categories\u0022: [\n          \u0022ACCT\u0022\n        ],\n        \u0022workplaceTypes\u0022: [\n          \u0022ONSITE\u0022\n        ],\n        \u0022industries\u0022: [\n          \u0022urn:li:industry:4\u0022\n        ],\n        \u0022compensation\u0022: {\n          \u0022compensations\u0022: [\n            {\n              \u0022period\u0022: \u0022YEARLY\u0022,\n              \u0022type\u0022: \u0022BASE_SALARY\u0022,\n              \u0022value\u0022: {\n                \u0022range\u0022: {\n                  \u0022start\u0022: {\n                    \u0022amount\u0022: \u0022100000\u0022,\n                    \u0022currencyCode\u0022: \u0022USD\u0022\n                  },\n                  \u0022end\u0022: {\n                    \u0022amount\u0022: \u0022150000\u0022,\n                    \u0022currencyCode\u0022: \u0022USD\u0022\n                  }\n                }\n              }\n            }\n          ],\n          \u0022visible\u0022: false\n        },\n        \u0022employmentStatus\u0022: \u0022FULL_TIME\u0022,\n        \u0022experienceLevel\u0022: \u0022NOT_APPLICABLE\u0022,\n        \u0022hiredCount\u0022: 0,\n        \u0022requisitionStatus\u0022: \u0022OPEN\u0022,\n        \u0022requisitionType\u0022: \u0022STANDARD\u0022,\n        \u0022owners\u0022: [\n          {\n            \u0022firstName\u0022: \u0022{firstName}\u0022,\n            \u0022lastName\u0022: \u0022{lastName}\u0022,\n            \u0022emailAddress\u0022: \u0022recruiter@example.com\u0022,\n            \u0022ownerType\u0022: \u0022PRIMARY\u0022\n          }\n        ],\n        \u0022numberOfOpenings\u0022: 1,\n        \u0022parentRequisitionId\u0022: \u0022{parentRequisitionId}\u0022,\n        \u0022vanityIdentifier\u0022: \u0022{vanityIdentifier}\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch update request fields",
+      "Anchor": "batch-update-request-fields",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Batch update request fields"
+      ],
+      "Text": "These are request fields for batchUpdateJobRequisitions, not response fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch update request fields",
+      "Anchor": "batch-update-request-fields",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Batch update request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisitions to create or update, up to 100 per request. An empty list writes nothing and returns no results.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch update request fields",
+      "Anchor": "batch-update-request-fields",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Batch update request fields"
+      ],
+      "Text": "Each provided envelopes[] item contains:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch update request fields",
+      "Anchor": "batch-update-request-fields",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Batch update request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifiers described in API request parameters.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#api-request-parameters"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Requisition key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition fields described in API request body fields.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#api-request-body-fields"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job requisition",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "API request body fields",
+      "Anchor": "api-request-body-fields",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields"
+      ],
+      "Text": "The following fields belong in each envelope\u0027s value object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request body fields",
+      "Anchor": "api-request-body-fields",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "accessRestricted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This flag indicates whether the requisition is access-restricted. See Access control in One Click Export.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#access-control-in-one-click-export"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "title",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The title of the job requisition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "description",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The description of the job requisition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The source-system creation time, in UTC epoch milliseconds. Provide a 64-bit integer as a JSON number or decimal string. This value can\u0027t be in the future.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The source-system last-modified time, in UTC epoch milliseconds. Provide a 64-bit integer as a JSON number or decimal string. This value can\u0027t be in the future.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "targetedStartAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The source-system target start time, in UTC epoch milliseconds. Provide a 64-bit integer as a JSON number or decimal string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The locations corresponding to the job requisition. Provide at least one location.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Location[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "basicSkills",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The desired skills and experiences for the job position.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "preferredSkills",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The preferred skills and experiences of the job position on top of the basic skills.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "categories",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job-function categories for the position. Refer to the Job Requisition Job Functions reference table. Use uppercase job-function codes. Accepted values are ACCT, ADM, ADVR, ANLS, ART, BD, CNSL, CUST, DIST, DSGN, EDU, ENG, FIN, GENB, HCPR, HR, IT, LGL, MGMT, MNFC, MRKT, PR, PRCH, PRDM, PRJM, PROD, QA, RSCH, SALE, SCI, STRA, SUPL, TRNG, WRT, OTHR.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-requisition-job-function-codes?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "workplaceTypes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The work settings for the job. Provide a single-element array. Accepted values are ONSITE, REMOTE, HYBRID. Explicit UNKNOWN fails the whole request with HTTP 400.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "industries",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The industry URNs in the format urn:li:industry:{industry_id}. Industry IDs are predefined by LinkedIn and can be retrieved from the Industry Codes reference table. The default is [].",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "compensation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compensation details for the job requisition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PosterProvidedCompensation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "employmentStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The employment status of the job position. Accepted values are FULL_TIME, PART_TIME, CONTRACT, TEMPORARY, INTERNSHIP, VOLUNTEER, OTHER, and TEST.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "experienceLevel",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The experience level of the job position. Accepted values are NOT_APPLICABLE, ENTRY_LEVEL, ASSOCIATE, MID_SENIOR_LEVEL, DIRECTOR, EXECUTIVE, INTERNSHIP.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "hiredCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of openings already closed using this requisition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requisitionStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The status of the job requisition. Accepted values are OPEN and CLOSED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requisitionType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of requisition. Accepted values are STANDARD and EVERGREEN. An EVERGREEN requisition must not include parentRequisitionId. The default is STANDARD.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "owners",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The details of the job requisition owners. Provide at least one owner in this array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Owner[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "numberOfOpenings",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of openings that need to be closed with this requisition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "parentRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The parent requisition ID, used when multiple STANDARD requisitions link to one EVERGREEN requisition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "vanityIdentifier",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer-facing, human-readable identifier, such as \u0022REQ-2024-001\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Defaults on omission",
+      "Anchor": "defaults-on-omission",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Defaults on omission"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "requisitionType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "STANDARD",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "industries",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "[]",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "compensation.visible",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "true when compensation is provided",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Defaults on omission",
+      "Anchor": "defaults-on-omission",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Defaults on omission"
+      ],
+      "Text": "Create and update use the same omission rules. Each call replaces the whole requisition; it isn\u0027t a partial update. Other omitted optional fields and lists are cleared, not retained.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Defaults on omission",
+      "Anchor": "defaults-on-omission",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Defaults on omission"
+      ],
+      "Text": "The following nested tables describe only batchUpdateJobRequisitions request values, not response requirements.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Location schema",
+      "Anchor": "location-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Location schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "locationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The location name, such as \u0022Sunnyvale, California, United States\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, unless locationGeoUrn is provided",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locationGeoUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The standardized location in the format urn:li:geo:{id}. Use the geographic URN when available.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, unless locationName is provided",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of location. Accepted values are PRIMARY, ALTERNATE. Explicit UNKNOWN fails the whole request with HTTP 400.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Owner schema",
+      "Anchor": "owner-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Owner schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The owner\u0027s first name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The owner\u0027s last name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "emailAddress",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The email address of the owner.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ownerType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of owner. Accepted values are PRIMARY, ALTERNATE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Compensation schema",
+      "Anchor": "compensation-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Compensation schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "compensations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The list of compensation details.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Compensation[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "visible",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This flag indicates whether compensation information is visible. The default is true.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compensation schema",
+      "Anchor": "compensation-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Compensation schema"
+      ],
+      "Text": "Each compensation entry contains:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compensation schema",
+      "Anchor": "compensation-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Compensation schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "period",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The period in which compensation is paid. Accepted values are YEARLY, MONTHLY, SEMIMONTHLY, QUARTERLY, BIWEEKLY, WEEKLY, DAILY, HOURLY, ONCE, MILE. Explicit UNKNOWN fails the whole request with HTTP 400.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of compensation. Accepted values are BASE_SALARY, TIPS, COMMISSION, PROFIT_SHARING, STOCK_OPTIONS, STOCK, BONUS, SIGN_ON_BONUS, OVER_TIME, OTHER.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compensation amount, which may be either range or exactAmount.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmountValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compensation schema",
+      "Anchor": "compensation-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Compensation schema"
+      ],
+      "Text": "The entry\u0027s value contains one of the following alternatives. Do not provide both.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compensation schema",
+      "Anchor": "compensation-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Compensation schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "range",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A range of money amounts.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmountRange",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, unless exactAmount is provided",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "exactAmount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An exact money amount.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, unless range is provided",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compensation schema",
+      "Anchor": "compensation-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Compensation schema"
+      ],
+      "Text": "A range contains a minimum and maximum amount, both included in the range:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compensation schema",
+      "Anchor": "compensation-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Compensation schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The minimum amount, included in the range, within a provided value.range object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The maximum amount, included in the range, within a provided value.range object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compensation schema",
+      "Anchor": "compensation-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Compensation schema"
+      ],
+      "Text": "An exact amount, minimum amount, or maximum amount contains:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compensation schema",
+      "Anchor": "compensation-schema",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "API request body fields",
+        "Compensation schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "amount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The amount as a real number string, within a provided exactAmount, range.start, or range.end object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "currencyCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ISO currency code (for example, \u0022USD\u0022), within a provided exactAmount, range.start, or range.end object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Access control in One Click Export",
+      "Anchor": "access-control-in-one-click-export",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Access control in One Click Export"
+      ],
+      "Text": "The accessRestricted flag controls requisition visibility in the One Click Export dropdown:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Access control in One Click Export",
+      "Anchor": "access-control-in-one-click-export",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Access control in One Click Export"
+      ],
+      "Text": "When false, all recruiters can view the requisition.\nWhen true, recruiters need membership in the requisition\u0027s access group to view or search for it. Without an access group, it isn\u0027t visible to other recruiters.\nThe requisition owner can view the requisition regardless of access-group membership.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Access control in One Click Export",
+      "Anchor": "access-control-in-one-click-export",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Access control in One Click Export"
+      ],
+      "Text": "Use requisition ACLs to manage access groups and assignees.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Close or delete a requisition",
+      "Anchor": "close-or-delete-a-requisition",
+      "SectionPath": [
+        "Batch create or update job requisitions",
+        "Close or delete a requisition"
+      ],
+      "Text": "Close a requisition when hiring ends to retain the record without marking it as deleted. Send its complete record through batchUpdate with requisitionStatus: CLOSED. If the requisition is deleted in your ATS, use batch delete instead.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch delete job requisitions",
+      "Anchor": "batch-delete-job-requisitions",
+      "SectionPath": [
+        "Batch delete job requisitions"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/jobRequisitions:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch delete job requisitions",
+      "Anchor": "batch-delete-job-requisitions",
+      "SectionPath": [
+        "Batch delete job requisitions"
+      ],
+      "Text": "Use this endpoint to delete job requisitions. For each requisition, provide its externalJobRequisitionId and integrationContext in the keys array.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch delete job requisitions",
+      "Anchor": "batch-delete-job-requisitions",
+      "SectionPath": [
+        "Batch delete job requisitions"
+      ],
+      "Text": "Deleting a requisition is different from closing it. A successful entry acknowledges the delete operation; it is not proof of physical erasure of every stored or downstream copy. Check each requisition\u0027s result to confirm deletion. If a requisition does not exist or has already been deleted, its result may contain a not-found error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example batch delete request",
+      "Anchor": "example-batch-delete-request",
+      "SectionPath": [
+        "Batch delete job requisitions",
+        "Example batch delete request"
+      ],
+      "Text": "curl --request POST \u0027https://api.linkedin.com/rest/jobRequisitions:batchDelete\u0027 \\\n--header \u0027Authorization: Bearer {access_token}\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202611\u0027 \\\n--data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalJobRequisitionId\u0022: \u0022REQ-1001\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch delete request fields",
+      "Anchor": "batch-delete-request-fields",
+      "SectionPath": [
+        "Batch delete job requisitions",
+        "Batch delete request fields"
+      ],
+      "Text": "Request fields for batchDeleteJobRequisitions:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch delete request fields",
+      "Anchor": "batch-delete-request-fields",
+      "SectionPath": [
+        "Batch delete job requisitions",
+        "Batch delete request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition keys to delete, up to 100 per request. Each provided key follows API request parameters. An empty list deletes nothing and returns no results.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#api-request-parameters"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Requisition key[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch response",
+      "Anchor": "batch-response",
+      "SectionPath": [
+        "Batch response"
+      ],
+      "Text": "Both batchUpdate and batchDelete return a responses array instead of separate results and errors maps.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example batch response",
+      "Anchor": "example-batch-response",
+      "SectionPath": [
+        "Batch response",
+        "Example batch response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalJobRequisitionId\u0022: \u0022REQ-1001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch response fields",
+      "Anchor": "batch-response-fields",
+      "SectionPath": [
+        "Batch response",
+        "Batch response fields"
+      ],
+      "Text": "Use externalJobRequisitionId and integrationContext in each response entry\u0027s key to identify the requisition, rather than relying on the entry\u0027s position in the array. Each entry contains either:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch response fields",
+      "Anchor": "batch-response-fields",
+      "SectionPath": [
+        "Batch response",
+        "Batch response fields"
+      ],
+      "Text": "success: An empty object confirming that the operation succeeded. The requisition data is not returned.\nerror: Only code and message. The code is a canonical gRPC status code, not an HTTP status code. Do not rely on additional error details.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch response fields",
+      "Anchor": "batch-response-fields",
+      "SectionPath": [
+        "Batch response",
+        "Batch response fields"
+      ],
+      "Text": "A successful HTTP response does not guarantee that every requisition was processed successfully. Invalid requisition identifiers can cause the entire request to fail, while invalid field values can produce errors for individual requisitions. Handle failures of the entire request separately from errors in the responses array.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors affecting the entire request",
+      "Anchor": "errors-affecting-the-entire-request",
+      "SectionPath": [
+        "Batch response",
+        "Errors affecting the entire request"
+      ],
+      "Text": "If the whole request fails, the response has a non-200 HTTP status and no responses array. The response uses Content-Type: application/json with a numeric HTTP status and a message, for example {\u0022status\u0022:400,\u0022message\u0022:\u0022Invalid request\u0022}. Act on the HTTP status, not message text. Rare failures, such as those during deployment, can return a different body. No Retry-After header is sent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors affecting the entire request",
+      "Anchor": "errors-affecting-the-entire-request",
+      "SectionPath": [
+        "Batch response",
+        "Errors affecting the entire request"
+      ],
+      "Text": "These conditions apply to both batchUpdate and batchDelete. The 100-item limit counts envelopes[] for updates and keys[] for deletes. Value-field type and enum checks apply to updates:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors affecting the entire request",
+      "Anchor": "errors-affecting-the-entire-request",
+      "SectionPath": [
+        "Batch response",
+        "Errors affecting the entire request"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The body isn\u0027t valid JSON, a field has the wrong type, or an enum field has a value that isn\u0027t listed for that field (including UNKNOWN); the batch has more than 100 items; a key is missing externalJobRequisitionId or integrationContext; an integrationContext isn\u0027t urn:li:organization:{id} with a numeric ID; or the batch has keys for more than one organization.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the request, then resend it. Split oversized input into batches of at most 100 items. Nothing in the batch was written.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing or invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix authentication, then resend.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Your application isn\u0027t allowed to make this call, or it doesn\u0027t have an ATS integration with the organization in integrationContext.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix permissions or the integration before resending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, 504, or no response",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Server error, backend unavailability, or timeout. The outcome is unknown, and some requisitions might have been written or deleted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the latest data for every key in the batch, with backoff. See Handling failures and retries.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#handling-failures-and-retries"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Entry error codes",
+      "Anchor": "entry-error-codes",
+      "SectionPath": [
+        "Batch response",
+        "Entry error codes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Code",
+        "Operation",
+        "Meaning",
+        "Caller action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition failed field validation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct and resend only that requisition.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "5 (NOT_FOUND)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition doesn\u0027t exist or was already deleted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No further delete is needed for that key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "13 (INTERNAL)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Both operations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API couldn\u0027t process this requisition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend its latest data with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry error codes",
+      "Anchor": "entry-error-codes",
+      "SectionPath": [
+        "Batch response",
+        "Entry error codes"
+      ],
+      "Text": "Handle an unexpected entry code like 13. Entry codes are gRPC codes, not HTTP statuses.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors for individual requisitions in batchUpdate",
+      "Anchor": "errors-for-individual-requisitions-in-batchupdate",
+      "SectionPath": [
+        "Batch response",
+        "Errors for individual requisitions in batchUpdate"
+      ],
+      "Text": "The validation cases below return entry code 3 (INVALID_ARGUMENT).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors for individual requisitions in batchUpdate",
+      "Anchor": "errors-for-individual-requisitions-in-batchupdate",
+      "SectionPath": [
+        "Batch response",
+        "Errors for individual requisitions in batchUpdate"
+      ],
+      "Text": "",
+      "Headers": [
+        "Condition",
+        "Cause",
+        "Corrective action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Missing or empty title.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition\u0027s value.title is absent or empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide a nonempty title for the failed requisition.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Missing access restriction setting.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition\u0027s value.accessRestricted is absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send an explicit boolean. false is a provided value, not an omitted field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Missing creation timestamp.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition\u0027s value.externalCreatedAt is absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the source-system creation timestamp in UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Missing modification timestamp.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition\u0027s value.externalLastModifiedAt is absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the source-system modification timestamp in UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Missing number of openings.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition\u0027s value.numberOfOpenings is absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Missing requisition status.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requisition\u0027s value.requisitionStatus is absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide OPEN or CLOSED.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Owner has no email address field.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An object in value.owners[] omits emailAddress.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide emailAddress for each submitted owner.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Malformed location or industry URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A provided locationGeoUrn or industry value has an invalid prefix or numeric ID.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use urn:li:geo:{id} for locations and urn:li:industry:{id} for industries, with numeric IDs. Keep organization URNs in integrationContext.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors for individual requisitions in batchUpdate",
+      "Anchor": "errors-for-individual-requisitions-in-batchupdate",
+      "SectionPath": [
+        "Batch response",
+        "Errors for individual requisitions in batchUpdate"
+      ],
+      "Text": "Entry messages can include an input index and key. Match results by key, and use the numeric code rather than exact message text to identify errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Batch response",
+        "Handling failures and retries"
+      ],
+      "Text": "Retries don\u0027t guarantee that an operation is processed exactly once, and there\u0027s no idempotency key. When a response contains both successes and errors, don\u0027t resend the successful requisitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Batch response",
+        "Handling failures and retries"
+      ],
+      "Text": "Entry code 3: Fix that requisition\u0027s data, then resend only that requisition.\nEntry code 13: Resend that requisition\u0027s latest data, with backoff.\n400, 401, or 403 for the whole request: Don\u0027t resend the same request unchanged. Fix it first.\n500, 503, 504, or no response: The outcome is unknown for every key in that batch. Resend the latest data for those keys, with backoff.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Batch response",
+        "Handling failures and retries"
+      ],
+      "Text": "When you resend:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Batch response",
+        "Handling failures and retries"
+      ],
+      "Text": "For batchUpdate, send the complete, latest version of each requisition. Resending the same data leaves the same stored result. Don\u0027t resend an older version after a newer one for the same key.\nFor batchDelete, a resent delete can return entry code 5 (NOT_FOUND) if the first request already deleted the requisition. No further delete is needed for that key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Batch response",
+        "Handling failures and retries"
+      ],
+      "Text": "Send each key only once per batch, and match results by key, not by position.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Batch response",
+        "Handling failures and retries"
+      ],
+      "Text": "To migrate an existing REST.li integration, refer to Migrate job requisitions from REST.li to REST.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -99,7 +2378,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -110,7 +2389,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -121,7 +2400,7 @@
     {
       "Kind": "text",
       "Section": "Sync Job Requisitions",
-      "Anchor": "sync-job-requisitions-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions"
       ],
@@ -132,7 +2411,7 @@
     {
       "Kind": "code",
       "Section": "Sync Job Requisitions",
-      "Anchor": "sync-job-requisitions-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions"
       ],
@@ -143,7 +2422,7 @@
     {
       "Kind": "text",
       "Section": "Sync Job Requisitions",
-      "Anchor": "sync-job-requisitions-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions"
       ],
@@ -154,7 +2433,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "API Request Parameters"
@@ -216,7 +2495,7 @@
     {
       "Kind": "text",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "API Request Parameters"
@@ -228,7 +2507,7 @@
     {
       "Kind": "text",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "API Request Parameters"
@@ -240,7 +2519,7 @@
     {
       "Kind": "text",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "API Request Parameters"
@@ -252,7 +2531,7 @@
     {
       "Kind": "text",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "API Request Parameters"
@@ -264,7 +2543,7 @@
     {
       "Kind": "table",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "API Request Body Fields"
@@ -423,7 +2702,7 @@
           {
             "Text": "location[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#location-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#location-schema"
             ],
             "Values": []
           },
@@ -486,7 +2765,7 @@
           {
             "Text": "Job-specific duties (e.g., Accounting, Marketing, Sales), similar to a \u0022department\u0022 for Job Requisition. Refer to the JobRequisitionJobFunction enum Job Requisition Job Functions reference table. Ensure to provide job function codes in uppercase.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-requisition-job-function-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-requisition-job-function-codes?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -532,14 +2811,14 @@
           {
             "Text": "The industries of the job or company. Each array element must be quoted and in URN format: \u0022urn:li:industry:{industry_id}\u0022. Industry IDs are predefined by LinkedIn and can be retrieved from Industry Codes reference table. Default value is [] if no value is provided.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes?view=li-lts-2026-11"
             ],
             "Values": []
           },
           {
             "Text": "Array of IndustryUrn",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/industry?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/industry?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -563,7 +2842,7 @@
           {
             "Text": "PosterProvidedCompensation",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#poster-provided-compensation-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#poster-provided-compensation-schema"
             ],
             "Values": []
           },
@@ -675,7 +2954,7 @@
           {
             "Text": "owner[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#owner-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#owner-schema"
             ],
             "Values": []
           },
@@ -734,7 +3013,7 @@
     {
       "Kind": "table",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "API Request Body Fields"
@@ -896,7 +3175,7 @@
           {
             "Text": "location[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#location-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#location-schema"
             ],
             "Values": []
           },
@@ -959,7 +3238,7 @@
           {
             "Text": "Job-specific duties (e.g., Accounting, Marketing, Sales), similar to a \u0022department\u0022 for Job Requisition. Refer to the JobRequisitionJobFunction enum Job Requisition Job Functions reference table. Ensure to provide job function codes in uppercase.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-requisition-job-function-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-requisition-job-function-codes?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1005,14 +3284,14 @@
           {
             "Text": "The industries of the job or company. Each array element must be quoted and in URN format: \u0022urn:li:industry:{industry_id}\u0022. Industry IDs are predefined by LinkedIn and can be retrieved from Industry Codes reference table. Default value is [] if no value is provided.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes?view=li-lts-2026-11"
             ],
             "Values": []
           },
           {
             "Text": "Array of IndustryUrn",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/industry?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/industry?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1036,7 +3315,7 @@
           {
             "Text": "PosterProvidedCompensation",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#poster-provided-compensation-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#poster-provided-compensation-schema"
             ],
             "Values": []
           },
@@ -1170,7 +3449,7 @@
           {
             "Text": "owner[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#owner-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#owner-schema"
             ],
             "Values": []
           },
@@ -1251,7 +3530,7 @@
     {
       "Kind": "text",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "API Request Body Fields"
@@ -1263,7 +3542,7 @@
     {
       "Kind": "text",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "API Request Body Fields"
@@ -1275,7 +3554,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1287,7 +3566,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1299,7 +3578,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1311,7 +3590,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1323,7 +3602,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1335,7 +3614,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1347,7 +3626,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1359,7 +3638,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1371,7 +3650,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1383,7 +3662,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1395,7 +3674,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1407,7 +3686,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1419,7 +3698,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1431,7 +3710,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (with query tunneling)"
@@ -1443,7 +3722,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1455,7 +3734,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1467,7 +3746,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1479,7 +3758,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1491,7 +3770,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1503,7 +3782,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1515,7 +3794,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1527,7 +3806,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1539,7 +3818,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1551,7 +3830,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1563,7 +3842,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1575,7 +3854,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Request (without query tunneling)"
@@ -1587,7 +3866,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Response"
@@ -1599,7 +3878,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Response Body"
@@ -1611,7 +3890,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Response Body"
@@ -1623,7 +3902,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisitions",
         "Sample Response Body"
@@ -1635,7 +3914,7 @@
     {
       "Kind": "table",
       "Section": "Location Schema",
-      "Anchor": "location-schema",
+      "Anchor": "",
       "SectionPath": [
         "Location Schema"
       ],
@@ -1666,7 +3945,7 @@
           {
             "Text": "Provide locationName if locationGeoUrn can not be provided.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/geo?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/geo?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1675,15 +3954,15 @@
           {
             "Text": "locationGeoUrn",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/geo?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/geo?view=li-lts-2026-11"
             ],
             "Values": []
           },
           {
             "Text": "will be the standardized location in format of urn:li:geo:12345. GeoUrns can be looked up using jobPostingGeoLocations externalized API. Please send the geoUrn whenever possible.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/geo?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-\u0026-location-lookup?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/geo?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-\u0026-location-lookup?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1695,7 +3974,7 @@
           {
             "Text": "Provide locationGeoUrn if locationName can not be provided.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/geo?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/geo?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1727,7 +4006,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request for locations",
-      "Anchor": "sample-request-for-locations",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for locations"
       ],
@@ -1738,7 +4017,7 @@
     {
       "Kind": "table",
       "Section": "Poster Provided Compensation Schema",
-      "Anchor": "poster-provided-compensation-schema",
+      "Anchor": "",
       "SectionPath": [
         "Poster Provided Compensation Schema"
       ],
@@ -1764,7 +4043,7 @@
           {
             "Text": "Array of compensation",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#compensation-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#compensation-schema"
             ],
             "Values": []
           },
@@ -1801,7 +4080,7 @@
     {
       "Kind": "table",
       "Section": "Compensation Schema",
-      "Anchor": "compensation-schema",
+      "Anchor": "",
       "SectionPath": [
         "Compensation Schema"
       ],
@@ -1827,7 +4106,7 @@
           {
             "Text": "MoneyAmountRange",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#money-amount-range-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#money-amount-range-schema"
             ],
             "Values": []
           },
@@ -1886,7 +4165,7 @@
     {
       "Kind": "table",
       "Section": "Money Amount Schema",
-      "Anchor": "money-amount-schema",
+      "Anchor": "",
       "SectionPath": [
         "Money Amount Schema"
       ],
@@ -1907,7 +4186,7 @@
           {
             "Text": "ISO currency code.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/currency-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/currency-codes?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1949,7 +4228,7 @@
     {
       "Kind": "table",
       "Section": "Money Amount Range Schema",
-      "Anchor": "money-amount-range-schema",
+      "Anchor": "",
       "SectionPath": [
         "Money Amount Range Schema"
       ],
@@ -1975,7 +4254,7 @@
           {
             "Text": "MoneyAmount",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#money-amount-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#money-amount-schema"
             ],
             "Values": []
           },
@@ -1999,7 +4278,7 @@
           {
             "Text": "MoneyAmount",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#money-amount-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#money-amount-schema"
             ],
             "Values": []
           },
@@ -2014,7 +4293,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request for compensation",
-      "Anchor": "sample-request-for-compensation",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for compensation"
       ],
@@ -2025,7 +4304,7 @@
     {
       "Kind": "table",
       "Section": "Owner Schema",
-      "Anchor": "owner-schema",
+      "Anchor": "",
       "SectionPath": [
         "Owner Schema"
       ],
@@ -2108,7 +4387,7 @@
     {
       "Kind": "table",
       "Section": "Owner Schema",
-      "Anchor": "owner-schema",
+      "Anchor": "",
       "SectionPath": [
         "Owner Schema"
       ],
@@ -2213,7 +4492,7 @@
     {
       "Kind": "text",
       "Section": "Delete Job Requisitions",
-      "Anchor": "delete-job-requisitions",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions"
       ],
@@ -2224,7 +4503,7 @@
     {
       "Kind": "code",
       "Section": "Delete Job Requisitions",
-      "Anchor": "delete-job-requisitions",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions"
       ],
@@ -2451,7 +4730,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request-9",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Request"
@@ -2463,7 +4742,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Response Body"
@@ -2475,7 +4754,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Response Body"
@@ -2487,7 +4766,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Response Body"
@@ -2499,12 +4778,23 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Response Body"
       ],
       "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.\nUpon success, all copies of data will be deleted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Related content",
+      "Anchor": "related-content",
+      "SectionPath": [
+        "Related content"
+      ],
+      "Text": "API version migrations\nMigrate from simpleJobPostings to jobRequisitions\nRequisition access controls (ACLs)\nSync job requisition stages\nAPI versioning\nTalent Solutions glossary",
       "Headers": [],
       "Rows": []
     }

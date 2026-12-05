@@ -47,30 +47,24 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
             else if (parseNode.GetChildNode("numberOfOpenings") is { } nullNodeNumberOfOpenings && nullNodeNumberOfOpenings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NumberOfOpenings = null;
             if (parseNode.GetChildNode("owners") is null) { _explicitNullValueOwners = default!; _explicitNullProperties?.Remove("owners"); }
             else if (parseNode.GetChildNode("owners") is { } nullNodeOwners && nullNodeOwners.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Owners = null;
-            if (parseNode.GetChildNode("parentRequisitionId") is null) { _explicitNullValueParentRequisitionId = default!; _explicitNullProperties?.Remove("parentRequisitionId"); }
-            else if (parseNode.GetChildNode("parentRequisitionId") is { } nullNodeParentRequisitionId && nullNodeParentRequisitionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParentRequisitionId = null;
             if (parseNode.GetChildNode("preferredSkills") is null) { _explicitNullValuePreferredSkills = default!; _explicitNullProperties?.Remove("preferredSkills"); }
             else if (parseNode.GetChildNode("preferredSkills") is { } nullNodePreferredSkills && nullNodePreferredSkills.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreferredSkills = null;
             if (parseNode.GetChildNode("requisitionStatus") is null) { _explicitNullValueRequisitionStatus = default!; _explicitNullProperties?.Remove("requisitionStatus"); }
             else if (parseNode.GetChildNode("requisitionStatus") is { } nullNodeRequisitionStatus && nullNodeRequisitionStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequisitionStatus = null;
-            if (parseNode.GetChildNode("requisitionType") is null) { _explicitNullValueRequisitionType = default!; _explicitNullProperties?.Remove("requisitionType"); }
-            else if (parseNode.GetChildNode("requisitionType") is { } nullNodeRequisitionType && nullNodeRequisitionType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequisitionType = null;
             if (parseNode.GetChildNode("targetedStartAt") is null) { _explicitNullValueTargetedStartAt = default!; _explicitNullProperties?.Remove("targetedStartAt"); }
             else if (parseNode.GetChildNode("targetedStartAt") is { } nullNodeTargetedStartAt && nullNodeTargetedStartAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetedStartAt = null;
             if (parseNode.GetChildNode("title") is null) { _explicitNullValueTitle = default!; _explicitNullProperties?.Remove("title"); }
             else if (parseNode.GetChildNode("title") is { } nullNodeTitle && nullNodeTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Title = null;
-            if (parseNode.GetChildNode("vanityIdentifier") is null) { _explicitNullValueVanityIdentifier = default!; _explicitNullProperties?.Remove("vanityIdentifier"); }
-            else if (parseNode.GetChildNode("vanityIdentifier") is { } nullNodeVanityIdentifier && nullNodeVanityIdentifier.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VanityIdentifier = null;
             if (parseNode.GetChildNode("workplaceTypes") is null) { _explicitNullValueWorkplaceTypes = default!; _explicitNullProperties?.Remove("workplaceTypes"); }
             else if (parseNode.GetChildNode("workplaceTypes") is { } nullNodeWorkplaceTypes && nullNodeWorkplaceTypes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) WorkplaceTypes = null;
         }
 
-        /// <summary>Flag indicating whether the job requisition is ACL-protected or not.When set to false—all recruiters can view the job requisitions in the 1CE dropdown list.When set to true—if access group settings exist, only recruiters in the access group (ACL group) can view and search job requisitions in the 1CE dropdown list. If no access group settings exist, no recruiter can view or search job requisitions in the 1CE dropdown list.Note (version 202510 and later): The job owner can view all job requisitions regardless of the ACL settings.Documented type: BooleanRequirement: Required</summary>
+        /// <summary>The accessRestricted property</summary>
         public bool? AccessRestricted { get => _explicitNullValueAccessRestricted; set { _explicitNullValueAccessRestricted = value; AdditionalData?.Remove("accessRestricted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accessRestricted"); else _explicitNullProperties?.Remove("accessRestricted"); } }
         private bool? _explicitNullValueAccessRestricted = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The desired skills and experiences for a job position.Documented type: String[]Requirement: Optional</summary>
+        /// <summary>The basicSkills property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? BasicSkills { get => _explicitNullValueBasicSkills; set { _explicitNullValueBasicSkills = value; AdditionalData?.Remove("basicSkills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("basicSkills"); else _explicitNullProperties?.Remove("basicSkills"); } }
@@ -80,7 +74,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public List<string> BasicSkills { get => _explicitNullValueBasicSkills; set { _explicitNullValueBasicSkills = value; AdditionalData?.Remove("basicSkills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("basicSkills"); else _explicitNullProperties?.Remove("basicSkills"); } }
         private List<string> _explicitNullValueBasicSkills = default!;
 #endif
-        /// <summary>Job-specific duties (e.g., Accounting, Marketing, Sales), similar to a &quot;department&quot; for Job Requisition. Refer to the JobRequisitionJobFunction enum Job Requisition Job Functions reference table. Ensure to provide job function codes in uppercase.Documented type: String[]Requirement: Optional</summary>
+        /// <summary>The categories property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Categories { get => _explicitNullValueCategories; set { _explicitNullValueCategories = value; AdditionalData?.Remove("categories"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("categories"); else _explicitNullProperties?.Remove("categories"); } }
@@ -90,7 +84,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public List<string> Categories { get => _explicitNullValueCategories; set { _explicitNullValueCategories = value; AdditionalData?.Remove("categories"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("categories"); else _explicitNullProperties?.Remove("categories"); } }
         private List<string> _explicitNullValueCategories = default!;
 #endif
-        /// <summary>Compensation provided for the job requisition.Documented type: PosterProvidedCompensationRequirement: Optional</summary>
+        /// <summary>The compensation property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890Compensation? Compensation { get => _explicitNullValueCompensation; set { _explicitNullValueCompensation = value; AdditionalData?.Remove("compensation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compensation"); else _explicitNullProperties?.Remove("compensation"); } }
@@ -100,7 +94,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890Compensation Compensation { get => _explicitNullValueCompensation; set { _explicitNullValueCompensation = value; AdditionalData?.Remove("compensation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("compensation"); else _explicitNullProperties?.Remove("compensation"); } }
         private global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890Compensation _explicitNullValueCompensation = default!;
 #endif
-        /// <summary>Description of the job requisition.Documented type: StringRequirement: Optional</summary>
+        /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
@@ -110,7 +104,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
-        /// <summary>Employment status of the job position. Available options are: FULL_TIME, PART_TIME, CONTRACT, TEMPORARY, TEST, OTHER, VOLUNTEER,INTERNSHIP.Documented type: StringRequirement: Optional</summary>
+        /// <summary>The employmentStatus property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EmploymentStatus { get => _explicitNullValueEmploymentStatus; set { _explicitNullValueEmploymentStatus = value; AdditionalData?.Remove("employmentStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("employmentStatus"); else _explicitNullProperties?.Remove("employmentStatus"); } }
@@ -120,7 +114,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string EmploymentStatus { get => _explicitNullValueEmploymentStatus; set { _explicitNullValueEmploymentStatus = value; AdditionalData?.Remove("employmentStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("employmentStatus"); else _explicitNullProperties?.Remove("employmentStatus"); } }
         private string _explicitNullValueEmploymentStatus = default!;
 #endif
-        /// <summary>Represents experience level of the job position to hire. Available options are: NOT_APPLICABLE,INTERNSHIP,ENTRY_LEVEL, ASSOCIATE, MID_SENIOR_LEVEL, DIRECTOR, EXECUTIVE.Documented type: StringRequirement: Optional</summary>
+        /// <summary>The experienceLevel property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ExperienceLevel { get => _explicitNullValueExperienceLevel; set { _explicitNullValueExperienceLevel = value; AdditionalData?.Remove("experienceLevel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("experienceLevel"); else _explicitNullProperties?.Remove("experienceLevel"); } }
@@ -130,16 +124,16 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string ExperienceLevel { get => _explicitNullValueExperienceLevel; set { _explicitNullValueExperienceLevel = value; AdditionalData?.Remove("experienceLevel"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("experienceLevel"); else _explicitNullProperties?.Remove("experienceLevel"); } }
         private string _explicitNullValueExperienceLevel = default!;
 #endif
-        /// <summary>Time at which the Job Requisition was created in the partner system. The date is epoch timestamp in milliseconds (UTC) and should not be a future time.Documented type: UTC Epoch MillisecondsRequirement: Required</summary>
-        public long? ExternalCreatedAt { get => _explicitNullValueExternalCreatedAt; set { _explicitNullValueExternalCreatedAt = value; AdditionalData?.Remove("externalCreatedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalCreatedAt"); else _explicitNullProperties?.Remove("externalCreatedAt"); } }
-        private long? _explicitNullValueExternalCreatedAt = default!;
-        /// <summary>Time at which the Job Requisition was last modified in the partner system. This date is epoch timestamp in milliseconds (UTC) and should not be a future time.Documented type: UTC Epoch MillisecondsRequirement: Required</summary>
-        public long? ExternalLastModifiedAt { get => _explicitNullValueExternalLastModifiedAt; set { _explicitNullValueExternalLastModifiedAt = value; AdditionalData?.Remove("externalLastModifiedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalLastModifiedAt"); else _explicitNullProperties?.Remove("externalLastModifiedAt"); } }
-        private long? _explicitNullValueExternalLastModifiedAt = default!;
-        /// <summary>The number of openings that are already closed using this particular job requisition.Documented type: IntegerRequirement: Optional</summary>
+        /// <summary>The externalCreatedAt property</summary>
+        public int? ExternalCreatedAt { get => _explicitNullValueExternalCreatedAt; set { _explicitNullValueExternalCreatedAt = value; AdditionalData?.Remove("externalCreatedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalCreatedAt"); else _explicitNullProperties?.Remove("externalCreatedAt"); } }
+        private int? _explicitNullValueExternalCreatedAt = default!;
+        /// <summary>The externalLastModifiedAt property</summary>
+        public int? ExternalLastModifiedAt { get => _explicitNullValueExternalLastModifiedAt; set { _explicitNullValueExternalLastModifiedAt = value; AdditionalData?.Remove("externalLastModifiedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalLastModifiedAt"); else _explicitNullProperties?.Remove("externalLastModifiedAt"); } }
+        private int? _explicitNullValueExternalLastModifiedAt = default!;
+        /// <summary>The hiredCount property</summary>
         public int? HiredCount { get => _explicitNullValueHiredCount; set { _explicitNullValueHiredCount = value; AdditionalData?.Remove("hiredCount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hiredCount"); else _explicitNullProperties?.Remove("hiredCount"); } }
         private int? _explicitNullValueHiredCount = default!;
-        /// <summary>The industries of the job or company. Each array element must be quoted and in URN format: &quot;urn:li:industry:{industry_id}&quot;. Industry IDs are predefined by LinkedIn and can be retrieved from Industry Codes reference table. Default value is [] if no value is provided.Documented type: Array of IndustryUrnRequirement: Optional</summary>
+        /// <summary>The industries property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Industries { get => _explicitNullValueIndustries; set { _explicitNullValueIndustries = value; AdditionalData?.Remove("industries"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("industries"); else _explicitNullProperties?.Remove("industries"); } }
@@ -159,40 +153,30 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string JobRequisitionType { get => _explicitNullValueJobRequisitionType; set { _explicitNullValueJobRequisitionType = value; AdditionalData?.Remove("jobRequisitionType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobRequisitionType"); else _explicitNullProperties?.Remove("jobRequisitionType"); } }
         private string _explicitNullValueJobRequisitionType = default!;
 #endif
-        /// <summary>Location array which contains all locations corresponding to the Job Requisition. Please provide at least one location.Documented type: location[]Requirement: Required</summary>
+        /// <summary>The locations property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsLocationSchema>? Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsLocationSchema>? _explicitNullValueLocations = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890LocationsItem>? Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890LocationsItem>? _explicitNullValueLocations = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsLocationSchema> Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsLocationSchema> _explicitNullValueLocations = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890LocationsItem> Locations { get => _explicitNullValueLocations; set { _explicitNullValueLocations = value; AdditionalData?.Remove("locations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("locations"); else _explicitNullProperties?.Remove("locations"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890LocationsItem> _explicitNullValueLocations = default!;
 #endif
-        /// <summary>Number of Openings that need to be closed with this particular Job RequisitionDocumented type: IntegerRequirement: Required</summary>
+        /// <summary>The numberOfOpenings property</summary>
         public int? NumberOfOpenings { get => _explicitNullValueNumberOfOpenings; set { _explicitNullValueNumberOfOpenings = value; AdditionalData?.Remove("numberOfOpenings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("numberOfOpenings"); else _explicitNullProperties?.Remove("numberOfOpenings"); } }
         private int? _explicitNullValueNumberOfOpenings = default!;
-        /// <summary>Details of the job requisition owner containing first name, last name &amp; email. List of complex type of firstName, lastName, emailAddress, ownerType. Please provide at least one owner in this array.Documented type: owner[]Requirement: Required</summary>
+        /// <summary>The owners property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsOwnerSchema>? Owners { get => _explicitNullValueOwners; set { _explicitNullValueOwners = value; AdditionalData?.Remove("owners"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owners"); else _explicitNullProperties?.Remove("owners"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsOwnerSchema>? _explicitNullValueOwners = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890OwnersItem>? Owners { get => _explicitNullValueOwners; set { _explicitNullValueOwners = value; AdditionalData?.Remove("owners"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owners"); else _explicitNullProperties?.Remove("owners"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890OwnersItem>? _explicitNullValueOwners = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsOwnerSchema> Owners { get => _explicitNullValueOwners; set { _explicitNullValueOwners = value; AdditionalData?.Remove("owners"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owners"); else _explicitNullProperties?.Remove("owners"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsOwnerSchema> _explicitNullValueOwners = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890OwnersItem> Owners { get => _explicitNullValueOwners; set { _explicitNullValueOwners = value; AdditionalData?.Remove("owners"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("owners"); else _explicitNullProperties?.Remove("owners"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890OwnersItem> _explicitNullValueOwners = default!;
 #endif
-        /// <summary>Used to represent parent requisition ID for a particular requisition. This is specifically useful for cases where multiple Standard requisitions are linked to 1 Evergreen requisitionDocumented type: StringRequirement: Optional</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ParentRequisitionId { get => _explicitNullValueParentRequisitionId; set { _explicitNullValueParentRequisitionId = value; AdditionalData?.Remove("parentRequisitionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parentRequisitionId"); else _explicitNullProperties?.Remove("parentRequisitionId"); } }
-        private string? _explicitNullValueParentRequisitionId = default!;
-#nullable restore
-#else
-        public string ParentRequisitionId { get => _explicitNullValueParentRequisitionId; set { _explicitNullValueParentRequisitionId = value; AdditionalData?.Remove("parentRequisitionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("parentRequisitionId"); else _explicitNullProperties?.Remove("parentRequisitionId"); } }
-        private string _explicitNullValueParentRequisitionId = default!;
-#endif
-        /// <summary>The preferred skills and experiences of the job position on top of the basic skills.Documented type: String[]Requirement: Optional</summary>
+        /// <summary>The preferredSkills property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? PreferredSkills { get => _explicitNullValuePreferredSkills; set { _explicitNullValuePreferredSkills = value; AdditionalData?.Remove("preferredSkills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferredSkills"); else _explicitNullProperties?.Remove("preferredSkills"); } }
@@ -202,7 +186,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public List<string> PreferredSkills { get => _explicitNullValuePreferredSkills; set { _explicitNullValuePreferredSkills = value; AdditionalData?.Remove("preferredSkills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("preferredSkills"); else _explicitNullProperties?.Remove("preferredSkills"); } }
         private List<string> _explicitNullValuePreferredSkills = default!;
 #endif
-        /// <summary>Status of the Job Requisition. Possible values are Open or Closed. Available options are: OPEN,CLOSEDDocumented type: StringRequirement: Required</summary>
+        /// <summary>The requisitionStatus property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RequisitionStatus { get => _explicitNullValueRequisitionStatus; set { _explicitNullValueRequisitionStatus = value; AdditionalData?.Remove("requisitionStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requisitionStatus"); else _explicitNullProperties?.Remove("requisitionStatus"); } }
@@ -212,20 +196,10 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string RequisitionStatus { get => _explicitNullValueRequisitionStatus; set { _explicitNullValueRequisitionStatus = value; AdditionalData?.Remove("requisitionStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requisitionStatus"); else _explicitNullProperties?.Remove("requisitionStatus"); } }
         private string _explicitNullValueRequisitionStatus = default!;
 #endif
-        /// <summary>Type of Job Requisition representing whether it is a standard requisition or an evergreen (pipeline) requisition. Note that EVERGREEN requisition should not contain parentJobRequisitionId. Available options are: STANDARD,EVERGREEN. Default is STANDARDDocumented type: StringRequirement: Optional</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? RequisitionType { get => _explicitNullValueRequisitionType; set { _explicitNullValueRequisitionType = value; AdditionalData?.Remove("requisitionType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requisitionType"); else _explicitNullProperties?.Remove("requisitionType"); } }
-        private string? _explicitNullValueRequisitionType = default!;
-#nullable restore
-#else
-        public string RequisitionType { get => _explicitNullValueRequisitionType; set { _explicitNullValueRequisitionType = value; AdditionalData?.Remove("requisitionType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requisitionType"); else _explicitNullProperties?.Remove("requisitionType"); } }
-        private string _explicitNullValueRequisitionType = default!;
-#endif
-        /// <summary>Target start date for candidates hired using this particular job requisition. This date is epoch timestamp in milliseconds.Documented type: UTC Epoch MillisecondsRequirement: Optional</summary>
-        public long? TargetedStartAt { get => _explicitNullValueTargetedStartAt; set { _explicitNullValueTargetedStartAt = value; AdditionalData?.Remove("targetedStartAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("targetedStartAt"); else _explicitNullProperties?.Remove("targetedStartAt"); } }
-        private long? _explicitNullValueTargetedStartAt = default!;
-        /// <summary>Title of the job requisition.Documented type: StringRequirement: Required</summary>
+        /// <summary>The targetedStartAt property</summary>
+        public int? TargetedStartAt { get => _explicitNullValueTargetedStartAt; set { _explicitNullValueTargetedStartAt = value; AdditionalData?.Remove("targetedStartAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("targetedStartAt"); else _explicitNullProperties?.Remove("targetedStartAt"); } }
+        private int? _explicitNullValueTargetedStartAt = default!;
+        /// <summary>The title property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
@@ -235,17 +209,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; AdditionalData?.Remove("title"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
         private string _explicitNullValueTitle = default!;
 #endif
-        /// <summary>The customer-facing identifier for the job requisition (e.g., Req ID). A human-readable identifier for display purposes that is distinct from the canonical externalJobRequisitionId. Note (version 202603 and later):Documented type: StringRequirement: Optional</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? VanityIdentifier { get => _explicitNullValueVanityIdentifier; set { _explicitNullValueVanityIdentifier = value; AdditionalData?.Remove("vanityIdentifier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vanityIdentifier"); else _explicitNullProperties?.Remove("vanityIdentifier"); } }
-        private string? _explicitNullValueVanityIdentifier = default!;
-#nullable restore
-#else
-        public string VanityIdentifier { get => _explicitNullValueVanityIdentifier; set { _explicitNullValueVanityIdentifier = value; AdditionalData?.Remove("vanityIdentifier"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vanityIdentifier"); else _explicitNullProperties?.Remove("vanityIdentifier"); } }
-        private string _explicitNullValueVanityIdentifier = default!;
-#endif
-        /// <summary>The workplace nature of the job. Currently accepts single element array with one of the following values On-site , Hybrid, Remote&quot;. (Should be one of On-site, Hybrid,Remote)Documented type: String[]Requirement: Optional</summary>
+        /// <summary>The workplaceTypes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? WorkplaceTypes { get => _explicitNullValueWorkplaceTypes; set { _explicitNullValueWorkplaceTypes = value; AdditionalData?.Remove("workplaceTypes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("workplaceTypes"); else _explicitNullProperties?.Remove("workplaceTypes"); } }
@@ -278,7 +242,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(23)
+            return new Dictionary<string, Action<IParseNode>>(20)
             {
                 { "accessRestricted", n => { AccessRestricted = n.GetBoolValue(); } },
                 { "basicSkills", n => { BasicSkills = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -287,21 +251,18 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "employmentStatus", n => { EmploymentStatus = n.GetStringValue(); } },
                 { "experienceLevel", n => { ExperienceLevel = n.GetStringValue(); } },
-                { "externalCreatedAt", n => { ExternalCreatedAt = n.GetLongValue(); } },
-                { "externalLastModifiedAt", n => { ExternalLastModifiedAt = n.GetLongValue(); } },
+                { "externalCreatedAt", n => { ExternalCreatedAt = n.GetIntValue(); } },
+                { "externalLastModifiedAt", n => { ExternalLastModifiedAt = n.GetIntValue(); } },
                 { "hiredCount", n => { HiredCount = n.GetIntValue(); } },
                 { "industries", n => { Industries = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "jobRequisitionType", n => { JobRequisitionType = n.GetStringValue(); } },
-                { "locations", n => { Locations = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsLocationSchema>(global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsLocationSchema.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "locations", n => { Locations = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890LocationsItem>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890LocationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "numberOfOpenings", n => { NumberOfOpenings = n.GetIntValue(); } },
-                { "owners", n => { Owners = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsOwnerSchema>(global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsOwnerSchema.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "parentRequisitionId", n => { ParentRequisitionId = n.GetStringValue(); } },
+                { "owners", n => { Owners = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890OwnersItem>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890OwnersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "preferredSkills", n => { PreferredSkills = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "requisitionStatus", n => { RequisitionStatus = n.GetStringValue(); } },
-                { "requisitionType", n => { RequisitionType = n.GetStringValue(); } },
-                { "targetedStartAt", n => { TargetedStartAt = n.GetLongValue(); } },
+                { "targetedStartAt", n => { TargetedStartAt = n.GetIntValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
-                { "vanityIdentifier", n => { VanityIdentifier = n.GetStringValue(); } },
                 { "workplaceTypes", n => { WorkplaceTypes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -319,21 +280,18 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("employmentStatus", EmploymentStatus);
             writer.WriteStringValue("experienceLevel", ExperienceLevel);
-            writer.WriteLongValue("externalCreatedAt", ExternalCreatedAt);
-            writer.WriteLongValue("externalLastModifiedAt", ExternalLastModifiedAt);
+            writer.WriteIntValue("externalCreatedAt", ExternalCreatedAt);
+            writer.WriteIntValue("externalLastModifiedAt", ExternalLastModifiedAt);
             writer.WriteIntValue("hiredCount", HiredCount);
             writer.WriteCollectionOfPrimitiveValues<string>("industries", Industries);
             writer.WriteStringValue("jobRequisitionType", JobRequisitionType);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsLocationSchema>("locations", Locations);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890LocationsItem>("locations", Locations);
             writer.WriteIntValue("numberOfOpenings", NumberOfOpenings);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentMiddlewarePlatformSyncJobRequisitionsOwnerSchema>("owners", Owners);
-            writer.WriteStringValue("parentRequisitionId", ParentRequisitionId);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf3EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890OwnersItem>("owners", Owners);
             writer.WriteCollectionOfPrimitiveValues<string>("preferredSkills", PreferredSkills);
             writer.WriteStringValue("requisitionStatus", RequisitionStatus);
-            writer.WriteStringValue("requisitionType", RequisitionType);
-            writer.WriteLongValue("targetedStartAt", TargetedStartAt);
+            writer.WriteIntValue("targetedStartAt", TargetedStartAt);
             writer.WriteStringValue("title", Title);
-            writer.WriteStringValue("vanityIdentifier", VanityIdentifier);
             writer.WriteCollectionOfPrimitiveValues<string>("workplaceTypes", WorkplaceTypes);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

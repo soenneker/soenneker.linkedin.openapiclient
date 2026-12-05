@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/new-widget-urls-migration-guide",
   "Title": "New Widget URLs Migration Guide",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration",
@@ -101,7 +100,7 @@
           {
             "Text": "Onboarding Widget",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-04#2-display-the-ats-integration-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-11#2-display-the-ats-integration-configuration-plugin"
             ],
             "Values": []
           },
@@ -124,7 +123,7 @@
           {
             "Text": "Profile Plugin",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin?view=li-lts-2026-04#display-profile-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin?view=li-lts-2026-11#display-profile-plugin"
             ],
             "Values": []
           },

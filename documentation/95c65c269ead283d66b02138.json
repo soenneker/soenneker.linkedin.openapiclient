@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-%26-location-lookup",
   "Title": "Company \u0026 Locations Lookup",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
@@ -20,6 +19,8 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds-job-posting-guidelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-companies",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-geo-locations",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
@@ -39,7 +40,16 @@
       "Section": "Company \u0026 Locations Lookup",
       "Anchor": "company--locations-lookup",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Company \u0026 Locations Lookup",
+      "Anchor": "company--locations-lookup",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
@@ -47,6 +57,788 @@
       "Kind": "text",
       "Section": "Overview",
       "Anchor": "overview",
+      "SectionPath": [
+        "Overview"
+      ],
+      "Text": "As a LinkedIn partner, use these optional typeahead searches to help your customers find geographic locations and LinkedIn organizations when preparing job postings. Each result includes a geo URN or an organization URN. Use the applicable job posting request schema to construct the posting payload.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "If you call the REST.li finders today, follow Migrate job posting geographic locations from REST.li to REST and Migrate job posting companies from REST.li to REST.\nYou can obtain access tokens through the client credentials flow using your child application\u0027s credentials.\nYour application must have access to the API; authentication alone does not establish access.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "The examples use API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "Both searches use GET and have no request body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Search locations",
+      "Anchor": "search-locations",
+      "SectionPath": [
+        "Search locations"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/jobPostingGeoLocations:search",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Search locations",
+      "Anchor": "search-locations",
+      "SectionPath": [
+        "Search locations"
+      ],
+      "Text": "Use this search to find LinkedIn geographic locations whose names match your location text. Each result has a geo URN and, when available, a display name.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request",
+      "Anchor": "request",
+      "SectionPath": [
+        "Search locations",
+        "Request"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/jobPostingGeoLocations:search?location={location}\u0026locale={locale}\nLinkedIn-Version: 202611",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Search locations",
+        "Example request"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/jobPostingGeoLocations:search?location=Paris\u0026locale=fr_FR\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Search locations",
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The location text to search for, URL-encoded. The search trims leading and trailing spaces. A missing, empty, or whitespace-only value is rejected.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locale",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The language used for returned locationName values, as a language tag such as en_US or en-US. Defaults to en_US when omitted. An empty, whitespace-only, or malformed value is rejected.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Search locations",
+        "Response"
+      ],
+      "Text": "A successful search returns HTTP 200 with the application/json media type. Matching results are returned in values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Search locations",
+        "Response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The matching locations. When no location matches, values is empty or absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GeoLocation object[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "GeoLocation schema",
+      "Anchor": "geolocation-schema",
+      "SectionPath": [
+        "Search locations",
+        "Response",
+        "GeoLocation schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "geoUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The geo URN of the location, in the format urn:li:geo:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The display name of the location. Omitted when no name is available.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Search locations",
+        "Example response"
+      ],
+      "Text": "The following response excerpt shows one result for location=Paris\u0026locale=fr_FR.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Search locations",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022values\u0022: [\n    {\n      \u0022geoUrn\u0022: \u0022urn:li:geo:106383538\u0022,\n      \u0022locationName\u0022: \u0022Ville de Paris, \u00CEle-de-France, France\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Search locations",
+        "Errors"
+      ],
+      "Text": "The search fails as a whole and returns no results when:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Search locations",
+        "Errors"
+      ],
+      "Text": "location is missing, empty, or contains only spaces.\nlocale is present but empty, contains only spaces, or isn\u0027t a well-formed language tag.\nThe specified locale isn\u0027t supported.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Search locations",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Condition",
+        "Example response body"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The location parameter is empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022:\u0022Location parameter must not be empty\u0022,\u0022status\u0022:400}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The locale isn\u0027t supported.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022:\u0022Locale parameter is not supported\u0022,\u0022status\u0022:400}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Search locations",
+        "Errors"
+      ],
+      "Text": "Correct the rejected parameter, then send the request again.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Use location results in a job posting",
+      "Anchor": "use-location-results-in-a-job-posting",
+      "SectionPath": [
+        "Search locations",
+        "Use location results in a job posting"
+      ],
+      "Text": "The lookup examples above describe the location API, not a REST posting request. The REST posting model uses locationGeoId and alternateLocationGeoIds as 64-bit JSON strings, not a geoUrn field.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Use location results in a job posting",
+      "Anchor": "use-location-results-in-a-job-posting",
+      "SectionPath": [
+        "Search locations",
+        "Use location results in a job posting"
+      ],
+      "Text": "Review the posting schema before mapping a lookup result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Search companies",
+      "Anchor": "search-companies",
+      "SectionPath": [
+        "Search companies"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/jobPostingCompanies:search",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Search companies",
+      "Anchor": "search-companies",
+      "SectionPath": [
+        "Search companies"
+      ],
+      "Text": "Use this search to find LinkedIn organizations whose names match your company text. Each result has an organization URN and, when available, the company name.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request",
+      "Anchor": "request-1",
+      "SectionPath": [
+        "Search companies",
+        "Request"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/jobPostingCompanies:search?company={company}\nLinkedIn-Version: 202611",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request-1",
+      "SectionPath": [
+        "Search companies",
+        "Example request"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/jobPostingCompanies:search?company=LinkedIn\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters-1",
+      "SectionPath": [
+        "Search companies",
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "company",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The company name to search for, URL-encoded. The search trims leading and trailing spaces. A missing, empty, or whitespace-only value is rejected.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters-1",
+      "SectionPath": [
+        "Search companies",
+        "Query parameters"
+      ],
+      "Text": "The company search has no locale parameter. Company names are searched in the en_US locale.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response-1",
+      "SectionPath": [
+        "Search companies",
+        "Response"
+      ],
+      "Text": "A successful search returns HTTP 200 with the application/json media type. Matching results are returned in values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response",
+      "Anchor": "response-1",
+      "SectionPath": [
+        "Search companies",
+        "Response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The matching companies. When no company matches, values is empty or absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Company object[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Company schema",
+      "Anchor": "company-schema",
+      "SectionPath": [
+        "Search companies",
+        "Response",
+        "Company schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "entityUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN of the company, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "companyName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The company\u0027s display name. Omitted when no name is available.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Company schema",
+      "Anchor": "company-schema",
+      "SectionPath": [
+        "Search companies",
+        "Response",
+        "Company schema"
+      ],
+      "Text": "Matches that can\u0027t be returned as an organization URN are left out of values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example response",
+      "Anchor": "example-response-1",
+      "SectionPath": [
+        "Search companies",
+        "Example response"
+      ],
+      "Text": "The following response excerpt shows one result for company=LinkedIn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response-1",
+      "SectionPath": [
+        "Search companies",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022values\u0022: [\n    {\n      \u0022entityUrn\u0022: \u0022urn:li:organization:1337\u0022,\n      \u0022companyName\u0022: \u0022LinkedIn\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Search companies",
+        "Errors"
+      ],
+      "Text": "The search fails as a whole and returns no results when company is missing, empty, or contains only spaces.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Search companies",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Condition",
+        "Example response body"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The company parameter is empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022:\u0022Company parameter must not be empty\u0022,\u0022status\u0022:400}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Search companies",
+        "Errors"
+      ],
+      "Text": "Correct company, then send the request again.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -57,7 +849,7 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -68,7 +860,7 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -79,7 +871,7 @@
     {
       "Kind": "text",
       "Section": "Location Lookup API Overview",
-      "Anchor": "location-lookup-api-overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "Location Lookup API Overview"
@@ -91,7 +883,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Endpoint"
@@ -103,7 +895,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Endpoint"
@@ -115,7 +907,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Authorization"
@@ -127,7 +919,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Authorization"
@@ -139,7 +931,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Authorization"
@@ -151,7 +943,7 @@
     {
       "Kind": "text",
       "Section": "Location finder schema",
-      "Anchor": "location-finder-schema",
+      "Anchor": "",
       "SectionPath": [
         "Location finder schema"
       ],
@@ -162,7 +954,7 @@
     {
       "Kind": "table",
       "Section": "Request Schema",
-      "Anchor": "request-schema",
+      "Anchor": "",
       "SectionPath": [
         "Location finder schema",
         "Request Schema"
@@ -224,7 +1016,7 @@
     {
       "Kind": "table",
       "Section": "Response Schema",
-      "Anchor": "response-schema",
+      "Anchor": "",
       "SectionPath": [
         "Location finder schema",
         "Response Schema"
@@ -286,7 +1078,7 @@
     {
       "Kind": "text",
       "Section": "API Header",
-      "Anchor": "api-header",
+      "Anchor": "",
       "SectionPath": [
         "Location finder schema",
         "API Header"
@@ -298,7 +1090,7 @@
     {
       "Kind": "code",
       "Section": "API Header",
-      "Anchor": "api-header",
+      "Anchor": "",
       "SectionPath": [
         "Location finder schema",
         "API Header"
@@ -310,7 +1102,7 @@
     {
       "Kind": "code",
       "Section": "Sample Location finder Request",
-      "Anchor": "sample-location-finder-request",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Request"
       ],
@@ -321,7 +1113,7 @@
     {
       "Kind": "code",
       "Section": "Sample Location finder Response",
-      "Anchor": "sample-location-finder-response",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response"
       ],
@@ -332,7 +1124,7 @@
     {
       "Kind": "text",
       "Section": "Sample Location finder Response",
-      "Anchor": "sample-location-finder-response",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response"
       ],
@@ -343,7 +1135,7 @@
     {
       "Kind": "text",
       "Section": "Sample Location finder Response",
-      "Anchor": "sample-location-finder-response",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response"
       ],
@@ -354,7 +1146,7 @@
     {
       "Kind": "text",
       "Section": "CompanyId Lookup API Overview",
-      "Anchor": "companyid-lookup-api-overview",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response",
         "CompanyId Lookup API Overview"
@@ -366,7 +1158,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response",
         "API Endpoint"
@@ -378,7 +1170,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response",
         "API Endpoint"
@@ -390,7 +1182,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response",
         "API Authorization"
@@ -402,7 +1194,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response",
         "API Authorization"
@@ -414,7 +1206,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response",
         "API Authorization"
@@ -426,7 +1218,7 @@
     {
       "Kind": "text",
       "Section": "API Header",
-      "Anchor": "api-header-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response",
         "API Header"
@@ -438,7 +1230,7 @@
     {
       "Kind": "code",
       "Section": "API Header",
-      "Anchor": "api-header-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Location finder Response",
         "API Header"
@@ -450,7 +1242,7 @@
     {
       "Kind": "table",
       "Section": "Request Schema",
-      "Anchor": "request-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Company finder schema",
         "Request Schema"
@@ -490,7 +1282,7 @@
     {
       "Kind": "table",
       "Section": "Response Schema",
-      "Anchor": "response-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Company finder schema",
         "Response Schema"
@@ -552,7 +1344,7 @@
     {
       "Kind": "code",
       "Section": "Sample Company finder Request",
-      "Anchor": "sample-company-finder-request",
+      "Anchor": "",
       "SectionPath": [
         "Sample Company finder Request"
       ],
@@ -563,7 +1355,7 @@
     {
       "Kind": "code",
       "Section": "Sample Company finder Response",
-      "Anchor": "sample-company-finder-response",
+      "Anchor": "",
       "SectionPath": [
         "Sample Company finder Response"
       ],
@@ -574,7 +1366,7 @@
     {
       "Kind": "text",
       "Section": "Sample Company finder Response",
-      "Anchor": "sample-company-finder-response",
+      "Anchor": "",
       "SectionPath": [
         "Sample Company finder Response"
       ],
@@ -585,7 +1377,7 @@
     {
       "Kind": "text",
       "Section": "Sample Company finder Response",
-      "Anchor": "sample-company-finder-response",
+      "Anchor": "",
       "SectionPath": [
         "Sample Company finder Response"
       ],
@@ -596,7 +1388,7 @@
     {
       "Kind": "text",
       "Section": "Error Codes",
-      "Anchor": "error-codes",
+      "Anchor": "",
       "SectionPath": [
         "Error Codes"
       ],
@@ -607,7 +1399,7 @@
     {
       "Kind": "table",
       "Section": "Error Codes",
-      "Anchor": "error-codes",
+      "Anchor": "",
       "SectionPath": [
         "Error Codes"
       ],

@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
   "Title": "Recruiter System Connect - Required Fields",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
@@ -15,8 +14,8 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -96,7 +95,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -125,7 +124,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -154,7 +153,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -183,7 +182,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -212,7 +211,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -241,7 +240,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -270,7 +269,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -299,7 +298,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -328,7 +327,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -357,7 +356,7 @@
           {
             "Text": "Sync Jobs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -441,7 +440,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -470,7 +469,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -499,7 +498,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -528,7 +527,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -557,7 +556,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -586,7 +585,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -615,7 +614,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -644,7 +643,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -673,7 +672,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -702,7 +701,7 @@
           {
             "Text": "Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -750,7 +749,7 @@
           {
             "Text": "Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -779,7 +778,7 @@
           {
             "Text": "Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -808,7 +807,7 @@
           {
             "Text": "Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -837,7 +836,7 @@
           {
             "Text": "Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -866,7 +865,7 @@
           {
             "Text": "Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -895,7 +894,7 @@
           {
             "Text": "Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -930,6 +929,18 @@
         "Job Synchronization Options",
         "Job Requisitions with Stages"
       ],
+      "Text": "For REST batch requests, use the job requisition request fields and job requisition stage request fields. Provide identifiers in each update envelope\u2019s key or each deletion keys[] object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Job Requisitions with Stages",
+      "Anchor": "job-requisitions-with-stages",
+      "SectionPath": [
+        "Job Synchronization Options",
+        "Job Requisitions with Stages"
+      ],
       "Text": "Important",
       "Headers": [],
       "Rows": []
@@ -943,6 +954,28 @@
         "Job Requisitions with Stages"
       ],
       "Text": "Partners should choose either the Job Posting API approach or the Job Requisitions approach, not both. Job Requisitions are used when you want LinkedIn to manage the posting lifecycle based on requisition stages.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Candidate and Application Fields",
+      "Anchor": "candidate-and-application-fields",
+      "SectionPath": [
+        "Candidate and Application Fields"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Candidate and Application Fields",
+      "Anchor": "candidate-and-application-fields",
+      "SectionPath": [
+        "Candidate and Application Fields"
+      ],
+      "Text": "For application stages in API version 202611 or later, use the REST update-key and update-value definitions instead of the application-stage rows in this table. Provide the three identity fields in key. Provide stage, externalCreatedAt, and externalLastModifiedAt in value; send both timestamps as JSON strings of digits.",
       "Headers": [],
       "Rows": []
     },
@@ -977,7 +1010,7 @@
           {
             "Text": "Sync Candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1006,7 +1039,7 @@
           {
             "Text": "Sync Candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1035,7 +1068,7 @@
           {
             "Text": "Sync Candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1064,7 +1097,7 @@
           {
             "Text": "Sync Candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1093,7 +1126,7 @@
           {
             "Text": "Sync Candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1122,7 +1155,7 @@
           {
             "Text": "Sync Candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1151,7 +1184,7 @@
           {
             "Text": "Sync Candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1180,7 +1213,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1209,7 +1242,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1238,7 +1271,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1267,7 +1300,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1296,7 +1329,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1325,7 +1358,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1354,7 +1387,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1383,7 +1416,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1412,7 +1445,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1441,7 +1474,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1470,7 +1503,7 @@
           {
             "Text": "Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1499,7 +1532,7 @@
           {
             "Text": "Sync Application Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1528,7 +1561,7 @@
           {
             "Text": "Sync Application Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1554,6 +1587,637 @@
           }
         ]
       ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Candidate and Application Fields",
+      "Anchor": "candidate-and-application-fields",
+      "SectionPath": [
+        "Candidate and Application Fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Category",
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Sync Candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "atsCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Date record was created in your ATS",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UTC Epoch Milliseconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Sync Candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "atsLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Date record was last updated in your ATS",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UTC Epoch Milliseconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Sync Candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "emailAddresses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "List of candidate email addresses.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Array of email addresses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, if no Person URN",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Sync Candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "externalProfileUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Link to the candidate in your system",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Sync Candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Candidate\u0027s first name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Sync Candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Candidate\u0027s last name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Sync Candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "manualMatchedMember",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn Person URN received from One-Click Export.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Person URN",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, if no email address",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Sync Application Stages",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "atsCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Date record was created in your ATS",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UTC Epoch Milliseconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Sync Application Stages",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "stage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stage in which the application stayed supplied by external ATS (e.g. Phone Screen, Onsite Interview, Rejected, Hired, etc.).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Application fields for REST",
+      "Anchor": "application-fields-for-rest",
+      "SectionPath": [
+        "Candidate and Application Fields",
+        "Application fields for REST"
+      ],
+      "Text": "Use the following fields for POST /rest/applications:batchUpdate with LinkedIn-Version: 202611. The top-level envelopes array is required and accepts zero through 100 items. Each item must contain key and value. Paths below are relative to an envelope.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Application fields for REST",
+      "Anchor": "application-fields-for-rest",
+      "SectionPath": [
+        "Candidate and Application Fields",
+        "Application fields for REST"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key.externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application identifier in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN, in the form urn:li:organization:{id}, with a numeric ID.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate identifier in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The creation time in milliseconds since the Unix epoch, greater than zero. Send a JSON integer or a string of digits representing an unsigned 64-bit integer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The modification time in milliseconds since the Unix epoch, greater than zero and greater than or equal to externalCreatedAt. Send a JSON integer or a string of digits representing an unsigned 64-bit integer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalJobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nonblank requisition identifier. Minimum length is one.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalJobPostingName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job posting name. Minimum length is one.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.candidateEmail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The email address matching X@X.X, used for member matching. If unavailable, matching uses the candidate\u0027s name, job title, and company.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required if available",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.dispositionReason",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The reason the candidate wasn\u0027t hired. Version 202611 stores it; 202604 ignored it. Omission or explicit null clears it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or null",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nonempty, non-null first name when provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required unless lastName is provided",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nonempty, non-null last name when provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required unless firstName is provided",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application source, such as Referral. Minimum length is one.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.accessRestricted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The flag with default false, not applicable from October 2025 onward. Send false or omit it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Application fields for REST",
+      "Anchor": "application-fields-for-rest",
+      "SectionPath": [
+        "Candidate and Application Fields",
+        "Application fields for REST"
+      ],
+      "Text": "The name rule isn\u0027t enforced by either version: omitted or null names clear stored values, and empty strings are stored as empty. Continue to provide at least one nonempty name.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application fields for REST",
+      "Anchor": "application-fields-for-rest",
+      "SectionPath": [
+        "Candidate and Application Fields",
+        "Application fields for REST"
+      ],
+      "Text": "Updates replace the whole record, so provide all available fields. Omission clears stored fields; accessRestricted defaults to false. Neither atsJobPostingId nor externalJobPostingId is supported by these application calls.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application fields for REST",
+      "Anchor": "application-fields-for-rest",
+      "SectionPath": [
+        "Candidate and Application Fields",
+        "Application fields for REST"
+      ],
+      "Text": "Follow the application reference and field-name mapping. Resume upload remains a separate existing workflow; this table doesn\u0027t add a media field to the REST application value.",
+      "Headers": [],
+      "Rows": []
     }
   ]
 }

@@ -1,0 +1,1182 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+  "Title": "Migrate job requisition stages from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate job requisition stages from REST.li to REST",
+      "Anchor": "migrate-job-requisition-stages-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your job requisition stage integration from REST.li batch calls to the REST batch operations in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job requisition stages from REST.li to REST",
+      "Anchor": "migrate-job-requisition-stages-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job requisition stages from REST.li to REST",
+      "Anchor": "migrate-job-requisition-stages-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support; refer to the supported versions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job requisition stages from REST.li to REST",
+      "Anchor": "migrate-job-requisition-stages-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Starting with 202611, legacy REST.li endpoints are not supported. Change the method, URL, payload, and response handling together; changing only the version header is not sufficient.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Review the prerequisites.\nRetain bearer-token authentication through Authorization.\nUse the earlier-version reference for legacy compound-key encoding.\nReview the field requirements and defaults before changing serialization or omission handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Operations and headers",
+      "Anchor": "operations-and-headers",
+      "SectionPath": [
+        "Operations and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li (202604)",
+        "After: REST (202611)",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "DELETE /rest/jobRequisitionStages with X-RestLi-Method: batch_delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobRequisitionStages:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Change the method, URL, and batch payload together; do not only change the version header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "PUT /rest/jobRequisitionStages with X-RestLi-Method: batch_update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobRequisitionStages:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Change the method, URL, and batch payload together; do not only change the version header.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Operations and headers",
+      "Anchor": "operations-and-headers",
+      "SectionPath": [
+        "Operations and headers"
+      ],
+      "Text": "Pin LinkedIn-Version: 202611 for the new calls. The REST.li examples use LinkedIn-Version: 202604. Send the JSON body with Content-Type: application/json. Refer to the request headers.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Operations and headers",
+      "Anchor": "operations-and-headers",
+      "SectionPath": [
+        "Operations and headers"
+      ],
+      "Text": "Migration from REST.li to REST does not require re-certification.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Keys, envelopes, and results",
+      "Anchor": "keys-envelopes-and-results",
+      "SectionPath": [
+        "Keys, envelopes, and results"
+      ],
+      "Text": "",
+      "Headers": [
+        "Category",
+        "REST.li (202604)",
+        "REST (202611)",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Key placement and encoding",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Compound keys in the ids query parameter and update entity-map keys.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON key objects in each envelopes[].key for updates and in keys[] for deletes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stop constructing encoded query keys for these calls; preserve each identity field in its JSON key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Update body",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An entities object indexed by compound key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An envelopes array of objects containing key and value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Build one envelope per input entity.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete input",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Compound keys in the query string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A JSON body containing keys.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send keys in the body.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Batch result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Results and errors are keyed by encoded compound key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses contains key-associated entries with success or error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Match by returned key, not by array position; inspect every entry even for HTTP 200.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Success result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Legacy per-entry status results.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "success: {} acknowledges an entry; no entity is returned.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not expect a returned entity or legacy numeric success status.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A failed key returns an HTTP-style status, a message, and errorDetails containing the key fields. A successful key returns 204.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A failed key returns error.code and error.message; a successful key returns success: {}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map legacy entry status 400 to gRPC code 3 (INVALID_ARGUMENT) and 404 to 5 (NOT_FOUND). Read the key from key, not error details. Do not match exact message text.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole-request error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An HTTP status with a JSON error body. Backend timeouts and unavailability return 500.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An HTTP status with a JSON body containing numeric status and message. Timeouts return 504; backend unavailability returns 503.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Act on the HTTP status, not message text. After 500, 503, 504, or no response, follow the retry guidance.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages?view=li-lts-2026-11#errors-and-retries"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Authentication",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OAuth 2.0 bearer token obtained through the client credentials flow.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OAuth 2.0 bearer token obtained through the client credentials flow.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request examples",
+      "Anchor": "request-examples",
+      "SectionPath": [
+        "Request examples"
+      ],
+      "Text": "Replace placeholders and sample values in these example requests with your integration\u0027s data. The update examples include all six stage fields. For complete REST curl requests, refer to the batch update and batch delete examples.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li request (202604)",
+      "Anchor": "restli-request-202604",
+      "SectionPath": [
+        "Request examples",
+        "Delete stages",
+        "REST.li request (202604)"
+      ],
+      "Text": "Provide the compound keys in the ids query parameter:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request (202604)",
+      "Anchor": "restli-request-202604",
+      "SectionPath": [
+        "Request examples",
+        "Delete stages",
+        "REST.li request (202604)"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/jobRequisitionStages?ids=List((jobRequisitionId:{jobRequisitionId},jobRequisitionStageId:{jobRequisitionStageId},integrationContext:urn%3Ali%3Aorganization%3A123))\nAuthorization: Bearer {token}\nLinkedIn-Version: 202604\nX-RestLi-Method: batch_delete\nX-Restli-Protocol-Version: 2.0.0",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request (202611)",
+      "Anchor": "rest-request-202611",
+      "SectionPath": [
+        "Request examples",
+        "Delete stages",
+        "REST request (202611)"
+      ],
+      "Text": "Send the same identifiers in the JSON body of POST /rest/jobRequisitionStages:batchDelete:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request (202611)",
+      "Anchor": "rest-request-202611",
+      "SectionPath": [
+        "Request examples",
+        "Delete stages",
+        "REST request (202611)"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/jobRequisitionStages:batchDelete\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022keys\u0022: [\n    {\n      \u0022jobRequisitionId\u0022: \u0022{jobRequisitionId}\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n      \u0022jobRequisitionStageId\u0022: \u0022{jobRequisitionStageId}\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li request (202604)",
+      "Anchor": "restli-request-202604-1",
+      "SectionPath": [
+        "Request examples",
+        "Create or update stages",
+        "REST.li request (202604)"
+      ],
+      "Text": "Use PUT /rest/jobRequisitionStages with the compound keys in ids and the entities map. Timestamps are JSON numbers:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request (202604)",
+      "Anchor": "restli-request-202604-1",
+      "SectionPath": [
+        "Request examples",
+        "Create or update stages",
+        "REST.li request (202604)"
+      ],
+      "Text": "PUT https://api.linkedin.com/rest/jobRequisitionStages?ids=List((jobRequisitionId:{jobRequisitionId},jobRequisitionStageId:{jobRequisitionStageId},integrationContext:urn%3Ali%3Aorganization%3A123))\nAuthorization: Bearer {token}\nLinkedIn-Version: 202604\nX-RestLi-Method: batch_update\nX-Restli-Protocol-Version: 2.0.0\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022(jobRequisitionId:{jobRequisitionId},jobRequisitionStageId:{jobRequisitionStageId},integrationContext:urn%3Ali%3Aorganization%3A123)\u0022: {\n      \u0022stageName\u0022: \u0022{stageName}\u0022,\n      \u0022stageType\u0022: \u0022PRE_APPLICATION\u0022,\n      \u0022stageStatus\u0022: \u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 0,\n      \u0022externalCreatedAt\u0022: 1767225600000,\n      \u0022externalLastModifiedAt\u0022: 1767312000000\n    }\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request (202611)",
+      "Anchor": "rest-request-202611-1",
+      "SectionPath": [
+        "Request examples",
+        "Create or update stages",
+        "REST request (202611)"
+      ],
+      "Text": "Use POST /rest/jobRequisitionStages:batchUpdate and pair each JSON key with its stage data. The example uses decimal strings for timestamps; JSON numbers are also accepted:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request (202611)",
+      "Anchor": "rest-request-202611-1",
+      "SectionPath": [
+        "Request examples",
+        "Create or update stages",
+        "REST request (202611)"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/jobRequisitionStages:batchUpdate\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022jobRequisitionId\u0022: \u0022{jobRequisitionId}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n        \u0022jobRequisitionStageId\u0022: \u0022{jobRequisitionStageId}\u0022\n      },\n      \u0022value\u0022: {\n        \u0022stageName\u0022: \u0022{stageName}\u0022,\n        \u0022stageType\u0022: \u0022PRE_APPLICATION\u0022,\n        \u0022stageStatus\u0022: \u0022ACTIVE\u0022,\n        \u0022stageOrder\u0022: 0,\n        \u0022externalCreatedAt\u0022: \u00221767225600000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221767312000000\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "Field paths are relative to each update envelope. For deletes, the fields shown under key belong directly in each keys[] object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "Each update replaces the stored stage. Send the current type and status on every update to retain them. Omission resets stageType to UNKNOWN and stageStatus to ACTIVE, including for an existing inactive stage.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field path",
+        "REST.li (202604)",
+        "REST (202611)",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the organization URN in key.integrationContext.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.jobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the ATS requisition identifier in key.jobRequisitionId.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.jobRequisitionStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the ATS stage identifier in key.jobRequisitionStageId.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number or string (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep sending a JSON number. A decimal string is also accepted.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number or string (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep sending a JSON number. A decimal string is also accepted.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.stageName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the stage name in value.stageName.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.stageOrder",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the stage order as an integer in value.stageOrder.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.stageStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum: ACTIVE, INACTIVE; Optional; Default: ACTIVE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum: ACTIVE, INACTIVE; Optional; Default: ACTIVE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the current status on every update. Omission stores ACTIVE, making an inactive stage active again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.stageType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum: UNKNOWN, PRE_APPLICATION, CONTACTED, APPLIED, SCREEN, INTERVIEW, REFERENCE_CHECK, OFFER, PRE_HIRE, HIRED, DISPOSITIONED, SHORTLISTED, HIRING_MANAGER_REVIEW; Optional; Default: UNKNOWN",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum: PRE_APPLICATION, CONTACTED, APPLIED, SCREEN, INTERVIEW, REFERENCE_CHECK, OFFER, PRE_HIRE, HIRED, DISPOSITIONED, SHORTLISTED, HIRING_MANAGER_REVIEW; Optional; omission stores UNKNOWN",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stop sending UNKNOWN; omit the field instead. Explicit UNKNOWN fails the whole request with HTTP 400. Send the current type on every update to retain it.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "Create and update use the same omission rules. Each call replaces the stored stage; send its current type and status to retain them.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response handling",
+      "Anchor": "response-handling",
+      "SectionPath": [
+        "Response handling"
+      ],
+      "Text": "Replace the legacy compound-key result map with the responses array. Match each returned key to its input, rather than relying on array order. An HTTP 200 response does not mean every entry succeeded.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li delete response (202604)",
+      "Anchor": "restli-delete-response-202604",
+      "SectionPath": [
+        "Response handling",
+        "REST.li delete response (202604)"
+      ],
+      "Text": "These examples compare deletion results for one stage from the earlier-version reference response. The second stage is omitted. The REST.li result reports per-key status 204.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li delete response (202604)",
+      "Anchor": "restli-delete-response-202604",
+      "SectionPath": [
+        "Response handling",
+        "REST.li delete response (202604)"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022jobRequisitionStageId=stage_12345\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:123456789\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response (202611)",
+      "Anchor": "rest-response-202611",
+      "SectionPath": [
+        "Response handling",
+        "REST response (202611)"
+      ],
+      "Text": "This example success response shows the structure used by both REST operations. The empty success object acknowledges the entry without returning the stage:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response (202611)",
+      "Anchor": "rest-response-202611",
+      "SectionPath": [
+        "Response handling",
+        "REST response (202611)"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022jobRequisitionId\u0022: \u0022req_67890\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456789\u0022,\n        \u0022jobRequisitionStageId\u0022: \u0022stage_12345\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response (202611)",
+      "Anchor": "rest-response-202611",
+      "SectionPath": [
+        "Response handling",
+        "REST response (202611)"
+      ],
+      "Text": "A failed entry contains error instead of success. Refer to the mixed update response and result field definitions. Do not interpret entry codes as HTTP statuses or use exact message text as an error identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch limits",
+      "Anchor": "batch-limits",
+      "SectionPath": [
+        "Batch limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Call",
+        "REST.li batch limit",
+        "REST batch limit",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST /rest/jobRequisitionStages:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep each batch within the 100-item limit.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "POST /rest/jobRequisitionStages:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep each batch within the 100-item limit.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchDelete",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchdelete",
+      "SectionPath": [
+        "Errors and retries",
+        "Errors for POST /rest/jobRequisitionStages:batchDelete"
+      ],
+      "Text": "",
+      "Headers": [
+        "Failure scope",
+        "Error or condition",
+        "Why it happens",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Batch exceeds 100 items",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "More than 100 keys[] were submitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Split the input into batches of at most 100 keys; resending the oversized batch will fail again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid or incomplete stage delete key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A key omits jobRequisitionId, jobRequisitionStageId, or integrationContext, or its integrationContext is not a numeric organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide all three fields in keys[]. A malformed key fails the entire request, not an individual delete result.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 5 (NOT_FOUND)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stage not found",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stage does not exist or a previous request already deleted it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No further delete is needed for that key, including after a retry.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchUpdate",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchupdate",
+      "SectionPath": [
+        "Errors and retries",
+        "Errors for POST /rest/jobRequisitionStages:batchUpdate"
+      ],
+      "Text": "Entry messages can begin with the input index and key, followed by the validation message. The table shows known validation causes, not an exhaustive error list. Do not match message text as a stable error identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchUpdate",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchupdate",
+      "SectionPath": [
+        "Errors and retries",
+        "Errors for POST /rest/jobRequisitionStages:batchUpdate"
+      ],
+      "Text": "",
+      "Headers": [
+        "Failure scope",
+        "Error or condition",
+        "Why it happens",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Batch exceeds 100 items",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "More than 100 envelopes[] were submitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Split the input into batches of at most 100 envelopes; resending the oversized batch will fail again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid or incomplete stage key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An envelope key omits jobRequisitionId, jobRequisitionStageId, or integrationContext, or its integrationContext is not a numeric organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide all three key fields in envelopes[].key and use urn:li:organization:{id} with a numeric organization ID. This key-validation error fails the whole request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing or blank stage name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value.stageName was omitted, empty, or whitespace-only.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide a nonblank stageName. Only that entry fails; the remaining entries are processed in an HTTP 200 response.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing stage orderstageOrder is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value.stageOrder was omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide stageOrder. An explicit zero is present and is not the same as omitting the field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing creation timestampexternalCreatedAt is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value.externalCreatedAt was omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the source-system creation timestamp in UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing modification timestampexternalLastModifiedAt is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value.externalLastModifiedAt was omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the source-system last-modified timestamp in UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unsupported enum value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stageType or stageStatus value is unsupported, uses different capitalization, or is UNKNOWN. Nothing in the batch is written.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send a documented value exactly as listed. To leave the stage type unset, omit stageType.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchUpdate",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchupdate",
+      "SectionPath": [
+        "Errors and retries",
+        "Errors for POST /rest/jobRequisitionStages:batchUpdate"
+      ],
+      "Text": "Handle entry failures separately from whole-request failures. Fix invalid requests before resending an HTTP 400, 401, or 403 failure.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchUpdate",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchupdate",
+      "SectionPath": [
+        "Errors and retries",
+        "Errors for POST /rest/jobRequisitionStages:batchUpdate"
+      ],
+      "Text": "After HTTP 500, 503, 504, a timeout, or a dropped connection, you cannot tell which entries in the batch succeeded. Resend the latest data for every key with backoff. Do not resend an older stage version after a newer one. A repeated delete that returns entry code 5 (NOT_FOUND) means the stage is already deleted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchUpdate",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchupdate",
+      "SectionPath": [
+        "Errors and retries",
+        "Errors for POST /rest/jobRequisitionStages:batchUpdate"
+      ],
+      "Text": "Entry codes 2 (UNKNOWN), 8 (RESOURCE_EXHAUSTED), and 13 (INTERNAL) mean the stage wasn\u0027t saved or deleted. Stage storage failures use 2 or 8, not requisition code 13. Resend the latest data for that key with backoff and contact support if failures persist. Handle other unexpected codes the same way.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchUpdate",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchupdate",
+      "SectionPath": [
+        "Errors and retries",
+        "Errors for POST /rest/jobRequisitionStages:batchUpdate"
+      ],
+      "Text": "Send each key only once per batch. There is no public read endpoint, idempotency key, automatic retry, or exactly-once guarantee for stages. Whole-request errors use JSON with numeric HTTP status and message; act on the HTTP status, not message text. Rare failures can return a different body. No Retry-After header is sent. Refer to whole-request errors and retries for HTTP statuses and caller actions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adopt the version",
+      "Anchor": "adopt-the-version",
+      "SectionPath": [
+        "Adopt the version"
+      ],
+      "Text": "Use LinkedIn-Version: 202611 for both batch operations. For support dates, refer to the supported versions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adopt the version",
+      "Anchor": "adopt-the-version",
+      "SectionPath": [
+        "Adopt the version"
+      ],
+      "Text": "Review the prerequisites.\nChange both callers to POST with the matching :batchUpdate or :batchDelete URL. Move compound keys into envelopes[].key or keys[].\nUpdate response processing to match every entry by its three key fields and distinguish success: {} from error. Handle whole-request HTTP failures separately.\nIn a supported test environment, test successful updates and deletes, authentication failures, missing key fields, missing stageName, and batches of 100 and 101 items. For mixed results, match each success or error to the submitted key.\nTest omitted stageType and stageStatus on creation and update. Confirm that omission stores UNKNOWN and ACTIVE, respectively, and that omitting the status on an inactive stage makes it active again.\nTest explicit UNKNOWN, an unsupported enum value, and incorrect casing such as screen. Confirm HTTP 400 and that no entries in the batch are written.\nTest recovery from HTTP 500, 503, 504, and a dropped connection. Resend the latest state for every affected key with backoff, without sending an older version after a newer one.\nTest a repeated delete. If it returns entry code 5 (NOT_FOUND), no further delete is needed for that key. Send each key only once per batch.\nPin the target version and deploy a controlled rollout after these checks. Monitor individual results and whole-request failures.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

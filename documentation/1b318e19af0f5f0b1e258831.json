@@ -1,11 +1,11 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages",
   "Title": "Sync Application Stages",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
@@ -17,10 +17,9 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -34,7 +33,7 @@
       "Section": "Sync Application Stages",
       "Anchor": "sync-application-stages",
       "SectionPath": [],
-      "Text": "All application stages should be sent via the Middleware Platform whenever they are created or updated in your ATS. Use both your application identifier and stage identifier when syncing application stages via API.",
+      "Text": "As a LinkedIn partner, sync all application stages through the Middleware Platform whenever they are created or updated in your applicant tracking system (ATS). Use both your application identifier and stage identifier when syncing stages.",
       "Headers": [],
       "Rows": []
     },
@@ -52,14 +51,23 @@
       "Section": "Sync Application Stages",
       "Anchor": "sync-application-stages",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Application Stages",
+      "Anchor": "sync-application-stages",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -92,7 +100,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -103,7 +111,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -271,7 +279,7 @@
     {
       "Kind": "text",
       "Section": "Request Body Schema",
-      "Anchor": "request-body-schema",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Stages",
         "Request Body Schema"
@@ -283,7 +291,7 @@
     {
       "Kind": "table",
       "Section": "Request Body Schema",
-      "Anchor": "request-body-schema",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Stages",
         "Request Body Schema"
@@ -310,7 +318,7 @@
           {
             "Text": "OrganizationUrn",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -435,7 +443,7 @@
     {
       "Kind": "text",
       "Section": "Request Body Schema",
-      "Anchor": "request-body-schema",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Stages",
         "Request Body Schema"
@@ -447,7 +455,7 @@
     {
       "Kind": "code",
       "Section": "Request Body Schema",
-      "Anchor": "request-body-schema",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Stages",
         "Request Body Schema"
@@ -459,7 +467,7 @@
     {
       "Kind": "text",
       "Section": "Request Body Schema",
-      "Anchor": "request-body-schema",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Stages",
         "Request Body Schema"
@@ -487,6 +495,748 @@
         "Sync Application Stages (with query tunneling)"
       ],
       "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationStage\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202507\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn:li:organization:70540833\u0026ids[0].jobApplicationStageId=test_appstage_0001\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022jobApplicationId=test_app_0001\u0026integrationContext=urn:li:organization:70540833\u0026jobApplicationStageId=test_appstage_0001\u0022: \n    {\n            \u0022jobApplicationStageId\u0022: \u0022test_appstage_0001\u0022,\n            \u0022stage\u0022: \u0022interview\u0022,\n            \u0022integrationContext\u0022: \u0022urn:li:organization:70540833\u0022,\n            \u0022externalLastModifiedAt\u0022: 1755210989000,\n            \u0022externalCreatedAt\u0022:1755210989000,\n            \u0022jobApplicationId\u0022: \u0022test_app_0001\u0022\n    }\n  }\n}\n--xyz--",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For existing callers, review the REST.li to REST migration guide.\nObtain an OAuth 2.0 bearer token through the client credentials flow.\nConfirm each customer has an enabled ATS integration with your application. Contact your LinkedIn partner representative for customer enablement.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OAuth 2.0 bearer token",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The authentication credential for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The version header for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The content type required when the request has a body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch limits and empty requests",
+      "Anchor": "batch-limits-and-empty-requests",
+      "SectionPath": [
+        "Batch limits and empty requests"
+      ],
+      "Text": "Send 1 to 100 entries in envelopes for updates or keys for deletes. Skip the call when you have nothing to sync or delete.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch limits and empty requests",
+      "Anchor": "batch-limits-and-empty-requests",
+      "SectionPath": [
+        "Batch limits and empty requests"
+      ],
+      "Text": "",
+      "Headers": [
+        "Collection",
+        "Behavior"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Omitted or []",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request succeeds, returns no results, and changes nothing. Authentication is still required.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "null",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value isn\u0027t supported. Omit the field or send [] instead.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "More than 100 entries",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The whole request is rejected and no entries are processed.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch limits and empty requests",
+      "Anchor": "batch-limits-and-empty-requests",
+      "SectionPath": [
+        "Batch limits and empty requests"
+      ],
+      "Text": "When there are no results, the response can omit responses. If responses is omitted, handle it as an empty list.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Update application stages",
+      "Anchor": "update-application-stages",
+      "SectionPath": [
+        "Update application stages"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/applicationStages:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Update application stages",
+      "Anchor": "update-application-stages",
+      "SectionPath": [
+        "Update application stages"
+      ],
+      "Text": "Use this operation to create or update up to 100 application-stage records. Provide compound keys and stage data in envelopes. Each result contains a key and either an empty success marker or an error, not the application-stage record.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Update application stages",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationStages:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-1\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n        \u0022externalApplicationStageId\u0022: \u0022application-stage-1\u0022\n      },\n      \u0022value\u0022: {\n        \u0022stage\u0022: \u0022Interview\u0022,\n        \u0022externalCreatedAt\u0022: \u00221792454400000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221792454400000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body",
+      "Anchor": "request-body",
+      "SectionPath": [
+        "Update application stages",
+        "Request body"
+      ],
+      "Text": "Send the request object directly as JSON, with 1 to 100 envelopes. Refer to batch limits and empty requests.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request body",
+      "Anchor": "request-body",
+      "SectionPath": [
+        "Update application stages",
+        "Request body"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application-stage keys and values to create or update, with at most 100 entries per call. If omitted, the request changes nothing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateApplicationStagesRequest.Envelope object[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#envelope-schema--request-batchUpdateApplicationStages"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Update envelope",
+      "Anchor": "update-envelope",
+      "SectionPath": [
+        "Update application stages",
+        "Request body",
+        "Update envelope"
+      ],
+      "Text": "Each envelope contains a compound key and the stage data to write.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Update envelope",
+      "Anchor": "update-envelope",
+      "SectionPath": [
+        "Update application stages",
+        "Request body",
+        "Update envelope"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying this application stage.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationStageKey object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#application-stage-key-schema--request-batchUpdateApplicationStages"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application-stage data to create or update.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationStage object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#application-stage-schema--request-batchUpdateApplicationStages"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Update key",
+      "Anchor": "update-key",
+      "SectionPath": [
+        "Update application stages",
+        "Request body",
+        "Update key"
+      ],
+      "Text": "Identify each record by your application ID, customer organization URN, and application-stage ID. Provide all three identities in key, not in value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update key",
+      "Anchor": "update-key",
+      "SectionPath": [
+        "Update application stages",
+        "Request body",
+        "Update key"
+      ],
+      "Text": "LinkedIn doesn\u0027t check that the parent application or job requisition exists before writing or deleting a stage. externalApplicationStageId is your own record ID; it isn\u0027t matched against job requisition stage IDs or CRM pipeline stage IDs.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Update key",
+      "Anchor": "update-key",
+      "SectionPath": [
+        "Update application stages",
+        "Request body",
+        "Update key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier of the application in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, such as urn:li:organization:12345. Use an organization URN, not a company URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalApplicationStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application-stage record ID in your ATS, scoped to the application and customer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Update value",
+      "Anchor": "update-value",
+      "SectionPath": [
+        "Update application stages",
+        "Request body",
+        "Update value"
+      ],
+      "Text": "Put stage data and timestamps in value, and identities in key. Creates and updates follow the same rules. An entry that breaks these rules fails on its own and isn\u0027t written; other entries in the request are still processed. Omitted fields aren\u0027t defaulted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update value",
+      "Anchor": "update-value",
+      "SectionPath": [
+        "Update application stages",
+        "Request body",
+        "Update value"
+      ],
+      "Text": "Each write replaces the stored record. A write with an older externalLastModifiedAt isn\u0027t rejected, so the last write for a key wins. Send updates for the same record one at a time, in order.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Update value",
+      "Anchor": "update-value",
+      "SectionPath": [
+        "Update application stages",
+        "Request body",
+        "Update value"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "stage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stage name, such as Phone Screen, Interview, Rejected, or Hired. This is a free-text string, not an enum. Empty and whitespace-only values are rejected. After trimming whitespace, values equal to Not available are rejected regardless of case.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The creation time in your ATS. Send it as a JSON string of digits representing a positive number of milliseconds since the Unix epoch (UTC).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last modification time in your ATS. Send it as a JSON string of digits representing milliseconds since the Unix epoch (UTC).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Update application stages",
+        "Response",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-1\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n        \u0022externalApplicationStageId\u0022: \u0022application-stage-1\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response fields",
+      "Anchor": "response-fields",
+      "SectionPath": [
+        "Update application stages",
+        "Response",
+        "Response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The result for each entry, with its returned key and either an empty success marker or an error. Match results to records by key, not by array position.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateApplicationStagesResponse.BatchUpdateIndividualResponse object[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#batch-update-individual-response-schema"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Individual update response",
+      "Anchor": "individual-update-response",
+      "SectionPath": [
+        "Update application stages",
+        "Response schemas",
+        "Individual update response"
+      ],
+      "Text": "Each BatchUpdateApplicationStagesResponse.BatchUpdateIndividualResponse contains a key and exactly one of success or error. These fields appear directly in the response entry, without a result wrapper.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Individual update response",
+      "Anchor": "individual-update-response",
+      "SectionPath": [
+        "Update application stages",
+        "Response schemas",
+        "Individual update response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The returned compound key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationStageKey object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#application-stage-key-schema"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The empty success marker; no application-stage entity is returned. Exactly one of success or error is set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry failure. Exactly one of success or error is set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#status-schema"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Update application stages",
+        "Errors"
+      ],
+      "Text": "The whole request fails, and nothing is written, when:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Update application stages",
+        "Errors"
+      ],
+      "Text": "A key is malformed or missing a field.\nThe same key appears more than once.\nAny customer in the request isn\u0027t enabled.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Update application stages",
+        "Errors"
+      ],
+      "Text": "Invalid values fail only their own entry. Each failed entry returns an error with a code and message.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Update application stages",
+        "Errors"
+      ],
+      "Text": "A request times out after 60 seconds. Entries processed before the timeout might already be written. Resending the same values is safe as long as you haven\u0027t sent a newer update or delete for those records since. Retry failed requests with exponential backoff.",
       "Headers": [],
       "Rows": []
     },
@@ -647,7 +1397,7 @@
     {
       "Kind": "code",
       "Section": "Sync Application Stages (without query tunneling)",
-      "Anchor": "sync-application-stages-without-query-tunneling-8",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Stages (without query tunneling)"
       ],
@@ -658,7 +1408,7 @@
     {
       "Kind": "code",
       "Section": "Sync Application Stages (with query tunneling)",
-      "Anchor": "sync-application-stages-with-query-tunneling-8",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Stages (with query tunneling)"
       ],
@@ -669,7 +1419,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Response"
       ],
@@ -680,7 +1430,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Response"
       ],
@@ -691,7 +1441,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Response"
       ],
@@ -714,7 +1464,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -726,7 +1476,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -738,7 +1488,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -750,7 +1500,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -762,7 +1512,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -774,7 +1524,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -786,7 +1536,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -798,7 +1548,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -810,7 +1560,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -822,7 +1572,7 @@
     {
       "Kind": "code",
       "Section": "Sample API Request (without query tunneling)",
-      "Anchor": "sample-api-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample API Request (without query tunneling)"
@@ -834,12 +1584,547 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-2",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Stages",
         "Sample Response"
       ],
       "Text": "{\n  \u0022results\u0022: {\n    \u0022integrationContext=urn:li:organization:70540833\u0026jobApplicationId=test_app_0001\u0026jobApplicationStageId=job_appstage_0001\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete application stages",
+      "Anchor": "delete-application-stages-1",
+      "SectionPath": [
+        "Delete application stages"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/applicationStages:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete application stages",
+      "Anchor": "delete-application-stages-1",
+      "SectionPath": [
+        "Delete application stages"
+      ],
+      "Text": "Use this operation to delete up to 100 application-stage records by compound key. Each result contains a key and either an empty success marker or an error. Deleting a record that doesn\u0027t exist returns success: {}.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete application stages",
+      "Anchor": "delete-application-stages-1",
+      "SectionPath": [
+        "Delete application stages"
+      ],
+      "Text": "Use the shared prerequisites and request headers.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request-1",
+      "SectionPath": [
+        "Delete application stages",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationStages:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalApplicationId\u0022: \u0022application-1\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n      \u0022externalApplicationStageId\u0022: \u0022application-stage-1\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body",
+      "Anchor": "request-body-1",
+      "SectionPath": [
+        "Delete application stages",
+        "Request body"
+      ],
+      "Text": "Send the request object directly as JSON, with 1 to 100 keys. Refer to batch limits and empty requests.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request body",
+      "Anchor": "request-body-1",
+      "SectionPath": [
+        "Delete application stages",
+        "Request body"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound keys of application-stage records to delete, with at most 100 keys per call. If omitted, the request changes nothing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationStageKey object[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#application-stage-key-schema--request-batchDeleteApplicationStages"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete key",
+      "Anchor": "delete-key",
+      "SectionPath": [
+        "Delete application stages",
+        "Request body",
+        "Delete key"
+      ],
+      "Text": "Identify each record by your application ID, customer organization URN, and application-stage ID. Provide all three identities directly in each keys item.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete key",
+      "Anchor": "delete-key",
+      "SectionPath": [
+        "Delete application stages",
+        "Request body",
+        "Delete key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier of the application in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, such as urn:li:organization:12345. Use an organization URN, not a company URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalApplicationStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application-stage record ID in your ATS, scoped to the application and customer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response-1",
+      "SectionPath": [
+        "Delete application stages",
+        "Response",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-1\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n        \u0022externalApplicationStageId\u0022: \u0022application-stage-1\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response fields",
+      "Anchor": "response-fields-1",
+      "SectionPath": [
+        "Delete application stages",
+        "Response",
+        "Response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The delete result for each entry, with its returned key and either an empty success marker or an error. Match results to records by key, not by array position.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchDeleteApplicationStagesResponse.BatchDeleteIndividualResponse object[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#batch-delete-individual-response-schema"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Returned key",
+      "Anchor": "returned-key",
+      "SectionPath": [
+        "Delete application stages",
+        "Response schemas",
+        "Returned key"
+      ],
+      "Text": "Both operations return ApplicationStageKey objects. Each returned key matches the key you sent, so use it to match results to your records. Don\u0027t match by array position; results can be in a different order. A delete request that repeats a key returns one result for that key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Returned key",
+      "Anchor": "returned-key",
+      "SectionPath": [
+        "Delete application stages",
+        "Response schemas",
+        "Returned key"
+      ],
+      "Text": "If a returned key is empty or incomplete, you can\u0027t tell which record it belongs to. The outcome for those records is unknown; don\u0027t record them as succeeded or failed. Follow the retry guidance for the operation before resending, and keep the request and response for LinkedIn support.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Returned key",
+      "Anchor": "returned-key",
+      "SectionPath": [
+        "Delete application stages",
+        "Response schemas",
+        "Returned key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application identifier in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, such as urn:li:organization:12345.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalApplicationStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application-stage record ID in your ATS, scoped to the application and customer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Individual delete response",
+      "Anchor": "individual-delete-response",
+      "SectionPath": [
+        "Delete application stages",
+        "Response schemas",
+        "Individual delete response"
+      ],
+      "Text": "Each BatchDeleteApplicationStagesResponse.BatchDeleteIndividualResponse contains a key and exactly one of success or error. These fields appear directly in the response entry, without a result wrapper.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Individual delete response",
+      "Anchor": "individual-delete-response",
+      "SectionPath": [
+        "Delete application stages",
+        "Response schemas",
+        "Individual delete response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The returned compound key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationStageKey object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#application-stage-key-schema"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The empty object indicates that the record was deleted or didn\u0027t exist. Exactly one of success or error is set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry failure. Exactly one of success or error is set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11#status-schema"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Status schema",
+      "Anchor": "status-schema",
+      "SectionPath": [
+        "Delete application stages",
+        "Response schemas",
+        "Status schema"
+      ],
+      "Text": "Status describes the failure of an individual entry.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Status schema",
+      "Anchor": "status-schema",
+      "SectionPath": [
+        "Delete application stages",
+        "Response schemas",
+        "Status schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A canonical error code, not an HTTP status. For example, 3 means the entry is invalid.",
+            "Links": [
+              "https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The developer-facing error message in English. Don\u0027t parse its wording.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Delete application stages",
+        "Errors"
+      ],
+      "Text": "The whole request fails, and nothing is deleted, when a key is malformed or missing a field, or when any customer in the request isn\u0027t enabled. Other failures return an error for the affected entry.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Delete application stages",
+        "Errors"
+      ],
+      "Text": "A request times out after 60 seconds. Deletes processed before the timeout might already be complete. Retry failed requests with exponential backoff. Before resending, check your ATS for a record recreated after the original delete. A resend deletes a recreated record. If the record hasn\u0027t been recreated, resending is safe because deleting an absent record returns success: {}.",
       "Headers": [],
       "Rows": []
     }

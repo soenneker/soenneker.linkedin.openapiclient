@@ -1,0 +1,2272 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+  "Title": "Migrate job requisitions from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/protocol-version",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate job requisitions from REST.li to REST",
+      "Anchor": "migrate-job-requisitions-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate an existing jobRequisitions integration from REST.li to the REST batch operations in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job requisitions from REST.li to REST",
+      "Anchor": "migrate-job-requisitions-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job requisitions from REST.li to REST",
+      "Anchor": "migrate-job-requisitions-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job requisitions from REST.li to REST",
+      "Anchor": "migrate-job-requisitions-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "This guide covers the migration from REST.li to REST for existing jobRequisitions integrations. If you still use simpleJobPostings, follow the separate migration guide to move to jobRequisitions by July 31, 2027. This REST.li to REST migration does not change that deadline. For API version sunset dates, refer to the supported versions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Review the job requisition prerequisites for customer setup and authentication.\nKeep bearer-token authentication through Authorization.\nConfirm access to both target operations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Update the HTTP method, endpoint, request body, and response handling together. Legacy REST.li calls are not supported with LinkedIn-Version: 202611; changing only the version header is not sufficient.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Before: REST.li (202604)",
+        "After: REST (202611)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PUT /rest/jobRequisitions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobRequisitions:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DELETE /rest/jobRequisitions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobRequisitions:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Set LinkedIn-Version: 202611 for both batch operations. Include Authorization: Bearer {access_token} and Content-Type: application/json.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Send requests directly as POST; X-HTTP-Method-Override isn\u0027t supported. Stop sending X-Restli-Protocol-Version and X-RestLi-Method. Always send Content-Type: application/json; acceptance without it isn\u0027t guaranteed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Keys, envelopes, and results",
+      "Anchor": "keys-envelopes-and-results",
+      "SectionPath": [
+        "Keys, envelopes, and results"
+      ],
+      "Text": "Keep the same externalJobRequisitionId and integrationContext values when moving an existing requisition to the new request format.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Keys, envelopes, and results",
+      "Anchor": "keys-envelopes-and-results",
+      "SectionPath": [
+        "Keys, envelopes, and results"
+      ],
+      "Text": "Both REST operations can update or delete records created through REST.li without a separate record migration. Use the same developer application that created the records; storage is scoped to that application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Keys, envelopes, and results",
+      "Anchor": "keys-envelopes-and-results",
+      "SectionPath": [
+        "Keys, envelopes, and results"
+      ],
+      "Text": "Migration from REST.li to REST does not require re-certification.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Keys, envelopes, and results",
+      "Anchor": "keys-envelopes-and-results",
+      "SectionPath": [
+        "Keys, envelopes, and results"
+      ],
+      "Text": "",
+      "Headers": [
+        "Area",
+        "REST.li (202604)",
+        "REST (202611)",
+        "Required change"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Requisition identifiers",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ids query parameter identifies records; update requests also use encoded keys in the entities object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifiers appear in envelopes[].key for updates and keys[] for deletes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move both identifier fields into JSON objects.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Update body",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entities object maps each encoded key to its requisition fields.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The envelopes array contains a key and a value for each requisition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Build one envelope per requisition.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete input",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request identifies requisitions in the query string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request body contains a keys array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send one key object per requisition.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Batch response",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The response contains separate results and errors collections.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The responses array contains keyed entries with either success or error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Inspect every entry and match it using both identifier fields, not its array position.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Successful entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The legacy result includes a numeric status.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The success field contains an empty object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "success: {} confirms that the operation succeeded; it does not return requisition data.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A failed requisition returns an HTTP-style status, such as 400, 404, or 500, a message, and errorDetails with the key fields.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A failed requisition returns error.code, a gRPC code such as 3 (INVALID_ARGUMENT), 5 (NOT_FOUND), or 13 (INTERNAL), and error.message.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map 400 to 3, 404 to 5, and 500 to 13. Read the key from key, not from error details. Don\u0027t rely on the message text.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "The examples use the same requisition identifier and customer organization in both versions. The legacy update example shows a limited set of fields; the target example expands the coverage to all 22 requisition fields. Additional fields shown in the target example are not necessarily new API fields. Use the field comparison to identify representation changes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "Use unprefixed enum values as shown in the REST example.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li request (202604)",
+      "Anchor": "restli-request-202604",
+      "SectionPath": [
+        "Before and after requests",
+        "Create or update",
+        "REST.li request (202604)"
+      ],
+      "Text": "The identifiers appear in the URL\u0027s ids=List(...) parameter and in the parenthesized compound key of the entities object. Use REST.li protocol 2.0 encoding consistently.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request (202604)",
+      "Anchor": "restli-request-202604",
+      "SectionPath": [
+        "Before and after requests",
+        "Create or update",
+        "REST.li request (202604)"
+      ],
+      "Text": "curl --globoff --request PUT \u0027https://api.linkedin.com/rest/jobRequisitions?ids=List((externalJobRequisitionId:REQ-1001,integrationContext:urn%3Ali%3Aorganization%3A123456))\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n--header \u0027Authorization: Bearer {access_token}\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {\n    \u0022(externalJobRequisitionId:REQ-1001,integrationContext:urn%3Ali%3Aorganization%3A123456)\u0022: {\n      \u0022accessRestricted\u0022: false,\n      \u0022title\u0022: \u0022Software engineer\u0022,\n      \u0022externalCreatedAt\u0022: 1788220800000,\n      \u0022externalLastModifiedAt\u0022: 1788307200000,\n      \u0022locations\u0022: [\n        {\n          \u0022locationName\u0022: \u0022Sunnyvale, California, United States\u0022,\n          \u0022locationType\u0022: \u0022PRIMARY\u0022\n        }\n      ],\n      \u0022owners\u0022: [\n        {\n          \u0022emailAddress\u0022: \u0022recruiter@example.com\u0022,\n          \u0022ownerType\u0022: \u0022PRIMARY\u0022\n        }\n      ],\n      \u0022numberOfOpenings\u0022: 1,\n      \u0022requisitionStatus\u0022: \u0022OPEN\u0022\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request (202611)",
+      "Anchor": "rest-request-202611",
+      "SectionPath": [
+        "Before and after requests",
+        "Create or update",
+        "REST request (202611)"
+      ],
+      "Text": "The identifiers move into key, and the requisition fields move into value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request (202611)",
+      "Anchor": "rest-request-202611",
+      "SectionPath": [
+        "Before and after requests",
+        "Create or update",
+        "REST request (202611)"
+      ],
+      "Text": "This example includes all 22 requisition fields, not just required fields. Replace the sample identifiers, placeholders, and values with your integration\u0027s data. Include parentRequisitionId only when linking to an existing evergreen parent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request (202611)",
+      "Anchor": "rest-request-202611",
+      "SectionPath": [
+        "Before and after requests",
+        "Create or update",
+        "REST request (202611)"
+      ],
+      "Text": "curl --request POST \u0027https://api.linkedin.com/rest/jobRequisitions:batchUpdate\u0027 \\\n--header \u0027Authorization: Bearer {access_token}\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202611\u0027 \\\n--data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalJobRequisitionId\u0022: \u0022REQ-1001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022\n      },\n      \u0022value\u0022: {\n        \u0022accessRestricted\u0022: false,\n        \u0022title\u0022: \u0022Software engineer\u0022,\n        \u0022description\u0022: \u0022{description}\u0022,\n        \u0022externalCreatedAt\u0022: \u00221788220800000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221788307200000\u0022,\n        \u0022targetedStartAt\u0022: \u00221798761600000\u0022,\n        \u0022locations\u0022: [\n          {\n            \u0022locationName\u0022: \u0022Sunnyvale, California, United States\u0022,\n            \u0022locationGeoUrn\u0022: \u0022urn:li:geo:103644278\u0022,\n            \u0022locationType\u0022: \u0022PRIMARY\u0022\n          }\n        ],\n        \u0022basicSkills\u0022: [\n          \u0022{basicSkills}\u0022\n        ],\n        \u0022preferredSkills\u0022: [\n          \u0022{preferredSkills}\u0022\n        ],\n        \u0022categories\u0022: [\n          \u0022ACCT\u0022\n        ],\n        \u0022workplaceTypes\u0022: [\n          \u0022ONSITE\u0022\n        ],\n        \u0022industries\u0022: [\n          \u0022urn:li:industry:4\u0022\n        ],\n        \u0022compensation\u0022: {\n          \u0022compensations\u0022: [\n            {\n              \u0022period\u0022: \u0022YEARLY\u0022,\n              \u0022type\u0022: \u0022BASE_SALARY\u0022,\n              \u0022value\u0022: {\n                \u0022range\u0022: {\n                  \u0022start\u0022: {\n                    \u0022amount\u0022: \u0022100000\u0022,\n                    \u0022currencyCode\u0022: \u0022USD\u0022\n                  },\n                  \u0022end\u0022: {\n                    \u0022amount\u0022: \u0022150000\u0022,\n                    \u0022currencyCode\u0022: \u0022USD\u0022\n                  }\n                }\n              }\n            }\n          ],\n          \u0022visible\u0022: false\n        },\n        \u0022employmentStatus\u0022: \u0022FULL_TIME\u0022,\n        \u0022experienceLevel\u0022: \u0022NOT_APPLICABLE\u0022,\n        \u0022hiredCount\u0022: 0,\n        \u0022requisitionStatus\u0022: \u0022OPEN\u0022,\n        \u0022requisitionType\u0022: \u0022STANDARD\u0022,\n        \u0022owners\u0022: [\n          {\n            \u0022firstName\u0022: \u0022{firstName}\u0022,\n            \u0022lastName\u0022: \u0022{lastName}\u0022,\n            \u0022emailAddress\u0022: \u0022recruiter@example.com\u0022,\n            \u0022ownerType\u0022: \u0022PRIMARY\u0022\n          }\n        ],\n        \u0022numberOfOpenings\u0022: 1,\n        \u0022parentRequisitionId\u0022: \u0022{parentRequisitionId}\u0022,\n        \u0022vanityIdentifier\u0022: \u0022{vanityIdentifier}\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request (202611)",
+      "Anchor": "rest-request-202611",
+      "SectionPath": [
+        "Before and after requests",
+        "Create or update",
+        "REST request (202611)"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request (202611)",
+      "Anchor": "rest-request-202611",
+      "SectionPath": [
+        "Before and after requests",
+        "Create or update",
+        "REST request (202611)"
+      ],
+      "Text": "As in 202604, each update replaces the whole requisition. Send every field you want to keep. Omitted optional fields and lists are cleared, except for the documented defaults.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li delete request (202604)",
+      "Anchor": "restli-delete-request-202604",
+      "SectionPath": [
+        "Before and after requests",
+        "Delete",
+        "REST.li delete request (202604)"
+      ],
+      "Text": "The identifiers appear in the ids query parameter.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li delete request (202604)",
+      "Anchor": "restli-delete-request-202604",
+      "SectionPath": [
+        "Before and after requests",
+        "Delete",
+        "REST.li delete request (202604)"
+      ],
+      "Text": "curl --request DELETE \u0027https://api.linkedin.com/rest/jobRequisitions?ids=List((externalJobRequisitionId:REQ-1001,integrationContext:urn%3Ali%3Aorganization%3A123456))\u0027 \\\n--header \u0027X-RestLi-Method: batch_delete\u0027 \\\n--header \u0027Authorization: Bearer {access_token}\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST delete request (202611)",
+      "Anchor": "rest-delete-request-202611",
+      "SectionPath": [
+        "Before and after requests",
+        "Delete",
+        "REST delete request (202611)"
+      ],
+      "Text": "The identifiers move into the keys array.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST delete request (202611)",
+      "Anchor": "rest-delete-request-202611",
+      "SectionPath": [
+        "Before and after requests",
+        "Delete",
+        "REST delete request (202611)"
+      ],
+      "Text": "curl --request POST \u0027https://api.linkedin.com/rest/jobRequisitions:batchDelete\u0027 \\\n--header \u0027Authorization: Bearer {access_token}\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202611\u0027 \\\n--data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalJobRequisitionId\u0022: \u0022REQ-1001\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST delete request (202611)",
+      "Anchor": "rest-delete-request-202611",
+      "SectionPath": [
+        "Before and after requests",
+        "Delete",
+        "REST delete request (202611)"
+      ],
+      "Text": "Deleting a requisition is different from closing it through batchUpdate. A successful entry acknowledges the delete operation; it is not proof of physical erasure of every stored or downstream copy. Refer to Close or delete a requisition.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "Field requiredness and defaults are the same as in 202604. Refer to the reference\u0027s request fields and nested tables for batchUpdateJobRequisitions, and its delete request fields for batchDeleteJobRequisitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "Field paths are relative to each update envelope: key contains identifiers, and value contains requisition data. For deletes, the fields shown under key belong directly in each keys[] object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Identifiers",
+      "Anchor": "identifiers",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Identifiers"
+      ],
+      "Text": "For updates, provide identifiers in each envelope\u0027s key. For deletes, place them in each object in keys.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Identifiers",
+      "Anchor": "identifiers",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Identifiers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field path",
+        "REST.li (202604)",
+        "REST (202611)",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key.externalJobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required; maximum 100 characters.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required; maximum 100 characters.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the ATS identifier and provide it in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the organization URN and provide it in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Requisition fields",
+      "Anchor": "requisition-fields",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Requisition fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field path",
+        "REST.li (202604)",
+        "REST (202611)",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value.accessRestricted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the field and type. false is a provided value.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.title",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the title.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.description",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the description as a string in value.description.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON number representing a 64-bit integer; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON number or decimal string representing a 64-bit integer; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the field and type. A decimal string is also accepted.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON number representing a 64-bit integer; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON number or decimal string representing a 64-bit integer; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the field and type. A decimal string is also accepted.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.targetedStartAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON number representing a 64-bit integer; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON number or decimal string representing a 64-bit integer; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the field and type. A decimal string is also accepted.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.basicSkills",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String array; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String array; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the field and element type.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.preferredSkills",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String array; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String array; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the field and element type.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.categories",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job-function enum array; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job-function enum array; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the job-function values listed below.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.workplaceTypes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String array; optional; single element; accepts On-site, Hybrid, or Remote.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum array; optional; single element; accepts ONSITE, HYBRID, or REMOTE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map On-site to ONSITE, Hybrid to HYBRID, and Remote to REMOTE.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.industries",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String array; optional; default [].",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String array; optional; default [].",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve industry URNs.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.employmentStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the values listed below.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.experienceLevel",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the documented values; a reordered listing does not require a value mapping.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.hiredCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the hired count as an integer in value.hiredCount, including a provided zero.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.requisitionStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OPEN or CLOSED; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OPEN or CLOSED; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the unprefixed values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.requisitionType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "STANDARD or EVERGREEN; optional; default STANDARD.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "STANDARD or EVERGREEN; optional; default STANDARD.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the unprefixed values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.numberOfOpenings",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the opening count as an integer in value.numberOfOpenings.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.parentRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Include the identifier when linking to an existing evergreen parent; omit it for an evergreen requisition.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.vanityIdentifier",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the customer-facing identifier as a string in value.vanityIdentifier.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Locations and owners",
+      "Anchor": "locations-and-owners",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Locations and owners"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field path",
+        "REST.li (202604)",
+        "REST (202611)",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value.locations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object array; required; at least one location.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object array; required; at least one location.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve location objects and follow the location requirements.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#batch-location-schema"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.locations[].locationGeoUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required if locationName is not provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required if locationName is not provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the geographic URN, including its resource type.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.locations[].locationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required if locationGeoUrn is not provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required if locationGeoUrn is not provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the location name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.locations[].locationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PRIMARY, ALTERNATE, or UNKNOWN; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PRIMARY or ALTERNATE; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map UNKNOWN to PRIMARY or ALTERNATE.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.owners",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object array; required; at least one owner.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object array; required; at least one owner.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve owner objects and follow the owner requirements.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#batch-owner-schema"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.owners[].emailAddress",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the field for each owner.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.owners[].firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the owner\u0027s first name as a string in value.owners[].firstName.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.owners[].lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the owner\u0027s last name as a string in value.owners[].lastName.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.owners[].ownerType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PRIMARY or ALTERNATE; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PRIMARY or ALTERNATE; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the unprefixed values.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compensation",
+      "Anchor": "compensation",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Compensation"
+      ],
+      "Text": "Within each compensation entry, use value.exactAmount for an exact amount or value.range for a minimum and maximum amount; do not provide both. Earlier-version examples already use these JSON wrappers. Showing nested fields here does not mean they are new.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compensation",
+      "Anchor": "compensation",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Compensation"
+      ],
+      "Text": "Refer to the compensation schema for nested requirements.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compensation",
+      "Anchor": "compensation",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Compensation"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field path",
+        "REST.li (202604)",
+        "REST (202611)",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "value.compensation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; optional.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve compensation information.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object array; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object array; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve compensation entries.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].period",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the period values below.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the compensation-type values below.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Monetary range or exact amount; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Follow the target nested structure.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.exactAmount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required if range is not provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required if range is not provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use for an exact amount, not together with range.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.exactAmount.amount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the exact monetary amount as a string.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.exactAmount.currencyCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the ISO currency code.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.range",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required if exactAmount is not provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required if exactAmount is not provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use for a monetary range, not together with exactAmount.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.range.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the minimum amount, which is included in the range.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.range.start.amount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the minimum amount as a string.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.range.start.currencyCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the ISO currency code for the minimum amount.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.range.end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the maximum amount, which is included in the range.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.range.end.amount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the maximum amount as a string.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.compensations[].value.range.end.currencyCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the ISO currency code for the maximum amount.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.compensation.visible",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean; optional; default true.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean; optional; default true.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Preserve the field and type.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Field-specific enum values",
+      "Anchor": "field-specific-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Field-specific enum values"
+      ],
+      "Text": "The following table lists the values for each enum field in the revised contract. Paths are relative to each envelope\u0027s value object. Values are case-sensitive. Reordering those values does not require a migration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Field-specific enum values",
+      "Anchor": "field-specific-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Field-specific enum values"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Accepted values"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "categories[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ACCT, ADM, ADVR, ANLS, ART, BD, CNSL, CUST, DIST, DSGN, EDU, ENG, FIN, GENB, HCPR, HR, IT, LGL, MGMT, MNFC, MRKT, PR, PRCH, PRDM, PRJM, PROD, QA, RSCH, SALE, SCI, STRA, SUPL, TRNG, WRT, OTHR.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "employmentStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FULL_TIME, PART_TIME, CONTRACT, TEMPORARY, TEST, OTHER, VOLUNTEER, INTERNSHIP.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "experienceLevel",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NOT_APPLICABLE, INTERNSHIP, ENTRY_LEVEL, ASSOCIATE, MID_SENIOR_LEVEL, DIRECTOR, EXECUTIVE.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locations[].locationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PRIMARY, ALTERNATE.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "owners[].ownerType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PRIMARY, ALTERNATE.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requisitionStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OPEN, CLOSED.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requisitionType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "STANDARD, EVERGREEN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "compensation.compensations[].period",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "YEARLY, QUARTERLY, MONTHLY, SEMIMONTHLY, BIWEEKLY, WEEKLY, DAILY, HOURLY, ONCE, MILE.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "compensation.compensations[].type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BASE_SALARY, TIPS, COMMISSION, PROFIT_SHARING, STOCK_OPTIONS, STOCK, BONUS, SIGN_ON_BONUS, OVER_TIME, OTHER.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Field-specific enum values",
+      "Anchor": "field-specific-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Field-specific enum values"
+      ],
+      "Text": "workplaceTypes is different: map legacy On-site, Hybrid, and Remote to target ONSITE, HYBRID, and REMOTE.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Field-specific enum values",
+      "Anchor": "field-specific-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Field-specific enum values"
+      ],
+      "Text": "UNKNOWN isn\u0027t accepted for any field. 202604 listed it for locationType and period; map those to one of the listed values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Defaults and enum safeguards",
+      "Anchor": "defaults-and-enum-safeguards",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Defaults and enum safeguards"
+      ],
+      "Text": "Create and update use the same omission rules. As in 202604, an omitted requisitionType is stored as STANDARD, omitted industries becomes [], and omitted compensation.visible is true when compensation is sent. Other omitted optional fields and lists are cleared, not retained.\nDon\u0027t send UNKNOWN for any field; the whole request fails with HTTP 400.\nProvide nonempty numeric amounts and currency codes.\nMap the fields and values your existing integration sends to the REST definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after responses",
+      "Anchor": "before-and-after-responses",
+      "SectionPath": [
+        "Before and after responses"
+      ],
+      "Text": "The following examples show a successful create or update result for the same requisition.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response (202604)",
+      "Anchor": "restli-response-202604",
+      "SectionPath": [
+        "Before and after responses",
+        "REST.li response (202604)"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(externalJobRequisitionId:REQ-1001,integrationContext:urn%3Ali%3Aorganization%3A123456)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response (202611)",
+      "Anchor": "rest-response-202611",
+      "SectionPath": [
+        "Before and after responses",
+        "REST response (202611)"
+      ],
+      "Text": "Both batchUpdate and batchDelete use this response format:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response (202611)",
+      "Anchor": "rest-response-202611",
+      "SectionPath": [
+        "Before and after responses",
+        "REST response (202611)"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalJobRequisitionId\u0022: \u0022REQ-1001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response (202611)",
+      "Anchor": "rest-response-202611",
+      "SectionPath": [
+        "Before and after responses",
+        "REST response (202611)"
+      ],
+      "Text": "Match each entry to the submitted requisition using externalJobRequisitionId and integrationContext. An entry contains either success or error. An error contains a gRPC status code and message; the code is not an HTTP status code. Do not depend on additional error fields or use message text as a stable error identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "For whole-request HTTP 400, 401, and 403 failures, correct the request or access problem before resending. HTTP 500, 503, and 504 leave every key\u0027s outcome unknown. Refer to whole-request errors for the conditions and caller actions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "A successful HTTP response does not guarantee that every requisition succeeded. Replace legacy result-map processing with logic that examines each entry in responses.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "Invalid requisition identifiers can cause the whole request to fail. Invalid field values can produce individual requisition errors. Keep whole-request failure handling separate from processing errors in the responses array.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "The following example batchUpdate response contains a successful requisition and an individual validation error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalJobRequisitionId\u0022: \u0022REQ-1001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022\n      },\n      \u0022success\u0022: {}\n    },\n    {\n      \u0022key\u0022: {\n        \u0022externalJobRequisitionId\u0022: \u0022REQ-1002\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022\n      },\n      \u0022error\u0022: {\n        \u0022code\u0022: 3,\n        \u0022message\u0022: \u0022Entry at index 1 (externalJobRequisitionId=REQ-1002): title is required\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "For this example, record REQ-1001 as successful and correct the title for REQ-1002. Do not resend the successful requisition merely because another entry failed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "Whole-request rows apply to both operations; per-requisition rows apply to batchUpdate. Do not assume every validation failure produces an individual entry.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "",
+      "Headers": [
+        "Failure scope",
+        "Condition",
+        "Corrective action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "More than 100 envelopes[] for updates or keys[] for deletes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Split the input into batches of at most 100 items. Do not resend the same oversized batch.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A key is missing externalJobRequisitionId or integrationContext, or integrationContext has a nonnumeric organization ID or a non-organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide both key fields in envelopes[].key for updates or keys[] for deletes. Use urn:li:organization:{id} with a numeric organization ID. One malformed key fails the whole request, not an individual result.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Per requisition",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing or empty title.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide a nonempty envelopes[].value.title for the failed requisition.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Per requisition",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing accessRestricted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send an explicit boolean in envelopes[].value.accessRestricted. A provided false is not the same as an omitted field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Per requisition",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing externalCreatedAt or externalLastModifiedAt.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide both source-system timestamps in the requisition\u0027s value object, in UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Per requisition",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing numberOfOpenings.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the opening count. The documented schema permits zero.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Per requisition",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing requisitionStatus.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide OPEN or CLOSED.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Per requisition",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An owner object omits emailAddress.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide emailAddress for each submitted owner.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Per requisition",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Malformed locationGeoUrn or industry URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use urn:li:geo:{id} for a location or urn:li:industry:{id} for an industry, with a numeric ID. Keep the organization URN in integrationContext; these URN types are not interchangeable.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "Field validation errors use entry code 3 (INVALID_ARGUMENT). A storage failure returns entry code 13 (INTERNAL); resend only that requisition\u0027s latest state with backoff. Messages can include an input index and key; use the returned key and code rather than matching message text.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "For a response that identifies successful and failed requisitions, leave confirmed successes out of a corrected submission.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "gRPC code 5 means NOT_FOUND. These codes are not HTTP status mappings. Handle whole-request failures separately using the HTTP status, response body, and response headers; do not assume they use the per-requisition error format.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Partial failures and error handling",
+      "Anchor": "partial-failures-and-error-handling",
+      "SectionPath": [
+        "Before and after responses",
+        "Partial failures and error handling"
+      ],
+      "Text": "For delete operations, entry code 5 (NOT_FOUND) means the requisition doesn\u0027t exist or is already deleted. No further delete is needed for that key. Entry code 13 means a storage failure; retry that key with backoff.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Send no more than 100 requisitions for one customer organization in each request. Confirm that a requisition was created successfully before updating or deleting it in a later batch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Whole-request errors use Content-Type: application/json, a numeric HTTP status, and message. Act on the HTTP status, not message text; rare failures can return a different body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Retry behavior is unchanged from REST.li. There is no idempotency key, automatic retry, exactly-once guarantee, or Retry-After header. After HTTP 500, 503, 504, a timeout, or a dropped connection, resend the latest data for every affected key with backoff. Do not send an older version after a newer one. There is no public requisition read endpoint.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adopt version 202611",
+      "Anchor": "adopt-version-202611",
+      "SectionPath": [
+        "Adopt version 202611"
+      ],
+      "Text": "Use this checklist to move existing REST.li 202604 callers to the batch operations documented under 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adopt version 202611",
+      "Anchor": "adopt-version-202611",
+      "SectionPath": [
+        "Adopt version 202611"
+      ],
+      "Text": "Review the target endpoint reference, complete the prerequisites, and confirm that your integration can access both batch operations in an approved test environment.\nUpdate callers for both operations, including the method, endpoint, LinkedIn-Version: 202611 header, identifier placement, and request fields.\nUpdate response processing to match each result by its identifier fields and distinguish individual errors from whole-request failures.\nTest successful requests, authentication failures, invalid identifiers and field values, oversized batches, mixed results, omitted fields, and delete outcomes. Reconcile submitted requisitions with returned results by key.\nTest omitted fields and the documented defaults. Test recovery from HTTP 500, 503, 504, and a dropped connection by resending the latest state with backoff. If a repeated delete returns code 5, no further delete is needed for that key.\nPin LinkedIn-Version: 202611 and perform a controlled rollout after completing these checks. Monitor individual results and whole-request failures.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

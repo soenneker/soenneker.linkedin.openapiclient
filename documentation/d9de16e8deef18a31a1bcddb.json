@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-plugin",
   "Title": "Module 2 - Apply with LinkedIn Plugin",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/apply-with-linkedin",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/awli-certification-overview",
@@ -185,7 +184,7 @@
           {
             "Text": "Unique job posting id within the company\u0027s system. This value is used by LinkedIn to identify the job and for tracking purposes. If you use other integrations like RSC, PJP, AC to sync jobs to LinkedIn please ensure that this field is same as externalJobPostingId in Job Posting Schema",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -204,7 +203,7 @@
           {
             "Text": "A value in the format of urn:li:organization:{ID}, ATS partners will retrieve this after the customer has logged in to the customer configuration plugin. Customers directly integrating with AWLI can refer to this help center article to find their company ID for urn:li:organization:{ID}",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04",
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11",
               "https://www.linkedin.com/help/linkedin/answer/a415420"
             ],
             "Values": []

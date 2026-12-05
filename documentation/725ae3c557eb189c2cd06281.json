@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module7",
   "Title": "Module 7 - Job posting to job requisition migration certification",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
@@ -146,7 +145,7 @@
           {
             "Text": "\u2022 Private jobs are created and updated exclusively through /rest/jobRequisitions. \u2022 /v2/simpleJobPostings is no longer used for private job creation. \u2022 Public jobs continue exclusively on /rest/simpleJobPostings. \u2022 /v2/simpleJobPostings is used only to close legacy private job copies (refer to RSC-701-106), never to post public jobs. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -165,7 +164,7 @@
           {
             "Text": "\u2022 The integration parses the results map and the errors map, then records the per-entity status. \u2022 No task-status polling is used for requisition sync. \u2022 requisitionStatus (OPEN/CLOSED) replaces jobPostingOperationType. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -184,7 +183,7 @@
           {
             "Text": "\u2022 Every update to a requisition specifies all available fields. \u2022 Omitting a field sets it to null. \u2022 The partner\u0027s update path re-sends the full record so no field is unintentionally cleared. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -203,7 +202,7 @@
           {
             "Text": "\u2022 A complete field-mapping is provided as a certification prerequisite (used for LinkedIn code review). \u2022 All new required fields have a documented ATS source. \u2022 Optional fields are sent when the ATS has a corresponding value and skipped otherwise. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -222,7 +221,7 @@
           {
             "Text": "\u2022 Requisition creations through /rest/jobRequisitions are batched \u2264100 and paced within daily throttle limits. \u2022 Query tunneling is used in production. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -241,7 +240,7 @@
           {
             "Text": "\u2022 Public jobs are posted through /rest/simpleJobPostings. \u2022 Legacy private job copies are closed exclusively through /v2/simpleJobPostings. \u2022 The public job posting cutover to /rest/simpleJobPostings is complete. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -260,7 +259,7 @@
           {
             "Text": "\u2022 All new private jobs are created through /rest/jobRequisitions. \u2022 No new private job creation traffic is sent to the /v2/simpleJobPostings endpoint after cutover. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -279,7 +278,7 @@
           {
             "Text": "\u2022 By July 31, 2028, /rest/jobRequisitions is the sole path for creating and updating all private job requisitions. \u2022 /v2/atsApplications and /v2/simpleJobPostings receive no requisition traffic. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -314,7 +313,7 @@
           {
             "Text": "\u2022 The requisition is created and returns per-entity status: 204. \u2022 All required fields are accepted. \u2022 The record is visible in the Recruiter 1CE dropdown. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -333,7 +332,7 @@
           {
             "Text": "\u2022 All optional fields with an ATS source are sent and reflected on the requisition. \u2022 Fields absent from the ATS are omitted. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -352,7 +351,7 @@
           {
             "Text": "\u2022 accessRestricted: true gates the requisition to the ACL group (on version 202510 and later, the owner always sees it regardless of ACL settings). \u2022 accessRestricted: false exposes it to all recruiters. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -371,7 +370,7 @@
           {
             "Text": "\u2022 STANDARD and EVERGREEN requisitions sync correctly. \u2022 An EVERGREEN requisition with a parentRequisitionId is rejected or avoided. \u2022 STANDARD requisitions with parentRequisitionId correctly resolve to the evergreen parent. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -390,7 +389,7 @@
           {
             "Text": "\u2022 Updates are applied through replace-all. \u2022 Partial field updates aren\u0027t used. \u2022 requisitionStatus: CLOSED closes the requisition and removes it from Recruiter, the 1CE dropdown, and the Jobs \u0026 Feedback section. \u2022 Closed requisitions are retained in the historical set. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -409,7 +408,7 @@
           {
             "Text": "\u2022 DELETE performs a soft delete, removing the requisition and all copies of its data from Recruiter, the 1CE dropdown, and the Jobs \u0026 Feedback section. \u2022 The response returns 204. \u2022 The partner has implemented at least one of requisitionStatus CLOSE or DELETE. Relevant documentation: Sync Job Requisitions (Delete)",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04#delete-job-requisitions"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11#delete-job-requisitions"
             ],
             "Values": []
           }
@@ -428,7 +427,7 @@
           {
             "Text": "\u2022 externalJobRequisitionId maps 1:1 to the ATS requisition ID. \u2022 Display identifiers are carried by vanityIdentifier, keeping the canonical key stable. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -447,7 +446,7 @@
           {
             "Text": "\u2022 parentRequisitionId, when populated, resolves to a migrated requisition, with no dangling parent. \u2022 No migrated requisition stage or application references a requisition ID that was never synced. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -466,7 +465,7 @@
           {
             "Text": "\u2022 The migrated requisition count matches the source private job count (open and closed, excluding source-deleted requisitions) within 5%. \u2022 Count parity is asserted over the historical synced set, so a legitimately deleted requisition isn\u0027t a parity gap. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -485,7 +484,7 @@
           {
             "Text": "\u2022 On the migrated set: \u003C10% have description under 200 chars and \u003C5% have title under 5 chars. \u2022 Also, \u003C5% have insufficient location data (country/region is the minimum; a record with a valid country/region through locationGeoUrn or locationName passes), and \u003C5% lack an ACL where one is expected. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -504,7 +503,7 @@
           {
             "Text": "\u2022 Requisition ingestion latency is within the expected 5\u201330 minute window. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -523,7 +522,7 @@
           {
             "Text": "\u2022 The requisition schema-coverage data-quality (DQ) requirement is met on the migrated set. \u2022 Any requisition schema field that isn\u0027t mapped or synced is explicitly called out. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -542,7 +541,7 @@
           {
             "Text": "\u2022 Requisition create, update, or close and count parity hold across the charter sample. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -577,7 +576,7 @@
           {
             "Text": "\u2022 A complete stage-field mapping is provided. \u2022 The parent linkage (jobRequisitionId = externalJobRequisitionId) is documented. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -596,7 +595,7 @@
           {
             "Text": "\u2022 Stages are created and return status: 204. \u2022 The synced records define the stages for the requisition. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -615,7 +614,7 @@
           {
             "Text": "\u2022 ATS stage names are grouped into valid stageType values. \u2022 Unmappable stages default to UNKNOWN. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -634,7 +633,7 @@
           {
             "Text": "\u2022 Stage sequence in LinkedIn matches the ATS job requisition stage order through stageOrder. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -653,7 +652,7 @@
           {
             "Text": "\u2022 stageStatus toggles between ACTIVE and INACTIVE and is reflected in LinkedIn. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -672,7 +671,7 @@
           {
             "Text": "\u2022 Re-sending the same stage ID updates in place (no duplicate). \u2022 Where stage deletion is supported, the DELETE returns 204 and removes all copies of the stage data. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -691,7 +690,7 @@
           {
             "Text": "\u2022 Stage and parent-requisition IDs are faithful 1:1 references. \u2022 Job requisition stage definitions and application-stage history are kept as separate concepts. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -710,7 +709,7 @@
           {
             "Text": "\u2022 Synced stage counts match the ATS pipeline definitions within 5%. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -729,7 +728,7 @@
           {
             "Text": "\u2022 The stage schema-coverage DQ requirement is met on the migrated set. \u2022 Any requisition stage schema field that isn\u0027t mapped or synced is explicitly called out. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -748,7 +747,7 @@
           {
             "Text": "\u2022 Stage ingestion latency is within the expected 5\u201330 minute window. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -767,8 +766,8 @@
           {
             "Text": "\u2022 On the migrated set: \u003C5% of applications reference a stage that isn\u0027t a synced requisition stage under the correct parent requisition. \u2022 Also, \u003C10% of synced stages have no referencing application (mirrors the application-stage completeness thresholds in Module 2). \u2022 The application stage ID and the requisition stage ID are the same identifier. Relevant documentation: Sync Job Requisition Stages; Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -787,7 +786,7 @@
           {
             "Text": "\u2022 Stage sync and ordering hold across the charter sample. Relevant documentation: Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -822,7 +821,7 @@
           {
             "Text": "\u2022 Each migrated job\u0027s externalJobRequisitionId is the real ATS requisition ID. \u2022 The old externalJobPostingId is reused only when it already equals that requisition ID. \u2022 Otherwise, the corresponding requisition ID is used. \u2022 The mapping is applied consistently across the entire migrated set. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -841,7 +840,7 @@
           {
             "Text": "\u2022 Open or active migrated jobs appear exactly once in the 1CE dropdown. \u2022 The requisition is shown and the old posting is suppressed. \u2022 A closed migrated requisition is absent from the dropdown, consistent with RSC-702-105. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -860,7 +859,7 @@
           {
             "Text": "\u2022 Applications created with the old API continue to appear in LinkedIn Recruiter after migration. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -879,7 +878,7 @@
           {
             "Text": "\u2022 The requisition-vs-posting entity model (today\u0027s model, the current ATS job posting mapping, and the target model) is documented and reviewed with LinkedIn before migration begins. \u2022 The submission clearly states whether the job posting and requisition IDs are the same, and the shared mapping matches that statement. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -914,8 +913,8 @@
           {
             "Text": "\u2022 New and updated atsApplication records always include atsJobRequisitionId. \u2022 The referenced requisition exists (synced through /rest/jobRequisitions). Relevant documentation: Sync Applications; RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -934,7 +933,7 @@
           {
             "Text": "\u2022 New applications against migrated jobs appear in Recruiter linked to the correct requisition. Relevant documentation: Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -953,7 +952,7 @@
           {
             "Text": "\u2022 Applications for migrated jobs use the /rest/atsApplications API. \u2022 The /v2/atsApplications endpoint is retired for requisitions. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -972,8 +971,8 @@
           {
             "Text": "\u2022 All historical applications carry the correct atsJobRequisitionId. \u2022 The full application history is resynced through the /rest/atsApplications endpoint and passes linkage completeness. Relevant documentation: Sync Applications; RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -992,8 +991,8 @@
           {
             "Text": "\u2022 The full application history is backfilled against the migrated requisitions through the /rest/atsApplications API and passes linkage completeness. Relevant documentation: Sync Applications; RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1012,7 +1011,7 @@
           {
             "Text": "\u2022 \u003C5% of post-migration applications are missing a valid job-requisition linkage. Relevant documentation: Sync Applications",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1047,7 +1046,7 @@
           {
             "Text": "\u2022 /exportedCandidates returns referenceEntityType: \u0022REQUISITION\u0022 with the requisition ID. \u2022 The ATS correctly consumes the new reference type. Relevant documentation: Retrieve Exported Candidates",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1066,7 +1065,7 @@
           {
             "Text": "\u2022 Old and new requisitions both appear in the 1CE dropdown. \u2022 ID-matched pairs show once. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1101,8 +1100,8 @@
           {
             "Text": "\u2022 Requisition ACLs are managed through /entityAcls with parameter entityType=JOB_REQUISITION and /entityAclAssignees. Relevant documentation: RSC Job Requisition Migration Guide; Sync ACLs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1121,9 +1120,9 @@
           {
             "Text": "\u2022 ACL members see the secured requisition. \u2022 Non-members who aren\u0027t the requisition owner don\u0027t. \u2022 Removing and re-adding a non-owner assignee updates visibility accordingly. \u2022 On version 202510 and later, the requisition owner can see it in the 1CE dropdown regardless of ACL membership. Relevant documentation: RSC Job Requisition Migration Guide; Sync ACLs; Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1142,8 +1141,8 @@
           {
             "Text": "\u2022 The complete ACL history is resynced under entityType=JOB_REQUISITION with its assignees. \u2022 All migrated requisitions requiring access control are gated by a resynced ACL. Relevant documentation: RSC Job Requisition Migration Guide; Sync ACLs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1162,8 +1161,8 @@
           {
             "Text": "\u2022 ACLs are modeled as generically as possible. \u2022 Per-user ACL groups are used only as a fallback when a broader grouping can\u0027t express the access model. \u2022 Requisitions are correctly gated under the chosen ACL structure. Relevant documentation: RSC Job Requisition Migration Guide; Sync ACLs",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1198,7 +1197,7 @@
           {
             "Text": "\u2022 No individual private job is ever written to both /v2/simpleJobPostings and /rest/jobRequisitions at the same time. \u2022 A phased window may keep both endpoints active for different jobs, but it never double-writes the same job. \u2022 The transition produces no duplicate or lost records. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1217,7 +1216,7 @@
           {
             "Text": "\u2022 The full private job history (excluding source-deleted jobs) is backfilled as requisitions and passes count parity over the historical synced set. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1236,8 +1235,8 @@
           {
             "Text": "\u2022 Re-sending identical keys upserts in place with no duplication. Relevant documentation: Sync Job Requisitions; Sync Job Requisition Stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1256,7 +1255,7 @@
           {
             "Text": "\u2022 The integration reads the per-entity errors map, distinguishes it from success, and retries and logs appropriately. \u2022 A call-and-response log with the Authorization bearer token and other secrets masked, and diagnostic headers such as x-li-uuid retained, is available for LinkedIn debugging. Relevant documentation: Sync Job Requisitions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1275,7 +1274,7 @@
           {
             "Text": "\u2022 The legacy /v2/atsApplications and /v2/simpleJobPostings endpoints receive zero requisition traffic post-cutover, ahead of the deadline. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1294,7 +1293,7 @@
           {
             "Text": "\u2022 The partner attests a complete resync of requisitions, applications, and ACLs. \u2022 Legacy private job postings are closed. \u2022 Any inability to fully resync, or to close legacy job postings where required, is explicitly called out to LinkedIn with scope and remediation. \u2022 ID-mismatch partners are handled through the engineering-led ID-mismatch migration pipeline. Relevant documentation: RSC Job Requisition Migration Guide",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide?view=li-lts-2026-11"
             ],
             "Values": []
           }

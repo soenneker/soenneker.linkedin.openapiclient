@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview",
   "Title": "Job Posting API",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview",
@@ -12,6 +11,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/apply-with-linkedin",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/close-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/create-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-lifecycle",
@@ -19,6 +19,8 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-module4-upgrade-downgrade",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-premium-api-jobs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/update-renew-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-faq",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-release-notes",
@@ -26,6 +28,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/provisioning-api",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/premium-job-posting",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
@@ -57,6 +60,15 @@
       "Anchor": "job-posting-api",
       "SectionPath": [],
       "Text": "LinkedIn\u0027s Job Posting API enables authorized third parties such as clients, ATS systems, and job distributors to post jobs directly to LinkedIn on behalf of customers. This guide details on how to integrate with LinkedIn\u0027s Jobs Posting API.\nThe below button will take you to LinkedIn\u0027s Postman\u0027s workspace. Select the workspace with name LinkedIn Talent Solutions. You will find the Job Posting API collection in it. Learn more on our Development Tools page.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Job Posting API",
+      "Anchor": "job-posting-api",
+      "SectionPath": [],
+      "Text": "Use the posting reference and migration guide to prepare your REST requests.",
       "Headers": [],
       "Rows": []
     },
@@ -142,8 +154,44 @@
     },
     {
       "Kind": "text",
-      "Section": "Begin Development",
+      "Section": "Begin development",
       "Anchor": "begin-development",
+      "SectionPath": [
+        "Development Milestones",
+        "Begin development"
+      ],
+      "Text": "As a LinkedIn partner, prepare the posting request separately from program onboarding:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Begin development",
+      "Anchor": "begin-development",
+      "SectionPath": [
+        "Development Milestones",
+        "Begin development"
+      ],
+      "Text": "Use Create jobs for the batch request shape.\nUse the posting schema for field names and JSON types.\nUse Update and renew jobs and Close jobs to prepare later changes to the job.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Begin development",
+      "Anchor": "begin-development",
+      "SectionPath": [
+        "Development Milestones",
+        "Begin development"
+      ],
+      "Text": "The REST model includes basic and premium listing types, plus onsite-apply configuration. It does not by itself establish premium or Apply Connect support. Review the premium guide or Apply Connect guide for those migration considerations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Begin Development",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "Begin Development"
@@ -155,7 +203,7 @@
     {
       "Kind": "text",
       "Section": "Begin Development",
-      "Anchor": "begin-development",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "Begin Development"
@@ -167,7 +215,7 @@
     {
       "Kind": "text",
       "Section": "Begin Development",
-      "Anchor": "begin-development",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "Begin Development"
@@ -179,7 +227,7 @@
     {
       "Kind": "text",
       "Section": "Begin Development",
-      "Anchor": "begin-development",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "Begin Development"
@@ -191,7 +239,7 @@
     {
       "Kind": "text",
       "Section": "Begin Development",
-      "Anchor": "begin-development",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "Begin Development"
@@ -203,7 +251,7 @@
     {
       "Kind": "text",
       "Section": "Begin Development",
-      "Anchor": "begin-development",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "Begin Development"
@@ -262,8 +310,32 @@
     },
     {
       "Kind": "text",
-      "Section": "ATS Customer Onboarding",
+      "Section": "ATS customer onboarding",
       "Anchor": "ats-customer-onboarding",
+      "SectionPath": [
+        "Development Milestones",
+        "ATS customer onboarding"
+      ],
+      "Text": "Retain the customer\u0027s company and contract identifiers from onboarding. In the posting model, company is a URN string and contract identifies the Recruiter contract. Whether these fields are required and which combinations each program accepts are not confirmed for 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "ATS customer onboarding",
+      "Anchor": "ats-customer-onboarding",
+      "SectionPath": [
+        "Development Milestones",
+        "ATS customer onboarding"
+      ],
+      "Text": "Review the posting fields before mapping onboarding data. Don\u0027t assume the older fallback from company ID to company name is an accepted rule for 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "ATS Customer Onboarding",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "ATS Customer Onboarding"
@@ -275,7 +347,7 @@
     {
       "Kind": "table",
       "Section": "ATS Customer Onboarding",
-      "Anchor": "ats-customer-onboarding",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "ATS Customer Onboarding"
@@ -315,7 +387,7 @@
     {
       "Kind": "text",
       "Section": "ATS Customer Onboarding",
-      "Anchor": "ats-customer-onboarding",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "ATS Customer Onboarding"
@@ -327,7 +399,7 @@
     {
       "Kind": "text",
       "Section": "ATS Customer Onboarding",
-      "Anchor": "ats-customer-onboarding",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "ATS Customer Onboarding"
@@ -339,7 +411,7 @@
     {
       "Kind": "text",
       "Section": "ATS Customer Onboarding",
-      "Anchor": "ats-customer-onboarding",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "ATS Customer Onboarding"
@@ -351,7 +423,7 @@
     {
       "Kind": "text",
       "Section": "ATS Customer Onboarding",
-      "Anchor": "ats-customer-onboarding",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "ATS Customer Onboarding"
@@ -363,7 +435,7 @@
     {
       "Kind": "text",
       "Section": "ATS Customer Onboarding",
-      "Anchor": "ats-customer-onboarding",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "ATS Customer Onboarding"
@@ -375,7 +447,7 @@
     {
       "Kind": "text",
       "Section": "ATS Customer Onboarding",
-      "Anchor": "ats-customer-onboarding",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "ATS Customer Onboarding"
@@ -386,8 +458,20 @@
     },
     {
       "Kind": "text",
-      "Section": "View Job Posting on LinkedIn",
+      "Section": "View job posting on LinkedIn",
       "Anchor": "view-job-posting-on-linkedin",
+      "SectionPath": [
+        "Development Milestones",
+        "View job posting on LinkedIn"
+      ],
+      "Text": "A posting submission is asynchronous, not confirmation that a job is visible on LinkedIn. Review the response model and the separate job-status documentation for your integration before displaying a job as published.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "View Job Posting on LinkedIn",
+      "Anchor": "",
       "SectionPath": [
         "Development Milestones",
         "View Job Posting on LinkedIn"

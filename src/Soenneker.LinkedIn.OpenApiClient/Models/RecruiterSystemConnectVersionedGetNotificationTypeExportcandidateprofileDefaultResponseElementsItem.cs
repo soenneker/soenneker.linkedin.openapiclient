@@ -17,6 +17,8 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("candidate") is null) { _explicitNullValueCandidate = default!; _explicitNullProperties?.Remove("candidate"); }
+            else if (parseNode.GetChildNode("candidate") is { } nullNodeCandidate && nullNodeCandidate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Candidate = null;
             if (parseNode.GetChildNode("externalJobPostingId") is null) { _explicitNullValueExternalJobPostingId = default!; _explicitNullProperties?.Remove("externalJobPostingId"); }
             else if (parseNode.GetChildNode("externalJobPostingId") is { } nullNodeExternalJobPostingId && nullNodeExternalJobPostingId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExternalJobPostingId = null;
             if (parseNode.GetChildNode("externalPipelineId") is null) { _explicitNullValueExternalPipelineId = default!; _explicitNullProperties?.Remove("externalPipelineId"); }
@@ -25,10 +27,6 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
             else if (parseNode.GetChildNode("integrationContext") is { } nullNodeIntegrationContext && nullNodeIntegrationContext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IntegrationContext = null;
             if (parseNode.GetChildNode("notes") is null) { _explicitNullValueNotes = default!; _explicitNullProperties?.Remove("notes"); }
             else if (parseNode.GetChildNode("notes") is { } nullNodeNotes && nullNodeNotes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Notes = null;
-            if (parseNode.GetChildNode("referenceEntityId") is null) { _explicitNullValueReferenceEntityId = default!; _explicitNullProperties?.Remove("referenceEntityId"); }
-            else if (parseNode.GetChildNode("referenceEntityId") is { } nullNodeReferenceEntityId && nullNodeReferenceEntityId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReferenceEntityId = null;
-            if (parseNode.GetChildNode("referenceEntityType") is null) { _explicitNullValueReferenceEntityType = default!; _explicitNullProperties?.Remove("referenceEntityType"); }
-            else if (parseNode.GetChildNode("referenceEntityType") is { } nullNodeReferenceEntityType && nullNodeReferenceEntityType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReferenceEntityType = null;
             if (parseNode.GetChildNode("requestedAt") is null) { _explicitNullValueRequestedAt = default!; _explicitNullProperties?.Remove("requestedAt"); }
             else if (parseNode.GetChildNode("requestedAt") is { } nullNodeRequestedAt && nullNodeRequestedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RequestedAt = null;
             if (parseNode.GetChildNode("requester") is null) { _explicitNullValueRequester = default!; _explicitNullProperties?.Remove("requester"); }
@@ -39,6 +37,16 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The candidate property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidate? Candidate { get => _explicitNullValueCandidate; set { _explicitNullValueCandidate = value; AdditionalData?.Remove("candidate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("candidate"); else _explicitNullProperties?.Remove("candidate"); } }
+        private global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidate? _explicitNullValueCandidate = default!;
+#nullable restore
+#else
+        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidate Candidate { get => _explicitNullValueCandidate; set { _explicitNullValueCandidate = value; AdditionalData?.Remove("candidate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("candidate"); else _explicitNullProperties?.Remove("candidate"); } }
+        private global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidate _explicitNullValueCandidate = default!;
+#endif
         /// <summary>Unique id for the job within the applicant tracking system.Documented type: StringRequirement: Yes</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -79,36 +87,9 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string Notes { get => _explicitNullValueNotes; set { _explicitNullValueNotes = value; AdditionalData?.Remove("notes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notes"); else _explicitNullProperties?.Remove("notes"); } }
         private string _explicitNullValueNotes = default!;
 #endif
-        /// <summary>The unique identifier within the CRM system associated with the export. It is used to represent the externalPipelineId or externalJobRequisitionId based on the value of referenceEntityType.Documented type: StringRequirement: Optional</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ReferenceEntityId { get => _explicitNullValueReferenceEntityId; set { _explicitNullValueReferenceEntityId = value; AdditionalData?.Remove("referenceEntityId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceEntityId"); else _explicitNullProperties?.Remove("referenceEntityId"); } }
-        private string? _explicitNullValueReferenceEntityId = default!;
-#nullable restore
-#else
-        public string ReferenceEntityId { get => _explicitNullValueReferenceEntityId; set { _explicitNullValueReferenceEntityId = value; AdditionalData?.Remove("referenceEntityId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceEntityId"); else _explicitNullProperties?.Remove("referenceEntityId"); } }
-        private string _explicitNullValueReferenceEntityId = default!;
-#endif
-        /// <summary>The type of the entity associated with the export. It can be either PIPELINE or REQUISITION. This field is used to determine whether referenceEntityId is externalPipelineId or externalJobRequisitionId.Documented type: ReferenceEntityTypeRequirement: Optional</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ReferenceEntityType { get => _explicitNullValueReferenceEntityType; set { _explicitNullValueReferenceEntityType = value; AdditionalData?.Remove("referenceEntityType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceEntityType"); else _explicitNullProperties?.Remove("referenceEntityType"); } }
-        private string? _explicitNullValueReferenceEntityType = default!;
-#nullable restore
-#else
-        public string ReferenceEntityType { get => _explicitNullValueReferenceEntityType; set { _explicitNullValueReferenceEntityType = value; AdditionalData?.Remove("referenceEntityType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("referenceEntityType"); else _explicitNullProperties?.Remove("referenceEntityType"); } }
-        private string _explicitNullValueReferenceEntityType = default!;
-#endif
         /// <summary>The requestedAt property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequestedAt? RequestedAt { get => _explicitNullValueRequestedAt; set { _explicitNullValueRequestedAt = value; AdditionalData?.Remove("requestedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedAt"); else _explicitNullProperties?.Remove("requestedAt"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequestedAt? _explicitNullValueRequestedAt = default!;
-#nullable restore
-#else
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequestedAt RequestedAt { get => _explicitNullValueRequestedAt; set { _explicitNullValueRequestedAt = value; AdditionalData?.Remove("requestedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedAt"); else _explicitNullProperties?.Remove("requestedAt"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequestedAt _explicitNullValueRequestedAt = default!;
-#endif
+        public int? RequestedAt { get => _explicitNullValueRequestedAt; set { _explicitNullValueRequestedAt = value; AdditionalData?.Remove("requestedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requestedAt"); else _explicitNullProperties?.Remove("requestedAt"); } }
+        private int? _explicitNullValueRequestedAt = default!;
         /// <summary>The requester property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -152,15 +133,14 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
+                { "candidate", n => { Candidate = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidate>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidate.CreateFromDiscriminatorValue); } },
                 { "externalJobPostingId", n => { ExternalJobPostingId = n.GetStringValue(); } },
                 { "externalPipelineId", n => { ExternalPipelineId = n.GetStringValue(); } },
                 { "integrationContext", n => { IntegrationContext = n.GetStringValue(); } },
                 { "notes", n => { Notes = n.GetStringValue(); } },
-                { "referenceEntityId", n => { ReferenceEntityId = n.GetStringValue(); } },
-                { "referenceEntityType", n => { ReferenceEntityType = n.GetStringValue(); } },
-                { "requestedAt", n => { RequestedAt = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequestedAt>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequestedAt.CreateFromDiscriminatorValue); } },
+                { "requestedAt", n => { RequestedAt = n.GetIntValue(); } },
                 { "requester", n => { Requester = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequester>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequester.CreateFromDiscriminatorValue); } },
                 { "source", n => { Source = n.GetStringValue(); } },
             };
@@ -172,13 +152,12 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidate>("candidate", Candidate);
             writer.WriteStringValue("externalJobPostingId", ExternalJobPostingId);
             writer.WriteStringValue("externalPipelineId", ExternalPipelineId);
             writer.WriteStringValue("integrationContext", IntegrationContext);
             writer.WriteStringValue("notes", Notes);
-            writer.WriteStringValue("referenceEntityId", ReferenceEntityId);
-            writer.WriteStringValue("referenceEntityType", ReferenceEntityType);
-            writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequestedAt>("requestedAt", RequestedAt);
+            writer.WriteIntValue("requestedAt", RequestedAt);
             writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemRequester>("requester", Requester);
             writer.WriteStringValue("source", Source);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

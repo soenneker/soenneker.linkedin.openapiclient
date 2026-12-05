@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
   "Title": "Recruiter System Connect - Development Tools",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
@@ -120,7 +119,7 @@
           {
             "Text": "1. Request Access2. LinkedIn partnership contact will allowlist your application for Recruiter System Connect integration.3. LinkedIn will also create and provide necessary development artifacts for you to proceed further with development.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect?view=li-lts-2026-04#1-development-prerequisites"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect?view=li-lts-2026-11#1-development-prerequisites"
             ],
             "Values": []
           }
@@ -134,7 +133,7 @@
           {
             "Text": "1. Partner developers and project managers should go through Recruiter System Connect Documentation and set up \u0026 discuss timelines with the LinkedIn Business Development team to start development.2. They should also use this time to get any questions \u0026 doubts resolved from LinkedIn Business Development \u0026 Partner Engineering team.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -160,9 +159,9 @@
           {
             "Text": "1. Develop functionality to Configure Customer Applications and ATS Integrations(This Module is not applicable for Customers)2. Testing 3. Module 1 Certification (Prerequisite: Certification Overview)",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module1?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module1?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -176,9 +175,9 @@
           {
             "Text": "1. Develop functionality to Sync Data from ATS to LinkedIn (like Candidate, Jobs, Candidate Notes, Job Application, Application Notes, Interview Feedback \u0026 Job Application Stages).2. Testing 3. Module 2 Certification (Prerequisite: Certification Overview)",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module2?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module2?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -192,9 +191,9 @@
           {
             "Text": "1. Develop functionality to Retrieve Data from LinkedIn2. Testing 3. Module 3 Certification (Prerequisite: Certification Overview)",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module3?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module3?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -208,9 +207,9 @@
           {
             "Text": "1. Develop functionality to Sync ACLs2.Testing 3. Module 4 Certification (Prerequisite: Certification Overview)",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module4?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module4?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -224,9 +223,9 @@
           {
             "Text": "1. Develop functionality for Data Deletion2.Testing 3. Module 5 Certification (Prerequisite: Certification Overview)",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module5?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module5?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-certification?view=li-lts-2026-11"
             ],
             "Values": []
           }

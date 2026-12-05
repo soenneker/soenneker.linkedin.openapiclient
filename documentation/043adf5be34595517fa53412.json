@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module1",
   "Title": "Module 1 - Configure Customer Applications and ATS Integrations (Customer Onboarding)",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration",
@@ -455,7 +454,7 @@
           {
             "Text": "\u2022 When a customer enables RSC, you must be able to sync all historical candidates, applications, job requisitions, and other entities for that customer, not a partial subset.\u2022 The full historical sync must begin automatically as soon as the customer completes widget onboarding. No manual trigger is required.\u2022 Any deviation, filter, or variation from a full historical sync requires written approval from LinkedIn. You must provide that approval as a deliverable.\u2022 This capability is exercised end-to-end by the historical data syncing test cases in Module 2.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module2?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module2?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -491,7 +490,7 @@
           {
             "Text": "\u2022 The atsIntegration configuration setting for EVAL_CALLBACK_URL is set, and the URL is reachable.\u2022 The integrationContext (organization URN) used for EVAL_CALLBACK_URL isn\u0027t mixed up with the integrationContext saved by other LinkedIn integrations.\u2022 The ATS can receive and handle a push notification with the type EXPORT_APPLICATION_EVALUATION. This is exercised end-to-end in Module 3.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module3?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module3?view=li-lts-2026-11"
             ],
             "Values": []
           }

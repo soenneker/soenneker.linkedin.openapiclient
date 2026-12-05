@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration",
   "Title": "Module 1 - Configure Customer Applications \u0026 ATS Integrations",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/apply-with-linkedin",
@@ -773,7 +772,7 @@
           {
             "Text": "Verify the status of the Integration request and check for onBoardingStatus. Use Verify the Customer Configuration is Enabled API to verify the status",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04#step-4-verify-customer-integrations"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11#step-4-verify-customer-integrations"
             ],
             "Values": []
           }
@@ -883,7 +882,7 @@
           {
             "Text": "Regenerate a new access token Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04#api-authorization"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11#api-authorization"
             ],
             "Values": []
           }
@@ -912,7 +911,7 @@
           {
             "Text": "Regenerate a new access token.Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04#api-authorization"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11#api-authorization"
             ],
             "Values": []
           }
@@ -941,7 +940,7 @@
           {
             "Text": "Make sure the customer has initiated Apply with LinkedIn integration request using Step 2",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04#step-2-display-the-ats-integration-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11#step-2-display-the-ats-integration-configuration-plugin"
             ],
             "Values": []
           }
@@ -1230,7 +1229,7 @@
           {
             "Text": "Ensure that the customer has initiated Apply with LinkedIn integration request using Step 2",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04#step-2-display-the-ats-integration-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11#step-2-display-the-ats-integration-configuration-plugin"
             ],
             "Values": []
           }
@@ -1259,7 +1258,7 @@
           {
             "Text": "Ensure that you pass the correct integrationContext value in the request parameter. The integrationContext value is obtained in Step 2 .",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04#step-2-display-the-ats-integration-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11#step-2-display-the-ats-integration-configuration-plugin"
             ],
             "Values": []
           }
@@ -1288,7 +1287,7 @@
           {
             "Text": "1.Ensure that you provide all the mandatory fields in the request parameter and provide correct values to the fields 2. Refer to API Request Parameter section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04#api-request-parameters-1"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11#api-request-parameters-1"
             ],
             "Values": []
           }
@@ -1317,7 +1316,7 @@
           {
             "Text": "Regenerate a new access token.Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04#api-authorization-1"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11#api-authorization-1"
             ],
             "Values": []
           }
@@ -1346,7 +1345,7 @@
           {
             "Text": "Regenerate a new access token.Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-04#api-authorization-1"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-with-linkedin/customer-configuration?view=li-lts-2026-11#api-authorization-1"
             ],
             "Values": []
           }

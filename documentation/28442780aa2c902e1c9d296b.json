@@ -1,14 +1,12 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/close-jobs",
   "Title": "Close Jobs",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
-    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/close-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/create-jobs",
@@ -18,6 +16,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-module4-upgrade-downgrade",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-premium-api-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/update-renew-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-faq",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-overview",
@@ -25,6 +24,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds-job-posting-guidelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
@@ -34,32 +34,218 @@
       "Section": "Close Jobs",
       "Anchor": "close-jobs",
       "SectionPath": [],
+      "Text": "As a LinkedIn partner, use jobPostingOperationType: CLOSE to request closure of a listed job. Identify the job with the externalJobPostingId used for that posting.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Close Jobs",
+      "Anchor": "close-jobs",
+      "SectionPath": [],
+      "Text": "The request shapes below describe the REST model. Business-required fields remain unconfirmed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Review the posting reference for request and response definitions.\nUse an OAuth 2.0 client credentials token.\nAuthentication alone does not establish API access.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API overview",
+      "Anchor": "api-overview",
+      "SectionPath": [
+        "API overview"
+      ],
+      "Text": "Closing a job is a posting operation, not an HTTP DELETE. Send it in a batch, even when you\u0027re closing one job.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "API overview",
+        "API endpoint"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/simpleJobPostings:batchCreate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "API overview",
+        "API endpoint"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/simpleJobPostings:batchCreate\nAuthorization: Bearer {access_token}\nLinkedIn-Version: 202611\nContent-Type: application/json",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "API overview",
+        "API endpoint"
+      ],
+      "Text": "Don\u0027t add X-Restli-Method: batch_create to select this REST operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Sample request"
+      ],
+      "Text": "This partial batch illustrates the job identifier and close operation. It is not a complete or minimum accepted request:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Sample request"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022externalJobPostingId\u0022: \u0022example-job-1\u0022,\n      \u0022jobPostingOperationType\u0022: \u0022CLOSE\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Sample request"
+      ],
+      "Text": "To submit one posting, send an elements array with one posting object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Premium closure considerations",
+      "Anchor": "premium-closure-considerations",
+      "SectionPath": [
+        "Premium closure considerations"
+      ],
+      "Text": "The same model includes listingType and contract, but premium closure requirements are not confirmed for 202611. Use the premium job guide to distinguish structural fields from program eligibility.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response and errors",
+      "Anchor": "response-and-errors",
+      "SectionPath": [
+        "Response and errors"
+      ],
+      "Text": "Use the response model and error guidance for batch submissions. Match each result to the request element at the same array position, not by job ID. A submission is not confirmation that the job is listed or closed. Task polling uses a separate API.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response and errors",
+      "Anchor": "response-and-errors",
+      "SectionPath": [
+        "Response and errors"
+      ],
+      "Text": "Don\u0027t automatically retry a close request based on the earlier-version error table.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response and errors",
+      "Anchor": "response-and-errors",
+      "SectionPath": [
+        "Response and errors"
+      ],
+      "Text": "Review the posting request fields when assembling the complete request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response and errors",
+      "Anchor": "response-and-errors",
+      "SectionPath": [
+        "Response and errors"
+      ],
       "Text": "To close a job, re-post the job using the same externalJobPostingId value, but set jobPostingOperationType to CLOSE.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Close Jobs",
-      "Anchor": "close-jobs",
-      "SectionPath": [],
+      "Section": "Response and errors",
+      "Anchor": "response-and-errors",
+      "SectionPath": [
+        "Response and errors"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Close Jobs",
-      "Anchor": "close-jobs",
-      "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Section": "Response and errors",
+      "Anchor": "response-and-errors",
+      "SectionPath": [
+        "Response and errors"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response and errors",
+      "Anchor": "response-and-errors",
+      "SectionPath": [
+        "Response and errors"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
       "Section": "API Overview",
-      "Anchor": "api-overview",
+      "Anchor": "",
       "SectionPath": [
         "API Overview"
       ],
@@ -70,7 +256,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Endpoint"
@@ -82,7 +268,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Endpoint"
@@ -94,7 +280,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Endpoint"
@@ -106,7 +292,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Authorization"
@@ -118,7 +304,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Authorization"
@@ -130,7 +316,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "API Overview",
         "API Authorization"
@@ -142,7 +328,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Premium Jobs",
-      "Anchor": "sample-request-for-premium-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Premium Jobs"
       ],
@@ -153,7 +339,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Premium Jobs",
-      "Anchor": "sample-request-for-premium-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Premium Jobs"
       ],
@@ -164,7 +350,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request for Premium Jobs",
-      "Anchor": "sample-request-for-premium-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Premium Jobs"
       ],
@@ -175,7 +361,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request for Premium Jobs",
-      "Anchor": "sample-request-for-premium-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Premium Jobs"
       ],
@@ -186,7 +372,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Premium Jobs",
-      "Anchor": "sample-request-for-premium-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Premium Jobs"
       ],
@@ -197,29 +383,29 @@
     {
       "Kind": "code",
       "Section": "Sample Request for Premium Jobs",
-      "Anchor": "sample-request-for-premium-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Premium Jobs"
       ],
-      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022listingType\u0022: \u0022PREMIUM\u0022,\n            \u0022companyApplyUrl\u0022: \u0022http://localhost:0000\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:{{contract_id}}\u0022,\n            \u0022industries\u0022: [\n                \u0022urn:li:industry:55\u0022\n            ],\n            \u0022externalJobPostingId\u0022: \u0022TEST_150421\u0022,\n            \u0022description\u0022: \u0022Lorem Ipsum is simply dummy text of Lorem Ipsum.\u0022,\n            \u0022listedAt\u0022: 0123456789,\n            \u0022title\u0022: \u0022JOB_1_TEST_150421\u0022,\n            \u0022integrationContext\u0022: \u0022urn:li:organization:{{company_id}}\u0022,\n            \u0022location\u0022: \u0022San Francisco, California\u0022,\n            \u0022jobPostingOperationType\u0022: \u0022CLOSE\u0022\n        }\n    ]\n}",
+      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022listingType\u0022: \u0022PREMIUM\u0022,\n            \u0022companyApplyUrl\u0022: \u0022http://localhost:0000\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:{{contract_id}}\u0022,\n            \u0022industries\u0022: [\n                \u0022urn:li:industry:55\u0022\n            ],\n            \u0022externalJobPostingId\u0022: \u0022TEST_150421\u0022,\n            \u0022description\u0022: \u0022Develop and maintain software applications.\u0022,\n            \u0022listedAt\u0022: 1747088057000,\n            \u0022title\u0022: \u0022JOB_1_TEST_150421\u0022,\n            \u0022integrationContext\u0022: \u0022urn:li:organization:{{company_id}}\u0022,\n            \u0022location\u0022: \u0022San Francisco, California\u0022,\n            \u0022jobPostingOperationType\u0022: \u0022CLOSE\u0022\n        }\n    ]\n}",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "code",
       "Section": "Sample Request for Premium Jobs",
-      "Anchor": "sample-request-for-premium-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Premium Jobs"
       ],
-      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022listingType\u0022: \u0022PREMIUM\u0022,\n            \u0022companyApplyUrl\u0022: \u0022http://localhost:0000\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:{{contract_id}}\u0022,\n            \u0022industries\u0022: [\n                \u0022urn:li:industry:55\u0022\n            ],\n            \u0022externalJobPostingId\u0022: \u0022TEST_150421\u0022,\n            \u0022description\u0022: \u0022Lorem Ipsum is simply dummy text of Lorem Ipsum.\u0022,\n            \u0022listedAt\u0022: 0123456789,\n            \u0022title\u0022: \u0022JOB_1_TEST_150421\u0022,\n            \u0022location\u0022: \u0022San Francisco, California\u0022,\n            \u0022jobPostingOperationType\u0022: \u0022CLOSE\u0022\n        }\n    ]\n}",
+      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022listingType\u0022: \u0022PREMIUM\u0022,\n            \u0022companyApplyUrl\u0022: \u0022http://localhost:0000\u0022,\n            \u0022contract\u0022: \u0022urn:li:contract:{{contract_id}}\u0022,\n            \u0022industries\u0022: [\n                \u0022urn:li:industry:55\u0022\n            ],\n            \u0022externalJobPostingId\u0022: \u0022TEST_150421\u0022,\n            \u0022description\u0022: \u0022Develop and maintain software applications.\u0022,\n            \u0022listedAt\u0022: 1747088057000,\n            \u0022title\u0022: \u0022JOB_1_TEST_150421\u0022,\n            \u0022location\u0022: \u0022San Francisco, California\u0022,\n            \u0022jobPostingOperationType\u0022: \u0022CLOSE\u0022\n        }\n    ]\n}",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
       "Section": "Error Codes",
-      "Anchor": "error-codes",
+      "Anchor": "",
       "SectionPath": [
         "Error Codes"
       ],
@@ -230,7 +416,7 @@
     {
       "Kind": "table",
       "Section": "Error Codes",
-      "Anchor": "error-codes",
+      "Anchor": "",
       "SectionPath": [
         "Error Codes"
       ],

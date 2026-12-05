@@ -1,19 +1,20 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/premium-job-posting/job-posting-field-schema",
   "Title": "Job Posting Field API Schema",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-function-codes",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-premium-api-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/premium-job-posting/job-posting-field-schema",
+    "https://learn.microsoft.com/en-us/linkedin/talent/premium-job-posting/sync-premium-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
@@ -23,24 +24,83 @@
       "Section": "Job Posting Field API Schema",
       "Anchor": "job-posting-field-api-schema",
       "SectionPath": [],
+      "Text": "As a LinkedIn partner, use the REST posting schema to prepare premium posting fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Prepare premium fields",
+      "Anchor": "prepare-premium-fields",
+      "SectionPath": [
+        "Prepare premium fields"
+      ],
+      "Text": "The REST model includes listingType: PREMIUM, contract, company, and posterEmail. These fields describe structure, not confirmed premium eligibility or required field combinations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Prepare premium fields",
+      "Anchor": "prepare-premium-fields",
+      "SectionPath": [
+        "Prepare premium fields"
+      ],
+      "Text": "Represent 64-bit timestamps as strings and use the exact enum values in the current schema. Don\u0027t copy the numeric timestamps or older field declarations from earlier versions of this page.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Prepare the submission",
+      "Anchor": "prepare-the-submission",
+      "SectionPath": [
+        "Prepare the submission"
+      ],
+      "Text": "Use POST /rest/simpleJobPostings:batchCreate with an elements array. To submit one posting, send an elements array with one posting object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Prepare the submission",
+      "Anchor": "prepare-the-submission",
+      "SectionPath": [
+        "Prepare the submission"
+      ],
+      "Text": "The premium workflow explains the operation choices and response references.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Prepare the submission",
+      "Anchor": "prepare-the-submission",
+      "SectionPath": [
+        "Prepare the submission"
+      ],
       "Text": "This document lists and describes the job fields supported by the Premium Job Posting API.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Job Posting Field API Schema",
-      "Anchor": "job-posting-field-api-schema",
-      "SectionPath": [],
+      "Section": "Prepare the submission",
+      "Anchor": "prepare-the-submission",
+      "SectionPath": [
+        "Prepare the submission"
+      ],
       "Text": "The documentation for this page is obsolete. Please refer to the Job Posting Field Schema for current schema information.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
-      "Section": "Job Posting Field API Schema",
-      "Anchor": "job-posting-field-api-schema",
-      "SectionPath": [],
+      "Section": "Prepare the submission",
+      "Anchor": "prepare-the-submission",
+      "SectionPath": [
+        "Prepare the submission"
+      ],
       "Text": "",
       "Headers": [
         "Field",
@@ -357,7 +417,7 @@
           {
             "Text": "Represents country code of the job position to hire. See Country Code reference table.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -425,7 +485,7 @@
           {
             "Text": "Represents job functions specific to this job (for example Accounting, Marketing, Sales). Category names are predefined by LinkedIn and can be retrieved from Job Functions reference table.If predefined LinkedIn values are provided, they are displayed on the LinkedIn Job Posting If none of the values match our predefined LinkedIn values, we recommend partner to still provide raw values. This allows customers to configure job field processors directly with LinkedIn support If no value is provided, then LinkedIn will infer a value by referencing other fields of the Job Posting",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-function-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-function-codes?view=li-lts-2026-11"
             ],
             "Values": [
               "If predefined LinkedIn values are provided, they are displayed on the LinkedIn Job Posting",
@@ -453,7 +513,7 @@
           {
             "Text": "Represents industries of this job or company. Array element must be quoted and in URN format: \u0022urn:li:industry:{industry_id}\u0022. Industry IDs are predefined by LinkedIn and can be retrieved from Industry Codes reference table. If no value is provided for this field, then industries associated with the LinkedIn company page is used. If this field value is not provided and the company page is also not associated with industries, then the API returns error.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/industry-codes?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -587,7 +647,7 @@
           {
             "Text": "Information required to configure job applications to be collected on LinkedIn. Please refer to OnsiteApplyConfiguration field schema for details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -738,9 +798,11 @@
     },
     {
       "Kind": "table",
-      "Section": "Job Posting Field API Schema",
-      "Anchor": "job-posting-field-api-schema",
-      "SectionPath": [],
+      "Section": "Prepare the submission",
+      "Anchor": "prepare-the-submission",
+      "SectionPath": [
+        "Prepare the submission"
+      ],
       "Text": "",
       "Headers": [
         "Field",
@@ -820,8 +882,9 @@
     {
       "Kind": "text",
       "Section": "HTML Tags",
-      "Anchor": "html-tags",
+      "Anchor": "",
       "SectionPath": [
+        "Prepare the submission",
         "HTML Tags"
       ],
       "Text": "The following HTML tags are supported for description and skillsDescription fields. Other HTML tags will be stripped out, and their contents will be displayed as plain text.",
@@ -831,8 +894,9 @@
     {
       "Kind": "table",
       "Section": "HTML Tags",
-      "Anchor": "html-tags",
+      "Anchor": "",
       "SectionPath": [
+        "Prepare the submission",
         "HTML Tags"
       ],
       "Text": "",

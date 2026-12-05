@@ -1,0 +1,833 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url",
+  "Title": "Create resume upload URLs",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-resumes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Create resume upload URLs",
+      "Anchor": "create-resume-upload-urls",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, request a signed URL before you upload a candidate resume. Recruiter System Connect and CRM Connect integrations use the same call. After you receive the URL, upload the resume file to it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Obtain an access token with the OAuth 2.0 client credentials flow. Use your customer\u0027s application client_id and client_secret. The token identifies the calling application. Developer applications configured for Recruiter System Connect, CRM Connect, or both have permission to call this endpoint.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "The steps after this call belong to each program\u0027s resume workflow. Recruiter System Connect partners use Upload and Sync Attachments. CRM Connect partners use Sync Candidate Resumes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests per day (UTC)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "rest/hireMediaUrl:create",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "1,000,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Create a signed URL",
+      "Anchor": "create-a-signed-url",
+      "SectionPath": [
+        "Create a signed URL"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/hireMediaUrl:create",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Create a signed URL",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The client-credentials token for the customer integration.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type for the JSON body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request example",
+      "Anchor": "request-example",
+      "SectionPath": [
+        "Create a signed URL",
+        "Request example"
+      ],
+      "Text": "The following example requests a URL for a Recruiter System Connect resume. Replace the contract URN with your customer\u0027s contract.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request example",
+      "Anchor": "request-example",
+      "SectionPath": [
+        "Create a signed URL",
+        "Request example"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/hireMediaUrl:create\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022usageParameters\u0022: {\n    \u0022recruiterSystemConnectResumeParameters\u0022: {}\n  },\n  \u0022contentType\u0022: \u0022application/pdf\u0022,\n  \u0022fileName\u0022: \u0022resume.pdf\u0022,\n  \u0022hiringContext\u0022: \u0022urn:li:contract:123456\u0022\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request example",
+      "Anchor": "request-example",
+      "SectionPath": [
+        "Create a signed URL",
+        "Request example"
+      ],
+      "Text": "For a CRM Connect resume, send \u0022tcrmResumeParameters\u0022: {} in usageParameters instead. We recommend that you don\u0027t set blobTtl, so the uploaded file doesn\u0027t expire.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Request fields"
+      ],
+      "Text": "Send the fields at the root of the JSON body. Do not wrap them in another object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request body",
+      "Anchor": "request-body",
+      "SectionPath": [
+        "Request fields",
+        "Request body"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "usageParameters",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The upload use case. Provide exactly one field from usage parameters. An empty object is rejected.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url?view=li-lts-2026-11#usage-parameters"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "contentType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type of the resume file, for example application/pdf. A missing or blank value is rejected. File size and type limits apply when you upload the file in your program\u0027s resume workflow.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "fileName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The name of the resume file.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "blobTtl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time after which LinkedIn deletes the uploaded file. If you omit this field, the file doesn\u0027t expire. We recommend that you omit this field. Refer to time span.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url?view=li-lts-2026-11#time-span"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "hiringContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s LinkedIn Recruiter contract, in the format urn:li:contract:{id}. The {id} value must be numeric. If multiple contracts are activated for your developer application, use any of those contract IDs.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Usage parameters",
+      "Anchor": "usage-parameters",
+      "SectionPath": [
+        "Request fields",
+        "Usage parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "recruiterSystemConnectResumeParameters",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An empty object for a Recruiter System Connect resume upload.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Conditional. Provide this field or tcrmResumeParameters, not both.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tcrmResumeParameters",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An empty object for a CRM Connect resume upload.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Conditional. Provide this field or recruiterSystemConnectResumeParameters, not both.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Time span",
+      "Anchor": "time-span",
+      "SectionPath": [
+        "Request fields",
+        "Time span"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "duration",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The length of time, measured in unit.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Long",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, when you send blobTtl",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "unit",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unit for duration: MILLISECOND, SECOND, MINUTE, HOUR, DAY, WEEK, MONTH, or YEAR. UNKNOWN is rejected.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes, when you send blobTtl",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle the response",
+      "Anchor": "handle-the-response",
+      "SectionPath": [
+        "Handle the response"
+      ],
+      "Text": "A successful request returns 200 with the signed URL in the JSON body. Read it from signedUrl.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Handle the response",
+      "Anchor": "handle-the-response",
+      "SectionPath": [
+        "Handle the response"
+      ],
+      "Text": "{\n  \u0022signedUrl\u0022: \u0022{signed_upload_url}\u0022,\n  \u0022location\u0022: \u0022{location}\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Handle the response",
+      "Anchor": "handle-the-response",
+      "SectionPath": [
+        "Handle the response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Presence",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "signedUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always set",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The signed URL for the resume upload.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A resource path that identifies this signed URL request. The upload and sync steps don\u0027t use this value.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle the response",
+      "Anchor": "handle-the-response",
+      "SectionPath": [
+        "Handle the response"
+      ],
+      "Text": "The signed URL accepts an upload for 24 hours. If it expires, request a new signed URL.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors",
+      "Anchor": "handle-errors",
+      "SectionPath": [
+        "Handle errors"
+      ],
+      "Text": "Error responses have a JSON body that contains status and message. Don\u0027t depend on the exact message wording.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Validation errors",
+      "Anchor": "validation-errors",
+      "SectionPath": [
+        "Handle errors",
+        "Validation errors"
+      ],
+      "Text": "Each of the following conditions returns 400 and fails the whole request. No signed URL is created.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Validation errors",
+      "Anchor": "validation-errors",
+      "SectionPath": [
+        "Handle errors",
+        "Validation errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "Condition",
+        "Message contains",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "contentType is missing or blank.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "contentType is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the media type of the resume file.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "hiringContext is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "hiringContext is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the customer\u0027s contract URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "hiringContext doesn\u0027t start with urn:li:contract:.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unsupported contract URN format",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the format urn:li:contract:{id}.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "The contract ID in hiringContext isn\u0027t numeric.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ID portion must be a long",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the numeric contract ID.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "usageParameters is missing or empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "usageParameters must select one of recruiterSystemConnectResumeParameters or tcrmResumeParameters",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send exactly one usage parameter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "blobTtl.unit is UNKNOWN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "blobTtl.unit must be a known TimeUnit",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use a listed unit, or omit blobTtl.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "blobTtl.unit isn\u0027t one of the listed values.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use a listed unit, or omit blobTtl.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Other errors",
+      "Anchor": "other-errors",
+      "SectionPath": [
+        "Handle errors",
+        "Other errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "Status",
+        "Condition",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has no valid access token.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Obtain a new client-credentials token.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Your developer application isn\u0027t configured for Recruiter System Connect or CRM Connect.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Contact your LinkedIn representative to request access.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, or 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The service is unavailable or has an internal error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the request again later. Each request returns a new signed URL.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Upload the resume file",
+      "Anchor": "upload-the-resume-file",
+      "SectionPath": [
+        "Upload the resume file"
+      ],
+      "Text": "Upload the resume file to signedUrl with the upload step for your program. Recruiter System Connect partners follow Upload the resume file. CRM Connect partners follow Upload the resume file.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Related guidance",
+      "Anchor": "related-guidance",
+      "SectionPath": [
+        "Related guidance"
+      ],
+      "Text": "To move an integration to this call, use Migrate resume upload URLs from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

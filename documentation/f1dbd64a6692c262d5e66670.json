@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
   "Title": "CRM Profile Plugin",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
@@ -119,7 +118,7 @@
           {
             "Text": "The id used to sync this candidate to atsCandidates endpoint.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -138,8 +137,8 @@
           {
             "Text": "Integration context value for the customer\u0027s CRM_PROFILE_PLUGIN integration type. You\u0027ll get this value when the customer enables the integration via the Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-integration-types?view=li-lts-2026-04#integration--types",
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-integration-types?view=li-lts-2026-11#integration--types",
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11"
             ],
             "Values": []
           },

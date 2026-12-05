@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform",
   "Title": "The Middleware Platform",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform",
@@ -15,8 +14,13 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
@@ -90,6 +94,18 @@
         "What You\u0027ll Do"
       ],
       "Text": "See Sync Jobs for technical details.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "What You\u0027ll Do",
+      "Anchor": "what-youll-do",
+      "SectionPath": [
+        "Sync Jobs",
+        "What You\u0027ll Do"
+      ],
+      "Text": "For requisition synchronization, refer to Sync job requisitions and Sync job requisition stages. To migrate existing REST.li callers, follow the guides for job requisitions and job requisition stages. For the separate public-job posting workflow, refer to Sync jobs.",
       "Headers": [],
       "Rows": []
     },
@@ -300,6 +316,18 @@
         "What You\u0027ll Do"
       ],
       "Text": "See Sync Job Applications for technical details.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "What You\u0027ll Do",
+      "Anchor": "what-youll-do-3",
+      "SectionPath": [
+        "Sync Job Applications",
+        "What You\u0027ll Do"
+      ],
+      "Text": "Follow Migrate applications from REST.li to REST to update your application callers and response handling.",
       "Headers": [],
       "Rows": []
     },

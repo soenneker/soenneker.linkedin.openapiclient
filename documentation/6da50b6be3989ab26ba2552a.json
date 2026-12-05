@@ -1,0 +1,537 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-companies",
+  "Title": "Migrate job posting companies from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-\u0026-location-lookup",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-companies",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-geo-locations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-posting-tasks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting companies from REST.li to REST",
+      "Anchor": "migrate-job-posting-companies-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your jobPostingCompanies integration from REST.li to the REST company search in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting companies from REST.li to REST",
+      "Anchor": "migrate-job-posting-companies-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting companies from REST.li to REST",
+      "Anchor": "migrate-job-posting-companies-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support; support for the April 2026 comparison version ends in April 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job posting companies from REST.li to REST",
+      "Anchor": "migrate-job-posting-companies-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The migration changes the search route and the response collection, not just the version header. Refer to Search companies for request and response definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET /rest/jobPostingCompanies?q=search",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/jobPostingCompanies:search",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Use LinkedIn-Version: 202611 for the REST search. The request has no body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Query parameters"
+      ],
+      "Text": "Move the finder selection from q=search into the :search route. The company parameter keeps its name.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST.li query parameters",
+      "Anchor": "restli-query-parameters",
+      "SectionPath": [
+        "Query parameters",
+        "REST.li query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "q",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String (search)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "company",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query parameters",
+        "REST query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "company",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query parameters",
+        "REST query parameters"
+      ],
+      "Text": "In the REST search, a missing, empty, or whitespace-only company is rejected. Leading and trailing spaces are trimmed. The search has no locale parameter.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "The REST.li example uses the existing documented micro baseline. The REST example searches for LinkedIn, matching the verified response excerpt below.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li",
+      "Anchor": "before-restli",
+      "SectionPath": [
+        "Before and after requests",
+        "Before: REST.li"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/jobPostingCompanies?q=search\u0026company=micro\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST",
+      "Anchor": "after-rest",
+      "SectionPath": [
+        "Before and after requests",
+        "After: REST"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/jobPostingCompanies:search?company=LinkedIn\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Field changes: REST.li vs REST",
+      "Anchor": "field-changes-restli-vs-rest",
+      "SectionPath": [
+        "Field changes: REST.li vs REST"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Result collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read results from values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "entityUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, required, in the format urn:li:organization:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "companyName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Handle a result without a name.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li",
+      "Anchor": "before-restli-1",
+      "SectionPath": [
+        "Before and after responses",
+        "Before: REST.li"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022companyName\u0022: \u0022Microsoft\u0022,\n      \u0022entityUrn\u0022: \u0022urn:li:organization:1035\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "After: REST",
+      "Anchor": "after-rest-1",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST"
+      ],
+      "Text": "A successful search returns HTTP 200 with the application/json media type. Matching results are returned in values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "After: REST",
+      "Anchor": "after-rest-1",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST"
+      ],
+      "Text": "The following response excerpt shows one result for company=LinkedIn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST",
+      "Anchor": "after-rest-1",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST"
+      ],
+      "Text": "{\n  \u0022values\u0022: [\n    {\n      \u0022entityUrn\u0022: \u0022urn:li:organization:1337\u0022,\n      \u0022companyName\u0022: \u0022LinkedIn\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "",
+      "Headers": [
+        "Response area",
+        "Before: REST.li",
+        "After: REST",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Company collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Update the collection your response parser reads.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "No matches",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An empty elements array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values is empty or absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Treat a missing values field as no matches.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Paging information",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "REST.li collection paging.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No paging information.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove any dependency on paging fields.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "The REST search is a single read that succeeds or fails as a whole. A rejected company fails the request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Condition",
+        "Example response body"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The company parameter is empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022:\u0022Company parameter must not be empty\u0022,\u0022status\u0022:400}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "Correct the request before you retry. Refer to Errors in the lookup reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Plan the migration",
+      "Anchor": "plan-the-migration",
+      "SectionPath": [
+        "Plan the migration"
+      ],
+      "Text": "Review Search companies and confirm your application\u0027s access in an approved test environment.\nReplace GET /rest/jobPostingCompanies?q=search with GET /rest/jobPostingCompanies:search and set LinkedIn-Version: 202611.\nKeep company as a query parameter and send a nonempty value.\nUpdate response parsing from elements to values. Treat a missing values field as no matches, and handle results without companyName.\nTest a matching search, a search with no matches, and a request with an empty company.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

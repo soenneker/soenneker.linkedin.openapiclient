@@ -1,18 +1,20 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
   "Title": "Data Deletion",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -26,7 +28,7 @@
       "Section": "Data Deletion",
       "Anchor": "data-deletion",
       "SectionPath": [],
-      "Text": "Given below is a set of all DELETE APIs supported by the Middleware Platform. To know how to create these artifacts refer to The Middleware Platform overview.",
+      "Text": "As a LinkedIn partner, use these operations to delete data synced through the Middleware Platform. For guidance on creating and syncing these records, refer to the Middleware Platform overview.",
       "Headers": [],
       "Rows": []
     },
@@ -44,7 +46,16 @@
       "Section": "Data Deletion",
       "Anchor": "data-deletion",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Data Deletion",
+      "Anchor": "data-deletion",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
@@ -3211,8 +3222,30 @@
     },
     {
       "Kind": "text",
+      "Section": "Delete job requisitions",
+      "Anchor": "delete-job-requisitions",
+      "SectionPath": [
+        "Delete job requisitions"
+      ],
+      "Text": "Use POST /rest/jobRequisitions:batchDelete with LinkedIn-Version: 202611 or later. Send requisition identifiers in the JSON keys array instead of the legacy ids query parameter.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete job requisitions",
+      "Anchor": "delete-job-requisitions",
+      "SectionPath": [
+        "Delete job requisitions"
+      ],
+      "Text": "Refer to the batch delete reference for prerequisites, request fields, responses, and errors. For an existing REST.li integration, follow Migrate job requisitions from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details-10",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "API Details"
@@ -3224,7 +3257,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-11",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "API Endpoint"
@@ -3236,7 +3269,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-11",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "API Endpoint"
@@ -3248,7 +3281,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-11",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "API Endpoint"
@@ -3260,7 +3293,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-11",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "API Authorization"
@@ -3272,7 +3305,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-11",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "API Authorization"
@@ -3284,7 +3317,7 @@
     {
       "Kind": "table",
       "Section": "API Request Headers",
-      "Anchor": "api-request-headers-11",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "API Request Headers"
@@ -3312,7 +3345,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-11",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "API Request Parameters"
@@ -3448,7 +3481,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request-29",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Request"
@@ -3460,7 +3493,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-8",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Response Body"
@@ -3472,7 +3505,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-8",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Response Body"
@@ -3484,7 +3517,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-8",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Response Body"
@@ -3496,7 +3529,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-8",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisitions",
         "Sample Response Body"
@@ -3507,8 +3540,30 @@
     },
     {
       "Kind": "text",
+      "Section": "Delete job requisition stages",
+      "Anchor": "delete-job-requisition-stages",
+      "SectionPath": [
+        "Delete job requisition stages"
+      ],
+      "Text": "Use POST /rest/jobRequisitionStages:batchDelete with LinkedIn-Version: 202611 or later. Send stage identifiers in the JSON keys array instead of the legacy ids query parameter.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete job requisition stages",
+      "Anchor": "delete-job-requisition-stages",
+      "SectionPath": [
+        "Delete job requisition stages"
+      ],
+      "Text": "Refer to the batch delete reference for prerequisites, request fields, responses, and errors. For an existing REST.li integration, follow Migrate job requisition stages from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details-11",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "API Details"
@@ -3520,7 +3575,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-12",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "API Endpoint"
@@ -3532,7 +3587,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-12",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "API Endpoint"
@@ -3544,7 +3599,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-12",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "API Endpoint"
@@ -3556,7 +3611,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-12",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "API Authorization"
@@ -3568,7 +3623,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-12",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "API Authorization"
@@ -3580,7 +3635,7 @@
     {
       "Kind": "table",
       "Section": "API Request Headers",
-      "Anchor": "api-request-headers-12",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "API Request Headers"
@@ -3608,7 +3663,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-12",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "API Request Parameters"
@@ -3744,7 +3799,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request-38",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -3756,7 +3811,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-9",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Response Body"
@@ -3768,7 +3823,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-9",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Response Body"
@@ -3780,7 +3835,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-9",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Response Body"
@@ -3792,7 +3847,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-9",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Response Body"

@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-cert-module6",
   "Title": "Module 6 - Notifications",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-cert-module1",
@@ -73,7 +72,7 @@
           {
             "Text": "Demonstrate the ability to receive a Job Status Change Notification and subsequently display the update to end users",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-status-change-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -87,7 +86,7 @@
           {
             "Text": "Demonstrate the ability to receive a Resync Notification and subsequent resyncing of a job",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-resync-notifications?view=li-lts-2026-11"
             ],
             "Values": []
           }

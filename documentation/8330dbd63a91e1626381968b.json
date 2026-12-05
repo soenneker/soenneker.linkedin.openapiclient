@@ -1,0 +1,303 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-application-lifecycle-actions",
+  "Title": "Migrate job application lifecycle actions from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-application-lifecycle-actions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate job application lifecycle actions from REST.li to REST",
+      "Anchor": "migrate-job-application-lifecycle-actions-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your Apply Connect jobApplicationLifecycleActions integration from the REST.li /v2 route to REST at API version 202611. Refer to Sync job application status updates for request and response definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job application lifecycle actions from REST.li to REST",
+      "Anchor": "migrate-job-application-lifecycle-actions-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate job application lifecycle actions from REST.li to REST",
+      "Anchor": "migrate-job-application-lifecycle-actions-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend individual API-version support. Refer to Supported versions for API-version sunset dates.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Item",
+        "Before: REST.li",
+        "After: REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Send a lifecycle action",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /v2/jobApplicationLifecycleActions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobApplicationLifecycleActions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Change the path.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "x-restli-method header",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "create",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not used",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove the header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version header",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not used",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add the header.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Field changes",
+      "Anchor": "field-changes",
+      "SectionPath": [
+        "Field changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "performedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON number, for example 1604600000017",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON string, for example \u00221604600000017\u0022",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the timestamp as a string.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "action",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "APPLICATION_VIEWED, RESUME_DOWNLOADED, APPLICATION_REJECTED, SCREENED, INTERVIEWED, or HIRED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Same values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Organization URN",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional. Company, organization, or contract URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change is required. Keep sending the organization URN you received during customer enablement.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Field changes",
+      "Anchor": "field-changes",
+      "SectionPath": [
+        "Field changes"
+      ],
+      "Text": "jobApplicationId is unchanged.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "Before: REST.li",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "POST https://api.linkedin.com/v2/jobApplicationLifecycleActions\nAuthorization: Bearer {access_token}\nx-restli-method: create\nContent-Type: application/json\n\n{\n  \u0022jobApplicationId\u0022: \u0022urn:li:jobApplication:12345678\u0022,\n  \u0022action\u0022: \u0022APPLICATION_VIEWED\u0022,\n  \u0022performedAt\u0022: 1604600000017,\n  \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "After: REST",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/jobApplicationLifecycleActions\nAuthorization: Bearer {access_token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022jobApplicationId\u0022: \u0022urn:li:jobApplication:12345678\u0022,\n  \u0022action\u0022: \u0022APPLICATION_VIEWED\u0022,\n  \u0022performedAt\u0022: \u00221604600000017\u0022,\n  \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response handling",
+      "Anchor": "response-handling",
+      "SectionPath": [
+        "Response handling"
+      ],
+      "Text": "When present, key identifies the accepted action. Handle an absent or empty key. Refer to the response guidance for the action result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Errors"
+      ],
+      "Text": "The REST API validates each request before it accepts the action. For the conditions and error messages, see Error conditions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adopt REST calls",
+      "Anchor": "adopt-rest-calls",
+      "SectionPath": [
+        "Adopt REST calls"
+      ],
+      "Text": "Change the path from /v2/jobApplicationLifecycleActions to /rest/jobApplicationLifecycleActions.\nRemove the x-restli-method header and add the LinkedIn-Version: 202611 header.\nSend performedAt as a JSON string.\nHandle optional response fields as described in Response handling.\nTest the request builder with each documented action and verify the performedAt JSON string.\nTest invalid application URNs, missing required fields, and an unsupported action in an approved test environment.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

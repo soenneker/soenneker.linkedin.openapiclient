@@ -1,13 +1,13 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
   "Title": "Upload and Sync Attachments",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
@@ -19,8 +19,8 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -41,7 +41,7 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -52,7 +52,7 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -63,7 +63,7 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -74,18 +74,29 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Overview",
+      "Anchor": "",
+      "SectionPath": [
+        "Overview"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -120,6 +131,78 @@
           }
         ]
       ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests per day (UTC)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "v2/hireMediaUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "1,000,000",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "rest/attachments",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "1,000,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "As a LinkedIn partner, use the attachment batch operations in API version 202611 to sync metadata for uploaded files or request attachment deletion.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "The batch operations exchange metadata and file references, not file bytes. The upload workflow remains separate. For caller changes, refer to Migrate attachments from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "Continue to use the unversioned Sync application resumes endpoint (PUT /v2/atsApplications/{key}/resumes) until it is migrated. The attachments API does not replace that endpoint yet.",
+      "Headers": [],
+      "Rows": []
     },
     {
       "Kind": "text",
@@ -550,7 +633,7 @@
     {
       "Kind": "text",
       "Section": "Sync application resume",
-      "Anchor": "sync-application-resume",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume"
       ],
@@ -561,7 +644,7 @@
     {
       "Kind": "code",
       "Section": "API endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "API endpoint"
@@ -573,7 +656,7 @@
     {
       "Kind": "table",
       "Section": "API request parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "API request parameters"
@@ -701,7 +784,7 @@
     {
       "Kind": "table",
       "Section": "Request body fields",
-      "Anchor": "request-body-fields-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Request body fields"
@@ -829,7 +912,7 @@
     {
       "Kind": "text",
       "Section": "Request body fields",
-      "Anchor": "request-body-fields-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Request body fields"
@@ -841,7 +924,7 @@
     {
       "Kind": "text",
       "Section": "Request body fields",
-      "Anchor": "request-body-fields-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Request body fields"
@@ -853,7 +936,7 @@
     {
       "Kind": "text",
       "Section": "FileType",
-      "Anchor": "filetype",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Enum definitions",
@@ -866,7 +949,7 @@
     {
       "Kind": "table",
       "Section": "FileType",
-      "Anchor": "filetype",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Enum definitions",
@@ -931,7 +1014,7 @@
     {
       "Kind": "text",
       "Section": "externalReferenceEntityType",
-      "Anchor": "externalreferenceentitytype",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Enum definitions",
@@ -944,7 +1027,7 @@
     {
       "Kind": "table",
       "Section": "externalReferenceEntityType",
-      "Anchor": "externalreferenceentitytype",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Enum definitions",
@@ -973,7 +1056,7 @@
     {
       "Kind": "text",
       "Section": "attachmentType",
-      "Anchor": "attachmenttype",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Enum definitions",
@@ -986,7 +1069,7 @@
     {
       "Kind": "table",
       "Section": "attachmentType",
-      "Anchor": "attachmenttype",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Enum definitions",
@@ -1015,7 +1098,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (with query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (with query tunneling)"
@@ -1027,7 +1110,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (with query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (with query tunneling)"
@@ -1039,7 +1122,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (with query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (with query tunneling)"
@@ -1051,7 +1134,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (with query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (with query tunneling)"
@@ -1063,7 +1146,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (with query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (with query tunneling)"
@@ -1075,7 +1158,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (with query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (with query tunneling)"
@@ -1087,7 +1170,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (with query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (with query tunneling)"
@@ -1099,7 +1182,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (with query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-with-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (with query tunneling)"
@@ -1111,7 +1194,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (without query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (without query tunneling)"
@@ -1123,7 +1206,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (without query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (without query tunneling)"
@@ -1135,7 +1218,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (without query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (without query tunneling)"
@@ -1147,7 +1230,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (without query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (without query tunneling)"
@@ -1159,7 +1242,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (without query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (without query tunneling)"
@@ -1171,7 +1254,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (without query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (without query tunneling)"
@@ -1183,7 +1266,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (without query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (without query tunneling)"
@@ -1195,7 +1278,7 @@
     {
       "Kind": "code",
       "Section": "Sample request to upsert attachment (without query tunneling)",
-      "Anchor": "sample-request-to-upsert-attachment-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample request to upsert attachment (without query tunneling)"
@@ -1207,12 +1290,1669 @@
     {
       "Kind": "code",
       "Section": "Sample response",
-      "Anchor": "sample-response-2",
+      "Anchor": "",
       "SectionPath": [
         "Sync application resume",
         "Sample response"
       ],
       "Text": "{\n  \u0022results\u0022: {\n    \u0022(attachmentType:RESUME,externalAttachmentId:attachment_test_resume_0001,externalReferenceEntityId:externalReference_0001,externalReferenceEntityType:APPLICATION,integrationContext:urn:li:organization:70540833)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Review the migration guide.\nObtain an OAuth 2.0 bearer token through the two-legged client credentials flow.\nFor updates, obtain a real file reference through the existing upload workflow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Use the existing upload workflow: POST /v2/hireMediaUrl returns HTTP 201 with the signed URL in x-linkedin-id and an empty body. POST the file bytes to that URL with the file\u0027s Content-Type. The upload returns HTTP 201; take its location header, remove the leading /, and prefix it with urn:li:ambryBlob: to form internalAttachmentUrn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Send internalAttachmentUrn as a URN string, as in REST.li. Send timestamps as JSON strings, as in the examples, or as JSON numbers.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Access is unchanged from REST.li. Your application needs an active Recruiter System Connect integration with the organization in integrationContext; no new permission or scope is required. Without that integration, the whole request returns HTTP 403 and writes nothing.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value provides the authentication credential for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value selects the API version used in these examples.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value specifies the required media type when the request has a body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Update attachment metadata",
+      "Anchor": "update-attachment-metadata",
+      "SectionPath": [
+        "Update attachment metadata"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/attachments:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Update attachment metadata",
+      "Anchor": "update-attachment-metadata",
+      "SectionPath": [
+        "Update attachment metadata"
+      ],
+      "Text": "Identify the attachment with its compound key and provide update envelopes in the JSON request body. Create or update attachment metadata and a reference to a previously uploaded file. Sending an existing key replaces its stored metadata. Send up to 100 envelopes, with each key only once. An empty array writes nothing and returns no results. This operation does not upload binary content or validate that a provided file reference can later be deleted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/attachments:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalReferenceEntityId\u0022: \u0022application-001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022,\n        \u0022externalAttachmentId\u0022: \u0022attachment-001\u0022,\n        \u0022externalReferenceEntityType\u0022: \u0022APPLICATION\u0022,\n        \u0022attachmentType\u0022: \u0022RESUME\u0022\n      },\n      \u0022value\u0022: {\n        \u0022externalFileName\u0022: \u0022resume.pdf\u0022,\n        \u0022fileType\u0022: \u0022PDF\u0022,\n        \u0022internalAttachmentUrn\u0022: \u0022urn:li:ambryBlob:{blobId}\u0022,\n        \u0022externalCreatedAt\u0022: \u00221757552826000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221757552826000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The array contains attachment envelopes to create or update. The maximum is 100 per call. Send each key once. An empty array writes nothing and returns no results.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateAttachmentsRequest.Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Request fields"
+      ],
+      "Text": "For nested fields, refer to the update envelope schema and attachment schema.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchUpdateAttachmentsRequest.Envelope schema (request: batchUpdateAttachments)",
+      "Anchor": "batchupdateattachmentsrequestenvelope-schema-request-batchupdateattachments",
+      "SectionPath": [
+        "Update attachment metadata",
+        "BatchUpdateAttachmentsRequest.Envelope schema (request: batchUpdateAttachments)"
+      ],
+      "Text": "Each item in envelopes requires both key and value. The required envelopes array can be empty. Sending null for a field is the same as omitting it. Nothing is defaulted or kept from the stored record. For whole-request and entry failures, refer to Batch error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchUpdateAttachmentsRequest.Envelope schema (request: batchUpdateAttachments)",
+      "Anchor": "batchupdateattachmentsrequestenvelope-schema-request-batchupdateattachments",
+      "SectionPath": [
+        "Update attachment metadata",
+        "BatchUpdateAttachmentsRequest.Envelope schema (request: batchUpdateAttachments)"
+      ],
+      "Text": "An update envelope pairs a compound key with the attachment data.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchUpdateAttachmentsRequest.Envelope schema (request: batchUpdateAttachments)",
+      "Anchor": "batchupdateattachmentsrequestenvelope-schema-request-batchupdateattachments",
+      "SectionPath": [
+        "Update attachment metadata",
+        "BatchUpdateAttachmentsRequest.Envelope schema (request: batchUpdateAttachments)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The key identifies this attachment.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "AttachmentKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The object contains the attachment data to create or update.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Attachment",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "AttachmentKey schema (request: batchUpdateAttachments)",
+      "Anchor": "attachmentkey-schema-request-batchupdateattachments",
+      "SectionPath": [
+        "Update attachment metadata",
+        "AttachmentKey schema (request: batchUpdateAttachments)"
+      ],
+      "Text": "Every field in each update key is required. All keys in one call must use the same organization, connected to your application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "AttachmentKey schema (request: batchUpdateAttachments)",
+      "Anchor": "attachmentkey-schema-request-batchupdateattachments",
+      "SectionPath": [
+        "Update attachment metadata",
+        "AttachmentKey schema (request: batchUpdateAttachments)"
+      ],
+      "Text": "The compound identity consists of the associated entity identifier, organization, attachment identifier, associated entity type, and attachment type.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "AttachmentKey schema (request: batchUpdateAttachments)",
+      "Anchor": "attachmentkey-schema-request-batchupdateattachments",
+      "SectionPath": [
+        "Update attachment metadata",
+        "AttachmentKey schema (request: batchUpdateAttachments)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalReferenceEntityId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the associated application in your system. It can\u0027t be blank.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the organization that owns the attachment, in the form urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalAttachmentId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the attachment in your system. It can\u0027t be blank. Maximum 50 characters. Validate the limit locally; no specific overlength error is guaranteed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalReferenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the associated entity type. Send APPLICATION; CANDIDATE isn\u0027t a partner request value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "attachmentType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the attachment type. Send RESUME.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Attachment schema (request: batchUpdateAttachments)",
+      "Anchor": "attachment-schema-request-batchupdateattachments",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Attachment schema (request: batchUpdateAttachments)"
+      ],
+      "Text": "Every metadata field below is required in each update value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Attachment schema (request: batchUpdateAttachments)",
+      "Anchor": "attachment-schema-request-batchupdateattachments",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Attachment schema (request: batchUpdateAttachments)"
+      ],
+      "Text": "The object contains attachment metadata and a reference to a previously uploaded file. Identifying fields belong in the compound key. No binary content is carried in this object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Attachment schema (request: batchUpdateAttachments)",
+      "Anchor": "attachment-schema-request-batchupdateattachments",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Attachment schema (request: batchUpdateAttachments)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalFileName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value contains the original file name provided by your system. It can\u0027t be blank.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "fileType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the document format. Send PDF, DOC, DOCX, or TXT, in uppercase. Don\u0027t send UNKNOWN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "internalAttachmentUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The reference identifies a previously uploaded LinkedIn file. Send it as a string in the form urn:li:ambryBlob:{id}, built from the upload\u0027s location header as described in Before you begin. It is not file bytes or an upload URL. Use a reference from the upload workflow. For validation and deletion failures, refer to Batch error handling.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-11#before-you-begin",
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-11#batch-error-handling"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value is a positive number of milliseconds since the Unix epoch (UTC) and must not be in the future. Send a JSON integer or a string of digits. A negative or nonnumeric value fails the whole request; 0 fails the entry with code 3.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value is a positive number of milliseconds since the Unix epoch (UTC). It must not be in the future or earlier than externalCreatedAt. Send a JSON integer or a string of digits. A negative or nonnumeric value fails the whole request; 0 or a value earlier than externalCreatedAt fails the entry with code 3.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Example response"
+      ],
+      "Text": "Each result contains key and exactly one of success: {} or error. Success doesn\u0027t return the attachment. Match results by key, not request position. Results from attachment processing appear first, followed by entries that failed conversion before processing. There is one result per envelope.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalReferenceEntityId\u0022: \u0022application-001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022,\n        \u0022externalAttachmentId\u0022: \u0022attachment-001\u0022,\n        \u0022externalReferenceEntityType\u0022: \u0022APPLICATION\u0022,\n        \u0022attachmentType\u0022: \u0022RESUME\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response fields",
+      "Anchor": "response-fields",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The array contains one result per envelope. It is empty when envelopes is empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateAttachmentsResponse.BatchUpdateIndividualResponse[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response fields",
+      "Anchor": "response-fields",
+      "SectionPath": [
+        "Update attachment metadata",
+        "Response fields"
+      ],
+      "Text": "Refer to the individual update result schema and batch error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchUpdateAttachmentsResponse.BatchUpdateIndividualResponse schema",
+      "Anchor": "batchupdateattachmentsresponsebatchupdateindividualresponse-schema",
+      "SectionPath": [
+        "Update attachment metadata",
+        "BatchUpdateAttachmentsResponse.BatchUpdateIndividualResponse schema"
+      ],
+      "Text": "The object describes one batch update result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchUpdateAttachmentsResponse.BatchUpdateIndividualResponse schema",
+      "Anchor": "batchupdateattachmentsresponsebatchupdateindividualresponse-schema",
+      "SectionPath": [
+        "Update attachment metadata",
+        "BatchUpdateAttachmentsResponse.BatchUpdateIndividualResponse schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The key identifies this result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "AttachmentKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The object indicates success and doesn\u0027t return the attachment. Exactly one of success and error is present alongside key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Exactly one of success or error",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The object contains error details on failure. Exactly one of success and error is present alongside key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Exactly one of success or error",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete attachments",
+      "Anchor": "delete-attachments",
+      "SectionPath": [
+        "Delete attachments"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/attachments:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete attachments",
+      "Anchor": "delete-attachments",
+      "SectionPath": [
+        "Delete attachments"
+      ],
+      "Text": "Delete attachments identified by their compound keys. Send up to 100 keys, with each key only once, and inspect each returned entry. An empty array returns HTTP 200 with {\u0022responses\u0022:[]}. Deleting a missing attachment returns success.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete attachments",
+      "Anchor": "delete-attachments",
+      "SectionPath": [
+        "Delete attachments"
+      ],
+      "Text": "A successful entry means the attachment record and uploaded file were deleted during the call and can\u0027t be read back. No retention period beyond that is promised. If the file is already gone, the record is deleted and the entry succeeds. Other file-deletion failures return code 13 and keep the record; resend that key later. A fabricated file reference can fail with 13 on every attempt.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request-1",
+      "SectionPath": [
+        "Delete attachments",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/attachments:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalReferenceEntityId\u0022: \u0022application-001\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022,\n      \u0022externalAttachmentId\u0022: \u0022attachment-001\u0022,\n      \u0022externalReferenceEntityType\u0022: \u0022APPLICATION\u0022,\n      \u0022attachmentType\u0022: \u0022RESUME\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields-1",
+      "SectionPath": [
+        "Delete attachments",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The array contains compound keys identifying attachments to delete. The maximum is 100 per call. Send each key once. An empty array deletes nothing and returns no results.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "AttachmentKey[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields-1",
+      "SectionPath": [
+        "Delete attachments",
+        "Request fields"
+      ],
+      "Text": "For each key\u0027s fields, refer to the delete key schema.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "AttachmentKey schema (request: batchDeleteAttachments)",
+      "Anchor": "attachmentkey-schema-request-batchdeleteattachments",
+      "SectionPath": [
+        "Delete attachments",
+        "AttachmentKey schema (request: batchDeleteAttachments)"
+      ],
+      "Text": "Every field in each deletion key is required. The required keys array can be empty. All keys in one call must use the same organization, connected to your application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "AttachmentKey schema (request: batchDeleteAttachments)",
+      "Anchor": "attachmentkey-schema-request-batchdeleteattachments",
+      "SectionPath": [
+        "Delete attachments",
+        "AttachmentKey schema (request: batchDeleteAttachments)"
+      ],
+      "Text": "The compound identity consists of the associated entity identifier, organization, attachment identifier, associated entity type, and attachment type.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "AttachmentKey schema (request: batchDeleteAttachments)",
+      "Anchor": "attachmentkey-schema-request-batchdeleteattachments",
+      "SectionPath": [
+        "Delete attachments",
+        "AttachmentKey schema (request: batchDeleteAttachments)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalReferenceEntityId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the associated application in your system. It can\u0027t be blank.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the organization that owns the attachment, in the form urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalAttachmentId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the attachment in your system. It can\u0027t be blank. Maximum 50 characters. Validate the limit locally; no specific overlength error is guaranteed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalReferenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the associated entity type. Send APPLICATION; CANDIDATE isn\u0027t a partner request value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "attachmentType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the attachment type. Send RESUME.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response-1",
+      "SectionPath": [
+        "Delete attachments",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalReferenceEntityId\u0022: \u0022application-001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123456\u0022,\n        \u0022externalAttachmentId\u0022: \u0022attachment-001\u0022,\n        \u0022externalReferenceEntityType\u0022: \u0022APPLICATION\u0022,\n        \u0022attachmentType\u0022: \u0022RESUME\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response fields",
+      "Anchor": "response-fields-1",
+      "SectionPath": [
+        "Delete attachments",
+        "Response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The array contains one result per key. It is empty when keys is empty. Match results by key, not request position.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchDeleteAttachmentsResponse.BatchDeleteIndividualResponse[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response fields",
+      "Anchor": "response-fields-1",
+      "SectionPath": [
+        "Delete attachments",
+        "Response fields"
+      ],
+      "Text": "Refer to the individual delete result schema and batch error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchDeleteAttachmentsResponse.BatchDeleteIndividualResponse schema",
+      "Anchor": "batchdeleteattachmentsresponsebatchdeleteindividualresponse-schema",
+      "SectionPath": [
+        "Delete attachments",
+        "BatchDeleteAttachmentsResponse.BatchDeleteIndividualResponse schema"
+      ],
+      "Text": "The object describes one batch deletion result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchDeleteAttachmentsResponse.BatchDeleteIndividualResponse schema",
+      "Anchor": "batchdeleteattachmentsresponsebatchdeleteindividualresponse-schema",
+      "SectionPath": [
+        "Delete attachments",
+        "BatchDeleteAttachmentsResponse.BatchDeleteIndividualResponse schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The key identifies this result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "AttachmentKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The object indicates success. This marker does not echo the entity back. Exactly one of success and error is present alongside key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Exactly one of success or error",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The object contains error details on failure. Exactly one of success and error is present alongside key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Exactly one of success or error",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "AttachmentKey schema (response key)",
+      "Anchor": "attachmentkey-schema-response-key",
+      "SectionPath": [
+        "Response key",
+        "AttachmentKey schema (response key)"
+      ],
+      "Text": "The response key identifies the submitted attachment. All five fields are returned. The response schema\u0027s enum values do not authorize CANDIDATE in partner requests.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "AttachmentKey schema (response key)",
+      "Anchor": "attachmentkey-schema-response-key",
+      "SectionPath": [
+        "Response key",
+        "AttachmentKey schema (response key)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalReferenceEntityId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the associated entity in your system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the owning organization, in the form urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalAttachmentId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the attachment in your system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalReferenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the associated entity type. Partner requests use APPLICATION.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "attachmentType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value identifies the attachment type, RESUME.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch error handling",
+      "Anchor": "batch-error-handling",
+      "SectionPath": [
+        "Batch error handling"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Result structure"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST /rest/attachments:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The result contains responses entries, each with a key and either success or error.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "POST /rest/attachments:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The result contains responses entries, each with a key and either success or error.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch error handling",
+      "Anchor": "batch-error-handling",
+      "SectionPath": [
+        "Batch error handling"
+      ],
+      "Text": "Completed batches return HTTP 200, including empty and mixed batches. They contain one result per submitted entry and {\u0022responses\u0022:[]} for an empty batch. Match results by key, not array position. Each result contains exactly one of success or error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch error handling",
+      "Anchor": "batch-error-handling",
+      "SectionPath": [
+        "Batch error handling"
+      ],
+      "Text": "Sending null is equivalent to omitting a field. Updates replace stored metadata; omitted values aren\u0027t preserved.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch error handling",
+      "Anchor": "batch-error-handling",
+      "SectionPath": [
+        "Batch error handling"
+      ],
+      "Text": "",
+      "Headers": [
+        "Input",
+        "Failure scope or result"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "No body, {}, or missing, null, or empty envelopes or keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "HTTP 200 with {\u0022responses\u0022:[]}; nothing is written or deleted. Continue to send the required collections.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Invalid JSON; an unlisted or incorrectly cased enum value; more than 100 items",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole-request HTTP 400.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Missing, null, or empty key; null array item",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole-request HTTP 400.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Missing or invalid organization, entity type, or attachment type; mixed organizations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole-request HTTP 400.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Missing or blank externalReferenceEntityId or externalAttachmentId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Update: whole-request HTTP 400. Delete: entry code 3.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Update value missing, null, or {}; missing or null metadata field; blank filename; timestamp zero; modification time earlier than creation time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry code 3.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Empty or malformed internalAttachmentUrn; negative or nonnumeric timestamp",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole-request HTTP 400.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch error handling",
+      "Anchor": "batch-error-handling",
+      "SectionPath": [
+        "Batch error handling"
+      ],
+      "Text": "A whole-request 4xx has no responses array and writes or deletes nothing.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch error handling",
+      "Anchor": "batch-error-handling",
+      "SectionPath": [
+        "Batch error handling"
+      ],
+      "Text": "Whole-request errors use Content-Type: application/json and a numeric HTTP status with message, for example {\u0022status\u0022:400,\u0022message\u0022:\u0022Invalid request\u0022}. Act on HTTP status, not message text; rare failures can return a different body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch error handling",
+      "Anchor": "batch-error-handling",
+      "SectionPath": [
+        "Batch error handling"
+      ],
+      "Text": "Don\u0027t resend HTTP 400, 401, or 403 unchanged. After a 5xx, timeout, or dropped connection, treat every key as unknown and resend its latest data with backoff. Never resend older data after newer data for the same key. Updates replace stored metadata, and deleting a missing attachment succeeds; exactly-once processing isn\u0027t guaranteed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch error handling",
+      "Anchor": "batch-error-handling",
+      "SectionPath": [
+        "Batch error handling"
+      ],
+      "Text": "For keyed batch entry errors, only code and message are exposed; typed details are not promised. Handle entry errors separately from whole-request HTTP errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry error schema",
+      "Anchor": "entry-error-schema",
+      "SectionPath": [
+        "Batch error handling",
+        "Entry error schema"
+      ],
+      "Text": "The Status object describes an individual entry failure, not a whole-request HTTP error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Entry error schema",
+      "Anchor": "entry-error-schema",
+      "SectionPath": [
+        "Batch error handling",
+        "Entry error schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value is a 32-bit canonical gRPC status code, not an HTTP status code. Updates use 3 (INVALID_ARGUMENT) and 13 (INTERNAL); deletes also use 14 (UNAVAILABLE).",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The value contains a developer-facing error message in English. Do not match its exact wording or infer retry safety from it.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry error schema",
+      "Anchor": "entry-error-schema",
+      "SectionPath": [
+        "Batch error handling",
+        "Entry error schema"
+      ],
+      "Text": "For entry code 3, fix the input before resending that entry. For 13 or 14, resend the affected entry later with backoff. A fabricated file reference can cause deletion to fail repeatedly with 13; use a reference from the upload workflow. Deleting a missing attachment returns success, not code 5 (NOT_FOUND).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry error schema",
+      "Anchor": "entry-error-schema",
+      "SectionPath": [
+        "Batch error handling",
+        "Entry error schema"
+      ],
+      "Text": "Do not infer the whole-request error body from an entry error.",
       "Headers": [],
       "Rows": []
     }

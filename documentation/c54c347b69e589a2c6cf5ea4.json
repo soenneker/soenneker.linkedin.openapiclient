@@ -1,20 +1,20 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates",
   "Title": "Sync job application status updates",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins",
-    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-application-lifecycle-actions",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
@@ -68,7 +68,7 @@
     {
       "Kind": "text",
       "Section": "Job application lifecycle actions API",
-      "Anchor": "job-application-lifecycle-actions-api",
+      "Anchor": "",
       "SectionPath": [
         "Job application lifecycle actions API"
       ],
@@ -79,7 +79,7 @@
     {
       "Kind": "table",
       "Section": "JobApplicationLifecycleAction request body fields",
-      "Anchor": "jobapplicationlifecycleaction-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Job application lifecycle actions API",
         "JobApplicationLifecycleAction request body fields"
@@ -172,14 +172,14 @@
           {
             "Text": "OrganizationUrn",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations?view=li-lts-2026-11"
             ],
             "Values": []
           },
           {
             "Text": "Yes, if received during customer enablement from Customer Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-04#step-3-display-ats-integration-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application?view=li-lts-2026-11#step-3-display-ats-integration-configuration-plugin"
             ],
             "Values": []
           }
@@ -189,7 +189,7 @@
     {
       "Kind": "code",
       "Section": "Sample header",
-      "Anchor": "sample-header",
+      "Anchor": "",
       "SectionPath": [
         "Job application lifecycle actions API",
         "Sample header"
@@ -201,7 +201,7 @@
     {
       "Kind": "code",
       "Section": "Sample request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Job application lifecycle actions API",
         "Sample request"
@@ -213,7 +213,7 @@
     {
       "Kind": "code",
       "Section": "Sample request body",
-      "Anchor": "sample-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Job application lifecycle actions API",
         "Sample request body"
@@ -221,6 +221,403 @@
       "Text": "{\n  \u0022jobApplicationId\u0022:  \u0022urn:li:jobApplication:12345678\u0022,\n  \u0022action\u0022: \u0022APPLICATION_VIEWED\u0022,\n  \u0022performedAt\u0022: 1604600000017,\n  \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022\n}",
       "Headers": [],
       "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request body",
+      "Anchor": "",
+      "SectionPath": [
+        "Job application lifecycle actions API",
+        "Sample request body"
+      ],
+      "Text": "As a LinkedIn partner, send job application lifecycle actions for your Apply Connect integration with the REST API.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Review the REST.li to REST migration comparison before you update your integration.\nUse an OAuth 2.0 access token obtained through the client credentials flow (2-legged OAuth).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Send a lifecycle action",
+      "Anchor": "send-a-lifecycle-action",
+      "SectionPath": [
+        "Send a lifecycle action"
+      ],
+      "Text": "LinkedIn accepts each action and processes it asynchronously. LinkedIn automatically records the application submitted event when it receives the application, so that status doesn\u0027t require an API call.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Send a lifecycle action",
+      "Anchor": "send-a-lifecycle-action",
+      "SectionPath": [
+        "Send a lifecycle action"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/jobApplicationLifecycleActions",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request",
+      "Anchor": "request",
+      "SectionPath": [
+        "Send a lifecycle action",
+        "Request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token of your application.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type of the request body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Send a lifecycle action",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/jobApplicationLifecycleActions\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022jobApplicationId\u0022: \u0022urn:li:jobApplication:12345678\u0022,\n  \u0022action\u0022: \u0022APPLICATION_VIEWED\u0022,\n  \u0022performedAt\u0022: \u00221604600000017\u0022,\n  \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Send a lifecycle action",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn job application URN, in the form urn:li:jobApplication:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "action",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The action taken on the job application. Possible values: APPLICATION_VIEWED, RESUME_DOWNLOADED, APPLICATION_REJECTED, SCREENED, INTERVIEWED, or HIRED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "performedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When the action was taken, in milliseconds since the Unix epoch (UTC). Send it as a JSON string, for example \u00221604600000017\u0022. Must be greater than 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URN of the company, organization, or contract that identifies the integration context, for example urn:li:organization:12345.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Send a lifecycle action",
+        "Request fields"
+      ],
+      "Text": "If you received an organization URN during customer enablement from the Customer Configuration Plugin, send it in integrationContext.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Send a lifecycle action",
+        "Response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier LinkedIn returns for the accepted action, when present. Handle an absent or empty key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error conditions",
+      "Anchor": "error-conditions",
+      "SectionPath": [
+        "Error conditions"
+      ],
+      "Text": "The API rejects the request in the following conditions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error conditions",
+      "Anchor": "error-conditions",
+      "SectionPath": [
+        "Error conditions"
+      ],
+      "Text": "",
+      "Headers": [
+        "Condition",
+        "Error message"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "The request body is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value is required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobApplicationId is missing or isn\u0027t a job application URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "jobApplicationId must be a valid job application URN",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "action is missing or isn\u0027t one of the supported values.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "action is required and must be recognized",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "performedAt is missing or isn\u0027t greater than 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "performedAt must be a positive epoch timestamp",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext isn\u0027t a company, organization, or contract URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext must be a valid company, organization, or contract URN",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "An unexpected error occurred while LinkedIn processed the action.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Internal error processing lifecycle action or Lifecycle action processing failed",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
     },
     {
       "Kind": "text",

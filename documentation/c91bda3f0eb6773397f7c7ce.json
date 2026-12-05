@@ -1,11 +1,10 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema",
   "Title": "OnsiteApplyConfiguration schema",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview",
@@ -14,7 +13,6 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema",
-    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
@@ -82,8 +80,8 @@
           {
             "Text": "This is required for Apply Connect. The URL where you will receive job applications from LinkedIn in near-realtime for this job posting. Note: Any URL that is passed into this field must be capable of passing the Webhook Endpoint Validation Flow.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview?view=li-lts-2026-04",
-              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview?view=li-lts-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/webhook-validation?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -112,7 +110,7 @@
           {
             "Text": "SimpleTalentQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestions-fields"
             ],
             "Values": []
           },
@@ -175,7 +173,7 @@
           {
             "Text": "ContactInformationQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#contactinformationquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#contactinformationquestions-fields"
             ],
             "Values": []
           },
@@ -199,7 +197,7 @@
           {
             "Text": "ResumeQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#resumequestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#resumequestions-fields"
             ],
             "Values": []
           },
@@ -223,7 +221,7 @@
           {
             "Text": "CoverLetterQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#coverletterquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#coverletterquestions-fields"
             ],
             "Values": []
           },
@@ -247,7 +245,7 @@
           {
             "Text": "WorkQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#workquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#workquestions-fields"
             ],
             "Values": []
           },
@@ -271,7 +269,7 @@
           {
             "Text": "EducationQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#educationquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#educationquestions-fields"
             ],
             "Values": []
           },
@@ -295,7 +293,7 @@
           {
             "Text": "VoluntarySelfIdentificationQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#voluntaryselfidentificationquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#voluntaryselfidentificationquestions-fields"
             ],
             "Values": []
           },
@@ -319,7 +317,7 @@
           {
             "Text": "AdditionalQuestions",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#additionalquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#additionalquestions-fields"
             ],
             "Values": []
           },
@@ -343,7 +341,7 @@
           {
             "Text": "ExtraQuestionsWrapper",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#extraquestionswrapper-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#extraquestionswrapper-fields"
             ],
             "Values": []
           },
@@ -379,14 +377,14 @@
           {
             "Text": "Additional sets of voluntary self identification questions. These questions are rendered along with the first set of questions. Each set in this array renders on a new page, and all question sets of the same type render on consecutive pages. Each set follows the same structure as the primary VoluntarySelfIdentificationQuestions section. The schema does not specify a per-set question count limit.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#voluntaryselfidentificationquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#voluntaryselfidentificationquestions-fields"
             ],
             "Values": []
           },
           {
             "Text": "VoluntarySelfIdentificationQuestions[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#voluntaryselfidentificationquestions-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#voluntaryselfidentificationquestions-fields"
             ],
             "Values": []
           },
@@ -449,7 +447,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -473,7 +471,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -497,7 +495,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -521,7 +519,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -562,7 +560,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -586,7 +584,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -627,7 +625,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -651,7 +649,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -675,7 +673,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -716,7 +714,7 @@
           {
             "Text": "WorkExperienceQuestionSet",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#workexperiencequestionset-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#workexperiencequestionset-fields"
             ],
             "Values": []
           },
@@ -740,7 +738,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -825,7 +823,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -849,7 +847,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -873,7 +871,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -897,7 +895,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -921,7 +919,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -945,7 +943,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -986,7 +984,7 @@
           {
             "Text": "EducationExperienceQuestionSet",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#educationexperiencequestionset-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#educationexperiencequestionset-fields"
             ],
             "Values": []
           },
@@ -1010,7 +1008,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -1095,7 +1093,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -1119,7 +1117,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -1143,7 +1141,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -1167,7 +1165,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -1191,7 +1189,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -1215,7 +1213,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -1256,7 +1254,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -1280,7 +1278,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -1304,7 +1302,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -1328,7 +1326,7 @@
           {
             "Text": "QuestionRequirement",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#questionrequirement-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#questionrequirement-enum-values"
             ],
             "Values": []
           },
@@ -1352,7 +1350,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -1393,7 +1391,7 @@
           {
             "Text": "CustomQuestionSet[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#customquestionset-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#customquestionset-fields"
             ],
             "Values": []
           },
@@ -1434,7 +1432,7 @@
           {
             "Text": "SimpleTalentQuestionDefinition[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simpletalentquestiondefinition-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simpletalentquestiondefinition-fields"
             ],
             "Values": []
           },
@@ -1570,7 +1568,7 @@
           {
             "Text": "SimpleQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#simplequestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#simplequestiondetails-fields"
             ],
             "Values": []
           },
@@ -1682,7 +1680,7 @@
           {
             "Text": "PrerequisiteQuestionResponse",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#prerequisitequestionresponse-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#prerequisitequestionresponse-fields"
             ],
             "Values": []
           },
@@ -1756,7 +1754,7 @@
           {
             "Text": "DateQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#datequestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#datequestiondetails-fields"
             ],
             "Values": []
           },
@@ -1780,7 +1778,7 @@
           {
             "Text": "DateRangeQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#daterangequestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#daterangequestiondetails-fields"
             ],
             "Values": []
           },
@@ -1804,7 +1802,7 @@
           {
             "Text": "DocumentQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#documentquestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#documentquestiondetails-fields"
             ],
             "Values": []
           },
@@ -1828,7 +1826,7 @@
           {
             "Text": "MultipleChoiceQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#multiplechoicequestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#multiplechoicequestiondetails-fields"
             ],
             "Values": []
           },
@@ -1852,7 +1850,7 @@
           {
             "Text": "NumericQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#numericquestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#numericquestiondetails-fields"
             ],
             "Values": []
           },
@@ -1876,7 +1874,7 @@
           {
             "Text": "TextQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#textquestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#textquestiondetails-fields"
             ],
             "Values": []
           },
@@ -1900,7 +1898,7 @@
           {
             "Text": "ReadOnlyQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#readonlyquestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#readonlyquestiondetails-fields"
             ],
             "Values": []
           },
@@ -2035,7 +2033,7 @@
           {
             "Text": "PrerequisiteQuestionIdentifier",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#prerequisitequestionidentifier-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#prerequisitequestionidentifier-fields"
             ],
             "Values": []
           },
@@ -2059,7 +2057,7 @@
           {
             "Text": "PrerequisiteAnswerValue",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#prerequisiteanswervalue-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#prerequisiteanswervalue-fields"
             ],
             "Values": []
           },
@@ -2139,7 +2137,7 @@
           {
             "Text": "MultipleChoiceAnswerValue",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#multiplechoiceanswervalue-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#multiplechoiceanswervalue-fields"
             ],
             "Values": []
           },
@@ -2241,7 +2239,7 @@
           {
             "Text": "MultipleChoiceAnswerOption[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#multiplechoiceansweroption-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#multiplechoiceansweroption-fields"
             ],
             "Values": []
           },
@@ -2287,7 +2285,7 @@
           {
             "Text": "FavorableMultipleChoiceAnswer",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#favorablemultiplechoiceanswer-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#favorablemultiplechoiceanswer-fields"
             ],
             "Values": []
           },
@@ -2311,7 +2309,7 @@
           {
             "Text": "FormComponent",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#formcomponent-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#formcomponent-enum-values"
             ],
             "Values": []
           },
@@ -2513,7 +2511,7 @@
           {
             "Text": "DecimalQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#decimalquestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#decimalquestiondetails-fields"
             ],
             "Values": []
           },
@@ -2537,7 +2535,7 @@
           {
             "Text": "integerQuestionDetails",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#integerquestiondetails-fields"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#integerquestiondetails-fields"
             ],
             "Values": []
           },
@@ -2893,7 +2891,7 @@
           {
             "Text": "FormComponent",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#formcomponent-enum-values"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#formcomponent-enum-values"
             ],
             "Values": []
           },
@@ -2929,7 +2927,7 @@
           {
             "Text": "The informational content to display to the applicant. This field supports Markdown and a limited set of HTML tags, as listed in Supported content formatting. The maximum size is 10 KB. No answer is collected for a read-only question.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-04#supported-content-formatting"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/onsite-apply-configuration-schema?view=li-lts-2026-11#supported-content-formatting"
             ],
             "Values": []
           },

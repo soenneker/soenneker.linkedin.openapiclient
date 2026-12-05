@@ -1,10 +1,10 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
   "Title": "Sync Application Interview Feedback",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
@@ -16,10 +16,9 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -51,14 +50,23 @@
       "Section": "Sync Application Interview Feedback",
       "Anchor": "sync-application-interview-feedback",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Application Interview Feedback",
+      "Anchor": "sync-application-interview-feedback",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -91,7 +99,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -102,7 +110,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -113,7 +121,7 @@
     {
       "Kind": "text",
       "Section": "Sync Application Interview Feedback",
-      "Anchor": "sync-application-interview-feedback-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Interview Feedback"
       ],
@@ -124,7 +132,7 @@
     {
       "Kind": "code",
       "Section": "Sync Application Interview Feedback",
-      "Anchor": "sync-application-interview-feedback-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Interview Feedback"
       ],
@@ -184,7 +192,7 @@
           {
             "Text": "Actor",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback?view=li-lts-2026-04#actor-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback?view=li-lts-2026-11#actor-schema"
             ],
             "Values": []
           },
@@ -208,7 +216,7 @@
           {
             "Text": "InterviewEvaluation[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback?view=li-lts-2026-04#interviewevaluation-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback?view=li-lts-2026-11#interviewevaluation-schema"
             ],
             "Values": []
           },
@@ -434,7 +442,7 @@
         "Sync Application Interview Feedback",
         "Sample Request"
       ],
-      "Text": "{\n  \u0022entities\u0022: {\n    \u0022INTFB123\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022evaluations\u0022: [\n        {\n          \u0022attribute\u0022: \u0022Verbal Communication\u0022,\n          \u0022result\u0022: \u00224/5\u0022\n        }\n      ],\n      \u0022feedback\u0022: \u0022Lorem Ipsum.\u0022,\n      \u0022interviewer\u0022: {\n        \u0022firstName\u0022: \u0022John\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      },\n      \u0022interviewType\u0022: \u0022PHONE_SCREEN\u0022\n    },\n    \u0022INTFB456\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022evaluations\u0022: [\n        {\n          \u0022attribute\u0022: \u0022Culture Fit\u0022,\n          \u0022result\u0022: \u0022Good fit\u0022\n        }\n      ],\n      \u0022feedback\u0022: \u0022Lorem Ipsum moreum.\u0022,\n      \u0022interviewer\u0022: {\n        \u0022firstName\u0022: \u0022Jane\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      },\n      \u0022interviewType\u0022: \u0022ONSITE\u0022\n    }\n  }\n}",
+      "Text": "{\n  \u0022entities\u0022: {\n    \u0022INTFB123\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022evaluations\u0022: [\n        {\n          \u0022attribute\u0022: \u0022Verbal Communication\u0022,\n          \u0022result\u0022: \u00224/5\u0022\n        }\n      ],\n      \u0022feedback\u0022: \u0022Explained technical concepts clearly and answered follow-up questions.\u0022,\n      \u0022interviewer\u0022: {\n        \u0022firstName\u0022: \u0022John\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      },\n      \u0022interviewType\u0022: \u0022PHONE_SCREEN\u0022\n    },\n    \u0022INTFB456\u0022: {\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022evaluations\u0022: [\n        {\n          \u0022attribute\u0022: \u0022Culture Fit\u0022,\n          \u0022result\u0022: \u0022Good fit\u0022\n        }\n      ],\n      \u0022feedback\u0022: \u0022Demonstrated a collaborative approach through examples of teamwork.\u0022,\n      \u0022interviewer\u0022: {\n        \u0022firstName\u0022: \u0022Jane\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      },\n      \u0022interviewType\u0022: \u0022ONSITE\u0022\n    }\n  }\n}",
       "Headers": [],
       "Rows": []
     },
@@ -492,7 +500,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Interview Feedback",
         "API Endpoint"
@@ -504,7 +512,7 @@
     {
       "Kind": "table",
       "Section": "Request Body Fields",
-      "Anchor": "request-body-fields-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Interview Feedback",
         "Request Body Fields"
@@ -798,7 +806,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-6",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Interview Feedback",
         "Sample Request (without query tunneling)"
@@ -810,7 +818,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-6",
+      "Anchor": "",
       "SectionPath": [
         "Sync Application Interview Feedback",
         "Sample Request (with query tunneling)"
@@ -828,6 +836,2267 @@
         "Sample Response"
       ],
       "Text": "{\n  \u0022results\u0022: {\n    \u0022integrationContext=urn%3Ali%3Aorganization%3A70540833\u0026interviewFeedbackId=APPL_INTERVIEW_0001\u0026jobApplicationId=jdoe_sw_engr_1001\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Response",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Application Interview Feedback",
+        "Sample Response"
+      ],
+      "Text": "As a LinkedIn partner, use these REST batch operations to sync and delete application interview feedback from your applicant tracking system (ATS).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "If you\u0027re moving from 202604, review the migration guide for the request and response changes.\nUse the same client credentials access token as your REST.li integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests Per Day (UTC)",
+        "Records Per Minute"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "rest/applicationInterviewFeedbacks",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "1,000,000",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "N/A",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Create or update application interview feedback",
+      "Anchor": "create-or-update-application-interview-feedback",
+      "SectionPath": [
+        "Create or update application interview feedback"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/applicationInterviewFeedbacks:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update application interview feedback",
+      "Anchor": "create-or-update-application-interview-feedback",
+      "SectionPath": [
+        "Create or update application interview feedback"
+      ],
+      "Text": "Create or update up to 100 application interview feedback records per call. An update replaces the stored feedback, so fields you omit are cleared. Match results by key, not position.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request body format.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Sample request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationInterviewFeedbacks:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022jdoe_sw_engr_1001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:70540833\u0022,\n        \u0022externalInterviewFeedbackId\u0022: \u0022APPL_INTERVIEW_0001\u0022\n      },\n      \u0022value\u0022: {\n        \u0022feedback\u0022: \u0022Great interview!\u0022,\n        \u0022interviewer\u0022: {\n          \u0022firstName\u0022: \u0022Rita\u0022,\n          \u0022lastName\u0022: \u0022Book\u0022\n        },\n        \u0022evaluations\u0022: [\n          {\n            \u0022attribute\u0022: \u0022Verbal Communication\u0022,\n            \u0022result\u0022: \u00224/5\u0022\n          }\n        ],\n        \u0022externalCreatedAt\u0022: \u00221757028941000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221757028941000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields"
+      ],
+      "Text": "Send the JSON request object in the body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interview feedback records to create or update, one envelope per record. Maximum 100 per call. Send each key only once per call. An empty list returns HTTP 200 with {\u0022responses\u0022:[]} and writes nothing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateApplicationInterviewFeedbacksRequest.Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "Each item in envelopes[] has these fields:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key that identifies the interview feedback.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationInterviewFeedbackKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interview feedback data.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationInterviewFeedback",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "Each envelopes[].key object has these fields:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique application ID from your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization ID, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalInterviewFeedbackId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique interview feedback ID for the job application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "Each envelopes[].value object has these fields:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "interviewer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The person who interviewed the candidate and wrote the evaluation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "interviewType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of interview conducted. Possible values are: PHONE_SCREEN or ONSITE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "feedback",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The general feedback about the interview.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "evaluations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A list of final evaluations for this interview.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "InterviewEvaluation[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time when the feedback was last modified in your system, in milliseconds since the Unix epoch (UTC). Send this 64-bit integer as a JSON string or number; the examples use strings.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time when the feedback was created in your system, in milliseconds since the Unix epoch (UTC). Send this 64-bit integer as a JSON string or number; the examples use strings.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "Empty feedback: \u0022\u0022 and evaluations: [] are accepted. Null values for these fields are treated as omitted and clear the stored value because updates replace the feedback. These inputs don\u0027t cause an entry error or HTTP 400; continue to provide the required fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "Timestamps must be whole, nonnegative numbers. A negative or noninteger value fails the whole request with HTTP 400 before writes. externalCreatedAt must be greater than zero and at most 253402300799000 (9999-12-31T23:59:59Z UTC); zero or a later date fails the entry with code 3. externalLastModifiedAt accepts zero and has no additional date upper bound. The API doesn\u0027t compare timestamp ordering.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "Actor fields apply only when envelopes[].value.interviewer is provided:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interviewer\u0027s first name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interviewer\u0027s last name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "Evaluation fields apply to each item in envelopes[].value.evaluations:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Nested request fields for batchUpdateApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchupdateapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Request fields",
+        "Nested request fields for batchUpdateApplicationInterviewFeedbacks"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "attribute",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The descriptive name of the qualification the candidate was evaluated for, for example \u0022Verbal Communication\u0022 or \u0022Technical Qualifications\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The result of the evaluation, such as a final recommendation or an interview score.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "sample-response-2",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Sample response"
+      ],
+      "Text": "The call returns HTTP 200 with one entry per processed envelope, even when some entries fail. Each entry contains its key and either success: {} or error, never both. Success doesn\u0027t return the feedback. Results aren\u0027t in request order; match them by key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "sample-response-2",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Sample response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022jdoe_sw_engr_1001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:70540833\u0022,\n        \u0022externalInterviewFeedbackId\u0022: \u0022APPL_INTERVIEW_0001\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response fields",
+      "Anchor": "response-fields",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The result for each processed envelope. Always present on HTTP 200, including [] for an empty batch.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateApplicationInterviewFeedbacksResponse.BatchUpdateIndividualResponse[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Errors"
+      ],
+      "Text": "A batch can return HTTP 200 even when individual entries fail. Inspect every item in responses, match it by key, and handle its error separately from an HTTP failure. An entry\u0027s numeric code is not an HTTP status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Failure scope",
+        "Entry code",
+        "Message or condition",
+        "Cause",
+        "Corrective action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The body can\u0027t be parsed as JSON, a field has the wrong type, interviewType isn\u0027t PHONE_SCREEN or ONSITE, the batch exceeds 100 envelopes, or a key has an invalid organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the request before resending. Nothing in the batch is written.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Negative or noninteger timestamp",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A timestamp isn\u0027t a nonnegative whole number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct it before resending. Nothing in the batch is written.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 or 403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Authentication or permission failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The token is missing or invalid, or the application lacks permission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix authentication or permissions before resending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, or 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Server error, unavailability, or timeout",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The outcome is unknown for every key in the batch. Feedback for other applications in the same batch may already be written.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the latest data for every affected key with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalLastModifiedAt is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalLastModifiedAt was omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide externalLastModifiedAt and resend the failed entry.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Creation timestamp outside the supported range",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCreatedAt is zero or later than 253402300799000.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide a creation time within the supported range.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Duplicate key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The same key appears more than once in envelopes. Every copy is rejected.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send each key once, with its latest data, and resend the failed entries.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "13 (INTERNAL)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Write failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feedback couldn\u0027t be stored.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the failed entry with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Create or update application interview feedback",
+        "Errors"
+      ],
+      "Text": "Entry messages start with the input index and key, for example Entry at index 1 (externalApplicationId=\u0022jdoe_sw_engr_1001\u0022, externalInterviewFeedbackId=\u0022APPL_INTERVIEW_0002\u0022): . Don\u0027t match message text as a stable error identifier. Other entry codes aren\u0027t expected; handle them like 13.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete application interview feedback",
+      "Anchor": "delete-application-interview-feedback",
+      "SectionPath": [
+        "Delete application interview feedback"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/applicationInterviewFeedbacks:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete application interview feedback",
+      "Anchor": "delete-application-interview-feedback",
+      "SectionPath": [
+        "Delete application interview feedback"
+      ],
+      "Text": "Delete up to 100 application interview feedback records identified by their compound keys. A successful delete removes all copies of the feedback. Deleting feedback that doesn\u0027t exist returns success, so a repeated delete is safe. Match returned results by key, not position.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers-1",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request body format.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request-2",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Sample request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationInterviewFeedbacks:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalApplicationId\u0022: \u0022kg_app_test_0002\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022,\n      \u0022externalInterviewFeedbackId\u0022: \u0022test_feedback_0001\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields-1",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The keys of the interview feedback records to delete. Maximum 100 per call. Send each key only once per call. An empty list returns HTTP 200 with {\u0022responses\u0022:[]} and deletes nothing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationInterviewFeedbackKey[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Nested request fields for batchDeleteApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchdeleteapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Request fields",
+        "Nested request fields for batchDeleteApplicationInterviewFeedbacks"
+      ],
+      "Text": "Key fields apply to each item in keys:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Nested request fields for batchDeleteApplicationInterviewFeedbacks",
+      "Anchor": "nested-request-fields-for-batchdeleteapplicationinterviewfeedbacks",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Request fields",
+        "Nested request fields for batchDeleteApplicationInterviewFeedbacks"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique application ID from your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization ID, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalInterviewFeedbackId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique interview feedback ID for the job application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "sample-response-3",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Sample response"
+      ],
+      "Text": "The call returns HTTP 200 with one entry per distinct key, even when some entries fail. A repeated key is deleted once and returns one result. Each entry contains its key and either success: {} or error, never both. Success doesn\u0027t return the deleted feedback. Results aren\u0027t in request order; match them by key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "sample-response-3",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Sample response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022kg_app_test_0002\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022,\n        \u0022externalInterviewFeedbackId\u0022: \u0022test_feedback_0001\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response fields",
+      "Anchor": "response-fields-1",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The result for each distinct key in the delete operation. Always present, including [] for an empty batch.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchDeleteApplicationInterviewFeedbacksResponse.BatchDeleteIndividualResponse[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Errors"
+      ],
+      "Text": "A batch can return HTTP 200 even when individual entries fail. Inspect every item in responses, match it by key, and handle its error separately from an HTTP failure. An entry\u0027s numeric code is not an HTTP status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Failure scope",
+        "Entry code",
+        "Message or condition",
+        "Cause",
+        "Corrective action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The body can\u0027t be parsed as JSON, a field has the wrong type, the batch exceeds 100 keys, or a key has an invalid organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the request before resending. Nothing in the batch is deleted.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 or 403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Authentication or permission failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The token is missing or invalid, or the application lacks permission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix authentication or permissions before resending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, or 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Server error, unavailability, or timeout",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The outcome is unknown for every key in the batch. Feedback for other applications may already be deleted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the delete for every affected key with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Individual entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "13 (INTERNAL)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Delete failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feedback couldn\u0027t be deleted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the failed key with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Delete application interview feedback",
+        "Errors"
+      ],
+      "Text": "Other entry codes aren\u0027t expected; handle them like 13.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "ApplicationInterviewFeedbackKey schema",
+      "Anchor": "applicationinterviewfeedbackkey-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "ApplicationInterviewFeedbackKey schema"
+      ],
+      "Text": "Identifies a feedback record by its application ID, organization ID, and interview feedback ID.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ApplicationInterviewFeedbackKey schema",
+      "Anchor": "applicationinterviewfeedbackkey-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "ApplicationInterviewFeedbackKey schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique application ID from your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization ID, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalInterviewFeedbackId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique interview feedback ID for the job application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchDeleteApplicationInterviewFeedbacksResponse.BatchDeleteIndividualResponse schema",
+      "Anchor": "batchdeleteapplicationinterviewfeedbacksresponsebatchdeleteindividualresponse-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "BatchDeleteApplicationInterviewFeedbacksResponse.BatchDeleteIndividualResponse schema"
+      ],
+      "Text": "The result for one feedback record in a batch delete operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchDeleteApplicationInterviewFeedbacksResponse.BatchDeleteIndividualResponse schema",
+      "Anchor": "batchdeleteapplicationinterviewfeedbacksresponsebatchdeleteindividualresponse-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "BatchDeleteApplicationInterviewFeedbacksResponse.BatchDeleteIndividualResponse schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying this result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationInterviewFeedbackKey",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The success marker confirms deletion without returning the feedback. Exactly one of success or error is present alongside key, without a result wrapper.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error details on failure. Exactly one of success or error is present alongside key, without a result wrapper.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchUpdateApplicationInterviewFeedbacksRequest.Envelope schema",
+      "Anchor": "batchupdateapplicationinterviewfeedbacksrequestenvelope-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "BatchUpdateApplicationInterviewFeedbacksRequest.Envelope schema"
+      ],
+      "Text": "A single request envelope for batchUpdateApplicationInterviewFeedbacks. These rules apply independently to each provided envelope, not to response objects.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchUpdateApplicationInterviewFeedbacksRequest.Envelope schema",
+      "Anchor": "batchupdateapplicationinterviewfeedbacksrequestenvelope-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "BatchUpdateApplicationInterviewFeedbacksRequest.Envelope schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying this interview feedback.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationInterviewFeedbackKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The interview feedback data to create or update.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationInterviewFeedback",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchUpdateApplicationInterviewFeedbacksResponse.BatchUpdateIndividualResponse schema",
+      "Anchor": "batchupdateapplicationinterviewfeedbacksresponsebatchupdateindividualresponse-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "BatchUpdateApplicationInterviewFeedbacksResponse.BatchUpdateIndividualResponse schema"
+      ],
+      "Text": "The result for one feedback record in a batch update operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchUpdateApplicationInterviewFeedbacksResponse.BatchUpdateIndividualResponse schema",
+      "Anchor": "batchupdateapplicationinterviewfeedbacksresponsebatchupdateindividualresponse-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "BatchUpdateApplicationInterviewFeedbacksResponse.BatchUpdateIndividualResponse schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying this result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationInterviewFeedbackKey",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The success marker confirms the update without returning the feedback. Exactly one of success or error is present alongside key, without a result wrapper.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error details on failure. Exactly one of success or error is present alongside key, without a result wrapper.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "ApplicationInterviewFeedback schema",
+      "Anchor": "applicationinterviewfeedback-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "ApplicationInterviewFeedback schema"
+      ],
+      "Text": "Interview feedback for a job application in your applicant tracking system. Provide identity fields in the key, not in this value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ApplicationInterviewFeedback schema",
+      "Anchor": "applicationinterviewfeedback-schema",
+      "SectionPath": [
+        "Shared schemas",
+        "ApplicationInterviewFeedback schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "interviewer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The person who interviewed the candidate and wrote the evaluation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "interviewType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of interview conducted. Possible values are: PHONE_SCREEN or ONSITE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "feedback",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The general feedback about the interview.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "evaluations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A list of final evaluations for this interview.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "InterviewEvaluation[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time when the feedback was last modified in your system, in milliseconds since the Unix epoch (UTC). Send this 64-bit integer as a JSON string or number; the examples use strings.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time when the feedback was created in your system, in milliseconds since the Unix epoch (UTC). Send this 64-bit integer as a JSON string or number; the examples use strings.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String or integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Actor schema",
+      "Anchor": "actor-schema-1",
+      "SectionPath": [
+        "Shared schemas",
+        "Actor schema"
+      ],
+      "Text": "Identifies a person who performed an action, such as writing a note or an interview evaluation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Actor schema",
+      "Anchor": "actor-schema-1",
+      "SectionPath": [
+        "Shared schemas",
+        "Actor schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The first name of the actor.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last name of the actor.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "InterviewEvaluation schema",
+      "Anchor": "interviewevaluation-schema-1",
+      "SectionPath": [
+        "Shared schemas",
+        "InterviewEvaluation schema"
+      ],
+      "Text": "A single evaluation entry within an ApplicationInterviewFeedback, such as a final recommendation or an interview score for one qualification.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "InterviewEvaluation schema",
+      "Anchor": "interviewevaluation-schema-1",
+      "SectionPath": [
+        "Shared schemas",
+        "InterviewEvaluation schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "attribute",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The descriptive name of the qualification the candidate was evaluated for, for example \u0022Verbal Communication\u0022 or \u0022Technical Qualifications\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The result of the evaluation, such as a final recommendation or an interview score.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Shared error handling",
+      "Anchor": "shared-error-handling",
+      "SectionPath": [
+        "Shared error handling"
+      ],
+      "Text": "Each failed entry has an error object with code and message. The code is a gRPC status code, not an HTTP status: 3 (INVALID_ARGUMENT) means the entry is invalid, and 13 (INTERNAL) means it couldn\u0027t be processed. Other codes aren\u0027t expected; handle them like 13. Use the message for context, not as a stable error identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Shared error handling",
+        "Whole-request errors and retries"
+      ],
+      "Text": "Whole-request failures have no responses array. They return a JSON body with a numeric status (the HTTP status code) and a message, with Content-Type: application/json. Act on the HTTP status rather than parsing message; in rare cases, the body can differ. No Retry-After header is sent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Shared error handling",
+        "Whole-request errors and retries"
+      ],
+      "Text": "Feedback is processed per application. After a server error, timeout, or dropped connection, feedback for other applications in the same batch may already be written or deleted. Resending the whole batch is safe: an update replaces the stored feedback, and deleting feedback that doesn\u0027t exist returns success. Resend the latest data for each key, not an older version, and use backoff after 500, 503, or 504. There\u0027s no idempotency key or automatic retry.",
       "Headers": [],
       "Rows": []
     }

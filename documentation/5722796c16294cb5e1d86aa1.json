@@ -1,20 +1,21 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates",
   "Title": "Retrieve Exported Candidates Overview",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile",
@@ -32,50 +33,1693 @@
       "Section": "Retrieve Exported Candidates Overview",
       "Anchor": "retrieve-exported-candidates-overview",
       "SectionPath": [],
+      "Text": "As a LinkedIn partner, use One Click Export to retrieve candidates exported by recruiters into your applicant tracking system (ATS). Export notifications are sent to the developer application\u0027s callback URL. Use exportedCandidates to retrieve limited candidate profiles after an EXPORT_CANDIDATE_PROFILE notification is received. Provide the notification\u0027s request identifier to retrieve the associated profiles.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "If your integration calls the REST.li exportedCandidates finder, refer to Migrate exported-candidate calls from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Use an authorized OAuth client-credentials token.\nSet up the push-event workflow to receive EXPORT_CANDIDATE_PROFILE notifications to the callback URL defined during RSC customer activation.\nSync Recruiter System Connect (RSC) jobs for each customer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For the existing RSC enablement and recertification guidance for additional profile fields, refer to StubProfile.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Find exported candidates",
+      "Anchor": "find-exported-candidates",
+      "SectionPath": [
+        "Find exported candidates"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/exportedCandidates:findByRequest",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Find exported candidates",
+      "Anchor": "find-exported-candidates",
+      "SectionPath": [
+        "Find exported candidates"
+      ],
+      "Text": "Provide the bearer token in Authorization and the API version in LinkedIn-Version. Send query parameters with no request body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request example",
+      "Anchor": "request-example",
+      "SectionPath": [
+        "Find exported candidates",
+        "Request example"
+      ],
+      "Text": "Replace {request_id} with the identifier from an actual export notification. The example uses --data-urlencode to encode each query value, including any reserved characters in the identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request example",
+      "Anchor": "request-example",
+      "SectionPath": [
+        "Find exported candidates",
+        "Request example"
+      ],
+      "Text": "curl --get \\\n  \u0027https://api.linkedin.com/rest/exportedCandidates:findByRequest\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027requestId={request_id}\u0027 \\\n  --data-urlencode \u0027paging.start=0\u0027 \\\n  --data-urlencode \u0027paging.count=10\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Find exported candidates",
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Default",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "requestId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No default",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The export-request identifier from the export notification. The value must be nonblank.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "0",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The zero-based record offset, as an unsigned 32-bit integer.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "1",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The maximum number of records to return, as an unsigned 32-bit integer, up to 100. Omitting it or sending 0 uses the default. Currently, each request returns at most one record regardless of this value.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Find exported candidates",
+        "Query parameters"
+      ],
+      "Text": "Paging parameters use the dotted names paging.start and paging.count. Negative or non-numeric paging values, and unrecognized query parameters such as flat start or count, return 400 Bad Request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Find exported candidates",
+        "Query parameters"
+      ],
+      "Text": "The request ID expires 24 hours after the export notification is sent, so retrieve the export promptly after you receive the notification.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Pagination",
+      "Anchor": "pagination",
+      "SectionPath": [
+        "Find exported candidates",
+        "Pagination"
+      ],
+      "Text": "The finder uses offset paging with no next-page links. To page, advance paging.start by the returned paging.count, and stop when a page returns an empty values array. Because the current behavior returns one record per request, a single request with default paging retrieves the export.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response"
+      ],
+      "Text": "The response contains exported candidate details in values and paging metadata in paging.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response"
+      ],
+      "Text": "Verify that each returned integrationContext belongs to the customer whose callback received the event. Person URNs are scoped to your application, so use them as returned and don\u0027t use them in requests for a different developer application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response",
+        "Response example"
+      ],
+      "Text": "This example shows one export with all required fields. The profile arrays are empty because this example contains no values for them. Optional profile fields are omitted. Refer to Response fields for the complete field definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response",
+        "Response example"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 0,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022candidate\u0022: {\n        \u0022member\u0022: \u0022urn:li:person:example-candidate\u0022,\n        \u0022firstName\u0022: \u0022Alex\u0022,\n        \u0022lastName\u0022: \u0022Example\u0022,\n        \u0022profileUrl\u0022: \u0022https://www.linkedin.com/in/example-member/\u0022,\n        \u0022currentEmployerNames\u0022: [],\n        \u0022emailAddresses\u0022: [],\n        \u0022positions\u0022: [],\n        \u0022educations\u0022: [],\n        \u0022skills\u0022: []\n      },\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n      \u0022referenceEntityId\u0022: \u0022requisition-example\u0022,\n      \u0022referenceEntityType\u0022: \u0022REQUISITION\u0022,\n      \u0022requestedAt\u0022: \u00221790000000000\u0022,\n      \u0022requester\u0022: {\n        \u0022member\u0022: \u0022urn:li:person:example-requester\u0022,\n        \u0022firstName\u0022: \u0022Sam\u0022,\n        \u0022lastName\u0022: \u0022Example\u0022\n      },\n      \u0022source\u0022: \u0022LINKEDIN\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response fields",
+      "Anchor": "response-fields",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields"
+      ],
+      "Text": "The Required column describes field presence in the response. A required field is present in every response. An optional field is omitted when it has no value. If an optional field is absent, its value is unknown.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ExportedCandidatesResponse",
+      "Anchor": "exportedcandidatesresponse",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields",
+        "ExportedCandidatesResponse"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ExportedCandidate[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The exported candidates.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The paging metadata.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Paging",
+      "Anchor": "paging",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields",
+        "Paging"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The record offset of this page.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of candidates returned in this response.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The total is currently returned as 0. Don\u0027t use it to determine the number of available records.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The cache key is currently returned as an empty string. Ignore it; it isn\u0027t used for continuation.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "ExportedCandidate",
+      "Anchor": "exportedcandidate",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields",
+        "ExportedCandidate"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "candidate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "StubProfile",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s stub profile.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "referenceEntityId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The external requisition or pipeline identifier.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "referenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The kind of referenceEntityId, either REQUISITION or PIPELINE.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requestedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The export time as an unsigned 64-bit integer serialized as a string, in UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requester",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Requester",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requester who initiated the export.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "notes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The recruiter notes, when provided.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nonblank export source, for example LINKEDIN.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "StubProfile",
+      "Anchor": "stubprofile",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields",
+        "StubProfile"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The partner-scoped person URN for the exported candidate.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s first name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s last name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "headline",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s headline.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "currentEmployerNames",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s current employers. The array is empty when there are no values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ProfileLocation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s current profile location.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "profileUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The public profile URL.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "emailAddresses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The email addresses manually provided by the recruiter. The array is empty when there are no values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "positions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Position[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s work experience. The array is empty when there are no values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "educations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Education[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s education. The array is empty when there are no values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "skills",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s skills. The array is empty when there are no values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "yearsOfExperience",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s years of experience. Omitted when not available.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Requester",
+      "Anchor": "requester",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields",
+        "Requester"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The partner-scoped person URN for the requester.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requester\u0027s first name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requester\u0027s last name.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "ProfileLocation",
+      "Anchor": "profilelocation",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields",
+        "ProfileLocation"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "locationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The human-readable current profile location.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "countryCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The two-letter country code.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Position",
+      "Anchor": "position",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields",
+        "Position"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "companyName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The company name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "description",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The position description.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "title",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job title.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "startedOn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Date",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The position\u0027s start date.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "endedOn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Date",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The position\u0027s end date.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Education",
+      "Anchor": "education",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields",
+        "Education"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "schoolName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The school name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "fieldOfStudy",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The field of study.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "degreeName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The degree name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "startedOn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Date",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The education\u0027s start date.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "endedOn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Date",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The education\u0027s end date.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Date",
+      "Anchor": "date",
+      "SectionPath": [
+        "Find exported candidates",
+        "Response fields",
+        "Date"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "year",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The calendar year. Returned as 0 when the year is unknown.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "month",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The calendar month, 1\u201312. Omitted when the month is unknown.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "day",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The calendar day of the month. Omitted when the day is unknown.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors",
+      "Anchor": "handle-errors",
+      "SectionPath": [
+        "Handle errors"
+      ],
+      "Text": "Handle successful responses and errors as follows:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Handle errors",
+      "Anchor": "handle-errors",
+      "SectionPath": [
+        "Handle errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "Status",
+        "When",
+        "Example response body"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "200 OK",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request succeeded. When paging.start is past the last record, values is an empty array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Finder response with values and paging.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestId is missing or blank.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022: \u0022requestId is required\u0022, \u0022status\u0022: \u00223\u0022}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestId isn\u0027t a valid export request ID.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022message\u0022: \u0022Invalid export request id.\u0022, \u0022status\u0022: \u00223\u0022}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.start or paging.count is negative or not a number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Plain text: paging.count: invalid value \u0022-1\u0022 for type TYPE_UINT32",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request includes an unrecognized query parameter, such as flat start or count.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Plain text: Could not find field \u0022start\u0022 in the type \u0022\u2026\u0022",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn-Version is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022status\u0022: 400, \u0022code\u0022: \u0022VERSION_MISSING\u0022, \u0022message\u0022: \u0022A version must be present. Please specify a version by adding the LinkedIn-Version header.\u0022}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn-Version is invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022status\u0022: 400, \u0022code\u0022: \u0022INVALID_VERSION\u0022, \u0022message\u0022: \u0022API versions should have date format as YYYYMM or YYYYMM.RR where RR is the revision\u0022}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 Unauthorized",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth access token is missing or invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "{\u0022status\u0022: 401, \u0022serviceErrorCode\u0022: 65600, \u0022code\u0022: \u0022INVALID_ACCESS_TOKEN\u0022, \u0022message\u0022: \u0022Invalid access token\u0022}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Retry failed requests",
+      "Anchor": "retry-failed-requests",
+      "SectionPath": [
+        "Handle errors",
+        "Retry failed requests"
+      ],
+      "Text": "An error response means the request failed. Retry retrieval with a valid request ID. For 400 and 401 responses, correct the request or token before retrying. A request ID that has expired, or that belongs to a different application, doesn\u0027t become valid on retry; use the identifier from a current export notification.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retry failed requests",
+      "Anchor": "retry-failed-requests",
+      "SectionPath": [
+        "Handle errors",
+        "Retry failed requests"
+      ],
       "Text": "LinkedIn allows the ability for customers to export limited LinkedIn profile information from LinkedIn Recruiter into their ATS with a single click. This integration between LinkedIn Recruiter and the partner ATS will improve workflow improvements for our customers. This integration offers an additional feature called InMail Stub Profile sync, which will allow LinkedIn member contact information to be synced to the ATS when shared by the member. With this feature enabled, LinkedIn Members will be prompted to share their contact information when they are InMailed by a recruiter. If the member consents to share, their contact information will be synced to their ATS via an InMail Stub Profile. Learn more here.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Retrieve Exported Candidates Overview",
-      "Anchor": "retrieve-exported-candidates-overview",
-      "SectionPath": [],
+      "Section": "Retry failed requests",
+      "Anchor": "retry-failed-requests",
+      "SectionPath": [
+        "Handle errors",
+        "Retry failed requests"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Retrieve Exported Candidates Overview",
-      "Anchor": "retrieve-exported-candidates-overview",
-      "SectionPath": [],
+      "Section": "Retry failed requests",
+      "Anchor": "retry-failed-requests",
+      "SectionPath": [
+        "Handle errors",
+        "Retry failed requests"
+      ],
       "Text": "The call volume limit for the Recruiter One-Click Export API is 300 per Recruiter seat per month",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Retrieve Exported Candidates Overview",
-      "Anchor": "retrieve-exported-candidates-overview",
-      "SectionPath": [],
+      "Section": "Retry failed requests",
+      "Anchor": "retry-failed-requests",
+      "SectionPath": [
+        "Handle errors",
+        "Retry failed requests"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Retrieve Exported Candidates Overview",
-      "Anchor": "retrieve-exported-candidates-overview",
-      "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Section": "Retry failed requests",
+      "Anchor": "retry-failed-requests",
+      "SectionPath": [
+        "Handle errors",
+        "Retry failed requests"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retry failed requests",
+      "Anchor": "retry-failed-requests",
+      "SectionPath": [
+        "Handle errors",
+        "Retry failed requests"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -126,7 +1770,7 @@
     {
       "Kind": "text",
       "Section": "Authentication",
-      "Anchor": "authentication",
+      "Anchor": "",
       "SectionPath": [
         "Before You Begin",
         "Authentication"
@@ -138,7 +1782,7 @@
     {
       "Kind": "text",
       "Section": "Sync All Jobs",
-      "Anchor": "sync-all-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Before You Begin",
         "Sync All Jobs"
@@ -150,7 +1794,7 @@
     {
       "Kind": "text",
       "Section": "Push Notification Platform",
-      "Anchor": "push-notification-platform",
+      "Anchor": "",
       "SectionPath": [
         "Before You Begin",
         "Push Notification Platform"
@@ -162,7 +1806,7 @@
     {
       "Kind": "text",
       "Section": "Receiving Push Notifications",
-      "Anchor": "receiving-push-notifications",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Receiving Push Notifications"
@@ -174,7 +1818,7 @@
     {
       "Kind": "text",
       "Section": "Retrieving Exported Candidate Information",
-      "Anchor": "retrieving-exported-candidate-information",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Retrieving Exported Candidate Information"
@@ -186,7 +1830,7 @@
     {
       "Kind": "text",
       "Section": "Retrieving Exported Candidate Information",
-      "Anchor": "retrieving-exported-candidate-information",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Retrieving Exported Candidate Information"
@@ -198,7 +1842,7 @@
     {
       "Kind": "code",
       "Section": "Retrieving Exported Candidate Information",
-      "Anchor": "retrieving-exported-candidate-information",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Retrieving Exported Candidate Information"
@@ -210,7 +1854,7 @@
     {
       "Kind": "code",
       "Section": "Retrieving Exported Candidate Information",
-      "Anchor": "retrieving-exported-candidate-information",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Retrieving Exported Candidate Information"
@@ -222,7 +1866,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -234,7 +1878,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -246,7 +1890,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -258,7 +1902,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -270,7 +1914,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -282,7 +1926,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -294,7 +1938,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -306,7 +1950,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -318,7 +1962,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -330,7 +1974,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -342,7 +1986,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -354,7 +1998,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Request"
@@ -393,7 +2037,7 @@
           {
             "Text": "StubProfile",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -505,7 +2149,7 @@
           {
             "Text": "Requester",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -542,7 +2186,7 @@
     {
       "Kind": "table",
       "Section": "Response Body Fields",
-      "Anchor": "response-body-fields-1",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Response Body Fields"
@@ -569,7 +2213,7 @@
           {
             "Text": "StubProfile",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -703,7 +2347,7 @@
           {
             "Text": "Requester",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -740,7 +2384,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Response"
@@ -752,7 +2396,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Response"
@@ -764,7 +2408,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Exported Candidates",
         "Sample Response"
@@ -893,7 +2537,7 @@
     {
       "Kind": "table",
       "Section": "Query Parameters",
-      "Anchor": "query-parameters-1",
+      "Anchor": "query-parameters-2",
       "SectionPath": [
         "Retrieving Closed Candidate Profiles",
         "Query Parameters"
@@ -1188,7 +2832,7 @@
           {
             "Text": "StubProfile",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1322,7 +2966,7 @@
           {
             "Text": "Requester",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester?view=li-lts-2026-11"
             ],
             "Values": []
           },

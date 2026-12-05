@@ -1,19 +1,20 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-module1-basics",
   "Title": "Module 1 - Basics",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/best-practices/secure-applications",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/developer-portal-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/create-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-lifecycle",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-module1-basics",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-module4-upgrade-downgrade",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-faq",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-release-notes",
@@ -38,7 +39,16 @@
       "Section": "Module 1 - Basics",
       "Anchor": "module-1---basics",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Module 1 - Basics",
+      "Anchor": "module-1---basics",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
@@ -290,9 +300,81 @@
       "Rows": []
     },
     {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Step 3: Make API Requests",
+        "Sample request"
+      ],
+      "Text": "The posting API is write-only; don\u0027t use GET /rest/simpleJobPostings to test an access token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Step 3: Make API Requests",
+        "Sample request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/simpleJobPostings:batchCreate\nAuthorization: Bearer {access_token}\nLinkedIn-Version: 202611\nContent-Type: application/json",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Step 3: Make API Requests",
+        "Sample request"
+      ],
+      "Text": "This is the header portion of a batch request, not a complete request. Build an elements array using Create jobs. To submit one posting, send an elements array with one posting object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Step 3: Make API Requests",
+        "Sample request"
+      ],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Step 3: Make API Requests",
+        "Sample request"
+      ],
+      "Text": "Don\u0027t send a posting just to check authentication, and don\u0027t reuse a REST.li method header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error handling",
+      "Anchor": "error-handling",
+      "SectionPath": [
+        "Step 3: Make API Requests",
+        "Error handling"
+      ],
+      "Text": "Use the posting error guidance to distinguish request failures from per-entry results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 3: Make API Requests",
         "Sample Request"
@@ -304,7 +386,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 3: Make API Requests",
         "Sample Request"
@@ -316,7 +398,7 @@
     {
       "Kind": "text",
       "Section": "401 Unauthorized",
-      "Anchor": "401-unauthorized",
+      "Anchor": "",
       "SectionPath": [
         "Step 3: Make API Requests",
         "Error Handling",
@@ -329,7 +411,7 @@
     {
       "Kind": "text",
       "Section": "401 Unauthorized",
-      "Anchor": "401-unauthorized",
+      "Anchor": "",
       "SectionPath": [
         "Step 3: Make API Requests",
         "Error Handling",

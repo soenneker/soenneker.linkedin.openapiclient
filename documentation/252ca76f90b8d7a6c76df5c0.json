@@ -1,32 +1,30 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions",
   "Title": "Sync Interactions",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/query-tunneling",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/shared/breaking-change-policy",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/migrations/query-tunneling-migration",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-error-handling",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-resumes",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning-announcement"
@@ -37,6 +35,37 @@
       "Section": "Sync Interactions",
       "Anchor": "sync-interactions",
       "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Interactions",
+      "Anchor": "sync-interactions",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner migrating interaction sync, use the Sync interactions reference and REST.li to REST migration guide. Keep syncing historical data when a customer first activates CRM Connect and keep your ACL setup, but use the reference for REST requests and keyed results. The April REST.li workflow remains available for comparison.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update interactions",
+      "Anchor": "create-or-update-interactions",
+      "SectionPath": [
+        "Create or update interactions"
+      ],
+      "Text": "Complete CRM customer onboarding and use the same client-credentials authentication as your existing CRM Connect integration. Keep CRM ACL setup.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update interactions",
+      "Anchor": "create-or-update-interactions",
+      "SectionPath": [
+        "Create or update interactions"
+      ],
       "Text": "Interactions include any means by which a candidate has interacted with a recruiter, a candidate has interacted with a company, or a recruiter has updated a candidate\u2019s profile within the Talent CRM system (e.g., recruiter tags and notes). All of the interactions that fall into these categories should be sent via the Middleware Platform whenever they are created or updated in your CRM system. When a customer activates CRM Connect for the first time, you must sync all of their historical data to LinkedIn to power the integration.",
       "Headers": [],
       "Rows": []
@@ -44,7 +73,7 @@
     {
       "Kind": "text",
       "Section": "Prerequisites and Requirements",
-      "Anchor": "prerequisites-and-requirements",
+      "Anchor": "",
       "SectionPath": [
         "Prerequisites and Requirements"
       ],
@@ -55,7 +84,7 @@
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -88,7 +117,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -99,7 +128,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -110,7 +139,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "API Endpoint"
       ],
@@ -121,7 +150,7 @@
     {
       "Kind": "table",
       "Section": "Sync Interactions API Query String Parameters",
-      "Anchor": "sync-interactions-api-query-string-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Sync Interactions API Query String Parameters"
       ],
@@ -204,11 +233,23 @@
     {
       "Kind": "text",
       "Section": "Sync Interactions via Batch Update",
-      "Anchor": "sync-interactions-via-batch-update",
+      "Anchor": "",
       "SectionPath": [
         "Sync Interactions via Batch Update"
       ],
       "Text": "Perform HTTP PUT on the /tcrmInteractions endpoint to send talent CRM interactions to LinkedIn. Batch requests require the x-restli-method: batch_update header. Multiple records can be sent in a single API request as indicated in the example below.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync Interactions API Request Body Fields",
+      "Anchor": "sync-interactions-api-request-body-fields",
+      "SectionPath": [
+        "Sync Interactions via Batch Update",
+        "Sync Interactions API Request Body Fields"
+      ],
+      "Text": "Use the REST request fields for interaction updates. accessRestricted does not replace ACL configuration or assignee synchronization.",
       "Headers": [],
       "Rows": []
     },
@@ -281,7 +322,7 @@
           {
             "Text": "Flag indicating whether the interaction is restricted by ACL. If true, the pipeline is only accessible to a set of Recruiter users specified via ACLs. If false, the interaction is accessible to all Recruiter users. (Default value: false)",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -491,7 +532,7 @@
     {
       "Kind": "code",
       "Section": "Sample Sync Interactions API Request",
-      "Anchor": "sample-sync-interactions-api-request",
+      "Anchor": "",
       "SectionPath": [
         "Sync Interactions via Batch Update",
         "Sample Sync Interactions API Request"
@@ -503,12 +544,23 @@
     {
       "Kind": "code",
       "Section": "Sample API Response",
-      "Anchor": "sample-api-response",
+      "Anchor": "",
       "SectionPath": [
         "Sync Interactions via Batch Update",
         "Sample API Response"
       ],
       "Text": "{\n    \u0022results\u0022: {\n        \u0022dataProvider=PARTNER\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0026tcrmInteractionId=tcrmInteractionId456\u0022: {\n            \u0022status\u0022: 204\n        },\n        \u0022dataProvider=PARTNER\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0026tcrmInteractionId=tcrmInteractionId123\u0022: {\n            \u0022status\u0022: 204\n        }\n    },\n    \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete Interactions",
+      "Anchor": "delete-interactions",
+      "SectionPath": [
+        "Delete Interactions"
+      ],
+      "Text": "Use POST /rest/interactions:batchDelete with keys in the JSON body.",
       "Headers": [],
       "Rows": []
     },
@@ -526,7 +578,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Interactions Request",
-      "Anchor": "sample-delete-interactions-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Interactions",
         "Sample Delete Interactions Request"
@@ -538,7 +590,7 @@
     {
       "Kind": "text",
       "Section": "Sample DELETE Interactions Response Body",
-      "Anchor": "sample-delete-interactions-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Delete Interactions",
         "Sample DELETE Interactions Response Body"
@@ -550,7 +602,7 @@
     {
       "Kind": "code",
       "Section": "Sample DELETE Interactions Response Body",
-      "Anchor": "sample-delete-interactions-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Delete Interactions",
         "Sample DELETE Interactions Response Body"

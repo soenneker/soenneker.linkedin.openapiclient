@@ -1,0 +1,1172 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+  "Title": "Talent APIs: migration from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-history",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/retrieve-crm-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-\u0026-location-lookup",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/application-secret-management",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-configurations-api",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integrations-api",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/developer-applications-security",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-application-lifecycle-actions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-companies",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-geo-locations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipeline-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-posting-tasks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Talent APIs: migration from REST.li to REST",
+      "Anchor": "talent-apis-migration-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn Talent Solutions partner, use the API references and migration guides on this page to plan your migration to REST. Each API reference specifies the applicable API version.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Talent APIs: migration from REST.li to REST",
+      "Anchor": "talent-apis-migration-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Talent APIs: migration from REST.li to REST",
+      "Anchor": "talent-apis-migration-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Action required: migrate your Talent REST.li APIs to REST. This requirement applies to both unversioned (/v2/) and versioned (/rest/) REST.li APIs. Update your integration\u0027s request and response handling as described in the migration guide for each API. Setting LinkedIn-Version to 202611 alone does not complete the migration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Talent APIs: migration from REST.li to REST",
+      "Anchor": "talent-apis-migration-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Talent APIs: migration from REST.li to REST",
+      "Anchor": "talent-apis-migration-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Migrate your REST.li APIs to REST by July 31, 2028. Versioned REST.li APIs remain subject to the API version sunset dates, which may be earlier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Talent APIs: migration from REST.li to REST",
+      "Anchor": "talent-apis-migration-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The following tables list Talent APIs by program, with links to their API documentation and migration guides. APIs shared across programs appear under each applicable program. Developer application management APIs are listed separately.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Recruiter System Connect (RSC)",
+      "Anchor": "recruiter-system-connect-rsc",
+      "SectionPath": [
+        "Recruiter System Connect (RSC)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "API documentation",
+        "Migration guide"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "/jobRequisitions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job requisitions API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job requisitions",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/jobRequisitionStages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job requisition stages API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job requisition stages",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/candidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Candidates API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/candidateNotes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Candidate notes API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Candidate notes",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/applications",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Applications API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Applications",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/applicationStages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Application stages API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Application stages",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/applicationInterviewFeedbacks",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Application interview feedbacks API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Application interview feedbacks",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/attachments",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Attachments API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Attachments",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/exportedApplicationEvaluation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Exported application evaluation API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Exported application evaluation",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/exportedApplicationStages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Exported application stages API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable \u2014 new API; no REST.li predecessor",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/exportedCandidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Exported candidates API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Exported candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/seatsV2",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Seats V2 API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders?view=li-lts-2026-11\u0026preserve-view=true#find-seatholders-with-rest"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Seats V2",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/simpleJobPostings",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Simple job postings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Simple job postings",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/jobPostingStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job posting status API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11\u0026preserve-view=true#check-job-posting-statuses"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job posting status",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/integrations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integrations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integrations-api?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Integrations",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/integrationConfigurations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration configurations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-configurations-api?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Integration configurations",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/mailStubs",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Mail stubs API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/mail-stubs?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Mail stubs",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/conversationEvents",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "InMail history API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Conversation events",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/hireMediaUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resume upload URL API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Resume upload URL",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "CRM Connect",
+      "Anchor": "crm-connect",
+      "SectionPath": [
+        "CRM Connect"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "API documentation",
+        "Migration guide"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "/jobRequisitions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job requisitions API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job requisitions",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/jobRequisitionStages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job requisition stages API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job requisition stages",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/candidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Candidates API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/applications",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Applications API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Applications",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/exportedCandidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Exported candidates API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/retrieve-crm-exported-candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Exported candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/seatsV2",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Seats V2 API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders?view=li-lts-2026-11\u0026preserve-view=true#find-seatholders-with-rest"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Seats V2",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/integrations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integrations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integrations-api?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Integrations",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/integrationConfigurations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration configurations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-configurations-api?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Integration configurations",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/pipelines",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Pipelines API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/pipelines?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Pipelines",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipelines?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/mailStubs",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Mail stubs API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/mail-stubs?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Mail stubs",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/interactions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Interactions API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Interactions",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/interactions?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/candidatePipelines",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Candidate pipelines API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Candidate pipelines",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipelines?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/candidatePipelineStages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Candidate pipeline stages API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Candidate pipeline stages",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/candidate-pipeline-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/pipelineStages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Pipeline stages API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Pipeline stages",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipeline-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/conversationEvents",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CRM InMail history API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-history?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Conversation events",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/hireMediaUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resume upload URL API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Resume upload URL",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Apply Connect",
+      "Anchor": "apply-connect",
+      "SectionPath": [
+        "Apply Connect"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "API documentation",
+        "Migration guide"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "/simpleJobPostings",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Simple job postings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Simple job postings",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/jobPostingStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job posting status API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11\u0026preserve-view=true#check-job-posting-statuses"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job posting status",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/integrations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integrations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integrations-api?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Integrations",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/integrationConfigurations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration configurations API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-configurations-api?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Integration configurations",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/jobApplicationLifecycleActions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job application status updates API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job application lifecycle actions",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-application-lifecycle-actions?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Job Posting",
+      "Anchor": "job-posting",
+      "SectionPath": [
+        "Job Posting"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "API documentation",
+        "Migration guide"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "/simpleJobPostings",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Simple job postings API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Simple job postings",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/jobPostingStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job posting status API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status?view=li-lts-2026-11\u0026preserve-view=true#check-job-posting-statuses"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job posting status",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/jobPostingCompanies",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Company and location lookup APIs",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-\u0026-location-lookup?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job posting companies",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-companies?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/jobPostingGeoLocations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Company and location lookup APIs",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-\u0026-location-lookup?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job posting geo locations",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-geo-locations?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/simpleJobPostingTasks",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Job operation task status API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Simple job posting tasks",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-posting-tasks?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Developer application management",
+      "Anchor": "developer-application-management",
+      "SectionPath": [
+        "Developer application management"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "API documentation",
+        "Migration guide"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "/developerApplicationsSecurity",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Application secret management API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/application-secret-management?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Developer applications security",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/developer-applications-security?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,14 +1,12 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
   "Title": "API Overview",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
-    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/close-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/create-jobs",
@@ -26,6 +24,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
@@ -89,14 +88,23 @@
       "Section": "API Overview",
       "Anchor": "api-overview",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Overview",
+      "Anchor": "api-overview",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
       "Section": "Job Posting API Schema",
-      "Anchor": "job-posting-api-schema",
+      "Anchor": "",
       "SectionPath": [
         "Job Posting API Schema"
       ],
@@ -107,7 +115,7 @@
     {
       "Kind": "text",
       "Section": "Job Posting API Schema",
-      "Anchor": "job-posting-api-schema",
+      "Anchor": "",
       "SectionPath": [
         "Job Posting API Schema"
       ],
@@ -118,7 +126,7 @@
     {
       "Kind": "text",
       "Section": "Job Posting API Schema",
-      "Anchor": "job-posting-api-schema",
+      "Anchor": "",
       "SectionPath": [
         "Job Posting API Schema"
       ],
@@ -129,7 +137,7 @@
     {
       "Kind": "text",
       "Section": "Job Posting Operations",
-      "Anchor": "job-posting-operations",
+      "Anchor": "",
       "SectionPath": [
         "Job Posting Operations"
       ],
@@ -140,7 +148,7 @@
     {
       "Kind": "text",
       "Section": "Job Posting Operations",
-      "Anchor": "job-posting-operations",
+      "Anchor": "",
       "SectionPath": [
         "Job Posting Operations"
       ],
@@ -151,7 +159,7 @@
     {
       "Kind": "text",
       "Section": "Job Posting Operations",
-      "Anchor": "job-posting-operations",
+      "Anchor": "",
       "SectionPath": [
         "Job Posting Operations"
       ],
@@ -162,7 +170,7 @@
     {
       "Kind": "text",
       "Section": "Job Posting Operations",
-      "Anchor": "job-posting-operations",
+      "Anchor": "",
       "SectionPath": [
         "Job Posting Operations"
       ],
@@ -173,7 +181,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "API Endpoint"
@@ -185,7 +193,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "API Endpoint"
@@ -197,7 +205,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "API Endpoint"
@@ -209,7 +217,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "API Authorization"
@@ -221,7 +229,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "API Authorization"
@@ -233,7 +241,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "API Authorization"
@@ -245,7 +253,7 @@
     {
       "Kind": "table",
       "Section": "API Throttling",
-      "Anchor": "api-throttling",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "API Throttling"
@@ -285,7 +293,7 @@
     {
       "Kind": "text",
       "Section": "API Throttling",
-      "Anchor": "api-throttling",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "API Throttling"
@@ -297,7 +305,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "Sample Request Body"
@@ -309,7 +317,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request Body",
-      "Anchor": "sample-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "Sample Request Body"
@@ -321,12 +329,5291 @@
     {
       "Kind": "text",
       "Section": "Continue RSC Development",
-      "Anchor": "continue-rsc-development",
+      "Anchor": "",
       "SectionPath": [
         "Post Jobs on LinkedIn",
         "Continue RSC Development"
       ],
       "Text": "In case you are building with RSC program, you can continue developing the remaining modules using RSC Sync Candidates",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Continue RSC Development",
+      "Anchor": "",
+      "SectionPath": [
+        "Post Jobs on LinkedIn",
+        "Continue RSC Development"
+      ],
+      "Text": "As a LinkedIn partner, use simpleJobPostings:batchCreate to submit asynchronous job posting operations in a batch. To submit one posting, send a batch with one element.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "If you use REST.li, review the REST.li to REST migration comparison before updating your job posting integration.\nUse an OAuth 2.0 access token obtained through the client credentials flow (2-legged OAuth).\nYour application must have access to the API; authentication alone does not establish access.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "The examples use API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OAuth 2.0 access token",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The authentication credential for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The example API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type, required when the request has a body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Submit job postings in a batch",
+      "Anchor": "submit-job-postings-in-a-batch",
+      "SectionPath": [
+        "Submit job postings in a batch"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/simpleJobPostings:batchCreate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Submit job postings in a batch",
+      "Anchor": "submit-job-postings-in-a-batch",
+      "SectionPath": [
+        "Submit job postings in a batch"
+      ],
+      "Text": "The example request uses LinkedIn-Version: 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Submit job postings in a batch",
+      "Anchor": "submit-job-postings-in-a-batch",
+      "SectionPath": [
+        "Submit job postings in a batch"
+      ],
+      "Text": "The batch request model is an object with an elements array containing up to 100 asynchronous job posting operations. Match each result to the request element at the same array position, not by external job ID.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Submit job postings in a batch",
+      "Anchor": "submit-job-postings-in-a-batch",
+      "SectionPath": [
+        "Submit job postings in a batch"
+      ],
+      "Text": "Required fields, dependencies between fields, and defaults remain unverified for this version. Omitting a field, sending null, sending an empty array or object, and sending zero are different inputs; which combinations the API accepts remains unverified.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Submit job postings in a batch",
+      "Anchor": "submit-job-postings-in-a-batch",
+      "SectionPath": [
+        "Submit job postings in a batch"
+      ],
+      "Text": "Refer to the migration comparison for request and response changes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request",
+      "Anchor": "request",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/simpleJobPostings:batchCreate\nLinkedIn-Version: 202611",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request",
+      "Anchor": "request",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request"
+      ],
+      "Text": "The body is a JSON object with an elements array of posting objects. Whether the body or elements can be omitted, and whether an empty array is accepted, remain unverified.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request",
+      "Anchor": "request",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request"
+      ],
+      "Text": "Refer to the request fields for this operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Example request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/simpleJobPostings:batchCreate\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022elements\u0022: [\n    {\n      \u0022integrationContext\u0022: \u0022{integrationContext}\u0022,\n      \u0022companyApplyUrl\u0022: \u0022{companyApplyUrl}\u0022,\n      \u0022externalJobPostingId\u0022: \u0022{externalJobPostingId}\u0022,\n      \u0022jobPostingOperationType\u0022: \u0022CREATE\u0022,\n      \u0022title\u0022: \u0022{title}\u0022,\n      \u0022description\u0022: \u0022{description}\u0022,\n      \u0022listedAt\u0022: \u00220\u0022,\n      \u0022location\u0022: \u0022{location}\u0022,\n      \u0022categories\u0022: [\n        \u0022{categories}\u0022\n      ],\n      \u0022skillsDescription\u0022: \u0022{skillsDescription}\u0022,\n      \u0022companyJobCode\u0022: \u0022{companyJobCode}\u0022,\n      \u0022workplaceTypes\u0022: [\n        \u0022ONSITE\u0022\n      ],\n      \u0022industries\u0022: [\n        \u0022{industries}\u0022\n      ],\n      \u0022employmentStatus\u0022: \u0022FULL_TIME\u0022,\n      \u0022experienceLevel\u0022: \u0022{experienceLevel}\u0022,\n      \u0022trackingPixelUrl\u0022: \u0022{trackingPixelUrl}\u0022,\n      \u0022companyName\u0022: \u0022{companyName}\u0022,\n      \u0022companyPageUrl\u0022: \u0022{companyPageUrl}\u0022,\n      \u0022expireAt\u0022: \u00220\u0022,\n      \u0022listingType\u0022: \u0022BASIC\u0022,\n      \u0022alternateLocations\u0022: [\n        \u0022{alternateLocations}\u0022\n      ],\n      \u0022payForPerformanceTotalBudget\u0022: {\n        \u0022currencyCode\u0022: \u0022{currencyCode}\u0022,\n        \u0022amount\u0022: \u0022{amount}\u0022\n      },\n      \u0022company\u0022: \u0022{company}\u0022,\n      \u0022partnerJobCampaignId\u0022: \u0022{partnerJobCampaignId}\u0022,\n      \u0022compensation\u0022: {\n        \u0022compensations\u0022: [\n          {\n            \u0022period\u0022: \u0022YEARLY\u0022,\n            \u0022type\u0022: \u0022BASE_SALARY\u0022,\n            \u0022value\u0022: {\n              \u0022range\u0022: {\n                \u0022start\u0022: {\n                  \u0022amount\u0022: \u0022{amount}\u0022,\n                  \u0022currencyCode\u0022: \u0022{currencyCode}\u0022\n                },\n                \u0022end\u0022: {\n                  \u0022amount\u0022: \u0022{amount}\u0022,\n                  \u0022currencyCode\u0022: \u0022{currencyCode}\u0022\n                }\n              }\n            }\n          }\n        ],\n        \u0022visible\u0022: false\n      },\n      \u0022locationGeoId\u0022: \u00220\u0022,\n      \u0022alternateLocationGeoIds\u0022: [\n        \u00220\u0022\n      ],\n      \u0022partnerRequisitionId\u0022: \u0022{partnerRequisitionId}\u0022,\n      \u0022availability\u0022: \u0022PUBLIC\u0022,\n      \u0022contract\u0022: \u0022{contract}\u0022,\n      \u0022posterEmail\u0022: \u0022{posterEmail}\u0022,\n      \u0022showPosterInfo\u0022: false,\n      \u0022onsiteApplyConfiguration\u0022: {\n        \u0022questions\u0022: {\n          \u0022contactInformationQuestions\u0022: {\n            \u0022customQuestions\u0022: [\n              {\n                \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                \u0022questionDetails\u0022: {\n                  \u0022dateQuestionDetails\u0022: {}\n                },\n                \u0022required\u0022: false,\n                \u0022questionText\u0022: \u0022{questionText}\u0022,\n                \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                \u0022prerequisiteQuestionResponse\u0022: {\n                  \u0022prerequisiteQuestion\u0022: {},\n                  \u0022prerequisiteResponse\u0022: {}\n                }\n              }\n            ],\n            \u0022middleNameQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n            \u0022cellphoneNumberQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n            \u0022locationQuestionRequirement\u0022: \u0022REQUIRED\u0022\n          },\n          \u0022resumeQuestions\u0022: {\n            \u0022customQuestions\u0022: [\n              {\n                \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                \u0022questionDetails\u0022: {\n                  \u0022dateQuestionDetails\u0022: {}\n                },\n                \u0022required\u0022: false,\n                \u0022questionText\u0022: \u0022{questionText}\u0022,\n                \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                \u0022prerequisiteQuestionResponse\u0022: {\n                  \u0022prerequisiteQuestion\u0022: {},\n                  \u0022prerequisiteResponse\u0022: {}\n                }\n              }\n            ],\n            \u0022resumeQuestionRequirement\u0022: \u0022REQUIRED\u0022\n          },\n          \u0022coverLetterQuestions\u0022: {\n            \u0022customQuestions\u0022: [\n              {\n                \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                \u0022questionDetails\u0022: {\n                  \u0022dateQuestionDetails\u0022: {}\n                },\n                \u0022required\u0022: false,\n                \u0022questionText\u0022: \u0022{questionText}\u0022,\n                \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                \u0022prerequisiteQuestionResponse\u0022: {\n                  \u0022prerequisiteQuestion\u0022: {},\n                  \u0022prerequisiteResponse\u0022: {}\n                }\n              }\n            ],\n            \u0022coverLetterQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n            \u0022textCoverLetterQuestionRequirement\u0022: \u0022REQUIRED\u0022\n          },\n          \u0022voluntarySelfIdentificationQuestions\u0022: {\n            \u0022customQuestions\u0022: [\n              {\n                \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                \u0022questionDetails\u0022: {\n                  \u0022dateQuestionDetails\u0022: {}\n                },\n                \u0022required\u0022: false,\n                \u0022questionText\u0022: \u0022{questionText}\u0022,\n                \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                \u0022prerequisiteQuestionResponse\u0022: {\n                  \u0022prerequisiteQuestion\u0022: {},\n                  \u0022prerequisiteResponse\u0022: {}\n                }\n              }\n            ],\n            \u0022disabilityQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n            \u0022genderQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n            \u0022raceQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n            \u0022veteranStatusQuestionRequirement\u0022: \u0022REQUIRED\u0022\n          },\n          \u0022educationQuestions\u0022: {\n            \u0022customQuestions\u0022: [\n              {\n                \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                \u0022questionDetails\u0022: {\n                  \u0022dateQuestionDetails\u0022: {}\n                },\n                \u0022required\u0022: false,\n                \u0022questionText\u0022: \u0022{questionText}\u0022,\n                \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                \u0022prerequisiteQuestionResponse\u0022: {\n                  \u0022prerequisiteQuestion\u0022: {},\n                  \u0022prerequisiteResponse\u0022: {}\n                }\n              }\n            ],\n            \u0022educationExperienceQuestionSet\u0022: {\n              \u0022customQuestions\u0022: [\n                {\n                  \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                  \u0022required\u0022: false,\n                  \u0022questionText\u0022: \u0022{questionText}\u0022,\n                  \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                  \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                  \u0022prerequisiteQuestionResponse\u0022: {}\n                }\n              ],\n              \u0022repeatLimit\u0022: 0,\n              \u0022minRequired\u0022: 0,\n              \u0022schoolQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n              \u0022datesAttendedQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n              \u0022cityQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n              \u0022degreeQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n              \u0022fieldOfStudyQuestionRequirement\u0022: \u0022REQUIRED\u0022\n            }\n          },\n          \u0022workQuestions\u0022: {\n            \u0022customQuestions\u0022: [\n              {\n                \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                \u0022questionDetails\u0022: {\n                  \u0022dateQuestionDetails\u0022: {}\n                },\n                \u0022required\u0022: false,\n                \u0022questionText\u0022: \u0022{questionText}\u0022,\n                \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                \u0022prerequisiteQuestionResponse\u0022: {\n                  \u0022prerequisiteQuestion\u0022: {},\n                  \u0022prerequisiteResponse\u0022: {}\n                }\n              }\n            ],\n            \u0022workExperienceQuestionSet\u0022: {\n              \u0022customQuestions\u0022: [\n                {\n                  \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                  \u0022required\u0022: false,\n                  \u0022questionText\u0022: \u0022{questionText}\u0022,\n                  \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                  \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                  \u0022prerequisiteQuestionResponse\u0022: {}\n                }\n              ],\n              \u0022repeatLimit\u0022: 0,\n              \u0022minRequired\u0022: 0,\n              \u0022titleQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n              \u0022employmentDatesQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n              \u0022cityQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n              \u0022companyQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n              \u0022descriptionQuestionRequirement\u0022: \u0022REQUIRED\u0022\n            }\n          },\n          \u0022additionalQuestions\u0022: {\n            \u0022customQuestionSets\u0022: [\n              {\n                \u0022questions\u0022: [\n                  {\n                    \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                    \u0022required\u0022: false,\n                    \u0022questionText\u0022: \u0022{questionText}\u0022,\n                    \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                    \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                    \u0022prerequisiteQuestionResponse\u0022: {}\n                  }\n                ],\n                \u0022repeatLimit\u0022: 0\n              }\n            ]\n          },\n          \u0022extraQuestionsWrapper\u0022: {\n            \u0022voluntarySelfIdentificationQuestions\u0022: [\n              {\n                \u0022customQuestions\u0022: [\n                  {\n                    \u0022partnerQuestionIdentifier\u0022: \u0022{partnerQuestionIdentifier}\u0022,\n                    \u0022required\u0022: false,\n                    \u0022questionText\u0022: \u0022{questionText}\u0022,\n                    \u0022helpMessage\u0022: \u0022{helpMessage}\u0022,\n                    \u0022expandedHelpMessage\u0022: \u0022{expandedHelpMessage}\u0022,\n                    \u0022prerequisiteQuestionResponse\u0022: {}\n                  }\n                ],\n                \u0022disabilityQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n                \u0022genderQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n                \u0022raceQuestionRequirement\u0022: \u0022REQUIRED\u0022,\n                \u0022veteranStatusQuestionRequirement\u0022: \u0022REQUIRED\u0022\n              }\n            ]\n          }\n        },\n        \u0022jobApplicationWebhookUrl\u0022: \u0022{jobApplicationWebhookUrl}\u0022,\n        \u0022preApplyDataSyncTypes\u0022: [\n          \u0022CONTACT_INFO\u0022\n        ],\n        \u0022partnerJobCode\u0022: \u0022{partnerJobCode}\u0022,\n        \u0022onsiteApplyOptOut\u0022: false\n      },\n      \u0022paidFeatures\u0022: [\n        \u0022RECOMMENDED_CANDIDATES\u0022\n      ],\n      \u0022jobPackageName\u0022: \u0022{jobPackageName}\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request schemas",
+      "Anchor": "request-schemas",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas"
+      ],
+      "Text": "These tables describe each posting object inside the batch elements array.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request schemas",
+      "Anchor": "request-schemas",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas"
+      ],
+      "Text": "Not established in the Required column means that whether the field is required is unknown, not that it is optional. Statements about required fields, dependencies between fields, defaults, and validation remain unverified for this version. Nested requirements apply only within an object, array item, or map value that you provide; they do not require you to send the parent or a nonempty collection.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request schemas",
+      "Anchor": "request-schemas",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas"
+      ],
+      "Text": "Start with the posting fields, then follow the nested types for compensation and onsite applications.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleJobPosting schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simplejobposting-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleJobPosting schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A request to create a job posting. Depending on the data here (in particular availability), creating a SimpleJobPosting may cause a publicly-visible job to be created in the jobs database.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleJobPosting schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simplejobposting-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleJobPosting schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field identifies which ATS integration submitted this SimpleJobPosting. URN-typed string, for example, \u0022urn:li:company:...\u0022, \u0022urn:li:contract:...\u0022, or \u0022urn:li:organization:...\u0022. Among this field, company, and companyName, at least one must be provided; if more than one is provided, they are evaluated in this order: integrationContext, company, companyName.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "companyApplyUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies where to redirect applicants in order to apply for the job.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the unique job posting ID within the partner\u0027s system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobPostingOperationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the type of operation to be applied. The response id is a task id used later to poll the status of the job posting operation. The declared enum values are UNKNOWN, CREATE, UPDATE, RENEW, CLOSE, UPGRADE, DOWNGRADE; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "title",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the title of this job posting.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "description",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the description of the job posting.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "listedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the time the job posting was added to the partner\u0027s system (UTC epoch milliseconds). The value is a 64-bit integer serialized as a JSON string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the free-form job location text; normalized geo IDs are carried in separate fields.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "categories",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the duties specific to a job (for example, Accounting, Marketing, Sales). This remains a string because the REST examples and partner payloads use display labels rather than JobFunction symbols.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "skillsDescription",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the description of desired skills and experiences.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "companyJobCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the unique job posting ID within the company\u0027s system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "workplaceTypes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the workplace nature of the job. Accepted values are ONSITE, REMOTE, and HYBRID, sent as plain strings. Any other value is rejected.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "industries",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the industries the job or company is considered part of. URN-typed strings, for example, \u0022urn:li:industry:{industry_id}\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "employmentStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the job classification, such as full-time, part-time, or internship. The earlier contract documents FULL_TIME when omitted; the corresponding behavior for this version remains unverified. The declared enum values are UNKNOWN, FULL_TIME, PART_TIME, CONTRACT, TEMPORARY, INTERNSHIP, VOLUNTEER, OTHER, TEST; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "experienceLevel",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the desired experience level, represented as a string. The model does not constrain it to an enumerated list; accepted values remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "trackingPixelUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the URL for the tracking pixel embedded in the job description page.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "companyName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the company name this job posting is created for. Only for companies without a LinkedIn account (and therefore no company URN); job postings using this field are limited-listing only.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "companyPageUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the URL of the customer\u0027s LinkedIn Company Page they would like their jobs posted to.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "expireAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the date when a job should expire and no longer be available to users (UTC epoch milliseconds). Must be greater than the current date. The value is a 64-bit integer serialized as a JSON string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "listingType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the job listing type. The earlier contract documents BASIC when omitted; premium-job requirements and omission behavior for this version remain unverified. The declared enum values are UNKNOWN, BASIC, PREMIUM; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "alternateLocations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the alternate locations for the job. These remain free-form strings for parity with location; normalized geo IDs are carried separately in alternateLocationGeoIds.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "payForPerformanceTotalBudget",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the total budget for a pay-for-performance job. Provide payForPerformanceTotalBudget directly on the posting object, not inside a budget wrapper.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PayForPerformanceTotalBudget",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "company",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the company this job posting is created for. Required if companyName is not provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "partnerJobCampaignId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the partner job campaign this job posting belongs to. Only required for RAA jobs.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "compensation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the compensation information provided by the job poster.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PosterProvidedCompensation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locationGeoId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the job\u0027s location\u0027s geoId provided by Geo API. The value is a 64-bit integer serialized as a JSON string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "alternateLocationGeoIds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the alternate locations\u0027 geoIds provided by Geo API, used for multiplexing. Each item is a 64-bit integer serialized as a JSON string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "partnerRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the unique ID of the job requisition this job posting belongs to. Required for RSC customers who sync requisitions through RSC integration.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "availability",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the audience for the job posting. The earlier contract documents PUBLIC when omitted; the corresponding behavior for this version remains unverified. The declared enum values are UNKNOWN, PUBLIC, INTERNAL; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "contract",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the contract URN with the ID of the client\u0027s LinkedIn Recruiter contract to which the job will be posted (and charged). Required for PREMIUM jobs; a request without it ends up as a basic job.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "posterEmail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the email address of the LinkedIn member on whose behalf the job will be posted. If omitted, defaults to the job poster set by the client in LinkedIn Recruiter.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "showPosterInfo",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This setting controls whether the poster information appears on the job description page. The earlier contract documents false when omitted; omission behavior for this version remains unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "onsiteApplyConfiguration",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the information required from external systems (for example, ATS partners) to enable onsite job applications on LinkedIn. Can be applied to public jobs (including premium jobs).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OnsiteApplyConfiguration",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paidFeatures",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the paid features to enable, for example, RECOMMENDED_CANDIDATES, reflecting additional features purchased for this job. The declared enum values are UNKNOWN, RECOMMENDED_CANDIDATES; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobPackageName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the name of the job package this job posting is posted with. A job package bundles a set of properties and features applied to the job posting (duration, budget, auto refreshes, and so on).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "PayForPerformanceTotalBudget schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "payforperformancetotalbudget-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PayForPerformanceTotalBudget schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Total budget for a pay-for-performance job posting.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "PayForPerformanceTotalBudget schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "payforperformancetotalbudget-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PayForPerformanceTotalBudget schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "currencyCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the ISO 4217 currency code for the budget.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "amount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the decimal monetary amount represented as a string to preserve precision.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "PosterProvidedCompensation schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "posterprovidedcompensation-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PosterProvidedCompensation schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Compensation information for a job posting.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "PosterProvidedCompensation schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "posterprovidedcompensation-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PosterProvidedCompensation schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "compensations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the list of compensation details.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Compensation[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "visible",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This setting controls whether compensation information is shown on the job posting.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compensation schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "compensation-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "Compensation schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A single compensation entry.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compensation schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "compensation-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "Compensation schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "period",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the period in which compensation is paid. The declared enum values are UNKNOWN, YEARLY, MONTHLY, SEMIMONTHLY, QUARTERLY, BIWEEKLY, WEEKLY, DAILY, HOURLY, ONCE, MILE; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the type of compensation. The declared enum values are UNKNOWN, BASE_SALARY, TIPS, COMMISSION, PROFIT_SHARING, STOCK_OPTIONS, STOCK, BONUS, SIGN_ON_BONUS, OVER_TIME, OTHER; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the compensation amount (range or exact).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmountValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "MoneyAmountValue schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "moneyamountvalue-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MoneyAmountValue schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Represents a compensation value that can be either a range or an exact amount.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "MoneyAmountValue schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "moneyamountvalue-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MoneyAmountValue schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "range",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies a range of money amounts. Only one field of value is set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmountRange",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "exactAmount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies an exact money amount. Only one field of value is set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "MoneyAmountRange schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "moneyamountrange-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MoneyAmountRange schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A range of money amounts with a minimum and maximum.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "MoneyAmountRange schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "moneyamountrange-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MoneyAmountRange schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the minimum amount, which is included in the range.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the maximum amount, which is included in the range.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MoneyAmount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "MoneyAmount schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "moneyamount-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MoneyAmount schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A monetary amount with currency.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "MoneyAmount schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "moneyamount-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MoneyAmount schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "amount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the amount as a real number string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "currencyCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the ISO currency code (for example, \u0022USD\u0022).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "OnsiteApplyConfiguration schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "onsiteapplyconfiguration-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "OnsiteApplyConfiguration schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Partner-provided configuration required to enable onsite job applications on LinkedIn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "OnsiteApplyConfiguration schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "onsiteapplyconfiguration-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "OnsiteApplyConfiguration schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "questions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the application questions; when absent, only default contact questions are asked.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobApplicationWebhookUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the partner-owned webhook URL that receives job application data.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "preApplyDataSyncTypes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the applicant data sent before final submission; an empty list disables pre-apply data sync. The declared enum values are UNKNOWN, CONTACT_INFO; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "partnerJobCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the job identifier in the partner system, returned in application payloads.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "onsiteApplyOptOut",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies whether the job stays on off-site apply while Apply Connect is enabled. When true, the job stays off-site. When false or omitted, enabling Apply Connect switches the job to LinkedIn Easy Apply.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleTalentQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "The complete set of application questions offered for a job posting. If a section is null (or has no questions present), that section\u0027s questions are not asked.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleTalentQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "contactInformationQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the contact information section. When absent, only first name, last name, and email are collected.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestions.ContactInformationQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "resumeQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the resume section. When absent or empty, no resume questions are asked.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestions.ResumeQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "coverLetterQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the cover letter section. When absent or empty, no cover letter questions are asked.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestions.CoverLetterQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "voluntarySelfIdentificationQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the voluntary self-identification section. When absent or empty, no VSD questions are asked.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "VoluntarySelfIdentificationQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "educationQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the education section. When absent or empty, no education questions are asked.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestions.EducationQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "workQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the work history section. When absent or empty, no work questions are asked.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestions.WorkQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "additionalQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the additional custom question sets. When absent or empty, no additional questions are asked.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestions.AdditionalQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "extraQuestionsWrapper",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the additional question subsections. Only extra voluntary self-identification sections are supported. If null, or all inner arrays are empty, no extra subsections are asked.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ExtraQuestionsWrapper",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleTalentQuestions.ContactInformationQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionscontactinformationquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.ContactInformationQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Contact information questions beyond required first name, last name, and email.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleTalentQuestions.ContactInformationQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionscontactinformationquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.ContactInformationQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the custom questions rendered in the Contact Information section.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "middleNameQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether middle name is required, optional, or skipped. Defaults to skipped. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "cellphoneNumberQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether cellphone number is required, optional, or skipped. Defaults to optional. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "locationQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether location is required, optional, or skipped. Defaults to skipped. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleTalentQuestions.ResumeQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionsresumequestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.ResumeQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Questions rendered in the Resume section.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleTalentQuestions.ResumeQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionsresumequestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.ResumeQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the custom questions rendered in the Resume section.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "resumeQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether a resume file is required, optional, or skipped. Defaults to optional. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleTalentQuestions.CoverLetterQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionscoverletterquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.CoverLetterQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Questions rendered in the Cover Letter section.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleTalentQuestions.CoverLetterQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionscoverletterquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.CoverLetterQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the custom questions rendered in the Cover Letter section.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "coverLetterQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether a cover letter file is required, optional, or skipped. Defaults to optional. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "textCoverLetterQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether a text cover letter is required, optional, or skipped. Defaults to skipped. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "VoluntarySelfIdentificationQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "voluntaryselfidentificationquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "VoluntarySelfIdentificationQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "The Voluntary Self Identification (EEOC) question section. If null, or if all template questions are SKIP and no custom questions are present, no VSD questions will be asked.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "VoluntarySelfIdentificationQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "voluntaryselfidentificationquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "VoluntarySelfIdentificationQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the custom questions to add to this grouping, in addition to the templated EEOC questions below.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "disabilityQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the EEOC disability question is asked. Defaults to REQUIRED. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "genderQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the EEOC gender question is asked. Defaults to REQUIRED. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "raceQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the EEOC race question is asked. Defaults to REQUIRED. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "veteranStatusQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the EEOC veteran-status question is asked. Defaults to REQUIRED. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleTalentQuestions.EducationQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionseducationquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.EducationQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Questions rendered in the Education section.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleTalentQuestions.EducationQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionseducationquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.EducationQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the custom questions rendered in the Education section.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "educationExperienceQuestionSet",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the repeatable education experience question set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EducationExperienceQuestionSet",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "EducationExperienceQuestionSet schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "educationexperiencequestionset-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "EducationExperienceQuestionSet schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Repeatable education experience questions and their requirement levels.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "EducationExperienceQuestionSet schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "educationexperiencequestionset-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "EducationExperienceQuestionSet schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the custom questions included in each education experience response.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "repeatLimit",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the maximum number of education experience responses. Defaults to 3.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "minRequired",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the minimum required responses. Must not exceed repeatLimit and defaults to 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "schoolQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the School question is required, optional, or skipped. Defaults to required. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "datesAttendedQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the Dates Attended question is required, optional, or skipped. Defaults to required. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "cityQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the City question is required, optional, or skipped. Defaults to optional. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "degreeQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the Degree question is required, optional, or skipped. Defaults to optional. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "fieldOfStudyQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the Field of Study question is required, optional, or skipped. Defaults to optional. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleTalentQuestions.WorkQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionsworkquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.WorkQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Questions rendered in the Work History section.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleTalentQuestions.WorkQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionsworkquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.WorkQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the custom questions rendered in the Work History section.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "workExperienceQuestionSet",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the repeatable work experience question set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "WorkExperienceQuestionSet",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "WorkExperienceQuestionSet schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "workexperiencequestionset-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "WorkExperienceQuestionSet schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Repeatable work experience questions and their requirement levels.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "WorkExperienceQuestionSet schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "workexperiencequestionset-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "WorkExperienceQuestionSet schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the custom questions included in each work experience response.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "repeatLimit",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the maximum number of work experience responses. Defaults to 10.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "minRequired",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the minimum required responses. Must not exceed repeatLimit and defaults to 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "titleQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the Title question is required, optional, or skipped. Defaults to required. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "employmentDatesQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the Employment Dates question is required, optional, or skipped. Defaults to required. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "cityQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the City question is required, optional, or skipped. Defaults to optional. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "companyQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the Company question is required, optional, or skipped. Defaults to optional. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "descriptionQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the Description question is required, optional, or skipped. Defaults to optional. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleTalentQuestions.AdditionalQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionsadditionalquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.AdditionalQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Custom question sets rendered in the Additional Questions section.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleTalentQuestions.AdditionalQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestionsadditionalquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestions.AdditionalQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestionSets",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the repeatable custom question sets, in display order.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CustomQuestionSet[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "CustomQuestionSet schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "customquestionset-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "CustomQuestionSet schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A repeatable set of custom questions rendered in the Additional Questions section.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "CustomQuestionSet schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "customquestionset-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "CustomQuestionSet schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "questions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies one or more custom questions, in display order.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "repeatLimit",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the maximum number of times this question set can be answered. Defaults to 1.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "ExtraQuestionsWrapper schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "extraquestionswrapper-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "ExtraQuestionsWrapper schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "The container for additional question sets. Each set appears after its corresponding existing subsection on the job application form, with the same heading and treatment. Only voluntarySelfIdentificationQuestions is supported. If the container is null, or all inner arrays are empty, no extra subsections are asked.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ExtraQuestionsWrapper schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "extraquestionswrapper-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "ExtraQuestionsWrapper schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "voluntarySelfIdentificationQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the additional Voluntary Self Identification question sets. Each element renders as its own VSD subsection, appearing after the existing VSD subsection, all under the same \u0022Voluntary Self-Identification\u0022 heading. Input order is preserved; entries are independent of one another and of the primary voluntarySelfIdentificationQuestions section.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ExtraVoluntarySelfIdentificationQuestions[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "ExtraVoluntarySelfIdentificationQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "extravoluntaryselfidentificationquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "ExtraVoluntarySelfIdentificationQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "An additional voluntary self-identification (VSD) question section. It appears after the primary VSD subsection under the same heading, \u0022Voluntary Self-Identification\u0022. It has the same shape as VoluntarySelfIdentificationQuestions but is used only inside ExtraQuestionsWrapper, allowing multiple V4-compatible subsections. Unlike the primary section, its templated EEOC requirement fields default to SKIP: an omitted field means the question is not asked in this subsection.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ExtraVoluntarySelfIdentificationQuestions schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "extravoluntaryselfidentificationquestions-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "ExtraVoluntarySelfIdentificationQuestions schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "customQuestions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the custom questions to add to this subsection, in addition to the templated EEOC questions below.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleTalentQuestionDefinition[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "disabilityQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the EEOC disability question is asked in this subsection. Defaults to SKIP. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "genderQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the EEOC gender question is asked in this subsection. Defaults to SKIP. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "raceQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the EEOC race question is asked in this subsection. Defaults to SKIP. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "veteranStatusQuestionRequirement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the EEOC veteran-status question is asked in this subsection. Defaults to SKIP. The declared enum values are UNKNOWN, REQUIRED, OPTIONAL, SKIP; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleTalentQuestionDefinition schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestiondefinition-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestionDefinition schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "The information needed to create a custom TalentQuestion.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleTalentQuestionDefinition schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simpletalentquestiondefinition-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleTalentQuestionDefinition schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "partnerQuestionIdentifier",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the ID used by external systems to uniquely identify this question, for example, \u0027yearsOfJavaExperience\u0027. Used solely by partners; LinkedIn does not inspect this identifier.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "questionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the details needed for a member to answer this question, including which question type it is and any rendering and validation requirements.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SimpleQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the question is required to complete the application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "questionText",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the text to describe this question.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "helpMessage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the brief additional information available to the person being asked the question.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "expandedHelpMessage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the full additional information which displays after the person being asked the question chooses to See More.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "prerequisiteQuestionResponse",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field controls conditional display. If present, this question is displayed only when the prerequisite question is answered with the prerequisite response.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PrerequisiteQuestionResponse",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "SimpleQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simplequestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "The structural request model permits at most one question-details branch. Omit unused branch keys; do not send them as null. Whether any branch is required when the containing question is provided remains unverified.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "SimpleQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "simplequestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "SimpleQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "dateQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies a question where a date must be provided as the answer. It is one possible questionDetails branch; at most one branch may be present, and all may be absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DateQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "dateRangeQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies a question where a date range must be provided as the answer. It is one possible questionDetails branch; at most one branch may be present, and all may be absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DateRangeQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "documentQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies a question where a document must be provided as the answer. It is one possible questionDetails branch; at most one branch may be present, and all may be absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DocumentQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "multipleChoiceQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies a question where a multiple-choice selection must be provided as the answer. It is one possible questionDetails branch; at most one branch may be present, and all may be absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MultipleChoiceQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "numericQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies a question where a number must be provided as the answer. It is one possible questionDetails branch; at most one branch may be present, and all may be absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NumericQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "textQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies a question where text must be provided as the answer. It is one possible questionDetails branch; at most one branch may be present, and all may be absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "TextQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "readOnlyQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the read-only informational question; no answer is collected. It is one possible questionDetails branch; at most one branch may be present, and all may be absent.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ReadOnlyQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "DateQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "datequestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "DateQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A question that accepts a single date as its answer. This object has no fields in the request model.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "DateRangeQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "daterangequestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "DateRangeQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A question that accepts a start and end date as its answer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "DateRangeQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "daterangequestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "DateRangeQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "startLabel",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the label for the start date input. Defaults to \u0022From\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "endLabel",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the label for the end date input. Defaults to \u0022To\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "hideEndDateLabel",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the label for the control that hides and clears the end date input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "DocumentQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "documentquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "DocumentQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A question that requires a document upload as its answer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "DocumentQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "documentquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "DocumentQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "maximumSize",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the maximum attachment size in bytes. Defaults to 100 MB. The value is a 64-bit integer serialized as a JSON string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "acceptableFileExtensions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the accepted file extensions as a raw JSON array of strings, without a values wrapper. Business requirements, accepted item values and the effects of omission versus an empty array remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "MultipleChoiceQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "multiplechoicequestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MultipleChoiceQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A question answered by selecting one or more predefined choices.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "MultipleChoiceQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "multiplechoicequestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MultipleChoiceQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "choices",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the possible answers to the question.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MultipleChoiceQuestionDetails.MultipleChoiceAnswerOption[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "defaultValueSymbolicName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the symbolic name of the default answer from choices.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "favorableMultipleChoiceAnswer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the answers considered favorable for a preferred or required qualification.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FavorableMultipleChoiceAnswer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "preferredFormComponent",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the preferred component for rendering the choices. The declared enum values are UNKNOWN, CHECKBOXES, DROPDOWN, MULTILINE_TEXT, RADIO_BUTTONS, TEXT, TYPEAHEAD, BUTTONS; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "selectMultiple",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether the applicant may select more than one choice. Defaults to false.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "MultipleChoiceQuestionDetails.MultipleChoiceAnswerOption schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "multiplechoicequestiondetailsmultiplechoiceansweroption-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MultipleChoiceQuestionDetails.MultipleChoiceAnswerOption schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A possible answer to a multiple-choice question.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "MultipleChoiceQuestionDetails.MultipleChoiceAnswerOption schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "multiplechoicequestiondetailsmultiplechoiceansweroption-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MultipleChoiceQuestionDetails.MultipleChoiceAnswerOption schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "symbolicName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the machine-readable identifier for the answer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "displayValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the applicant-facing text for the answer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "FavorableMultipleChoiceAnswer schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "favorablemultiplechoiceanswer-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "FavorableMultipleChoiceAnswer schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Answers to a multiple-choice question that the job poster considers favorable.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "FavorableMultipleChoiceAnswer schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "favorablemultiplechoiceanswer-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "FavorableMultipleChoiceAnswer schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "favorableSymbolicNames",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the symbolic names from the question\u0027s choices that are considered favorable.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "NumericQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "numericquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "NumericQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A question answered with either a decimal or integer value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "NumericQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "numericquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "NumericQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "decimalQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the decimal answer constraints. Only one field of numberType is set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NumericQuestionDetails.DecimalQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integerQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the integer answer constraints. Only one field of numberType is set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NumericQuestionDetails.IntegerQuestionDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "favorableNumericAnswer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the answer range considered favorable for a preferred or required qualification.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FavorableNumericAnswer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "NumericQuestionDetails.DecimalQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "numericquestiondetailsdecimalquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "NumericQuestionDetails.DecimalQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Constraints for a decimal answer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "NumericQuestionDetails.DecimalQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "numericquestiondetailsdecimalquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "NumericQuestionDetails.DecimalQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "suggestedValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the suggested answer that may be prefilled for the applicant.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Float",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "minValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the minimum allowed value. Defaults to 0.0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Float",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "maxValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the maximum allowed value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Float",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "NumericQuestionDetails.IntegerQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "numericquestiondetailsintegerquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "NumericQuestionDetails.IntegerQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Constraints for an integer answer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "NumericQuestionDetails.IntegerQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "numericquestiondetailsintegerquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "NumericQuestionDetails.IntegerQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "suggestedValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the suggested answer that may be prefilled for the applicant.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "minValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the minimum allowed value. Defaults to 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "maxValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the maximum allowed value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "FavorableNumericAnswer schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "favorablenumericanswer-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "FavorableNumericAnswer schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Inclusive numeric range that the job poster considers a favorable answer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "FavorableNumericAnswer schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "favorablenumericanswer-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "FavorableNumericAnswer schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "favorableFloor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the minimum favorable value, which is included in the range. Omission means negative infinity.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Float",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "favorableCeiling",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the maximum favorable value, which is included in the range. Omission means positive infinity.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Float",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "TextQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "textquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "TextQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A question answered with free-form text.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "TextQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "textquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "TextQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "suggestedValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the suggested answer that may be prefilled for the applicant.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "minLength",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the minimum answer length. Defaults to 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "maxLength",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the maximum answer length.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "preferredFormComponent",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field indicates whether to render a one-line or multi-line text input. The declared enum values are UNKNOWN, CHECKBOXES, DROPDOWN, MULTILINE_TEXT, RADIO_BUTTONS, TEXT, TYPEAHEAD, BUTTONS; accepted inputs remain unverified.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "patternRegex",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the JavaScript regular expression used to validate the answer.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "patternErrorText",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the applicant-facing explanation shown when the answer does not match patternRegex.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "ReadOnlyQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "readonlyquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "ReadOnlyQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "A read-only informational question that collects no answer. It appears as rich text on the candidate-facing application form. Use it to display legal disclaimers, eligibility notices, or instructions for a section without requiring job seekers to provide an answer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ReadOnlyQuestionDetails schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "readonlyquestiondetails-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "ReadOnlyQuestionDetails schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "content",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the informational content shown to the candidate. Markdown (CommonMark \u002B GFM); raw HTML is escaped and images are not allowed. Links must use https and target a domain on the partner\u0027s allowlist. The API validates these rules and limits on length and complexity.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "PrerequisiteQuestionResponse schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "prerequisitequestionresponse-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PrerequisiteQuestionResponse schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Condition that controls whether a dependent question is displayed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "PrerequisiteQuestionResponse schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "prerequisitequestionresponse-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PrerequisiteQuestionResponse schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "prerequisiteQuestion",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the question whose response controls the dependent question.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PrerequisiteQuestionIdentifier",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "prerequisiteResponse",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the response that triggers display of the dependent question.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PrerequisiteAnswerValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "PrerequisiteQuestionIdentifier schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "prerequisitequestionidentifier-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PrerequisiteQuestionIdentifier schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Identifies a prerequisite custom question.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "PrerequisiteQuestionIdentifier schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "prerequisitequestionidentifier-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PrerequisiteQuestionIdentifier schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "partnerQuestionIdentifier",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the partner-defined identifier from SimpleTalentQuestionDefinition.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "PrerequisiteAnswerValue schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "prerequisiteanswervalue-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PrerequisiteAnswerValue schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "Answer value that must be provided before a dependent question is displayed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "PrerequisiteAnswerValue schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "prerequisiteanswervalue-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "PrerequisiteAnswerValue schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "multipleChoiceAnswerValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the required answer to a prerequisite multiple-choice question.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MultipleChoiceAnswerValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "MultipleChoiceAnswerValue schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "multiplechoiceanswervalue-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MultipleChoiceAnswerValue schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "An answer to a multiple-choice question.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "MultipleChoiceAnswerValue schema (request: batchCreateSimpleJobPostings)",
+      "Anchor": "multiplechoiceanswervalue-schema-request-batchcreatesimplejobpostings",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Request schemas",
+        "MultipleChoiceAnswerValue schema (request: batchCreateSimpleJobPostings)"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "symbolicNames",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field specifies the selected symbolic names; multiple values are valid only when the question accepts them.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not established",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "elements",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results in submission order. Match each result to the request element at the same array position. An external job id can be absent or duplicated, so do not use it to match results.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse object[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Example response"
+      ],
+      "Text": "A successful request returns HTTP 200 with a JSON body. Each entry has its own status. A successful entry uses 202, which means LinkedIn accepted the posting for asynchronous processing. Poll the task in id to see the result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022location\u0022: \u0022/simpleJobPostings/urn%3Ali%3AsimpleJobPostingTask%3A00000000-0000-4000-8000-000000000001\u0022,\n      \u0022id\u0022: \u0022urn:li:simpleJobPostingTask:00000000-0000-4000-8000-000000000001\u0022,\n      \u0022entity\u0022: {\n        \u0022externalJobPostingId\u0022: \u0022example-job-1\u0022\n      },\n      \u0022status\u0022: 202\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse schema",
+      "Anchor": "batchcreatesimplejobpostingsresponsebatchcreateindividualresponse-schema",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Batch response schemas",
+        "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse schema"
+      ],
+      "Text": "Result for one job posting in the batch request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse schema",
+      "Anchor": "batchcreatesimplejobpostingsresponsebatchcreateindividualresponse-schema",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Batch response schemas",
+        "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The success-only location in the legacy form, /simpleJobPostings/\u003CURL-encoded full task URN\u003E.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The success-only full task URN, urn:li:simpleJobPostingTask:\u003Cuuid\u003E.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "entity",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Success-only response entity. Only externalJobPostingId is returned.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse.Entity object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Per-entry HTTP status. Successful entries use 202; failed entries use their error status.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Failure-only REST-compatible error payload. Failed entries omit location, id, and entity.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse.Error object",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse.Entity schema",
+      "Anchor": "batchcreatesimplejobpostingsresponsebatchcreateindividualresponseentity-schema",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Batch response schemas",
+        "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse.Entity schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The externalJobPostingId submitted for this entry.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse.Error schema",
+      "Anchor": "batchcreatesimplejobpostingsresponsebatchcreateindividualresponseerror-schema",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Batch response schemas",
+        "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse.Error schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "HTTP status repeated inside the legacy REST error object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Symbolic error code when provided by the API.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "serviceErrorCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Numeric service error code when provided by the API.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Human-readable error message.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorDetailType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fully qualified type describing the errorDetails payload.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Structured details for the failed job posting.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse.ErrorDetails object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requestId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Request identifier when emitted by the legacy REST error contract.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse.ErrorDetails schema",
+      "Anchor": "batchcreatesimplejobpostingsresponsebatchcreateindividualresponseerrordetails-schema",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Batch response schemas",
+        "BatchCreateSimpleJobPostingsResponse.BatchCreateIndividualResponse.ErrorDetails schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The externalJobPostingId submitted for the failed entry.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Errors"
+      ],
+      "Text": "Batch entry errors appear in the error field of an elements entry in the response model.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Submit job postings in a batch",
+        "Errors"
+      ],
+      "Text": "The status for each entry is separate from the whole-request HTTP status; the error fields do not necessarily use the same code system.",
       "Headers": [],
       "Rows": []
     }

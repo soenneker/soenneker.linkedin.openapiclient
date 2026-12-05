@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect",
   "Title": "Recruiter System Connect (RSC) Overview",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
@@ -14,6 +13,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation",
@@ -90,7 +90,7 @@
           {
             "Text": "Sync job requisition stages",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -114,7 +114,7 @@
           {
             "Text": "Retrieve application evaluations",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -138,7 +138,7 @@
           {
             "Text": "Upload and sync attachments",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -162,7 +162,7 @@
           {
             "Text": "Connected Projects",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect?view=li-lts-2026-04#connected-projects"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect?view=li-lts-2026-11#connected-projects"
             ],
             "Values": []
           },
@@ -183,6 +183,17 @@
           }
         ]
       ]
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC 1.0 and RSC\u002B",
+      "Anchor": "rsc-10-and-rsc",
+      "SectionPath": [
+        "RSC 1.0 and RSC\u002B"
+      ],
+      "Text": "For attachment caller changes, follow Migrate attachments from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
     },
     {
       "Kind": "text",

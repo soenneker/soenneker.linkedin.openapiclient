@@ -1,0 +1,733 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-posting-tasks",
+  "Title": "Migrate simple job posting tasks from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-taskstatus",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-companies",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-geo-locations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-posting-tasks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate simple job posting tasks from REST.li to REST",
+      "Anchor": "migrate-simple-job-posting-tasks-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your simpleJobPostingTasks integration from REST.li to the REST task status read in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate simple job posting tasks from REST.li to REST",
+      "Anchor": "migrate-simple-job-posting-tasks-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate simple job posting tasks from REST.li to REST",
+      "Anchor": "migrate-simple-job-posting-tasks-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028. This framework deadline does not extend API-version support.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate simple job posting tasks from REST.li to REST",
+      "Anchor": "migrate-simple-job-posting-tasks-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The REST version has one task status read: POST /rest/simpleJobPostingTasks:batchGet. It takes task IDs in a JSON body and replaces both REST.li GET reads. Refer to Check Job Operation Task Status for request and response definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Batch read",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/simpleJobPostingTasks?ids={urn}\u0026ids={urn}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/simpleJobPostingTasks:batchGet",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Single read",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/simpleJobPostingTasks/{urn}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/simpleJobPostingTasks:batchGet with one key",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Set LinkedIn-Version: 202611 and Content-Type: application/json, and remove the X-Restli-Protocol-Version header. The REST read doesn\u0027t accept it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request changes",
+      "Anchor": "request-changes",
+      "SectionPath": [
+        "Request changes"
+      ],
+      "Text": "The REST.li reads take the full task URN in the query string or path. The REST read takes the task ID in the body:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request changes",
+      "Anchor": "request-changes",
+      "SectionPath": [
+        "Request changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li",
+        "After: REST",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ids query parameter or path segment, with the full URN urn:li:simpleJobPostingTask:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "keys[].simpleJobPostingTaskId in the body, with the task ID only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove the urn:li:simpleJobPostingTask: prefix and send each ID as a key.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request changes",
+      "Anchor": "request-changes",
+      "SectionPath": [
+        "Request changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "TaskKey object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "0 to 100 keys.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "keys[].simpleJobPostingTaskId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The task ID, without the urn:li:simpleJobPostingTask: prefix.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request changes",
+      "Anchor": "request-changes",
+      "SectionPath": [
+        "Request changes"
+      ],
+      "Text": "A key with an empty ID is returned as a per-task error instead of failing the request. More than 100 keys fails the whole request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "These examples read the same two tasks.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li batch read",
+      "Anchor": "before-restli-batch-read",
+      "SectionPath": [
+        "Before and after requests",
+        "Before: REST.li batch read"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/simpleJobPostingTasks?ids=urn%3Ali%3AsimpleJobPostingTask%3A3e695b1e-e44d-4044-a669-60c4fb0f5358\u0026ids=urn%3Ali%3AsimpleJobPostingTask%3A3cea51a6-5394-439f-83ec-59a06117967b\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST",
+      "Anchor": "after-rest",
+      "SectionPath": [
+        "Before and after requests",
+        "After: REST"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/simpleJobPostingTasks:batchGet\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n    \u0022keys\u0022: [\n      { \u0022simpleJobPostingTaskId\u0022: \u00223e695b1e-e44d-4044-a669-60c4fb0f5358\u0022 },\n      { \u0022simpleJobPostingTaskId\u0022: \u00223cea51a6-5394-439f-83ec-59a06117967b\u0022 }\n    ]\n  }\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Field changes: REST.li vs REST",
+      "Anchor": "field-changes-restli-vs-rest",
+      "SectionPath": [
+        "Field changes: REST.li vs REST"
+      ],
+      "Text": "These changes apply to each task in the results map.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Field changes: REST.li vs REST",
+      "Anchor": "field-changes-restli-vs-rest",
+      "SectionPath": [
+        "Field changes: REST.li vs REST"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "id: String URN, required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "id: String URN, required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Model fields retained",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "status: String, required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "status: String, required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Model fields retained",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep string parsing; handle RETRY_ENQUEUED and unrecognized task statuses. Distinguish processing completion from job listing.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobPosting",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "jobPosting: String URN, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "jobPosting: String URN, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Model fields retained",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorMessage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "errorMessage: String, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "errorMessage: String, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Model fields retained",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalJobPostingId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalJobPostingId: String, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalJobPostingId: String, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Model fields retained",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "location: String, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "location: String, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Model fields retained",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Other REST response fields",
+      "Anchor": "other-rest-response-fields",
+      "SectionPath": [
+        "Field changes: REST.li vs REST",
+        "Other REST response fields"
+      ],
+      "Text": "These fields are optional in the REST response. Refer to the task response schemas for their definitions and conditions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Other REST response fields",
+      "Anchor": "other-rest-response-fields",
+      "SectionPath": [
+        "Field changes: REST.li vs REST",
+        "Other REST response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "errorCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "derivedJobCount",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "additionalStatusDetails.linkedInApplyStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li",
+      "Anchor": "before-restli",
+      "SectionPath": [
+        "Before and after responses",
+        "Before: REST.li"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022urn:li:simpleJobPostingTask:3e695b1e-e44d-4044-a669-60c4fb0f5358\u0022: {\n      \u0022id\u0022: \u0022urn:li:simpleJobPostingTask:3e695b1e-e44d-4044-a669-60c4fb0f5358\u0022,\n      \u0022status\u0022: \u0022SUCCEEDED\u0022,\n      \u0022jobPosting\u0022: \u0022urn:li:jobPosting:4215843239\u0022,\n      \u0022externalJobPostingId\u0022: \u00221234\u0022\n    }\n  },\n  \u0022statuses\u0022: {},\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST",
+      "Anchor": "after-rest-1",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022urn:li:simpleJobPostingTask:3e695b1e-e44d-4044-a669-60c4fb0f5358\u0022: {\n      \u0022id\u0022: \u0022urn:li:simpleJobPostingTask:3e695b1e-e44d-4044-a669-60c4fb0f5358\u0022,\n      \u0022status\u0022: \u0022SUCCEEDED\u0022,\n      \u0022jobPosting\u0022: \u0022urn:li:jobPosting:4215843239\u0022,\n      \u0022externalJobPostingId\u0022: \u00221234\u0022\n    }\n  },\n  \u0022statuses\u0022: {},\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "",
+      "Headers": [
+        "Response area",
+        "Before: REST.li",
+        "After: REST",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Batch envelope",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results, statuses, and errors",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results, statuses, and errors",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. statuses is always empty.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Result keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Full task URN",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Full task URN, even though the request takes task IDs",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Look up results by full task URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Multi-location jobs",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Child task URNs appear as separate keys.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Child task URNs appear as separate keys.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t expect the parent URN as a key, and don\u0027t derive a parent from a child URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Failed tasks",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "In results with status FAILED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "In results with status FAILED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Per-task read errors",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "In errors",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "In errors, with status and message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the per-task status from errors[taskUrn].status; it is not the whole-request HTTP status.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Single read",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The task object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The task in the batch results map",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the task from results by its full URN.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "A missing task or a task that can\u0027t be read is returned in errors, and the other tasks are still returned. A missing task has status 404. A request with more than 100 keys fails as a whole. Correct the request before you retry. Refer to Errors in the task status reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Plan the migration",
+      "Anchor": "plan-the-migration",
+      "SectionPath": [
+        "Plan the migration"
+      ],
+      "Text": "Identify the REST.li batch and single-task reads used by your integration.\nReplace your GET batch and single reads with POST /rest/simpleJobPostingTasks:batchGet. Set LinkedIn-Version: 202611 and Content-Type: application/json, and remove X-Restli-Protocol-Version.\nSend task IDs, without the URN prefix, in keys. Send at most 100 keys per request.\nLook up results by full task URN. If you used the single read, read the task from results.\nTest a read of in-progress, succeeded, and failed tasks, a multi-location job, a missing task, and an empty task ID.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

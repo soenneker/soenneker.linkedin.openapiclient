@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/versioning",
   "Title": "LinkedIn Talent API versioning",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
@@ -37,7 +36,16 @@
       "Section": "LinkedIn Talent API versioning",
       "Anchor": "linkedin-talent-api-versioning",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use LinkedIn-Version: 202604 in all requests to access the most recent features.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; update your API calls and request and response handling. For job requisitions and job requisition stages, follow the REST.li to REST migration guidance.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "LinkedIn Talent API versioning",
+      "Anchor": "linkedin-talent-api-versioning",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028. API-version sunset dates remain separate.",
       "Headers": [],
       "Rows": []
     },
@@ -46,7 +54,7 @@
       "Section": "LinkedIn Talent API versioning",
       "Anchor": "linkedin-talent-api-versioning",
       "SectionPath": [],
-      "Text": "curl -X GET \u0027https://api.linkedin.com/rest/{resource}\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027 \\\n-H \u0027LinkedIn-Version: 202604\u0027",
+      "Text": "curl -X GET \u0027https://api.linkedin.com/rest/{resource}\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027 \\\n-H \u0027LinkedIn-Version: 202611\u0027",
       "Headers": [],
       "Rows": []
     },
@@ -78,6 +86,28 @@
       "Rows": [
         [
           {
+            "Text": "Talent version 202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Nov 2026",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Nov 2028",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Active (Latest)",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
             "Text": "Talent version 202604",
             "Links": [],
             "Values": []
@@ -93,7 +123,7 @@
             "Values": []
           },
           {
-            "Text": "Active (Latest)",
+            "Text": "Active",
             "Links": [],
             "Values": []
           }
@@ -406,7 +436,7 @@
         "How versioning works",
         "Version header"
       ],
-      "Text": "-H \u0027LinkedIn-Version: 202604\u0027",
+      "Text": "-H \u0027LinkedIn-Version: 202611\u0027",
       "Headers": [],
       "Rows": []
     },
@@ -476,12 +506,41 @@
       "Rows": [
         [
           {
-            "Text": "Talent version 202604",
+            "Text": "Talent version 202611",
             "Links": [],
             "Values": []
           },
           {
             "Text": "Active (Latest)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobRequisitions:batchUpdatePOST /rest/jobRequisitions:batchDeletePOST /rest/jobRequisitionStages:batchUpdatePOST /rest/jobRequisitionStages:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC: Job requisitions and job requisition stages migrate from REST.li to REST batch operations. Request and response formats change; updating the version header alone is insufficient.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#job-requisitions-and-stages-restli-to-rest-migration"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Talent version 202604",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Active",
             "Links": [],
             "Values": []
           },
@@ -498,7 +557,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202604-latest"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202604-latest"
             ],
             "Values": []
           }
@@ -527,7 +586,7 @@
           {
             "Text": "CRM Connect",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes?view=li-lts-2026-04#version-202603"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes?view=li-lts-2026-11#version-202603"
             ],
             "Values": []
           }
@@ -556,7 +615,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202602"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202602"
             ],
             "Values": []
           }
@@ -585,7 +644,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202512"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202512"
             ],
             "Values": []
           }
@@ -614,7 +673,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202511"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202511"
             ],
             "Values": []
           }
@@ -643,7 +702,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202510"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202510"
             ],
             "Values": []
           }
@@ -672,7 +731,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-20250802"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-20250802"
             ],
             "Values": []
           }
@@ -701,7 +760,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202508"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202508"
             ],
             "Values": []
           }
@@ -730,7 +789,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202507"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202507"
             ],
             "Values": []
           }
@@ -759,7 +818,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -788,7 +847,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -817,7 +876,7 @@
           {
             "Text": "RSC",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-04#version-202504"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#version-202504"
             ],
             "Values": []
           }
@@ -846,7 +905,7 @@
           {
             "Text": "Talent",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/release-notes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/release-notes?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -875,7 +934,7 @@
           {
             "Text": "Talent",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/release-notes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/release-notes?view=li-lts-2026-11"
             ],
             "Values": []
           }
@@ -1073,6 +1132,18 @@
             "Links": [],
             "Values": []
           }
+        ],
+        [
+          {
+            "Text": "Talent version 202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Nov 2028",
+            "Links": [],
+            "Values": []
+          }
         ]
       ]
     },
@@ -1083,7 +1154,7 @@
       "SectionPath": [
         "Migrating between versions"
       ],
-      "Text": "When migrating between REST API versions, update the LinkedIn-Version header value to the target version. No URL changes are required unless an endpoint path itself changed (see the API Version History table above). When migrating from legacy https://api.linkedin.com/v2/ endpoints, you must also update the base path to https://api.linkedin.com/rest/ and, in some cases, use updated endpoint paths.",
+      "Text": "When migrating between REST API versions, update the LinkedIn-Version header value to the target version. The following example shows only the header change, not a complete migration. For the REST.li to REST migration, also update methods, URLs, request bodies, and response handling as described in the migration guidance. No URL changes are required unless an endpoint path itself changed (see the API Version History table above). When migrating from legacy https://api.linkedin.com/v2/ endpoints, you must also update the base path to https://api.linkedin.com/rest/ and, in some cases, use updated endpoint paths.",
       "Headers": [],
       "Rows": []
     },
@@ -1094,7 +1165,7 @@
       "SectionPath": [
         "Migrating between versions"
       ],
-      "Text": "# Before\n-H \u0027LinkedIn-Version: 202510\u0027\n\n# After\n-H \u0027LinkedIn-Version: 202604\u0027",
+      "Text": "# Before\n-H \u0027LinkedIn-Version: 202510\u0027\n\n# After\n-H \u0027LinkedIn-Version: 202611\u0027",
       "Headers": [],
       "Rows": []
     },

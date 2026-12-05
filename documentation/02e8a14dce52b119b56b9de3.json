@@ -1,12 +1,11 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-release-notes",
   "Title": "Apply Connect release notes",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/developer-webhooks",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/application-secret-management",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-migration-guide",
@@ -29,9 +28,21 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/provisioning-api",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
   "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Talent REST.li-to-REST migration",
+      "Anchor": "talent-restli-to-rest-migration",
+      "SectionPath": [
+        "Talent REST.li-to-REST migration"
+      ],
+      "Text": "Migrate Talent integrations from REST.li to REST by July 31, 2028. This applies to both unversioned (/v2/) and versioned (/rest/) REST.li APIs. Individual API version sunset dates can be earlier. For endpoint-specific guidance, refer to the Talent APIs migration announcement.",
+      "Headers": [],
+      "Rows": []
+    },
     {
       "Kind": "text",
       "Section": "New readOnlyQuestionDetails question type",

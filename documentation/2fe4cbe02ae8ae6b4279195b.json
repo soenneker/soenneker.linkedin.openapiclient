@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module6",
   "Title": "Module 6 - Other",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
@@ -130,7 +129,7 @@
           {
             "Text": "\u2022 The partner uses (or has a concrete, dated plan to migrate to) the versioned rest/ APIs with the correct LinkedIn-Version header across the integration.\u2022 This is the same versioning requirement referenced in Module 5 (RSC-503-001), applied to the integration as a whole.Related documentation: API Versioning",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-11"
             ],
             "Values": []
           }

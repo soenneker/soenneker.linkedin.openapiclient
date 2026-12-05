@@ -1,20 +1,20 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history",
   "Title": "Retrieve InMail History",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -37,33 +37,1110 @@
       "Section": "Retrieve InMail History",
       "Anchor": "retrieve-inmail-history",
       "SectionPath": [],
+      "Text": "As a LinkedIn partner, use the REST conversationEvents finder to retrieve the message and InMail events in a Recruiter seat\u0027s mailbox so you can store them with the matching seat and member records in your application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve InMail History",
+      "Anchor": "retrieve-inmail-history",
+      "SectionPath": [],
+      "Text": "Call the finder periodically from a batch process. Keep each time window to 12 hours or less, or call more often if you need to, for example every 30 minutes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For existing callers, review Migrate conversation events from REST.li to REST.\nObtain an access token through the OAuth 2.0 client credentials flow.\nRetrieve the seat URNs for the Recruiter seatholders whose InMail history you read.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Make sure each seat\u0027s Recruiter contract is active and has your integration enabled. Otherwise the finder refuses the request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Before you begin",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Limit",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Requests per day (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100,000",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Records per member per minute",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "12",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Find InMail events with REST",
+      "Anchor": "find-inmail-events-with-rest",
+      "SectionPath": [
+        "Find InMail events with REST"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/conversationEvents:findByCriteria",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Find InMail events with REST",
+      "Anchor": "find-inmail-events-with-rest",
+      "SectionPath": [
+        "Find InMail events with REST"
+      ],
+      "Text": "The finder returns the message and InMail events delivered to one Recruiter seat\u0027s mailbox within a time window, including both private and public InMail messages associated with the seat. It returns the newest delivered events first.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Find InMail events with REST",
+      "Anchor": "find-inmail-events-with-rest",
+      "SectionPath": [
+        "Find InMail events with REST"
+      ],
+      "Text": "This request has no body. URL-encode each query parameter value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example request",
+      "Anchor": "example-request",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Example request"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/conversationEvents:findByCriteria\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027viewer=urn:li:seat:123456789\u0027 \\\n  --data-urlencode \u0027timeRange.start=1790000000000\u0027 \\\n  --data-urlencode \u0027timeRange.end=1790043200000\u0027 \\\n  --data-urlencode \u0027paging.pageSize=25\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "viewer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The Recruiter seat whose mailbox you read, as a seat URN (urn:li:seat:{id}). The finder rejects other URN types.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The earliest delivery time to include, in milliseconds since the Unix epoch (UTC). Inclusive.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "0",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange.end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The latest delivery time to include, in milliseconds since the Unix epoch (UTC). Inclusive, so the finder returns an event delivered at exactly this time.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The latest representable time",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.pageSize",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The maximum number of events to return in one page. 0 is treated as 25. Values above 2000 are reduced to 2000.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "25",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.pageToken",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nextPageToken value from the previous page. Omit it to request the first page.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "First page",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Query parameters"
+      ],
+      "Text": "timeRange.start must not be later than timeRange.end. This finder doesn\u0027t filter by thread or participant, and the REST.li finder didn\u0027t either. Don\u0027t send threadUrn as a query parameter. The finder rejects requests that include threads or participants. To read one thread, filter the returned events by threadUrn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Page through results",
+      "Anchor": "page-through-results",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Page through results"
+      ],
+      "Text": "The finder uses cursor paging and doesn\u0027t return a total count.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Page through results",
+      "Anchor": "page-through-results",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Page through results"
+      ],
+      "Text": "Request the first page without paging.pageToken.\nRead paging.nextPageToken from the response.\nSend the same viewer and timeRange with paging.pageToken set to that value.\nStop when nextPageToken is missing or empty.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Page through results",
+      "Anchor": "page-through-results",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Page through results"
+      ],
+      "Text": "A page can contain fewer events than paging.pageSize, or no events, while more events remain. Don\u0027t stop on a short or empty page.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Page through results",
+      "Anchor": "page-through-results",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Page through results"
+      ],
+      "Text": "Treat nextPageToken as an opaque value. Don\u0027t create or change it. A token is valid only for the viewer and timeRange it was issued for. You can change paging.pageSize between pages.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Page through results",
+      "Anchor": "page-through-results",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Page through results"
+      ],
+      "Text": "Pages don\u0027t repeat or skip events that were already in the time window when you requested the first page. Events delivered after you request the first page don\u0027t appear on later pages. To read them, request the first page again.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Example response"
+      ],
+      "Text": "The following example shows one page with more events remaining.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Example response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022nextPageToken\u0022: \u0022{next_page_token}\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022id\u0022: \u0022I6234554148858486784_1000\u0022,\n      \u0022author\u0022: \u0022urn:li:person:a1b2c3d4e5\u0022,\n      \u0022recipients\u0022: [\n        \u0022urn:li:seat:123456789\u0022\n      ],\n      \u0022content\u0022: {\n        \u0022com.linkedin.messaging.events.MailContent\u0022: {\n          \u0022subject\u0022: \u0022RE: Example role\u0022,\n          \u0022body\u0022: {\n            \u0022text\u0022: \u0022Thanks for reaching out.\u0022\n          }\n        }\n      },\n      \u0022createdAt\u0022: \u00221790040000000\u0022,\n      \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n    },\n    {\n      \u0022id\u0022: \u0022S6234533985997901824_1000\u0022,\n      \u0022author\u0022: \u0022urn:li:seat:123456789\u0022,\n      \u0022recipients\u0022: [\n        \u0022urn:li:person:a1b2c3d4e5\u0022\n      ],\n      \u0022content\u0022: {\n        \u0022com.linkedin.messaging.events.MailContent\u0022: {\n          \u0022subject\u0022: \u0022Example role\u0022,\n          \u0022body\u0022: {\n            \u0022text\u0022: \u0022Hello, I\u0027d like to tell you about an open role.\u0022\n          }\n        }\n      },\n      \u0022createdAt\u0022: \u00221790030000000\u0022,\n      \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example response",
+      "Anchor": "example-response",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Example response"
+      ],
+      "Text": "The response always contains paging. When a page has no events, values is omitted; the page can still contain a nextPageToken. Continue until nextPageToken is missing or empty.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Finder response",
+      "Anchor": "finder-response",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Response schemas",
+        "Finder response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The cursor for the next page.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CursorPaging object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-11#cursorpaging-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The events in this page, newest delivered first. Events delivered at the same time keep a fixed order across pages. Events of conversations that can no longer be read are left out.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ConversationEvent object[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-11#conversationevent-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "CursorPaging schema",
+      "Anchor": "cursorpaging-schema",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Response schemas",
+        "CursorPaging schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "nextPageToken",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The token for the next page. Missing or empty when no events remain in the time window.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "See description.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "ConversationEvent schema",
+      "Anchor": "conversationevent-schema",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Response schemas",
+        "ConversationEvent schema"
+      ],
+      "Text": "A message or InMail event in the seat\u0027s mailbox. id, author, createdAt, and threadUrn are always returned. recipients and content are returned only when they have a value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ConversationEvent schema",
+      "Anchor": "conversationevent-schema",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Response schemas",
+        "ConversationEvent schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The event ID. It stays the same across pages and calls.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "author",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URN of the participant who sent the event. A member is returned as urn:li:person:{id}. An InMail sent from Recruiter is returned as the sending seat, urn:li:seat:{id}. Other identity URNs, such as enterprise profile URNs, can also appear.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "recipients",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URNs of the other participants in the conversation, in the same formats as author. Empty or missing when the conversation has no other participants.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "content",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The subject and body of the event. Missing when the message has no text content.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ConversationEventContent object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-11#conversationeventcontent-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time the message was composed, in milliseconds since the Unix epoch (UTC), as a decimal string. This can differ from the delivery time that timeRange filters on.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "threadUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The thread the event belongs to, as urn:li:messagingThread:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "ConversationEventContent schema",
+      "Anchor": "conversationeventcontent-schema",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Response schemas",
+        "ConversationEventContent schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "com.linkedin.messaging.events.MailContent",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The mail content. The field name includes the dots.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MailContent object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-11#mailcontent-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "MailContent schema",
+      "Anchor": "mailcontent-schema",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Response schemas",
+        "MailContent schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "subject",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The subject line. Missing when the message has no subject.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "body",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The message body. Missing when the message has no body.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "AttributedText object",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-11#attributedtext-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "AttributedText schema",
+      "Anchor": "attributedtext-schema",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Response schemas",
+        "AttributedText schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "text",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The body text. Missing, not empty, when there\u0027s no text.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Errors"
+      ],
+      "Text": "A failed request returns no events. The finder fails as a whole with one of these HTTP status codes:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing/non-seat viewer; threads/participants; inverted range; invalid or mismatched page token",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the request before retrying.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Too many active conversations at/after the page\u0027s starting point; several thousand can trigger it",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Contact LinkedIn support with the seat URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing, expired, or invalid access token",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Obtain a valid token, then retry.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unreadable or nonexistent seat",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check active contract/enabled integration; don\u0027t repeat unchanged or use it as an existence test.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Too many requests",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Wait and retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Page couldn\u0027t be read or built",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "503",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Service temporarily unavailable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Page couldn\u0027t be read within 30 seconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Errors"
+      ],
+      "Text": "A narrower timeRange doesn\u0027t avoid the large-mailbox error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Errors"
+      ],
+      "Text": "The error body is JSON with status, the HTTP status code, and message. Errors from the API gateway (authentication, API access, and version) also include the header x-restli-gateway-error: true and add serviceErrorCode and code. Act on the HTTP status rather than parsing message. In rare cases, such as during a deployment, the body can differ.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Errors"
+      ],
       "Text": "It is recommended to make calls to this API on a periodic basis using a batch process. Set the time range to be no more than 12 hours per call, or more frequently as needed (e.g. every 30 minutes).",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Retrieve InMail History",
-      "Anchor": "retrieve-inmail-history",
-      "SectionPath": [],
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Errors"
+      ],
       "Text": "All API requests require authorization . Additionally, API requests return paged results; details on paging through results can be found here.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Retrieve InMail History",
-      "Anchor": "retrieve-inmail-history",
-      "SectionPath": [],
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Errors"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Retrieve InMail History",
-      "Anchor": "retrieve-inmail-history",
-      "SectionPath": [],
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Find InMail events with REST",
+        "Errors"
+      ],
       "Text": "Unlimited InMails can be sent to your 1st degree connection in your development environment provisioned by LinkedIn.",
       "Headers": [],
       "Rows": []
@@ -71,7 +1148,7 @@
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -104,7 +1181,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "API Endpoint"
@@ -116,7 +1193,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "API Endpoint"
@@ -128,7 +1205,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "API Request Parameters"
@@ -228,7 +1305,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Request"
@@ -240,7 +1317,7 @@
     {
       "Kind": "text",
       "Section": "Response Body Field",
-      "Anchor": "response-body-field",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Response Body Field"
@@ -252,7 +1329,7 @@
     {
       "Kind": "table",
       "Section": "Response Body Field",
-      "Anchor": "response-body-field",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Response Body Field"
@@ -301,7 +1378,7 @@
           {
             "Text": "MailContent",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-04#mailcontent-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history?view=li-lts-2026-11#mailcontent-schema"
             ],
             "Values": []
           },
@@ -404,7 +1481,7 @@
     {
       "Kind": "text",
       "Section": "MailContent Schema",
-      "Anchor": "mailcontent-schema",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Response Body Field",
@@ -417,7 +1494,7 @@
     {
       "Kind": "table",
       "Section": "MailContent Schema",
-      "Anchor": "mailcontent-schema",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Response Body Field",
@@ -480,12 +1557,12 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits",
         "Sample Response Body"
       ],
-      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022author\u0022: \u0022urn:li:seat:123456789\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Test response complete.\u0022\n                    },\n                    \u0022subject\u0022: \u0022RE: Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775129,\n            \u0022id\u0022: \u0022I6234554148858486784_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:person:a1b2c3d4d5\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        },\n        {\n            \u0022author\u0022: \u0022urn:li:person:a1b2c3d4d5\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Responding to test v2.\u0022\n                    },\n                    \u0022subject\u0022: \u0022RE: Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775229,\n            \u0022id\u0022: \u0022I6234554148858486784_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:seat:123456789\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        },\n        {\n            \u0022author\u0022: \u0022urn:li:seat:123456789\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Update test v2 complete.\u0022\n                    },\n                    \u0022subject\u0022: \u0022RE: Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775329,\n            \u0022id\u0022: \u0022I6234544148858486784_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:person:a1b2c3d4d5\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        },\n        {\n            \u0022author\u0022: \u0022urn:li:person:a1b2c3d4d5\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Test v2 complete.\u0022\n                    },\n                    \u0022subject\u0022: \u0022RE: Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775429,\n            \u0022id\u0022: \u0022I6234534148858486784_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:seat:123456789\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        },\n        {\n            \u0022author\u0022: \u0022urn:li:seat:123456789\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Dear testFirst, \\n\\nTesting Stub Profile v2\\n\\n\u0022\n                    },\n                    \u0022subject\u0022: \u0022Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775529,\n            \u0022id\u0022: \u0022S6234533985997901824_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:person:a1b2c3d4e5\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        }\n    ],\n    \u0022paging\u0022: {\n        \u0022count\u0022: 5,\n        \u0022links\u0022: [\n            {\n                \u0022href\u0022: \u0022/v2/conversationEvents?count=5\u0026q=criteria\u0026start=5\u0026viewer=urn%3Ali%3Aseat%3A123456789\u0026timeRange.start=1486428734634\u0022,\n                \u0022rel\u0022: \u0022next\u0022,\n                \u0022type\u0022: \u0022application/json\u0022\n            }\n        ],\n        \u0022start\u0022: 0,\n        \u0022total\u0022: 10\n    }\n}",
+      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022author\u0022: \u0022urn:li:seat:123456789\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Test response complete.\u0022\n                    },\n                    \u0022subject\u0022: \u0022RE: Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775129,\n            \u0022id\u0022: \u0022I6234554148858486784_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:person:a1b2c3d4d5\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        },\n        {\n            \u0022author\u0022: \u0022urn:li:person:a1b2c3d4d5\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Responding to test v2.\u0022\n                    },\n                    \u0022subject\u0022: \u0022RE: Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775229,\n            \u0022id\u0022: \u0022I6234554148858486784_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:seat:123456789\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        },\n        {\n            \u0022author\u0022: \u0022urn:li:seat:123456789\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Update test v2 complete.\u0022\n                    },\n                    \u0022subject\u0022: \u0022RE: Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775329,\n            \u0022id\u0022: \u0022I6234544148858486784_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:person:a1b2c3d4d5\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        },\n        {\n            \u0022author\u0022: \u0022urn:li:person:a1b2c3d4d5\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Test v2 complete.\u0022\n                    },\n                    \u0022subject\u0022: \u0022RE: Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775429,\n            \u0022id\u0022: \u0022I6234534148858486784_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:seat:123456789\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        },\n        {\n            \u0022author\u0022: \u0022urn:li:seat:123456789\u0022,\n            \u0022content\u0022: {\n                \u0022com.linkedin.messaging.events.MailContent\u0022: {\n                    \u0022body\u0022: {\n                        \u0022text\u0022: \u0022Dear John, \\n\\nTesting Stub Profile v2\\n\\n\u0022\n                    },\n                    \u0022subject\u0022: \u0022Testing Stub Profile\u0022\n                }\n            },\n            \u0022createdAt\u0022: 1486428775529,\n            \u0022id\u0022: \u0022S6234533985997901824_1000\u0022,\n            \u0022recipients\u0022: [\n                \u0022urn:li:person:a1b2c3d4e5\u0022\n            ],\n            \u0022threadUrn\u0022: \u0022urn:li:messagingThread:6234532054298611712\u0022\n        }\n    ],\n    \u0022paging\u0022: {\n        \u0022count\u0022: 5,\n        \u0022links\u0022: [\n            {\n                \u0022href\u0022: \u0022/v2/conversationEvents?count=5\u0026q=criteria\u0026start=5\u0026viewer=urn%3Ali%3Aseat%3A123456789\u0026timeRange.start=1486428734634\u0022,\n                \u0022rel\u0022: \u0022next\u0022,\n                \u0022type\u0022: \u0022application/json\u0022\n            }\n        ],\n        \u0022start\u0022: 0,\n        \u0022total\u0022: 10\n    }\n}",
       "Headers": [],
       "Rows": []
     }

@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-error-handling",
   "Title": "Talent CRM Connect error handling",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
@@ -19,6 +18,24 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
   "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Talent CRM Connect error handling",
+      "Anchor": "talent-crm-connect-error-handling",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Talent CRM Connect error handling",
+      "Anchor": "talent-crm-connect-error-handling",
+      "SectionPath": [],
+      "Text": "At API version 202611, each REST operation\u0027s reference documents its error conditions, response parsing, and retries. That operation-specific guidance takes precedence over this page\u0027s generic response examples, retry table, and summary.",
+      "Headers": [],
+      "Rows": []
+    },
     {
       "Kind": "text",
       "Section": "Talent CRM Connect error handling",

@@ -1,0 +1,1106 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+  "Title": "Migrate seatsV2 from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate seatsV2 from REST.li to REST",
+      "Anchor": "migrate-seatsv2-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your seatsV2 integration from REST.li to the REST finder in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate seatsV2 from REST.li to REST",
+      "Anchor": "migrate-seatsv2-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate seatsV2 from REST.li to REST",
+      "Anchor": "migrate-seatsv2-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support. Refer to the API-version migration timeline for version-specific deadlines.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate seatsV2 from REST.li to REST",
+      "Anchor": "migrate-seatsv2-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The migration changes the finder route, query parameters, and response mapping, not just the version header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Review the Seats API reference for request and response definitions.\nRetain OAuth bearer-token authentication.\nAccess requires either Recruiter System Connect (RSC) or CRM Connect; either grant alone is sufficient.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET /rest/seatsV2?q=attributes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/seatsV2:findByAttributes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Use LinkedIn-Version: 202611 for the REST finder. The REST finder does not use the X-Restli-Protocol-Version header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Query filters and pagination",
+      "Anchor": "query-filters-and-pagination",
+      "SectionPath": [
+        "Query filters and pagination"
+      ],
+      "Text": "Continue to use a GET request with no body. Move the REST.li finder selection from q=attributes into the :findByAttributes route. The contract and state filters remain query parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST.li query filters",
+      "Anchor": "restli-query-filters",
+      "SectionPath": [
+        "Query filters and pagination",
+        "REST.li query filters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Default",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "contracts",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No default; provide contracts",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The contract URNs used to find seatholders.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "states",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The state filter. Accepted values are ACTIVE, INACTIVE, INVITED, and PARKED.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li query filters",
+      "Anchor": "restli-query-filters",
+      "SectionPath": [
+        "Query filters and pagination",
+        "REST.li query filters"
+      ],
+      "Text": "In 202604, the REST.li finder pages results only when you send both start and count. If you omit either parameter, the finder returns all matching seats in one response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query filters and pagination",
+        "REST query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Default",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "0",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The zero-based result offset.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All matching seats",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested page size. If you omit this parameter or set it to zero or a negative value, the API returns all matches.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Ignored",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This finder ignores the cache key. Omit it.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "contracts",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No default; provide at least one URN",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The contract URNs. Provide at least one URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "states",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The state filter. Accepted values are ACTIVE, INACTIVE, INVITED, and PARKED.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query filters and pagination",
+        "REST query parameters"
+      ],
+      "Text": "For findByAttributes, provide at least one valid contract URN in contracts. The API rejects requests with missing or empty contracts. The states filter and paging container are optional. If you omit states or provide an empty list, the API does not filter by state.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query filters and pagination",
+        "REST query parameters"
+      ],
+      "Text": "The finder ignores paging.cacheKey; omit it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query filters and pagination",
+        "REST query parameters"
+      ],
+      "Text": "The finder uses offset paging with no next-page links. Advance paging.start by the returned paging.count and keep the requested page size fixed. When paging.total is present, stop when start \u002B count \u003E= total. For a positive requested page size, stop when the returned count is smaller than that requested size. If you omit paging.count or set it to zero or a negative value, the API returns all matches.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query filters and pagination",
+        "REST query parameters"
+      ],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query filters and pagination",
+        "REST query parameters"
+      ],
+      "Text": "Behavior change: In 202604, sending count without start returned all matching seats. In 202611, paging.start defaults to 0, so sending paging.count alone returns the first page of that size. Send both paging.start and paging.count on every request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Query filters and pagination",
+        "REST query parameters"
+      ],
+      "Text": "Repeat contracts for each contract and states for each state. URL-encode each value. Do not put JSON in the URL.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "These examples use the same contract, offset, and page size. Both omit the optional state filter; the finder request example includes it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li",
+      "Anchor": "before-restli",
+      "SectionPath": [
+        "Before and after requests",
+        "Before: REST.li"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2?q=attributes\u0026contracts=urn%3Ali%3Acontract%3A12345\u0026start=0\u0026count=2\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027 \\\n  -H \u0027X-Restli-Protocol-Version: 2.0.0\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST",
+      "Anchor": "after-rest",
+      "SectionPath": [
+        "Before and after requests",
+        "After: REST"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2:findByAttributes?contracts=urn%3Ali%3Acontract%3A12345\u0026paging.start=0\u0026paging.count=2\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Field changes: REST.li vs REST",
+      "Anchor": "field-changes-restli-vs-rest",
+      "SectionPath": [
+        "Field changes: REST.li vs REST"
+      ],
+      "Text": "The following paths are relative to one seat in REST.li elements or REST values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Field changes: REST.li vs REST",
+      "Anchor": "field-changes-restli-vs-rest",
+      "SectionPath": [
+        "Field changes: REST.li vs REST"
+      ],
+      "Text": "",
+      "Headers": [
+        "Seat field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "contract",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the existing mapping.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the existing mapping.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdAt.actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle an absent createdAt.actor.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdAt.impersonator",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the existing mapping.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdAt.time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "When present, read createdAt.time as a string representing an unsigned 64-bit integer. The value is milliseconds since the Unix epoch (UTC).",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "email",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the existing mapping.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the existing mapping.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the existing mapping.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the existing mapping.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "seatId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read seatId as an unsigned 64-bit integer string rather than a JSON number.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "seatRoles",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[], Required; [] when empty",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[], Required; [] when empty",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the existing mapping; the role values are unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "state",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String, Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Adds UNKNOWN",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle UNKNOWN in returned state values; do not send it as a request filter.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Field changes: REST.li vs REST",
+      "Anchor": "field-changes-restli-vs-rest",
+      "SectionPath": [
+        "Field changes: REST.li vs REST"
+      ],
+      "Text": "In 202604, firstName, lastName, member, and email are already omitted when the seat has no value; for example, member is absent for seats that aren\u0027t bound to a member. Keep your existing handling for these absent fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after responses",
+      "Anchor": "before-and-after-responses",
+      "SectionPath": [
+        "Before and after responses"
+      ],
+      "Text": "The following examples show the same seat before and after the migration. Each example leaves out paging details. The REST.li example also leaves out metadata. Refer to Response mapping for the differences between the full responses.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li response",
+      "Anchor": "before-restli-response",
+      "SectionPath": [
+        "Before and after responses",
+        "Before: REST.li response"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022firstName\u0022: \u0022Example\u0022,\n      \u0022lastName\u0022: \u0022User\u0022,\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:exampleToken\u0022,\n      \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022seatRoles\u0022: [\n        \u0022ADMIN_SEAT\u0022\n      ],\n      \u0022seatId\u0022: 123456789,\n      \u0022email\u0022: \u0022example@example.com\u0022,\n      \u0022createdAt\u0022: {\n        \u0022time\u0022: 1759276800000,\n        \u0022actor\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:12345,67890)\u0022,\n        \u0022impersonator\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:12345,67890)\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST response",
+      "Anchor": "after-rest-response",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST response"
+      ],
+      "Text": "{\n  \u0022values\u0022: [\n    {\n      \u0022firstName\u0022: \u0022Example\u0022,\n      \u0022lastName\u0022: \u0022User\u0022,\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:exampleToken\u0022,\n      \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022seatRoles\u0022: [\n        \u0022ADMIN_SEAT\u0022\n      ],\n      \u0022seatId\u0022: \u0022123456789\u0022,\n      \u0022email\u0022: \u0022example@example.com\u0022,\n      \u0022createdAt\u0022: {\n        \u0022time\u0022: \u00221759276800000\u0022,\n        \u0022actor\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:12345,67890)\u0022,\n        \u0022impersonator\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:12345,67890)\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "After: REST response",
+      "Anchor": "after-rest-response",
+      "SectionPath": [
+        "Before and after responses",
+        "After: REST response"
+      ],
+      "Text": "In REST responses, seatId and createdAt.time are strings representing integers, not JSON numbers. The seat identifier and timestamp value are unchanged in these examples; the timestamp remains milliseconds since the Unix epoch (UTC). Keep the optional person URN separate from the seat identifier. For a REST example that includes paging, refer to the finder response example.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "Read returned seats from values instead of the REST.li elements array. The REST response contains values and paging, without REST.li metadata or next-page links. The returned paging.count is the number of seats in that page.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "",
+      "Headers": [
+        "Response area",
+        "Before: REST.li",
+        "After: REST",
+        "Migration action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Seat collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Update the collection your response parser reads.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Paging information",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging, with a separate metadata collection in the legacy example.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging, without a separate metadata collection.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read paging information from paging; do not require metadata.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Next-page links",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The legacy example includes next-page links.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The finder does not return next-page links.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove the dependency on returned links.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Returned count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The legacy example includes paging.count.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.count describes the number of seats returned in the page.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the returned count distinct from the requested paging.count.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The legacy example includes paging.total.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The response includes the total only when available.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not require a total or interpret zero as proof that a total was provided.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Cache key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not returned.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.cacheKey, always \u0022\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Ignore the value; don\u0027t send it in requests.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Before and after responses",
+        "Response mapping"
+      ],
+      "Text": "Refer to the response schemas for field definitions. Handle optional seat and audit fields when they are absent. Response state UNKNOWN is not an accepted request filter.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "The REST finder shares the seatsV2 quota of 100,000 requests per day (UTC). Refer to Throttle limits in the Seats API reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Errors and retries"
+      ],
+      "Text": "findByAttributes is a single read that succeeds or fails as a whole; there are no per-seat or partial results to reconcile. For HTTP statuses, error bodies, and retry guidance, refer to Errors in the Seats API reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Plan the migration",
+      "Anchor": "plan-the-migration",
+      "SectionPath": [
+        "Plan the migration"
+      ],
+      "Text": "Use this checklist to prepare the route, query-parameter, and response-mapping changes together for API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Plan the migration",
+      "Anchor": "plan-the-migration",
+      "SectionPath": [
+        "Plan the migration"
+      ],
+      "Text": "Review the Seats API reference, configure OAuth authorization, and verify your integration\u0027s access in an approved test environment.\nReplace GET /rest/seatsV2?q=attributes with GET /rest/seatsV2:findByAttributes, set LinkedIn-Version: 202611, and retain the headers shown in the paired requests. Keep the request body empty.\nProvide at least one valid contract URN. Use the documented repeated, URL-encoded filter parameters and dotted paging fields, send both paging.start and paging.count on every request, omit paging.cacheKey, and verify serialization with your HTTP client. Keep request state values separate from the response-only UNKNOWN value.\nUpdate response parsing from elements to values, handle the string-encoded integer fields and optional properties in the field comparison, and remove dependencies on metadata and next-page links.\nTest filtered and unfiltered requests, multiple contracts, multiple pages, no matches, empty seatRoles, and absent optional response fields. Check that missing or empty contracts and malformed contract URNs return 400; missing or invalid access tokens return 401. Test omitted paging separately from zero and negative paging.count values.\nVerify pagination, applicable request limits, and whole-request error handling in an approved test environment before rollout. Monitor returned seats, paging, and request failures during rollout.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

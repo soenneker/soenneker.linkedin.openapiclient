@@ -1,12 +1,13 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
-  "Title": "Sync Job Requisition Stages",
-  "Version": "li-lts-2026-04",
+  "Title": "Sync job requisition stages",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
@@ -16,10 +17,9 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
-    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
@@ -30,35 +30,1716 @@
   "Blocks": [
     {
       "Kind": "text",
-      "Section": "Sync Job Requisition Stages",
+      "Section": "Sync job requisition stages",
       "Anchor": "sync-job-requisition-stages",
       "SectionPath": [],
-      "Text": "All job requisition stages should be sent via the Middleware Platform whenever they are created or updated in your ATS. Use both your job requisition identifier and stage identifier when syncing job requisition stages via API.",
+      "Text": "As a LinkedIn partner, sync all job requisition stages through the Middleware Platform whenever you create or update them in your applicant tracking system (ATS). Use both the job requisition identifier and stage identifier from your ATS.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Sync Job Requisition Stages",
-      "Anchor": "sync-job-requisition-stages",
-      "SectionPath": [],
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For an existing REST.li integration, follow Migrate job requisition stages from REST.li to REST.\nObtain a bearer access token through the OAuth 2.0 client credentials flow, using your customer\u0027s application client ID and client secret. Send the token in the Authorization header.\nComplete customer configuration and confirm that the customer has enabled the integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch operations",
+      "Anchor": "batch-operations",
+      "SectionPath": [
+        "Batch operations"
+      ],
+      "Text": "Use these operations with LinkedIn-Version: 202611 or later. Each request supports up to 100 items for one organization. Send each key only once per batch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch operations",
+      "Anchor": "batch-operations",
+      "SectionPath": [
+        "Batch operations"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Endpoint",
+        "Request body"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Create or update",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11#batch-create-or-update-job-requisition-stages"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobRequisitionStages:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The envelopes array pairs each stage key with its data.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11#batch-delete-job-requisition-stages"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/jobRequisitionStages:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The keys array identifies the stages to delete.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OAuth 2.0 access token.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The authentication credential for the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611 or later.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version in yyyyMM format.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type, required when the request has a body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "API request parameters",
+      "Anchor": "api-request-parameters",
+      "SectionPath": [
+        "API request parameters"
+      ],
+      "Text": "The combination of jobRequisitionId, integrationContext, and jobRequisitionStageId uniquely identifies a stage. Provide these identifiers in envelopes[].key for updates or keys[] for deletes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API request parameters",
+      "Anchor": "api-request-parameters",
+      "SectionPath": [
+        "API request parameters"
+      ],
+      "Text": "The Required column describes request keys for batchUpdateJobRequisitionStages and batchDeleteJobRequisitionStages, not response requirements.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "JobRequisitionStageKey schema",
+      "Anchor": "jobrequisitionstagekey-schema",
+      "SectionPath": [
+        "API request parameters",
+        "JobRequisitionStageKey schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "jobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition in your ATS. Maximum length is 100 characters.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobRequisitionStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the stage in your ATS. Maximum length is 50 characters.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch create or update job requisition stages",
+      "Anchor": "batch-create-or-update-job-requisition-stages",
+      "SectionPath": [
+        "Batch create or update job requisition stages"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/jobRequisitionStages:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch create or update job requisition stages",
+      "Anchor": "batch-create-or-update-job-requisition-stages",
+      "SectionPath": [
+        "Batch create or update job requisition stages"
+      ],
+      "Text": "Create or update stages by pairing each stage\u0027s key with its value in the envelopes array. Use the common request headers.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch create or update job requisition stages",
+      "Anchor": "batch-create-or-update-job-requisition-stages",
+      "SectionPath": [
+        "Batch create or update job requisition stages"
+      ],
+      "Text": "Create and update use the same omission rules. Each call replaces the stored stage. Send the current field values, not just the fields you changed. Omitting stageType stores UNKNOWN; omitting stageStatus stores ACTIVE, including when the existing stage is inactive.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example batch update request",
+      "Anchor": "example-batch-update-request",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Example batch update request"
+      ],
+      "Text": "This example includes all six stage fields. Replace the sample identifiers, placeholders, and values with your integration\u0027s data.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example batch update request",
+      "Anchor": "example-batch-update-request",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Example batch update request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/jobRequisitionStages:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022jobRequisitionId\u0022: \u0022{jobRequisitionId}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n        \u0022jobRequisitionStageId\u0022: \u0022{jobRequisitionStageId}\u0022\n      },\n      \u0022value\u0022: {\n        \u0022stageName\u0022: \u0022{stageName}\u0022,\n        \u0022stageType\u0022: \u0022PRE_APPLICATION\u0022,\n        \u0022stageStatus\u0022: \u0022ACTIVE\u0022,\n        \u0022stageOrder\u0022: 0,\n        \u0022externalCreatedAt\u0022: \u00221767225600000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221767312000000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch update request fields",
+      "Anchor": "batch-update-request-fields",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update request fields"
+      ],
+      "Text": "The following requirements apply to provided update items, not response fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch update request fields",
+      "Anchor": "batch-update-request-fields",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stage envelopes to create or update. Maximum 100 per request. An empty array writes nothing and returns no results.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateJobRequisitionStagesRequest.Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchUpdateJobRequisitionStagesRequest.Envelope schema",
+      "Anchor": "batchupdatejobrequisitionstagesrequestenvelope-schema",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update request fields",
+        "BatchUpdateJobRequisitionStagesRequest.Envelope schema"
+      ],
+      "Text": "Each envelope pairs a compound key with the stage data.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchUpdateJobRequisitionStagesRequest.Envelope schema",
+      "Anchor": "batchupdatejobrequisitionstagesrequestenvelope-schema",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update request fields",
+        "BatchUpdateJobRequisitionStagesRequest.Envelope schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying this job requisition stage.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JobRequisitionStageKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job requisition stage data to create or update.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JobRequisitionStage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "JobRequisitionStage schema",
+      "Anchor": "jobrequisitionstage-schema",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update request fields",
+        "JobRequisitionStage schema"
+      ],
+      "Text": "This object represents a stage in a job requisition\u0027s pipeline, such as a phone screen, onsite interview, or hired stage.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "JobRequisitionStage schema",
+      "Anchor": "jobrequisitionstage-schema",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update request fields",
+        "JobRequisitionStage schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "stageName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The name of the stage, such as \u0022Phone Screen\u0022 or \u0022Hired\u0022. Empty or whitespace-only names fail the entry with code 3.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "stageType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of stage. Use a value exactly as listed, or omit the field to store UNKNOWN. Sending UNKNOWN, an unsupported value, or different capitalization fails the whole request with HTTP 400. Send the current type on every update; omission resets the stored type to UNKNOWN. Accepted values are PRE_APPLICATION, CONTACTED, APPLIED, SCREEN, INTERVIEW, REFERENCE_CHECK, OFFER, PRE_HIRE, HIRED, DISPOSITIONED, SHORTLISTED, HIRING_MANAGER_REVIEW.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "stageStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The status of the stage. Omission stores ACTIVE. Send the current status on every update; omitting it makes an inactive stage active again. Use a value exactly as listed; UNKNOWN, unsupported values, and different capitalization fail the whole request with HTTP 400. Accepted values are ACTIVE, INACTIVE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "stageOrder",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The order of the stage in the requisition\u0027s pipeline.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The source-system creation time in UTC epoch milliseconds. Provide a 64-bit integer as a JSON number or decimal string. This value can\u0027t be in the future.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The source-system last-modified time in UTC epoch milliseconds. Provide a 64-bit integer as a JSON number or decimal string. This value can\u0027t be in the future.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number or String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Defaults on omission",
+      "Anchor": "defaults-on-omission",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update request fields",
+        "JobRequisitionStage schema",
+        "Defaults on omission"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "stageType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stored value becomes UNKNOWN; do not send UNKNOWN as input.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "stageStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ACTIVE, including when the existing stage is inactive",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch update response",
+      "Anchor": "batch-update-response",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update response"
+      ],
+      "Text": "For field definitions and result handling, refer to batch update result fields and batch responses and errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example successful update response",
+      "Anchor": "example-successful-update-response",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update response",
+        "Example successful update response"
+      ],
+      "Text": "This example shows a successful update response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example successful update response",
+      "Anchor": "example-successful-update-response",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update response",
+        "Example successful update response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022jobRequisitionId\u0022: \u0022{jobRequisitionId}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n        \u0022jobRequisitionStageId\u0022: \u0022{jobRequisitionStageId}\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example mixed update response",
+      "Anchor": "example-mixed-update-response",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update response",
+        "Example mixed update response"
+      ],
+      "Text": "A batch can contain successful and failed entries. This example shows one of each.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example mixed update response",
+      "Anchor": "example-mixed-update-response",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update response",
+        "Example mixed update response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022jobRequisitionId\u0022: \u0022{jobRequisitionId}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n        \u0022jobRequisitionStageId\u0022: \u0022{jobRequisitionStageId}\u0022\n      },\n      \u0022success\u0022: {}\n    },\n    {\n      \u0022key\u0022: {\n        \u0022jobRequisitionId\u0022: \u0022{failed_jobRequisitionId}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n        \u0022jobRequisitionStageId\u0022: \u0022{failed_jobRequisitionStageId}\u0022\n      },\n      \u0022error\u0022: {\n        \u0022code\u0022: 3,\n        \u0022message\u0022: \u0022Entry at index 1 (jobRequisitionId=\\\u0022{failed_jobRequisitionId}\\\u0022, jobRequisitionStageId=\\\u0022{failed_jobRequisitionStageId}\\\u0022): stageName is required\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch update response fields",
+      "Anchor": "batch-update-response-fields",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update response",
+        "Batch update response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results for stages in the processed update envelopes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchUpdateJobRequisitionStagesResponse.BatchUpdateIndividualResponse[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchUpdateJobRequisitionStagesResponse.BatchUpdateIndividualResponse schema",
+      "Anchor": "batchupdatejobrequisitionstagesresponsebatchupdateindividualresponse-schema",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update response",
+        "Batch update response fields",
+        "BatchUpdateJobRequisitionStagesResponse.BatchUpdateIndividualResponse schema"
+      ],
+      "Text": "This object describes the result for an individual stage in a batch update.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchUpdateJobRequisitionStagesResponse.BatchUpdateIndividualResponse schema",
+      "Anchor": "batchupdatejobrequisitionstagesresponsebatchupdateindividualresponse-schema",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Batch update response",
+        "Batch update response fields",
+        "BatchUpdateJobRequisitionStagesResponse.BatchUpdateIndividualResponse schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying this result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JobRequisitionStageKey",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The success marker, which does not return the entity. Exactly one of success or error is present.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error details on failure. Exactly one of success or error is present.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchUpdate",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchupdate",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Errors for POST /rest/jobRequisitionStages:batchUpdate"
+      ],
+      "Text": "Entry messages can begin with the input index and key, followed by the validation message. The table shows known validation causes, not an exhaustive error list. Do not match message text as a stable error identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchUpdate",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchupdate",
+      "SectionPath": [
+        "Batch create or update job requisition stages",
+        "Errors for POST /rest/jobRequisitionStages:batchUpdate"
+      ],
+      "Text": "",
+      "Headers": [
+        "Failure scope",
+        "Error or condition",
+        "Why it happens",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Batch exceeds 100 items",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "More than 100 envelopes[] were submitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Split the input into batches of at most 100 envelopes; resending the oversized batch will fail again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid or incomplete stage key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An envelope key omits jobRequisitionId, jobRequisitionStageId, or integrationContext, or its integrationContext is not a numeric organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide all three key fields in envelopes[].key and use urn:li:organization:{id} with a numeric organization ID. This key-validation error fails the whole request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing or blank stage name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value.stageName was omitted, empty, or whitespace-only.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide a nonblank stageName. Only that entry fails; the remaining entries are processed in an HTTP 200 response.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing stage orderstageOrder is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value.stageOrder was omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide stageOrder. An explicit zero is present and is not the same as omitting the field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing creation timestampexternalCreatedAt is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value.externalCreatedAt was omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the source-system creation timestamp in UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Missing modification timestampexternalLastModifiedAt is required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value.externalLastModifiedAt was omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide the source-system last-modified timestamp in UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unsupported enum value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stageType or stageStatus value is unsupported, uses different capitalization, or is UNKNOWN. Nothing in the batch is written.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send a documented value exactly as listed. To leave the stage type unset, omit stageType.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch delete job requisition stages",
+      "Anchor": "batch-delete-job-requisition-stages",
+      "SectionPath": [
+        "Batch delete job requisition stages"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/jobRequisitionStages:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch delete job requisition stages",
+      "Anchor": "batch-delete-job-requisition-stages",
+      "SectionPath": [
+        "Batch delete job requisition stages"
+      ],
+      "Text": "Delete job requisition stages in bulk. A successful entry acknowledges the delete operation; it is not proof of physical erasure of every stored or downstream copy.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch delete job requisition stages",
+      "Anchor": "batch-delete-job-requisition-stages",
+      "SectionPath": [
+        "Batch delete job requisition stages"
+      ],
+      "Text": "Provide each stage\u0027s compound key in the keys array. Use the common request headers.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example batch delete request",
+      "Anchor": "example-batch-delete-request",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Example batch delete request"
+      ],
+      "Text": "This example shows the request structure. Replace the sample identifiers and placeholders with your integration\u0027s data.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example batch delete request",
+      "Anchor": "example-batch-delete-request",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Example batch delete request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/jobRequisitionStages:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022jobRequisitionId\u0022: \u0022{jobRequisitionId}\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n      \u0022jobRequisitionStageId\u0022: \u0022{jobRequisitionStageId}\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch delete request fields",
+      "Anchor": "batch-delete-request-fields",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Batch delete request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stage keys to delete. Maximum 100 per request. An empty array deletes nothing and returns no results.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JobRequisitionStageKey[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch delete request fields",
+      "Anchor": "batch-delete-request-fields",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Batch delete request fields"
+      ],
+      "Text": "The maximum is 100 keys per request. Each provided key must include the fields described in API request parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch delete response",
+      "Anchor": "batch-delete-response",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Batch delete response"
+      ],
+      "Text": "For field definitions and result handling, refer to batch delete result fields and batch responses and errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Example successful delete response",
+      "Anchor": "example-successful-delete-response",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Batch delete response",
+        "Example successful delete response"
+      ],
+      "Text": "This example shows a successful delete response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Example successful delete response",
+      "Anchor": "example-successful-delete-response",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Batch delete response",
+        "Example successful delete response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022jobRequisitionId\u0022: \u0022{jobRequisitionId}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022,\n        \u0022jobRequisitionStageId\u0022: \u0022{jobRequisitionStageId}\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch delete response fields",
+      "Anchor": "batch-delete-response-fields",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Batch delete response",
+        "Batch delete response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results for stages in the delete request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "BatchDeleteJobRequisitionStagesResponse.BatchDeleteIndividualResponse[]",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "BatchDeleteJobRequisitionStagesResponse.BatchDeleteIndividualResponse schema",
+      "Anchor": "batchdeletejobrequisitionstagesresponsebatchdeleteindividualresponse-schema",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Batch delete response",
+        "Batch delete response fields",
+        "BatchDeleteJobRequisitionStagesResponse.BatchDeleteIndividualResponse schema"
+      ],
+      "Text": "This object describes the result for an individual stage in a batch delete.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "BatchDeleteJobRequisitionStagesResponse.BatchDeleteIndividualResponse schema",
+      "Anchor": "batchdeletejobrequisitionstagesresponsebatchdeleteindividualresponse-schema",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Batch delete response",
+        "Batch delete response fields",
+        "BatchDeleteJobRequisitionStagesResponse.BatchDeleteIndividualResponse schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key identifying this result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JobRequisitionStageKey",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The success marker, which does not return the entity. Exactly one of success or error is present.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error details on failure. Exactly one of success or error is present.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Status",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors for POST /rest/jobRequisitionStages:batchDelete",
+      "Anchor": "errors-for-post-restjobrequisitionstagesbatchdelete",
+      "SectionPath": [
+        "Batch delete job requisition stages",
+        "Errors for POST /rest/jobRequisitionStages:batchDelete"
+      ],
+      "Text": "",
+      "Headers": [
+        "Failure scope",
+        "Error or condition",
+        "Why it happens",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Batch exceeds 100 items",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "More than 100 keys[] were submitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Split the input into batches of at most 100 keys; resending the oversized batch will fail again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Whole request: HTTP 400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid or incomplete stage delete key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A key omits jobRequisitionId, jobRequisitionStageId, or integrationContext, or its integrationContext is not a numeric organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide all three fields in keys[]. A malformed key fails the entire request, not an individual delete result.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry: code 5 (NOT_FOUND)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stage not found",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stage does not exist or a previous request already deleted it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No further delete is needed for that key, including after a retry.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch responses and errors",
+      "Anchor": "batch-responses-and-errors",
+      "SectionPath": [
+        "Batch responses and errors"
+      ],
+      "Text": "Both operations return keyed results. An HTTP 200 response means the request was processed, not that every entry succeeded. Match entries by key, not by array position, and inspect every result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch responses and errors",
+      "Anchor": "batch-responses-and-errors",
+      "SectionPath": [
+        "Batch responses and errors"
+      ],
+      "Text": "Each entry contains exactly one of success or error alongside its key. These fields are not nested in a separate result object.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch responses and errors",
+      "Anchor": "batch-responses-and-errors",
+      "SectionPath": [
+        "Batch responses and errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Meaning"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "200",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request was processed. For batch operations, match entries by key; each returned entry contains exactly one of success or error.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry errors",
+      "Anchor": "entry-errors",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Entry errors"
+      ],
+      "Text": "Per-entry errors use the Status object. They contain only code (integer) and message (string).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry errors",
+      "Anchor": "entry-errors",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Entry errors"
+      ],
+      "Text": "The code is a canonical status code, not an HTTP status. Do not match exact message text.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Entry errors",
+      "Anchor": "entry-errors",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Entry errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "Code",
+        "Operation",
+        "Meaning and recovery"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "3 (INVALID_ARGUMENT)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the invalid entry before resending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "5 (NOT_FOUND)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stage doesn\u0027t exist or was already deleted. No further delete is needed.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "2 (UNKNOWN), 8 (RESOURCE_EXHAUSTED), 13 (INTERNAL)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Both",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The stage wasn\u0027t saved or deleted. Resend the latest data for that key with backoff; contact support if failures persist.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry errors",
+      "Anchor": "entry-errors",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Entry errors"
+      ],
+      "Text": "Stage storage failures return 2 or 8, not requisition code 13. Handle other unexpected entry codes with the same backoff and support guidance. Updates replace the stored stage, so resending the latest data is safe.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "A whole-request failure returns a non-200 HTTP status without a responses array. The response uses Content-Type: application/json with a numeric HTTP status and a message, for example {\u0022status\u0022:400,\u0022message\u0022:\u0022Invalid request\u0022}. Act on the HTTP status, not message text or the per-entry error schema. Rare failures, such as those during deployment, can return a different body. No Retry-After header is sent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The body is invalid JSON or a field has the wrong type; an update contains an unsupported or incorrectly capitalized enum value, including UNKNOWN; the batch exceeds 100 items; a key is incomplete or has an invalid organization URN; or keys belong to different organizations.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the request before resending. Nothing in the batch was written.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing or invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix authentication before resending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application does not have permission for the operation.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix permissions before resending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, 504, or no response",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A server error, backend unavailability, timeout, or dropped connection leaves the outcome unknown. Some entries might have been written.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resend the latest data for every key in the batch, with backoff.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "There is no idempotency key, automatic retry, or public read endpoint for stages. Retries do not guarantee exactly-once processing.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "For batchUpdate, resend the latest version of each stage. Do not resend an older version after a newer version for the same key.\nFor batchDelete, a repeated delete can return entry code 5 (NOT_FOUND). No further delete is needed for that key.\nSend each key only once per batch and match results by key, not request order.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Sync Job Requisition Stages",
-      "Anchor": "sync-job-requisition-stages",
-      "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -91,7 +1772,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -102,7 +1783,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -113,7 +1794,7 @@
     {
       "Kind": "text",
       "Section": "Sync Job Requisition Stages",
-      "Anchor": "sync-job-requisition-stages-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisition Stages"
       ],
@@ -124,7 +1805,7 @@
     {
       "Kind": "code",
       "Section": "Sync Job Requisition Stages",
-      "Anchor": "sync-job-requisition-stages-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisition Stages"
       ],
@@ -135,7 +1816,7 @@
     {
       "Kind": "text",
       "Section": "Sync Job Requisition Stages",
-      "Anchor": "sync-job-requisition-stages-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisition Stages"
       ],
@@ -146,7 +1827,7 @@
     {
       "Kind": "text",
       "Section": "Sync Job Requisition Stages",
-      "Anchor": "sync-job-requisition-stages-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisition Stages"
       ],
@@ -157,7 +1838,7 @@
     {
       "Kind": "text",
       "Section": "Sync Job Requisition Stages",
-      "Anchor": "sync-job-requisition-stages-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisition Stages"
       ],
@@ -168,7 +1849,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisition Stages",
         "API Request Parameters"
@@ -252,7 +1933,7 @@
     {
       "Kind": "table",
       "Section": "Request Body Fields",
-      "Anchor": "request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Sync Job Requisition Stages",
         "Request Body Fields"
@@ -525,7 +2206,7 @@
     {
       "Kind": "text",
       "Section": "Delete Job Requisition Stages",
-      "Anchor": "delete-job-requisition-stages",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages"
       ],
@@ -536,7 +2217,7 @@
     {
       "Kind": "code",
       "Section": "Delete Job Requisition Stages",
-      "Anchor": "delete-job-requisition-stages",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages"
       ],
@@ -547,7 +2228,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -559,7 +2240,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -571,7 +2252,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -583,7 +2264,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -595,7 +2276,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -607,7 +2288,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -619,7 +2300,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -631,7 +2312,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -643,7 +2324,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -655,7 +2336,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Request"
@@ -667,7 +2348,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Response Body"
@@ -679,7 +2360,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Response Body"
@@ -691,7 +2372,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Response Body"
@@ -703,7 +2384,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Job Requisition Stages",
         "Sample Response Body"

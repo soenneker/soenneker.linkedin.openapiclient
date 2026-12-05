@@ -1,0 +1,1119 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+  "Title": "Migrate application interview feedback from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate application interview feedback from REST.li to REST",
+      "Anchor": "migrate-application-interview-feedback-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your applicationInterviewFeedbacks batch update and batch delete calls from REST.li to REST API version 202611. Refer to the application interview feedback reference for request headers, field definitions, and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate application interview feedback from REST.li to REST",
+      "Anchor": "migrate-application-interview-feedback-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate application interview feedback from REST.li to REST",
+      "Anchor": "migrate-application-interview-feedback-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST framework migration by July 31, 2028. This deadline does not extend API-version support. Follow the API-version migration timeline for your current version.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "PUT /rest/applicationInterviewFeedbacks",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/applicationInterviewFeedbacks:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "DELETE /rest/applicationInterviewFeedbacks",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/applicationInterviewFeedbacks:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Use LinkedIn-Version: 202611 for the REST calls. REST calls don\u0027t need x-restli-method, X-HTTP-Method-Override, query tunneling, or X-Restli-Protocol-Version. Refer to the request headers for the header descriptions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Keys, envelopes, and results",
+      "Anchor": "keys-envelopes-and-results",
+      "SectionPath": [
+        "Keys, envelopes, and results"
+      ],
+      "Text": "Both REST operations use a JSON request object as the body. Use envelopes for batch update and keys for batch delete, as shown below.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchUpdate",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchupdate",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchUpdate"
+      ],
+      "Text": "REST.li request with LinkedIn-Version: 202604:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchUpdate",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchupdate",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchUpdate"
+      ],
+      "Text": "curl --globoff -X PUT \u0027https://api.linkedin.com/rest/applicationInterviewFeedbacks?ids[0].jobApplicationId=jdoe_sw_engr_1001\u0026ids[0].integrationContext=urn:li:organization:70540833\u0026ids[0].interviewFeedbackId=APPL_INTERVIEW_0001\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022entities\u0022: {\n    \u0022jobApplicationId=jdoe_sw_engr_1001\u0026integrationContext=urn:li:organization:70540833\u0026interviewFeedbackId=APPL_INTERVIEW_0001\u0022: {\n      \u0022feedback\u0022: \u0022Great interview!\u0022,\n      \u0022interviewer\u0022: {\n        \u0022firstName\u0022: \u0022Rita\u0022,\n        \u0022lastName\u0022: \u0022Book\u0022\n      },\n      \u0022evaluations\u0022: [\n        {\n          \u0022attribute\u0022: \u0022Verbal Communication\u0022,\n          \u0022result\u0022: \u00224/5\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1757028941000,\n      \u0022externalLastModifiedAt\u0022: 1757028941000\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchUpdate",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchupdate",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchUpdate"
+      ],
+      "Text": "REST request with LinkedIn-Version: 202611. The value fields are the same. The key moves into the envelope, and two key fields are renamed; refer to the field comparison. This example sends the timestamps as JSON strings; JSON numbers are also accepted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchUpdate",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchupdate",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchUpdate"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationInterviewFeedbacks:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022jdoe_sw_engr_1001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:70540833\u0022,\n        \u0022externalInterviewFeedbackId\u0022: \u0022APPL_INTERVIEW_0001\u0022\n      },\n      \u0022value\u0022: {\n        \u0022feedback\u0022: \u0022Great interview!\u0022,\n        \u0022interviewer\u0022: {\n          \u0022firstName\u0022: \u0022Rita\u0022,\n          \u0022lastName\u0022: \u0022Book\u0022\n        },\n        \u0022evaluations\u0022: [\n          {\n            \u0022attribute\u0022: \u0022Verbal Communication\u0022,\n            \u0022result\u0022: \u00224/5\u0022\n          }\n        ],\n        \u0022externalCreatedAt\u0022: \u00221757028941000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221757028941000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchUpdate",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchupdate",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchUpdate"
+      ],
+      "Text": "Match each entry in responses by key. Each entry contains either success or error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchUpdate",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchupdate",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchUpdate"
+      ],
+      "Text": "Refer to the batch update reference for the request and response definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchDelete",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchdelete",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchDelete"
+      ],
+      "Text": "REST.li request with LinkedIn-Version: 202604:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchDelete",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchdelete",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchDelete"
+      ],
+      "Text": "curl --globoff -X DELETE \u0027https://api.linkedin.com/rest/applicationInterviewFeedbacks?ids[0].jobApplicationId=kg_app_test_0002\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A1000\u0026ids[0].interviewFeedbackId=test_feedback_0001\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchDelete",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchdelete",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchDelete"
+      ],
+      "Text": "REST request with LinkedIn-Version: 202611. The key moves into the body, and two key fields are renamed; refer to the field comparison.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchDelete",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchdelete",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchDelete"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationInterviewFeedbacks:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalApplicationId\u0022: \u0022kg_app_test_0002\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022,\n      \u0022externalInterviewFeedbackId\u0022: \u0022test_feedback_0001\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchDelete",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchdelete",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchDelete"
+      ],
+      "Text": "Match each entry in responses by key. Each entry contains either success or error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/applicationInterviewFeedbacks:batchDelete",
+      "Anchor": "post-restapplicationinterviewfeedbacksbatchdelete",
+      "SectionPath": [
+        "Keys, envelopes, and results",
+        "POST /rest/applicationInterviewFeedbacks:batchDelete"
+      ],
+      "Text": "Refer to the batch delete reference for the request and response definitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Request fields"
+      ],
+      "Text": "For batch update, envelopes is a required array of objects. Each envelope requires key and value objects. For batch delete, keys is a required array of objects.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Request fields"
+      ],
+      "Text": "Use the batch update reference and batch delete reference for complete request field definitions. The comparison below identifies the fields to move or rename and the requirements that stay the same.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li and REST field comparison",
+      "Anchor": "restli-and-rest-field-comparison",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "REST.li and REST field comparison"
+      ],
+      "Text": "The key and value paths below are relative to the compared key and feedback objects, not full HTTP response paths. For REST update bodies, those objects appear under envelopes[]; delete bodies use keys[].",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST.li and REST field comparison",
+      "Anchor": "restli-and-rest-field-comparison",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "REST.li and REST field comparison"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext; String; Required (in ids)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move it from ids into keys[] or envelopes[].key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.interviewFeedbackId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.interviewFeedbackId; String; Required (in ids)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalInterviewFeedbackId; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "renamed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use externalInterviewFeedbackId in every key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.jobApplicationId; String; Required (in ids)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalApplicationId; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "renamed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use externalApplicationId in every key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.evaluations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.evaluations; Array of object; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.evaluations; Array of object; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.evaluations[].attribute",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.evaluations[].attribute; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.evaluations[].attribute; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.evaluations[].result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.evaluations[].result; String; Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.evaluations[].result; String; Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt; Number (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt; String (64-bit integer); Required. JSON numbers are also accepted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change needed. UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt; Number (64-bit integer); Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt; String (64-bit integer); Required. JSON numbers are also accepted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change needed. UTC epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.feedback",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.feedback; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.feedback; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.integrationContext; Not sent in the body; part of the ids key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present in the value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key-only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide it in the key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.interviewFeedbackId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interviewFeedbackId; Not sent in the body; part of the ids key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present in the value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key-only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide it in the key as externalInterviewFeedbackId.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.interviewType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interviewType; Enum: PHONE_SCREEN, ONSITE; Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interviewType; Enum: PHONE_SCREEN, ONSITE; Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send only these values, or omit the field. Refer to the behavior changes below.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.interviewer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interviewer; Object; Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interviewer; Object; Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. An update replaces the stored feedback, so omitting it removes any stored interviewer.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.interviewer.firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interviewer.firstName; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interviewer.firstName; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required when interviewer is sent.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.interviewer.lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interviewer.lastName; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.interviewer.lastName; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required when interviewer is sent.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.jobApplicationId; Not sent in the body; part of the ids key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not present in the value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key-only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide it in the key as externalApplicationId.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Behavior changes",
+      "Anchor": "behavior-changes",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Behavior changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "REST.li 202604",
+        "REST 202611",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "A failed key appears in errors with an HTTP-style status.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A failed entry contains error with a numeric code, not an HTTP status.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map entry codes instead of statuses: 3 replaces 400, and 13 replaces 500.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "A key repeated in entities keeps the last value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A key repeated in envelopes fails every copy with code 3.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send each key once per batch.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "An interviewType other than PHONE_SCREEN or ONSITE fails only that entry.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "It fails the whole request with HTTP 400.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send only PHONE_SCREEN or ONSITE, or omit the field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "A negative creation time fails its entry; a negative modification time is stored.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Either negative timestamp fails the whole request with HTTP 400 before writes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Validate timestamps before sending a batch. Noninteger timestamps also fail the whole REST request.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Behavior changes",
+      "Anchor": "behavior-changes",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Behavior changes"
+      ],
+      "Text": "In both versions, externalCreatedAt must be greater than zero and at most 253402300799000 (9999-12-31T23:59:59Z UTC). In REST, zero or a later date fails the entry with code 3. externalLastModifiedAt accepts zero and has no additional date upper bound. Neither version compares timestamp ordering.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Behavior changes",
+      "Anchor": "behavior-changes",
+      "SectionPath": [
+        "Fields, types, and enum values",
+        "Behavior changes"
+      ],
+      "Text": "Empty feedback strings and evaluations arrays are accepted, as in REST.li. Null values for these two fields are treated as omitted and clear the stored field on replacement; they don\u0027t cause an entry error or HTTP 400. Continue to provide the required fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response handling",
+      "Anchor": "response-handling",
+      "SectionPath": [
+        "Response handling"
+      ],
+      "Text": "REST returns results in the responses array. Match each entry by key, not by array position. Each entry contains its key and either success: {} or error. The response has no result wrapper.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after update responses",
+      "Anchor": "before-and-after-update-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after update responses"
+      ],
+      "Text": "These examples acknowledge the same feedback record as the update requests. REST.li places successful keys in results and failed keys in errors. REST uses responses entries with an explicit key and either success or error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after update responses",
+      "Anchor": "before-and-after-update-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after update responses"
+      ],
+      "Text": "REST.li example response:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before and after update responses",
+      "Anchor": "before-and-after-update-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after update responses"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022integrationContext=urn%3Ali%3Aorganization%3A70540833\u0026interviewFeedbackId=APPL_INTERVIEW_0001\u0026jobApplicationId=jdoe_sw_engr_1001\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after update responses",
+      "Anchor": "before-and-after-update-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after update responses"
+      ],
+      "Text": "REST example response:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before and after update responses",
+      "Anchor": "before-and-after-update-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after update responses"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022jdoe_sw_engr_1001\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:70540833\u0022,\n        \u0022externalInterviewFeedbackId\u0022: \u0022APPL_INTERVIEW_0001\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after update responses",
+      "Anchor": "before-and-after-update-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after update responses"
+      ],
+      "Text": "Read each entry in responses instead of looking up keys in the results and errors maps. Match the compound key using the renamed fields. The success: {} object confirms the update; it does not return the feedback.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after delete responses",
+      "Anchor": "before-and-after-delete-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after delete responses"
+      ],
+      "Text": "These examples acknowledge the key used in the delete requests. They use the documented REST.li result-key format and REST response structure; neither returns the deleted feedback.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after delete responses",
+      "Anchor": "before-and-after-delete-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after delete responses"
+      ],
+      "Text": "REST.li example response:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before and after delete responses",
+      "Anchor": "before-and-after-delete-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after delete responses"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(integrationContext:urn%3Ali%3Aorganization%3A1000,interviewFeedbackId:test_feedback_0001,jobApplicationId:kg_app_test_0002)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after delete responses",
+      "Anchor": "before-and-after-delete-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after delete responses"
+      ],
+      "Text": "REST example response:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before and after delete responses",
+      "Anchor": "before-and-after-delete-responses",
+      "SectionPath": [
+        "Response handling",
+        "Before and after delete responses"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022kg_app_test_0002\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022,\n        \u0022externalInterviewFeedbackId\u0022: \u0022test_feedback_0001\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Send at most 100 records in either operation, as with REST.li. Empty keys or envelopes arrays make no changes and return HTTP 200 with {\u0022responses\u0022:[]}. The responses array is always present on HTTP 200.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Repeated delete keys return one result per distinct key, as in REST.li. Repeated update keys return code 3 for every copy, one result per envelope.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "The daily limit for rest/applicationInterviewFeedbacks is 1,000,000 requests per UTC day, as in REST.li, with no records-per-minute limit.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Limits and retries",
+        "Errors and retries"
+      ],
+      "Text": "The required fields are the same as in 202604. A missing externalLastModifiedAt fails that entry with code 3 (INVALID_ARGUMENT); the rest of the batch is still processed. An externalCreatedAt of 0 or later than 253402300799000 (9999-12-31T23:59:59Z UTC) also fails that entry with code 3, as in 202604. A key that appears more than once in envelopes fails every copy with code 3. A batch of more than 100 items, an interviewType other than PHONE_SCREEN or ONSITE, a negative or noninteger timestamp, or a key with an invalid organization URN fails the whole request with HTTP 400, and nothing is written.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Limits and retries",
+        "Errors and retries"
+      ],
+      "Text": "After HTTP 500, 503, 504, a timeout, or a dropped connection, the outcome is unknown for every key in the batch. Feedback for other applications in the same batch may already be written or deleted. Resend the latest data for those keys with backoff. Resending is safe: an update replaces the stored feedback, and deleting feedback that doesn\u0027t exist returns success. Don\u0027t resend an older version after a newer one. There\u0027s no idempotency key or automatic retry.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors and retries",
+      "Anchor": "errors-and-retries",
+      "SectionPath": [
+        "Limits and retries",
+        "Errors and retries"
+      ],
+      "Text": "Whole-request failures have no responses array. They return a JSON body with a numeric status (the HTTP status code) and a message, with Content-Type: application/json. Act on the HTTP status rather than parsing message; in rare cases, the body can differ. No Retry-After header is sent. Refer to shared error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adopt the REST calls",
+      "Anchor": "adopt-the-rest-calls",
+      "SectionPath": [
+        "Adopt the REST calls"
+      ],
+      "Text": "Use the comparisons above to prepare your caller and response parser:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adopt the REST calls",
+      "Anchor": "adopt-the-rest-calls",
+      "SectionPath": [
+        "Adopt the REST calls"
+      ],
+      "Text": "Replace the REST.li methods and routes with the corresponding REST POST calls.\nBuild the keys or envelopes body. Rename jobApplicationId to externalApplicationId and interviewFeedbackId to externalInterviewFeedbackId in every key.\nSend externalCreatedAt and externalLastModifiedAt as UTC epoch milliseconds, as before. JSON numbers and strings are both accepted.\nMatch responses by key and handle entry errors separately from whole-request failures.\nSend each key once per batch, and send only PHONE_SCREEN or ONSITE for interviewType.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adoption checklist",
+      "Anchor": "adoption-checklist",
+      "SectionPath": [
+        "Adoption checklist"
+      ],
+      "Text": "Requests use POST with :batchUpdate or :batchDelete, LinkedIn-Version: 202611, and no x-restli-method header.\nKeys are in envelopes[].key or keys[], use externalApplicationId and externalInterviewFeedbackId, and aren\u0027t repeated in the value.\nEvery update value has feedback, evaluations, and both timestamps.\ninterviewer, when sent, has firstName and lastName. Each evaluation has attribute.\nEach update sends the full record, because it replaces the stored feedback.\nEach batch has at most 100 items, and each key appears once.\nThe parser reads responses by key, fixes entries with code 3 and resends them, and resends entries with code 13 with backoff.\nWhole-request 400s are fixed before resending. After 500, 503, or 504, every key is resent with its latest data.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adoption checklist",
+      "Anchor": "adoption-checklist",
+      "SectionPath": [
+        "Adoption checklist"
+      ],
+      "Text": "Test a valid update and delete, an empty batch, 100 and 101 records, duplicate update keys, a missing externalLastModifiedAt, and an invalid interviewType. Verify entry and whole-request handling against the error tables. Roll out only after your caller and parser checks pass.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

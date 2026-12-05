@@ -1,0 +1,1043 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+  "Title": "Migrate applications from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate applications from REST.li to REST",
+      "Anchor": "migrate-applications-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Migration from REST.li to REST does not require re-certification.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate applications from REST.li to REST",
+      "Anchor": "migrate-applications-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your applications integration from REST.li batch calls to REST batch operations in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate applications from REST.li to REST",
+      "Anchor": "migrate-applications-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate applications from REST.li to REST",
+      "Anchor": "migrate-applications-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete this REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support. Follow the API-version migration timeline for support dates.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate applications from REST.li to REST",
+      "Anchor": "migrate-applications-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Change the method, URL, payload, and response parser together. The migration also changes storage of dispositionReason: 202604 ignored the value; 202611 stores it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate applications from REST.li to REST",
+      "Anchor": "migrate-applications-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The July 31, 2027 deadline for migrating simpleJobPostings to jobRequisitions is a separate resource migration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migration preparation",
+      "Anchor": "migration-preparation",
+      "SectionPath": [
+        "Migration preparation"
+      ],
+      "Text": "Review the application field requirements.\nKeep the earlier-version reference available for REST.li calls. REST.li 202604 requests use the same external* field names as 202611. If you followed ats* labels from earlier documentation, refer to field names.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li (202604)",
+        "After: REST (202611)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "PUT /rest/applications with X-RestLi-Method: batch_update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/applications:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "DELETE /rest/applications with X-RestLi-Method: batch_delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/applications:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Send LinkedIn-Version: 202611, Authorization: Bearer {token}, and Content-Type: application/json on both REST calls. Remove X-RestLi-Method, X-HTTP-Method-Override, and query tunneling from the REST callers.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Keys and request bodies",
+      "Anchor": "keys-and-request-bodies",
+      "SectionPath": [
+        "Keys and request bodies"
+      ],
+      "Text": "",
+      "Headers": [
+        "Input",
+        "REST.li (202604)",
+        "REST (202611)",
+        "Caller change"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Application identity",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Compound keys in ids and update entities map keys.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Objects in envelopes[].key for updates or keys[] for deletes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move externalApplicationId and integrationContext into the JSON body.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Update collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An entities map.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An envelopes array; every item requires key and value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Build one envelope per application.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An ids query parameter.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A required keys array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the keys in the request body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Keys and request bodies",
+      "Anchor": "keys-and-request-bodies",
+      "SectionPath": [
+        "Keys and request bodies"
+      ],
+      "Text": "The top-level array is required for each REST operation and accepts at most 100 items. Empty arrays perform no writes or deletions and return {\u0022responses\u0022:[]}.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Keys and request bodies",
+      "Anchor": "keys-and-request-bodies",
+      "SectionPath": [
+        "Keys and request bodies"
+      ],
+      "Text": "Updates replace the whole record. Provide all available fields rather than sending only changed fields; omission clears stored fields. The accessRestricted default is false.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "Each pair uses the same identifiers and application data. The REST.li examples use the external* field names sent in requests, not the ats* labels in older documentation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "The REST.li examples use X-Restli-Protocol-Version: 2.0.0 and ids=List((...)) query syntax. Each compound key contains field:value pairs separated by commas and enclosed in parentheses. Encode the URN\u0027s colons as %3A, including in the entities and results map keys; keep the structural parentheses, commas, and field separators. Refer to the REST.li protocol for compound-key encoding. REST uses ordinary JSON key objects without URL encoding.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li request",
+      "Anchor": "restli-request",
+      "SectionPath": [
+        "Before and after requests",
+        "Update applications",
+        "REST.li request"
+      ],
+      "Text": "This short, non-tunneled request illustrates the comparison. Existing production REST.li callers retain the query-tunneling requirements until migrated.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request",
+      "SectionPath": [
+        "Before and after requests",
+        "Update applications",
+        "REST.li request"
+      ],
+      "Text": "curl --globoff -X PUT \u0027https://api.linkedin.com/rest/applications?ids=List((externalApplicationId:APPL123,integrationContext:urn%3Ali%3Aorganization%3A2414183))\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027 \\\n  -H \u0027X-RestLi-Method: batch_update\u0027 \\\n  -H \u0027X-Restli-Protocol-Version: 2.0.0\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022entities\u0022: {\n    \u0022(externalApplicationId:APPL123,integrationContext:urn%3Ali%3Aorganization%3A2414183)\u0022: {\n      \u0022externalCandidateId\u0022: \u0022CAND123\u0022,\n      \u0022externalCreatedAt\u0022: 1484864187000,\n      \u0022externalLastModifiedAt\u0022: 1484864187000,\n      \u0022accessRestricted\u0022: false,\n      \u0022externalJobRequisitionId\u0022: \u0022JOBR123\u0022,\n      \u0022externalJobPostingName\u0022: \u0022Senior Tester\u0022,\n      \u0022candidateEmail\u0022: \u0022bar@example.com\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022source\u0022: \u0022Referral\u0022\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Before and after requests",
+        "Update applications",
+        "REST request"
+      ],
+      "Text": "This example sends timestamps as strings of digits representing milliseconds since the Unix epoch. JSON numbers are also accepted, so you don\u0027t need to convert existing numeric timestamps to strings.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Before and after requests",
+        "Update applications",
+        "REST request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applications:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:2414183\u0022\n      },\n      \u0022value\u0022: {\n        \u0022externalCandidateId\u0022: \u0022CAND123\u0022,\n        \u0022externalCreatedAt\u0022: \u00221484864187000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221484864187000\u0022,\n        \u0022accessRestricted\u0022: false,\n        \u0022externalJobRequisitionId\u0022: \u0022JOBR123\u0022,\n        \u0022externalJobPostingName\u0022: \u0022Senior Tester\u0022,\n        \u0022candidateEmail\u0022: \u0022bar@example.com\u0022,\n        \u0022firstName\u0022: \u0022John\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022,\n        \u0022source\u0022: \u0022Referral\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request-1",
+      "SectionPath": [
+        "Before and after requests",
+        "Delete applications",
+        "REST.li request"
+      ],
+      "Text": "curl --globoff -X DELETE \u0027https://api.linkedin.com/rest/applications?ids=List((externalApplicationId:APPL123,integrationContext:urn%3Ali%3Aorganization%3A1000),(externalApplicationId:APPL456,integrationContext:urn%3Ali%3Aorganization%3A1000))\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027 \\\n  -H \u0027X-RestLi-Method: batch_delete\u0027 \\\n  -H \u0027X-Restli-Protocol-Version: 2.0.0\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request-1",
+      "SectionPath": [
+        "Before and after requests",
+        "Delete applications",
+        "REST request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applications:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalApplicationId\u0022: \u0022APPL123\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022\n    },\n    {\n      \u0022externalApplicationId\u0022: \u0022APPL456\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Field names",
+      "Anchor": "field-names",
+      "SectionPath": [
+        "Field names"
+      ],
+      "Text": "The 202604 and 202611 APIs both use external* names. If you followed the ats* names on the earlier public page, change the field names sent in requests as follows:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Field names",
+      "Anchor": "field-names",
+      "SectionPath": [
+        "Field names"
+      ],
+      "Text": "",
+      "Headers": [
+        "Earlier documentation label",
+        "Wire name"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "atsJobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "atsCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCandidateId",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "atsCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "atsLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "atsJobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalJobRequisitionId",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "atsJobPostingName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalJobPostingName",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Field names",
+      "Anchor": "field-names",
+      "SectionPath": [
+        "Field names"
+      ],
+      "Text": "Neither atsJobPostingId nor externalJobPostingId is supported by these application calls. Don\u0027t send either field.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields and migration actions",
+      "Anchor": "fields-and-migration-actions",
+      "SectionPath": [
+        "Fields and migration actions"
+      ],
+      "Text": "Paths are relative to each update envelope. For deletes, send the fields under key directly in each keys[] object. Full descriptions and constraints are in the reference field table.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields and migration actions",
+      "Anchor": "fields-and-migration-actions",
+      "SectionPath": [
+        "Fields and migration actions"
+      ],
+      "Text": "The before and after columns describe field types, requirements, and omission behavior. Required input means that you must provide the field; it isn\u0027t filled in automatically.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Fields and migration actions",
+      "Anchor": "fields-and-migration-actions",
+      "SectionPath": [
+        "Fields and migration actions"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li (202604)",
+        "After: REST (202611)",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key.externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalApplicationId; String; Required; omission: Required input. Compound-key member in the URL or map key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalApplicationId; String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move the application identifier out of the URL or map key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext; String; Required; omission: Required input. Compound-key member in the URL or map key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext; String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Moved",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move the customer organization URN out of the URL or map key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCandidateId; String; Optional; omission: Cleared on omission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCandidateId; String; Optional; omission: Cleared on omission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the candidate identifier.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt; Integer or String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt; Integer or String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep timestamps in milliseconds since the Unix epoch, greater than zero. JSON numbers and strings of digits are accepted; string values represent unsigned 64-bit integers.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt; Integer or String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt; Integer or String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep timestamps in milliseconds since the Unix epoch, greater than zero and greater than or equal to externalCreatedAt.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalJobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalJobRequisitionId; String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalJobRequisitionId; String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the nonblank requisition identifier.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalJobPostingName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalJobPostingName; String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalJobPostingName; String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the nonempty posting name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.candidateEmail",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.candidateEmail; String; Required if available; omission: Cleared on omission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.candidateEmail; String; Required if available; omission: Cleared on omission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the email address matching X@X.X for member matching.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.dispositionReason",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.dispositionReason; String or null; Optional; accepted but ignored.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.dispositionReason; String or null; Optional; omission: Cleared on omission. Stored.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Account for the storage change: 202604 ignored it; 202611 stores it. Omission or explicit null clears it.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.firstName; String; Required unless lastName is provided; omission: Cleared on omission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.firstName; String; Required unless lastName is provided; omission: Cleared on omission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide at least one nonempty name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.lastName; String; Required unless firstName is provided; omission: Cleared on omission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.lastName; String; Required unless firstName is provided; omission: Cleared on omission.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide at least one nonempty name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.source; String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.source; String; Required; omission: Required input.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the nonempty application source, such as Referral.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.accessRestricted",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.accessRestricted; Boolean; Optional; omission: false.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.accessRestricted; Boolean; Optional; omission: false.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send false or omit it; the default is false. This field isn\u0027t applicable from October 2025 onward.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields and migration actions",
+      "Anchor": "fields-and-migration-actions",
+      "SectionPath": [
+        "Fields and migration actions"
+      ],
+      "Text": "Both versions prescribe at least one nonempty name but don\u0027t enforce that rule. Omitted or null names clear stored values; empty strings are stored as empty without a name-validation error.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields and migration actions",
+      "Anchor": "fields-and-migration-actions",
+      "SectionPath": [
+        "Fields and migration actions"
+      ],
+      "Text": "For dispositionReason, a number or object fails the whole request with HTTP 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after responses",
+      "Anchor": "before-and-after-responses",
+      "SectionPath": [
+        "Before and after responses"
+      ],
+      "Text": "Replace REST.li results and errors maps with the REST responses array. The examples below acknowledge the same keys as the request pairs above. Successful REST.li entries use status 204; successful REST entries use success: {} without returning the application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response",
+      "Anchor": "restli-response",
+      "SectionPath": [
+        "Before and after responses",
+        "Update response",
+        "REST.li response"
+      ],
+      "Text": "{\n  \u0022errors\u0022: {},\n  \u0022results\u0022: {\n    \u0022(externalApplicationId:APPL123,integrationContext:urn%3Ali%3Aorganization%3A2414183)\u0022: {\n      \u0022status\u0022: 204\n    }\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Before and after responses",
+        "Update response",
+        "REST response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:2414183\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response",
+      "Anchor": "restli-response-1",
+      "SectionPath": [
+        "Before and after responses",
+        "Delete response",
+        "REST.li response"
+      ],
+      "Text": "{\n  \u0022errors\u0022: {},\n  \u0022results\u0022: {\n    \u0022(externalApplicationId:APPL123,integrationContext:urn%3Ali%3Aorganization%3A1000)\u0022: {\n      \u0022status\u0022: 204\n    },\n    \u0022(externalApplicationId:APPL456,integrationContext:urn%3Ali%3Aorganization%3A1000)\u0022: {\n      \u0022status\u0022: 204\n    }\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response",
+      "Anchor": "rest-response-1",
+      "SectionPath": [
+        "Before and after responses",
+        "Delete response",
+        "REST response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022\n      },\n      \u0022success\u0022: {}\n    },\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022APPL456\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1000\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response",
+      "Anchor": "rest-response-1",
+      "SectionPath": [
+        "Before and after responses",
+        "Delete response",
+        "REST response"
+      ],
+      "Text": "Match results by both fields of key, not array position. Inspect every result even for HTTP 200. A failed entry has error instead of success, directly beside key, with no result wrapper. Replace HTTP-style entry-status handling with canonical error.code handling; code 3 means INVALID_ARGUMENT. Refer to the mixed response example.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch limits, errors, and retries",
+      "Anchor": "batch-limits-errors-and-retries",
+      "SectionPath": [
+        "Batch limits, errors, and retries"
+      ],
+      "Text": "Keep both update and delete batches within the existing 100-item limit. Send each key once per batch. A batch exceeding 100 items, invalid JSON, a wrong field type, or an invalid organization URN fails the whole request with HTTP 400; nothing is written.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch limits, errors, and retries",
+      "Anchor": "batch-limits-errors-and-retries",
+      "SectionPath": [
+        "Batch limits, errors, and retries"
+      ],
+      "Text": "A missing externalJobRequisitionId fails that entry with code 3; other entries can succeed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch limits, errors, and retries",
+      "Anchor": "batch-limits-errors-and-retries",
+      "SectionPath": [
+        "Batch limits, errors, and retries"
+      ],
+      "Text": "Whole-request failures have no responses array. They use Content-Type: application/json and a JSON body with numeric status (the HTTP status code) and string message. The body can differ in rare cases, so handle the HTTP status without depending on the body or matching message text. Fix requests after 400, authentication or customer integration after 401, and permissions after 403.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch limits, errors, and retries",
+      "Anchor": "batch-limits-errors-and-retries",
+      "SectionPath": [
+        "Batch limits, errors, and retries"
+      ],
+      "Text": "After 500, 503, 504, a timeout, or a dropped connection, the outcome is unknown for every key. Resend the latest data or delete request for every key with backoff. Never resend an older application after a newer version. No Retry-After, idempotency key, automatic retry, or exactly-once guarantee is provided.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch limits, errors, and retries",
+      "Anchor": "batch-limits-errors-and-retries",
+      "SectionPath": [
+        "Batch limits, errors, and retries"
+      ],
+      "Text": "Successful deletion also removes the application\u0027s notes, stages, interview feedback, resumes, and attachments, as in REST.li. No separate delete calls are needed for those records. Missing related records are skipped. If deleting related data fails, the entry returns an error and the application is kept; resend that key. Refer to batch responses and errors and the REST.li deletion workflow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch limits, errors, and retries",
+      "Anchor": "batch-limits-errors-and-retries",
+      "SectionPath": [
+        "Batch limits, errors, and retries"
+      ],
+      "Text": "Deleting a nonexistent key returns success and doesn\u0027t stop other keys. Both operations accept mixed-organization batches if your application is integrated with every organization. Otherwise, the whole request returns HTTP 401, no per-entry results, and no writes or deletions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch limits, errors, and retries",
+      "Anchor": "batch-limits-errors-and-retries",
+      "SectionPath": [
+        "Batch limits, errors, and retries"
+      ],
+      "Text": "The daily limit remains 1,000,000 requests per UTC day for rest/applications, with no specified records-per-minute limit.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adopt the version",
+      "Anchor": "adopt-the-version",
+      "SectionPath": [
+        "Adopt the version"
+      ],
+      "Text": "Obtain the customer\u0027s client-credentials token and review the field qualifications above.\nChange both callers to the REST POST action URLs, set LinkedIn-Version: 202611, and move keys into the JSON body. Remove REST.li method headers and query tunneling.\nUse the field names accepted by the API. For updates, send all available fields, including unchanged values. Each update replaces the whole record, not just the changed fields.\nUpdate parsers to match results by both key fields and distinguish success from error. Handle whole-request HTTP failures separately.\nIn a supported test environment, check successful updates and deletes, empty arrays, missing required collections, invalid organization URNs, missing requisition IDs, and batches of 100 and 101 items. Check every entry in mixed responses.\nTest both number and decimal-string timestamps, omission clearing, and storage of dispositionReason.\nTest recovery when request outcomes are unknown. Use backoff and resend the latest data, never an older application after a newer version. Pin the version, roll out in a controlled manner, and monitor entry results and whole-request failures.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

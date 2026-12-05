@@ -1,18 +1,39 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions",
   "Title": "Retrieve Recruiter Prospect Interactions",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/mail-stubs",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
   "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Retrieve Recruiter Prospect Interactions",
+      "Anchor": "retrieve-recruiter-prospect-interactions",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve Recruiter Prospect Interactions",
+      "Anchor": "retrieve-recruiter-prospect-interactions",
+      "SectionPath": [],
+      "Text": "For InMail stub profile calls, follow the REST reference and REST.li to REST migration guide. For mailStubs:findByContract throttle limits and status handling, follow Throttle limits and Handle errors. The other interaction resources are unchanged.",
+      "Headers": [],
+      "Rows": []
+    },
     {
       "Kind": "text",
       "Section": "Retrieve Recruiter Prospect Interactions",
@@ -28,6 +49,15 @@
       "Anchor": "retrieve-recruiter-prospect-interactions",
       "SectionPath": [],
       "Text": "Prior to retrieving this data, you will need Recruiter contract seatholder information in order to properly attribute InMails and Prospect Notes to the correct end users in your application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve Recruiter Prospect Interactions",
+      "Anchor": "retrieve-recruiter-prospect-interactions",
+      "SectionPath": [],
+      "Text": "For seatsV2, follow Migrate seatsV2 from REST.li to REST. The REST finder shares the seatsV2 quota of 100,000 requests per day (UTC). Refer to the Seats API reference for request limits.",
       "Headers": [],
       "Rows": []
     },

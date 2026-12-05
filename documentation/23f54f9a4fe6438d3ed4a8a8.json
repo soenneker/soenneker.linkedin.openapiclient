@@ -1,29 +1,26 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates",
   "Title": "Sync CRM candidates",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/query-tunneling",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-error-handling",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-resumes",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
@@ -33,33 +30,92 @@
       "Section": "Sync CRM candidates",
       "Anchor": "sync-crm-candidates",
       "SectionPath": [],
+      "Text": "As a LinkedIn partner, use the shared Candidates API reference to sync, retrieve, and delete CRM candidates. When your customer first activates CRM Connect, sync all historical candidate records.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync CRM candidates",
+      "Anchor": "sync-crm-candidates",
+      "SectionPath": [],
+      "Text": "For existing integrations, follow Migrate candidates from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete candidates",
+      "Anchor": "delete-candidates",
+      "SectionPath": [
+        "Delete candidates"
+      ],
+      "Text": "For the REST deletion endpoint and examples, refer to Delete candidates.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "View synced candidates in LinkedIn",
+      "Anchor": "view-synced-candidates-in-linkedin",
+      "SectionPath": [
+        "View synced candidates in LinkedIn"
+      ],
+      "Text": "Synced candidates will be visible on a member profile in LinkedIn Recruiter via the In-CRM Indicator or CRM tab if LinkedIn was able to determine a match based on the synced candidate records. You can filter LinkedIn members by whether they are present in the CRM via the In-CRM Advanced Search Filter present in Advanced Filters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "View synced candidates in LinkedIn",
+      "Anchor": "view-synced-candidates-in-linkedin",
+      "SectionPath": [
+        "View synced candidates in LinkedIn"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Sync CRM candidates",
-      "Anchor": "sync-crm-candidates",
-      "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Section": "View synced candidates in LinkedIn",
+      "Anchor": "view-synced-candidates-in-linkedin",
+      "SectionPath": [
+        "View synced candidates in LinkedIn"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Sync CRM candidates",
-      "Anchor": "sync-crm-candidates",
-      "SectionPath": [],
+      "Section": "View synced candidates in LinkedIn",
+      "Anchor": "view-synced-candidates-in-linkedin",
+      "SectionPath": [
+        "View synced candidates in LinkedIn"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "View synced candidates in LinkedIn",
+      "Anchor": "view-synced-candidates-in-linkedin",
+      "SectionPath": [
+        "View synced candidates in LinkedIn"
+      ],
       "Text": "Candidates should be synced to the Middleware Platform whenever they are created or updated in your CRM. When a customer activates CRM Connect for the first time, you must sync all of their historical data to LinkedIn to power the integration.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Sync CRM candidates",
-      "Anchor": "sync-crm-candidates",
-      "SectionPath": [],
+      "Section": "View synced candidates in LinkedIn",
+      "Anchor": "view-synced-candidates-in-linkedin",
+      "SectionPath": [
+        "View synced candidates in LinkedIn"
+      ],
       "Text": "To ensure the best possible ATS candidate to LinkedIn member match rate, sync phoneNumbers, linkedInProfileUrl, currentCompanyName, and currentJobTitle along with firstName, lastName, and emailAddresses whenever available.",
       "Headers": [],
       "Rows": []
@@ -67,7 +123,7 @@
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -100,7 +156,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -111,7 +167,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -261,7 +317,7 @@
           {
             "Text": "Address[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-04#address-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-11#address-schema"
             ],
             "Values": []
           },
@@ -529,7 +585,7 @@
           {
             "Text": "PhoneNumber[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-04#phonenumber-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-11#phonenumber-schema"
             ],
             "Values": []
           },
@@ -619,7 +675,7 @@
           {
             "Text": "Source[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-04#source-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-11#source-schema"
             ],
             "Values": []
           },
@@ -814,7 +870,7 @@
           {
             "Text": "LatLong",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-04#latlong-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-11#latlong-schema"
             ],
             "Values": []
           },
@@ -1074,7 +1130,7 @@
           {
             "Text": "If countryCode is provided, it must be in the ISO 3166 country code set. If number contains a country code (e.g., \u002B1) and countryCode (e.g., GB) is provided, then the numeric country code has higher priority.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -1223,7 +1279,7 @@
         "Sync Candidates via Batch Update",
         "Sample Sync Candidates API request (query tunneled)"
       ],
-      "Text": "curl -L -X POST \u0027https://api.linkedin.com/v2/atsCandidates\u0027 \\\n-H \u0027X-HTTP-Method-Override: PUT\u0027 \\\n-H \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n-H \u0027x-restli-method: batch_update\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027 \\\n--data $\u0027--xyz\\r\\n\nContent-Type: application/x-www-form-urlencoded\\r\\n\\r\\nids[0].atsCandidateId=CAND123\u0026ids[0].dataProvider=ATS\u0026ids[0].integrationContext=urn:li:organization:{org_id}\u0026ids[1].atsCandidateId=CAND456\u0026ids[1].dataProvider=ATS\u0026ids[1].integrationContext=urn:li:organization:{org_id}\\r\\n--xyz\\r\\n\nContent-Type: application/json\\r\\n\\r\\n\n{\n  \u0022entities\u0022: {\n    \u0022atsCandidateId=CAND123\u0026dataProvider=ATS\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u002231 Spooner St\u0022,\n          \u0022city\u0022: \u0022Quahog\u0022,\n          \u0022geographicArea\u0022: \u0022RI\u0022,\n          \u0022geographicAreaType\u0022: \u0022STATE\u0022,\n          \u0022postalCode\u0022: \u002202802\u0022,\n          \u0022country\u0022: \u0022us\u0022\n        }\n      ],\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022atsLastModifiedAt\u0022: 1484864187000,\n      \u0022currentCompanyName\u0022: \u0022Pawtucket Patriot Brewery\u0022,\n      \u0022currentJobTitle\u0022: \u0022Quality Assurance\u0022,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/j-doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022middleInitial\u0022: \u0022L\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022555-555-5555\u0022,\n          \u0022extension\u0022: \u00221234\u0022\n        }\n      ],\n      \u0022skills\u0022: [\u0022Java\u0022, \u0022C\u002B\u002B\u0022],\n      \u0022tags\u0022: [\u0022tag-1\u0022, \u0022tag-2\u0022],\n      \u0022sources\u0022:[\n        {\n           \u0022sourceCategory\u0022: \u0022LINKEDIN\u0022,\n           \u0022sourceDetails\u0022: \u0022Get the candidate from LinkedIn 1CE\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mr\u0022,\n      \u0022suffix\u0022: \u0022Jr\u0022\n    },\n    \u0022atsCandidateId=CAND456\u0026dataProvider=ATS\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u00221000 W Maude Ave\u0022,\n          \u0022line2\u0022: \u0022ATTN: Jane Doe\u0022,\n          \u0022city\u0022: \u0022Calgary\u0022,\n          \u0022geographicArea\u0022: \u0022AB\u0022,\n          \u0022geographicAreaType\u0022: \u0022PROVINCE\u0022,\n          \u0022postalCode\u0022: \u0022T1X 0L3\u0022,\n          \u0022country\u0022: \u0022ca\u0022\n        }\n      ],\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022atsLastModifiedAt\u0022: 1484864187000,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/jane-doe\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022skills\u0022: [\u0022Java\u0022, \u0022C\u002B\u002B\u0022],\n      \u0022tags\u0022: [\u0022tag-1\u0022, \u0022tag-2\u0022],\n      \u0022sources\u0022:[\n        {\n           \u0022sourceCategory\u0022: \u0022AGENCY\u0022,\n           \u0022sourceDetails\u0022: \u0022Get the candidate from recruiting agency\u0022\n        }\n      ],\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022555-666-7777\u0022,\n          \u0022extension\u0022: \u00221234\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mrs\u0022\n    }\n  }\n}\\r\\n--xyz--\u0027",
+      "Text": "curl -L -X POST \u0027https://api.linkedin.com/v2/atsCandidates\u0027 \\\n-H \u0027X-HTTP-Method-Override: PUT\u0027 \\\n-H \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n-H \u0027x-restli-method: batch_update\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027 \\\n--data $\u0027--xyz\\r\\n\nContent-Type: application/x-www-form-urlencoded\\r\\n\\r\\nids[0].atsCandidateId=CAND123\u0026ids[0].dataProvider=ATS\u0026ids[0].integrationContext=urn:li:organization:{org_id}\u0026ids[1].atsCandidateId=CAND456\u0026ids[1].dataProvider=ATS\u0026ids[1].integrationContext=urn:li:organization:{org_id}\\r\\n--xyz\\r\\n\nContent-Type: application/json\\r\\n\\r\\n\n{\n  \u0022entities\u0022: {\n    \u0022atsCandidateId=CAND123\u0026dataProvider=ATS\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u002231 Spooner St\u0022,\n          \u0022city\u0022: \u0022Quahog\u0022,\n          \u0022geographicArea\u0022: \u0022RI\u0022,\n          \u0022geographicAreaType\u0022: \u0022STATE\u0022,\n          \u0022postalCode\u0022: \u002202802\u0022,\n          \u0022country\u0022: \u0022us\u0022\n        }\n      ],\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022atsLastModifiedAt\u0022: 1484864187000,\n      \u0022currentCompanyName\u0022: \u0022Test Company\u0022,\n      \u0022currentJobTitle\u0022: \u0022Quality Assurance\u0022,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/j-doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022middleInitial\u0022: \u0022L\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022555-555-5555\u0022,\n          \u0022extension\u0022: \u00221234\u0022\n        }\n      ],\n      \u0022skills\u0022: [\u0022Java\u0022, \u0022C\u002B\u002B\u0022],\n      \u0022tags\u0022: [\u0022tag-1\u0022, \u0022tag-2\u0022],\n      \u0022sources\u0022:[\n        {\n           \u0022sourceCategory\u0022: \u0022LINKEDIN\u0022,\n           \u0022sourceDetails\u0022: \u0022Get the candidate from LinkedIn 1CE\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mr\u0022,\n      \u0022suffix\u0022: \u0022Jr\u0022\n    },\n    \u0022atsCandidateId=CAND456\u0026dataProvider=ATS\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u00221000 W Maude Ave\u0022,\n          \u0022line2\u0022: \u0022ATTN: Jane Doe\u0022,\n          \u0022city\u0022: \u0022Calgary\u0022,\n          \u0022geographicArea\u0022: \u0022AB\u0022,\n          \u0022geographicAreaType\u0022: \u0022PROVINCE\u0022,\n          \u0022postalCode\u0022: \u0022T1X 0L3\u0022,\n          \u0022country\u0022: \u0022ca\u0022\n        }\n      ],\n      \u0022atsCreatedAt\u0022: 1484864187000,\n      \u0022atsLastModifiedAt\u0022: 1484864187000,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/jane-doe\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022skills\u0022: [\u0022Java\u0022, \u0022C\u002B\u002B\u0022],\n      \u0022tags\u0022: [\u0022tag-1\u0022, \u0022tag-2\u0022],\n      \u0022sources\u0022:[\n        {\n           \u0022sourceCategory\u0022: \u0022AGENCY\u0022,\n           \u0022sourceDetails\u0022: \u0022Get the candidate from recruiting agency\u0022\n        }\n      ],\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022555-666-7777\u0022,\n          \u0022extension\u0022: \u00221234\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mrs\u0022\n    }\n  }\n}\\r\\n--xyz--\u0027",
       "Headers": [],
       "Rows": []
     },
@@ -1266,7 +1322,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-1",
+      "Anchor": "",
       "SectionPath": [
         "API Endpoint"
       ],
@@ -1277,7 +1333,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-1",
+      "Anchor": "",
       "SectionPath": [
         "API Endpoint"
       ],
@@ -1288,7 +1344,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-1",
+      "Anchor": "",
       "SectionPath": [
         "API Endpoint"
       ],
@@ -1299,7 +1355,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-1",
+      "Anchor": "",
       "SectionPath": [
         "API Endpoint"
       ],
@@ -1310,7 +1366,7 @@
     {
       "Kind": "table",
       "Section": "Sync Candidates API Query String Parameters",
-      "Anchor": "sync-candidates-api-query-string-parameters-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates API Query String Parameters"
       ],
@@ -1371,7 +1427,7 @@
     {
       "Kind": "text",
       "Section": "Sync Candidates via Batch Update",
-      "Anchor": "sync-candidates-via-batch-update-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update"
       ],
@@ -1382,7 +1438,7 @@
     {
       "Kind": "table",
       "Section": "Sync Candidates API Schema",
-      "Anchor": "sync-candidates-api-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sync Candidates API Schema"
@@ -1416,7 +1472,7 @@
           {
             "Text": "Address[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-04#address-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-11#address-schema"
             ],
             "Values": []
           },
@@ -1662,7 +1718,7 @@
           {
             "Text": "PhoneNumber[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-04#phonenumber-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-11#phonenumber-schema"
             ],
             "Values": []
           },
@@ -1752,7 +1808,7 @@
           {
             "Text": "Source[]",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-04#source-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-11#source-schema"
             ],
             "Values": []
           },
@@ -1833,7 +1889,7 @@
     {
       "Kind": "table",
       "Section": "Address Schema",
-      "Anchor": "address-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sync Candidates API Schema",
@@ -1947,7 +2003,7 @@
           {
             "Text": "LatLong",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-04#latlong-schema"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates?view=li-lts-2026-11#latlong-schema"
             ],
             "Values": []
           },
@@ -2077,7 +2133,7 @@
     {
       "Kind": "table",
       "Section": "LatLong Schema",
-      "Anchor": "latlong-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sync Candidates API Schema",
@@ -2140,7 +2196,7 @@
     {
       "Kind": "table",
       "Section": "PhoneNumber Schema",
-      "Anchor": "phonenumber-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sync Candidates API Schema",
@@ -2207,7 +2263,7 @@
           {
             "Text": "If countryCode is provided, it must be in the ISO 3166 country code set. If number contains a country code (e.g., \u002B1) and countryCode (e.g., GB) is provided, then the numeric country code has higher priority.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -2227,7 +2283,7 @@
     {
       "Kind": "table",
       "Section": "Source Schema",
-      "Anchor": "source-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sync Candidates API Schema",
@@ -2301,7 +2357,7 @@
     {
       "Kind": "text",
       "Section": "Source Schema",
-      "Anchor": "source-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sync Candidates API Schema",
@@ -2314,7 +2370,7 @@
     {
       "Kind": "text",
       "Section": "Source Schema",
-      "Anchor": "source-schema-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sync Candidates API Schema",
@@ -2327,7 +2383,7 @@
     {
       "Kind": "text",
       "Section": "Sample Sync Candidates API request (query tunneled)",
-      "Anchor": "sample-sync-candidates-api-request-query-tunneled-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sample Sync Candidates API request (query tunneled)"
@@ -2339,7 +2395,7 @@
     {
       "Kind": "text",
       "Section": "Sample Sync Candidates API request (query tunneled)",
-      "Anchor": "sample-sync-candidates-api-request-query-tunneled-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sample Sync Candidates API request (query tunneled)"
@@ -2351,31 +2407,31 @@
     {
       "Kind": "code",
       "Section": "Sample Sync Candidates API request (query tunneled)",
-      "Anchor": "sample-sync-candidates-api-request-query-tunneled-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sample Sync Candidates API request (query tunneled)"
       ],
-      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/candidates\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202602\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data-raw \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].externalCandidateId=CAND123\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A{org_id}\u0026ids[1].externalCandidateId=CAND456\u0026ids[1].integrationContext=urn%3Ali%3Aorganization%3A{org_id}\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022externalCandidateId=CAND123\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u002231 Spooner St\u0022,\n          \u0022city\u0022: \u0022Quahog\u0022,\n          \u0022geographicArea\u0022: \u0022RI\u0022,\n          \u0022geographicAreaType\u0022: \u0022STATE\u0022,\n          \u0022postalCode\u0022: \u002202802\u0022,\n          \u0022country\u0022: \u0022us\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1484864187000,\n      \u0022externalLastModifiedAt\u0022: 1484864187000,\n      \u0022currentCompanyName\u0022: \u0022Pawtucket Patriot Brewery\u0022,\n      \u0022currentJobTitle\u0022: \u0022Quality Assurance\u0022,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/j-doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022middleInitial\u0022: \u0022L\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022555-555-5555\u0022,\n          \u0022extension\u0022: \u00221234\u0022\n        }\n      ],\n      \u0022skills\u0022: [\u0022Java\u0022, \u0022C\u002B\u002B\u0022],\n      \u0022tags\u0022: [\u0022tag-1\u0022, \u0022tag-2\u0022],\n      \u0022sources\u0022: [\n        {\n          \u0022sourceCategory\u0022: \u0022LINKEDIN\u0022,\n          \u0022sourceDetails\u0022: \u0022Get the candidate from LinkedIn 1CE\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mr\u0022,\n      \u0022suffix\u0022: \u0022Jr\u0022\n    },\n    \u0022externalCandidateId=CAND456\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u00221000 W Maude Ave\u0022,\n          \u0022line2\u0022: \u0022ATTN: Jane Doe\u0022,\n          \u0022city\u0022: \u0022Calgary\u0022,\n          \u0022geographicArea\u0022: \u0022AB\u0022,\n          \u0022geographicAreaType\u0022: \u0022PROVINCE\u0022,\n          \u0022postalCode\u0022: \u0022T1X 0L3\u0022,\n          \u0022country\u0022: \u0022ca\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1484864187000,\n      \u0022externalLastModifiedAt\u0022: 1484864187000,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/jane-doe\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022555-666-7777\u0022,\n          \u0022extension\u0022: \u00221234\u0022\n        }\n      ],\n      \u0022sources\u0022: [\n        {\n          \u0022sourceCategory\u0022: \u0022AGENCY\u0022,\n          \u0022sourceDetails\u0022: \u0022Get the candidate from recruiting agency\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mrs\u0022\n    }\n  }\n}\n--xyz--\u0027",
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/candidates\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202602\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data-raw \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].externalCandidateId=CAND123\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A{org_id}\u0026ids[1].externalCandidateId=CAND456\u0026ids[1].integrationContext=urn%3Ali%3Aorganization%3A{org_id}\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022externalCandidateId=CAND123\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u002231 Spooner St\u0022,\n          \u0022city\u0022: \u0022Quahog\u0022,\n          \u0022geographicArea\u0022: \u0022RI\u0022,\n          \u0022geographicAreaType\u0022: \u0022STATE\u0022,\n          \u0022postalCode\u0022: \u002202802\u0022,\n          \u0022country\u0022: \u0022us\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1484864187000,\n      \u0022externalLastModifiedAt\u0022: 1484864187000,\n      \u0022currentCompanyName\u0022: \u0022Test Company\u0022,\n      \u0022currentJobTitle\u0022: \u0022Quality Assurance\u0022,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/j-doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022middleInitial\u0022: \u0022L\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022555-555-5555\u0022,\n          \u0022extension\u0022: \u00221234\u0022\n        }\n      ],\n      \u0022skills\u0022: [\u0022Java\u0022, \u0022C\u002B\u002B\u0022],\n      \u0022tags\u0022: [\u0022tag-1\u0022, \u0022tag-2\u0022],\n      \u0022sources\u0022: [\n        {\n          \u0022sourceCategory\u0022: \u0022LINKEDIN\u0022,\n          \u0022sourceDetails\u0022: \u0022Get the candidate from LinkedIn 1CE\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mr\u0022,\n      \u0022suffix\u0022: \u0022Jr\u0022\n    },\n    \u0022externalCandidateId=CAND456\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u00221000 W Maude Ave\u0022,\n          \u0022line2\u0022: \u0022ATTN: Jane Doe\u0022,\n          \u0022city\u0022: \u0022Calgary\u0022,\n          \u0022geographicArea\u0022: \u0022AB\u0022,\n          \u0022geographicAreaType\u0022: \u0022PROVINCE\u0022,\n          \u0022postalCode\u0022: \u0022T1X 0L3\u0022,\n          \u0022country\u0022: \u0022ca\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1484864187000,\n      \u0022externalLastModifiedAt\u0022: 1484864187000,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/jane-doe\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022555-666-7777\u0022,\n          \u0022extension\u0022: \u00221234\u0022\n        }\n      ],\n      \u0022sources\u0022: [\n        {\n          \u0022sourceCategory\u0022: \u0022AGENCY\u0022,\n          \u0022sourceDetails\u0022: \u0022Get the candidate from recruiting agency\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mrs\u0022\n    }\n  }\n}\n--xyz--\u0027",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "code",
       "Section": "Sample Sync Candidates API request (not query tunneled)",
-      "Anchor": "sample-sync-candidates-api-request-not-query-tunneled-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sample Sync Candidates API request (not query tunneled)"
       ],
-      "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/candidates?ids[0].externalCandidateId=CAND123\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A{org_id}\u0026ids[1].externalCandidateId=CAND456\u0026ids[1].integrationContext=urn%3Ali%3Aorganization%3A{org_id}\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202602\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data-raw \u0027{\n  \u0022entities\u0022: {\n    \u0022externalCandidateId=CAND123\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u002231 Spooner St\u0022,\n          \u0022city\u0022: \u0022Quahog\u0022,\n          \u0022geographicArea\u0022: \u0022RI\u0022,\n          \u0022geographicAreaType\u0022: \u0022STATE\u0022,\n          \u0022postalCode\u0022: \u002202802\u0022,\n          \u0022country\u0022: \u0022us\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1484864187000,\n      \u0022externalLastModifiedAt\u0022: 1484864187000,\n      \u0022currentCompanyName\u0022: \u0022Pawtucket Patriot Brewery\u0022,\n      \u0022currentJobTitle\u0022: \u0022Quality Assurance\u0022,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/j-doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022middleInitial\u0022: \u0022L\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022510 235 9998\u0022,\n          \u0022extension\u0022: \u0022123\u0022\n        }\n      ],\n      \u0022skills\u0022: [\u0022Java\u0022, \u0022C\u002B\u002B\u0022],\n      \u0022tags\u0022: [\u0022tag-1\u0022, \u0022tag-2\u0022],\n      \u0022sources\u0022: [\n        {\n          \u0022sourceCategory\u0022: \u0022AGENCY\u0022,\n          \u0022sourceDetails\u0022: \u0022Get the candidate from recruiting agency\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mr\u0022,\n      \u0022suffix\u0022: \u0022Jr\u0022\n    },\n    \u0022externalCandidateId=CAND456\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u0022800 1st Ave\u0022,\n          \u0022city\u0022: \u0022San Jose\u0022,\n          \u0022geographicArea\u0022: \u0022CA\u0022,\n          \u0022geographicAreaType\u0022: \u0022STATE\u0022,\n          \u0022postalCode\u0022: \u002295118\u0022,\n          \u0022country\u0022: \u0022us\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1670935153,\n      \u0022externalLastModifiedAt\u0022: 1670935160,\n      \u0022emailAddresses\u0022: [\n        \u0022JaneDoe@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://www.linkedin.com/in/Jane-doe-forbackend\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022middleInitial\u0022: \u0022K\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022408 235 9998\u0022,\n          \u0022extension\u0022: \u0022123\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mr\u0022,\n      \u0022suffix\u0022: \u0022Jr\u0022\n    }\n  }\n}\u0027",
+      "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/candidates?ids[0].externalCandidateId=CAND123\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A{org_id}\u0026ids[1].externalCandidateId=CAND456\u0026ids[1].integrationContext=urn%3Ali%3Aorganization%3A{org_id}\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202602\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data-raw \u0027{\n  \u0022entities\u0022: {\n    \u0022externalCandidateId=CAND123\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u002231 Spooner St\u0022,\n          \u0022city\u0022: \u0022Quahog\u0022,\n          \u0022geographicArea\u0022: \u0022RI\u0022,\n          \u0022geographicAreaType\u0022: \u0022STATE\u0022,\n          \u0022postalCode\u0022: \u002202802\u0022,\n          \u0022country\u0022: \u0022us\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1484864187000,\n      \u0022externalLastModifiedAt\u0022: 1484864187000,\n      \u0022currentCompanyName\u0022: \u0022Test Company\u0022,\n      \u0022currentJobTitle\u0022: \u0022Quality Assurance\u0022,\n      \u0022emailAddresses\u0022: [\n        \u0022foo@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://example.com/j-doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022middleInitial\u0022: \u0022L\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022510 235 9998\u0022,\n          \u0022extension\u0022: \u0022123\u0022\n        }\n      ],\n      \u0022skills\u0022: [\u0022Java\u0022, \u0022C\u002B\u002B\u0022],\n      \u0022tags\u0022: [\u0022tag-1\u0022, \u0022tag-2\u0022],\n      \u0022sources\u0022: [\n        {\n          \u0022sourceCategory\u0022: \u0022AGENCY\u0022,\n          \u0022sourceDetails\u0022: \u0022Get the candidate from recruiting agency\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mr\u0022,\n      \u0022suffix\u0022: \u0022Jr\u0022\n    },\n    \u0022externalCandidateId=CAND456\u0026integrationContext=urn:li:organization:{org_id}\u0022: {\n      \u0022addresses\u0022: [\n        {\n          \u0022line1\u0022: \u0022800 1st Ave\u0022,\n          \u0022city\u0022: \u0022San Jose\u0022,\n          \u0022geographicArea\u0022: \u0022CA\u0022,\n          \u0022geographicAreaType\u0022: \u0022STATE\u0022,\n          \u0022postalCode\u0022: \u002295118\u0022,\n          \u0022country\u0022: \u0022us\u0022\n        }\n      ],\n      \u0022externalCreatedAt\u0022: 1670935153,\n      \u0022externalLastModifiedAt\u0022: 1670935160,\n      \u0022emailAddresses\u0022: [\n        \u0022JaneDoe@example.com\u0022\n      ],\n      \u0022externalProfileUrl\u0022: \u0022https://www.linkedin.com/in/Jane-doe-forbackend\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022middleInitial\u0022: \u0022K\u0022,\n      \u0022phoneNumbers\u0022: [\n        {\n          \u0022number\u0022: \u0022408 235 9998\u0022,\n          \u0022extension\u0022: \u0022123\u0022\n        }\n      ],\n      \u0022prefix\u0022: \u0022Mr\u0022,\n      \u0022suffix\u0022: \u0022Jr\u0022\n    }\n  }\n}\u0027",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
       "Section": "Sample Sync Candidates Response",
-      "Anchor": "sample-sync-candidates-response-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sample Sync Candidates Response"
@@ -2387,7 +2443,7 @@
     {
       "Kind": "code",
       "Section": "Sample Sync Candidates Response",
-      "Anchor": "sample-sync-candidates-response-1",
+      "Anchor": "",
       "SectionPath": [
         "Sync Candidates via Batch Update",
         "Sample Sync Candidates Response"
@@ -2399,7 +2455,7 @@
     {
       "Kind": "text",
       "Section": "Retrieve Candidate Matches",
-      "Anchor": "retrieve-candidate-matches",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve Candidate Matches"
       ],
@@ -2410,7 +2466,7 @@
     {
       "Kind": "table",
       "Section": "Response Body",
-      "Anchor": "response-body",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve Candidate Matches",
         "Response Body"
@@ -2472,7 +2528,7 @@
     {
       "Kind": "code",
       "Section": "Sample Retrieve Candidates API Request",
-      "Anchor": "sample-retrieve-candidates-api-request",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve Candidate Matches",
         "Sample Retrieve Candidates API Request"
@@ -2484,7 +2540,7 @@
     {
       "Kind": "code",
       "Section": "Sample Retrieve Candidates Response",
-      "Anchor": "sample-retrieve-candidates-response",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve Candidate Matches",
         "Sample Retrieve Candidates Response"
@@ -2496,7 +2552,7 @@
     {
       "Kind": "text",
       "Section": "Sample Retrieve Candidates Response",
-      "Anchor": "sample-retrieve-candidates-response",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve Candidate Matches",
         "Sample Retrieve Candidates Response"
@@ -2508,7 +2564,7 @@
     {
       "Kind": "text",
       "Section": "Sample Retrieve Candidates Response",
-      "Anchor": "sample-retrieve-candidates-response",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve Candidate Matches",
         "Sample Retrieve Candidates Response"
@@ -2520,7 +2576,7 @@
     {
       "Kind": "text",
       "Section": "Attach Person URN to Candidate",
-      "Anchor": "attach-person-urn-to-candidate",
+      "Anchor": "",
       "SectionPath": [
         "Attach Person URN to Candidate"
       ],
@@ -2578,7 +2634,7 @@
     {
       "Kind": "text",
       "Section": "Delete Candidates",
-      "Anchor": "delete-candidates-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidates"
       ],
@@ -2589,7 +2645,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidates Request (without query tunneling)",
-      "Anchor": "sample-delete-candidates-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidates",
         "Sample Delete Candidates Request (without query tunneling)"
@@ -2601,7 +2657,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidates Request (without query tunneling)",
-      "Anchor": "sample-delete-candidates-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidates",
         "Sample Delete Candidates Request (without query tunneling)"
@@ -2613,7 +2669,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidates Request (without query tunneling)",
-      "Anchor": "sample-delete-candidates-request-without-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidates",
         "Sample Delete Candidates Request (without query tunneling)"
@@ -2625,7 +2681,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidates Request (query tunneling)",
-      "Anchor": "sample-delete-candidates-request-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidates",
         "Sample Delete Candidates Request (query tunneling)"
@@ -2637,7 +2693,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidates Request (query tunneling)",
-      "Anchor": "sample-delete-candidates-request-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidates",
         "Sample Delete Candidates Request (query tunneling)"
@@ -2649,7 +2705,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidates Request (query tunneling)",
-      "Anchor": "sample-delete-candidates-request-query-tunneling",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidates",
         "Sample Delete Candidates Request (query tunneling)"
@@ -2661,7 +2717,7 @@
     {
       "Kind": "text",
       "Section": "Sample Delete Candidates Response Body",
-      "Anchor": "sample-delete-candidates-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidates",
         "Sample Delete Candidates Response Body"
@@ -2673,7 +2729,7 @@
     {
       "Kind": "code",
       "Section": "Sample Delete Candidates Response Body",
-      "Anchor": "sample-delete-candidates-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidates",
         "Sample Delete Candidates Response Body"
@@ -2685,7 +2741,7 @@
     {
       "Kind": "text",
       "Section": "View Synced Candidates in LinkedIn",
-      "Anchor": "view-synced-candidates-in-linkedin",
+      "Anchor": "",
       "SectionPath": [
         "View Synced Candidates in LinkedIn"
       ],

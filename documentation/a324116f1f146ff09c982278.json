@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds-development-tools",
   "Title": "XML Feeds - Development Tools",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-faq",
@@ -80,7 +79,7 @@
           {
             "Text": "Contact LL-BD@linkedin.com to request participation. Partner developers and project managers should review Basic Jobs documentation, align on requirements and discuss timelines with their LinkedIn Business Development contact to start development",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/xml-feeds?view=li-lts-2026-11"
             ],
             "Values": []
           }

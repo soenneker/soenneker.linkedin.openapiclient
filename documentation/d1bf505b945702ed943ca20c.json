@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins",
   "Title": "Display Apply Connect plugins",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview",
@@ -180,7 +179,7 @@
           {
             "Text": "The LinkedIn job application ID received from the Receive Job Applications API.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -250,7 +249,7 @@
           {
             "Text": "The integration context value for the customer\u0027s APPLY_CONNECT integration type. You receive this value when the customer enables the integration through the Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -371,7 +370,7 @@
           {
             "Text": "The integration context value for the customer\u0027s APPLY_CONNECT integration type. You receive this value when the customer enables the integration through the Integration Configuration Plugin.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration?view=li-lts-2026-11"
             ],
             "Values": []
           },
@@ -458,7 +457,7 @@
           {
             "Text": "The LinkedIn job application ID received from the Receive Job Applications API.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications?view=li-lts-2026-11"
             ],
             "Values": []
           },

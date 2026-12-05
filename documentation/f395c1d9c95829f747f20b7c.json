@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application",
   "Title": "Create and configure customer application",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-certification",
@@ -12,7 +11,6 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/create-configure-customer-application",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/display-apply-connect-plugins",
-    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/receive-applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration",

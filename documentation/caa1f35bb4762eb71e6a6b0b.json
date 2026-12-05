@@ -1,15 +1,16 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-faq",
   "Title": "Job Posting - Developer FAQs",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/migrations/query-tunneling-migration",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/create-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/update-renew-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-faq",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-html-faq",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/job-posting-overview",
@@ -36,6 +37,24 @@
       "Anchor": "",
       "SectionPath": [],
       "Text": "This FAQ is meant for your development purposes only.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Job Posting - Developer FAQs",
+      "Anchor": "",
+      "SectionPath": [],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Job Posting - Developer FAQs",
+      "Anchor": "",
+      "SectionPath": [],
+      "Text": "For REST request preparation, use the posting guide. Public acceptance of 202611 and premium program behavior are not confirmed. General product answers below do not establish API support for this version.",
       "Headers": [],
       "Rows": []
     },
@@ -137,6 +156,18 @@
         "Product",
         "Our customer cannot renew their closed job via Premium Job Posting. How can I do that?"
       ],
+      "Text": "RENEW expresses renewal of a listed job. 202611 behavior for closed jobs and eligibility to recreate them are not confirmed. Use Update and renew jobs rather than treating the earlier closed-job rule as a 202611 guarantee.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Our customer cannot renew their closed job via Premium Job Posting. How can I do that?",
+      "Anchor": "our-customer-cannot-renew-their-closed-job-via-premium-job-posting--how-can-i-do-that-",
+      "SectionPath": [
+        "Product",
+        "Our customer cannot renew their closed job via Premium Job Posting. How can I do that?"
+      ],
       "Text": "You can RENEW only an open job. If the Job is CLOSED, a new request for the job needs to be sent with jobPostingOperationType: CREATE",
       "Headers": [],
       "Rows": []
@@ -149,7 +180,31 @@
         "Product",
         "Our customer is having issues with their HTML formatting not getting honored in the job description. Why is this happening?"
       ],
+      "Text": "The 202611 model represents description as a string, but its HTML allowlist and rendering behavior are not confirmed. Review the HTML guidance before copying formatting rules from an earlier version.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Our customer is having issues with their HTML formatting not getting honored in the job description. Why is this happening?",
+      "Anchor": "our-customer-is-having-issues-with-their-html-formatting-not-getting-honored-in-the-job-description--why-is-this-happening-",
+      "SectionPath": [
+        "Product",
+        "Our customer is having issues with their HTML formatting not getting honored in the job description. Why is this happening?"
+      ],
       "Text": "This is dependent on the HTML tags being provided. To know what HTML tags are supported please refer to these API documentation",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "How can I format the job description with HTML?",
+      "Anchor": "how-can-i-format-the-job-description-with-html-",
+      "SectionPath": [
+        "Product",
+        "How can I format the job description with HTML?"
+      ],
+      "Text": "The 202611 model does not establish an HTML allowlist. Use the schema guidance; the earlier HTML FAQ describes existing rendering behavior, not a verified 202611 contract.",
       "Headers": [],
       "Rows": []
     },
@@ -198,6 +253,18 @@
         "What are the reasons a Basic Job doesn\u2019t appear on LinkedIn?"
       ],
       "Text": "In some cases, we may require certain types of jobs to be promoted on LinkedIn. Jobs that require promotion may include jobs by companies with generic names (such as \u201CConfidential Company\u201D) or jobs from search and staffing companies. These limits are designed to prevent abuse, improve product quality, and increase transparency while ensuring that job seekers have access to the best possible opportunities. Please note that LinkedIn reserves the right to require promotion of jobs.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Many of our customer jobs are getting posted to LinkedIn via XML feed and Job Wrapping. What happens when the same jobs get posted via Premium Job Posting?",
+      "Anchor": "many-of-our-customer-jobs-are-getting-posted-to-linkedin-via-xml-feed-and-job-wrapping--what-happens-when-the-same-jobs-get-posted-via-premium-job-posting-",
+      "SectionPath": [
+        "Product",
+        "Many of our customer jobs are getting posted to LinkedIn via XML feed and Job Wrapping. What happens when the same jobs get posted via Premium Job Posting?"
+      ],
+      "Text": "The 202611 posting model does not establish replacement or deduplication behavior across API postings, XML feeds, and Job Wrapping. Don\u0027t assume that an accepted submission closes an older posting or prevents duplicate spend.",
       "Headers": [],
       "Rows": []
     },
@@ -305,6 +372,18 @@
         "Integration",
         "Job Location of our customer is not getting accepted by the Premium Job Posting. How can I ensure their job location is valid?"
       ],
+      "Text": "The REST model uses location for text and locationGeoId or alternateLocationGeoIds for numeric identifiers encoded as strings. Refer to the posting schema for structure. Accepted location combinations and standardization behavior are not confirmed for 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Job Location of our customer is not getting accepted by the Premium Job Posting. How can I ensure their job location is valid?",
+      "Anchor": "job-location-of-our-customer-is-not-getting-accepted-by-the-premium-job-posting--how-can-i-ensure-their-job-location-is-valid-",
+      "SectionPath": [
+        "Integration",
+        "Job Location of our customer is not getting accepted by the Premium Job Posting. How can I ensure their job location is valid?"
+      ],
       "Text": "Ensuring the right format of the location details are outlined here",
       "Headers": [],
       "Rows": []
@@ -329,6 +408,18 @@
         "Integration",
         "How can our customers post Remote Jobs via Premium Job Posting?"
       ],
+      "Text": "Use the enum spelling REMOTE in the workplaceTypes array when preparing the REST model. Refer to the posting schema for JSON types. Premium eligibility and accepted remote-location combinations remain unconfirmed for 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "How can our customers post Remote Jobs via Premium Job Posting?",
+      "Anchor": "how-can-our-customers-post-remote-jobs-via-premium-job-posting-",
+      "SectionPath": [
+        "Integration",
+        "How can our customers post Remote Jobs via Premium Job Posting?"
+      ],
       "Text": "Customers can achieve this by setting the \u2018workplaceTypes\u2019 field as remote. For more details refer to Job Posting API Schema",
       "Headers": [],
       "Rows": []
@@ -342,6 +433,18 @@
         "Can customers enable a tracking pixel with Premium Job Posting?"
       ],
       "Text": "Yes, please refer to the following help center article",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Is there any throttling limit to the number of promoted jobs that can be posted?",
+      "Anchor": "is-there-any-throttling-limit-to-the-number-of-promoted-jobs-that-can-be-posted-",
+      "SectionPath": [
+        "Integration",
+        "Is there any throttling limit to the number of promoted jobs that can be posted?"
+      ],
+      "Text": "The batch model describes up to 100 posting operations per request; this is not a request-rate quota. 202611 premium rate limits are not confirmed. Review the posting reference instead of copying earlier per-minute or daily limits.",
       "Headers": [],
       "Rows": []
     },
@@ -515,6 +618,30 @@
     },
     {
       "Kind": "text",
+      "Section": "What would happen if we remove the default job poster?",
+      "Anchor": "what-would-happen-if-we-remove-the-default-job-poster-",
+      "SectionPath": [
+        "Support",
+        "What would happen if we remove the default job poster?"
+      ],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "What would happen if we remove the default job poster?",
+      "Anchor": "what-would-happen-if-we-remove-the-default-job-poster-",
+      "SectionPath": [
+        "Support",
+        "What would happen if we remove the default job poster?"
+      ],
+      "Text": "For REST request preparation, use the posting guide. Public acceptance of 202611 and premium program behavior are not confirmed. General product answers below do not establish API support for this version.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
       "Section": "Questions Catalogue",
       "Anchor": "questions-catalogue",
       "SectionPath": [
@@ -608,6 +735,17 @@
       "SectionPath": [
         "Questions and Answers"
       ],
+      "Text": "RENEW expresses renewal of a listed job. 202611 behavior for closed jobs and eligibility to recreate them are not confirmed. Use Update and renew jobs rather than treating the earlier closed-job rule as a 202611 guarantee.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Questions and Answers",
+      "Anchor": "questions-and-answers",
+      "SectionPath": [
+        "Questions and Answers"
+      ],
       "Text": "You can RENEW only an open job. If the Job is CLOSED, a new request for the job needs to be sent with jobPostingOperationType: CREATE",
       "Headers": [],
       "Rows": []
@@ -619,7 +757,29 @@
       "SectionPath": [
         "Questions and Answers"
       ],
+      "Text": "The 202611 model represents description as a string, but its HTML allowlist and rendering behavior are not confirmed. Review the HTML guidance before copying formatting rules from an earlier version.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Questions and Answers",
+      "Anchor": "questions-and-answers",
+      "SectionPath": [
+        "Questions and Answers"
+      ],
       "Text": "This is dependent on the HTML tags being provided. To know what HTML tags are supported please refer to these API documentation",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Questions and Answers",
+      "Anchor": "questions-and-answers",
+      "SectionPath": [
+        "Questions and Answers"
+      ],
+      "Text": "The 202611 model does not establish an HTML allowlist. Use the schema guidance; the earlier HTML FAQ describes existing rendering behavior, not a verified 202611 contract.",
       "Headers": [],
       "Rows": []
     },
@@ -664,6 +824,17 @@
         "Questions and Answers"
       ],
       "Text": "In some cases, we may require certain types of jobs to be promoted on LinkedIn. Jobs that require promotion may include jobs by companies with generic names (such as \u201CConfidential Company\u201D) or jobs from search and staffing companies. These limits are designed to prevent abuse, improve product quality, and increase transparency while ensuring that job seekers have access to the best possible opportunities. Please note that LinkedIn reserves the right to require promotion of jobs.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Questions and Answers",
+      "Anchor": "questions-and-answers",
+      "SectionPath": [
+        "Questions and Answers"
+      ],
+      "Text": "The 202611 posting model does not establish replacement or deduplication behavior across API postings, XML feeds, and Job Wrapping. Don\u0027t assume that an accepted submission closes an older posting or prevents duplicate spend.",
       "Headers": [],
       "Rows": []
     },
@@ -762,6 +933,17 @@
       "SectionPath": [
         "Questions and Answers"
       ],
+      "Text": "The REST model uses location for text and locationGeoId or alternateLocationGeoIds for numeric identifiers encoded as strings. Refer to the posting schema for structure. Accepted location combinations and standardization behavior are not confirmed for 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Questions and Answers",
+      "Anchor": "questions-and-answers",
+      "SectionPath": [
+        "Questions and Answers"
+      ],
       "Text": "Ensuring the right format of the location details are outlined here",
       "Headers": [],
       "Rows": []
@@ -784,6 +966,17 @@
       "SectionPath": [
         "Questions and Answers"
       ],
+      "Text": "Use the enum spelling REMOTE in the workplaceTypes array when preparing the REST model. Refer to the posting schema for JSON types. Premium eligibility and accepted remote-location combinations remain unconfirmed for 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Questions and Answers",
+      "Anchor": "questions-and-answers",
+      "SectionPath": [
+        "Questions and Answers"
+      ],
       "Text": "Customers can achieve this by setting the \u2018workplaceTypes\u2019 field as remote. For more details refer to Job Posting API Schema",
       "Headers": [],
       "Rows": []
@@ -796,6 +989,17 @@
         "Questions and Answers"
       ],
       "Text": "Yes, please refer to the following help center article",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Questions and Answers",
+      "Anchor": "questions-and-answers",
+      "SectionPath": [
+        "Questions and Answers"
+      ],
+      "Text": "The batch model describes up to 100 posting operations per request; this is not a request-rate quota. 202611 premium rate limits are not confirmed. Review the posting reference instead of copying earlier per-minute or daily limits.",
       "Headers": [],
       "Rows": []
     },

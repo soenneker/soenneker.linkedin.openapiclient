@@ -1,0 +1,1021 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+  "Title": "Migrate integrations from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integrations-api",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate integrations from REST.li to REST",
+      "Anchor": "migrate-integrations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to compare REST.li integrations calls with REST operations and update your request builders and response parsers. Keep the existing customer authorization and program onboarding steps.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate integrations from REST.li to REST",
+      "Anchor": "migrate-integrations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate integrations from REST.li to REST",
+      "Anchor": "migrate-integrations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The REST.li to REST framework migration deadline is July 31, 2028. This deadline does not extend API-version support. The version migration timeline lists April 2028 for 202604.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate integrations from REST.li to REST",
+      "Anchor": "migrate-integrations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "The REST.li examples use LinkedIn-Version: 202604, and the REST examples use LinkedIn-Version: 202611. Change the URL and version together. Reported tests returned 404 for the REST route with 202604 and 426 for the REST.li route with 202610.01.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate integrations from REST.li to REST",
+      "Anchor": "migrate-integrations-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Read the API reference for field requirements, complete REST examples, and failure handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Map the operations",
+      "Anchor": "map-the-operations",
+      "SectionPath": [
+        "Map the operations"
+      ],
+      "Text": "",
+      "Headers": [
+        "Task",
+        "REST.li call (LinkedIn-Version: 202604)",
+        "REST call (LinkedIn-Version: 202611)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Read integrations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/integrations?ids=List(...)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/integrations:batchGet with keys in the body",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Update onboarding name",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/integrations?ids=List(...), X-RestLi-Method: batch_partial_update, and entities patches",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/integrations:batchPartialUpdate with envelopes containing key and patch",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete development integrations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DELETE /rest/integrations?ids=List(...)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/integrations:batchDelete with keys in the body",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Find an onboarding request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/integrations?q=request\u0026requestId={requestId}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/integrations:findByRequest?requestId={requestId}",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Move compound keys into JSON",
+      "Anchor": "move-compound-keys-into-json",
+      "SectionPath": [
+        "Move compound keys into JSON"
+      ],
+      "Text": "The REST.li keys use URL-encoded components; the REST calls use a JSON key object. Keep integrationContext, tenantType, and integrationType; do not add dataProvider. It was already absent from the 202604 public key, so its absence is not a new field removal in this migration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Move compound keys into JSON",
+      "Anchor": "move-compound-keys-into-json",
+      "SectionPath": [
+        "Move compound keys into JSON"
+      ],
+      "Text": "For the finder, keep requestId in the URL and URL-encode its value. Replace q=request with the :findByRequest suffix; retaining q=request returns 404 on the REST URL. Keep the identifier out of the request body. Unknown parameters, such as REST.li start and count, return 400. The dotted paging.start and paging.count parameters are accepted but ignored.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests and responses",
+      "Anchor": "compare-requests-and-responses",
+      "SectionPath": [
+        "Compare requests and responses"
+      ],
+      "Text": "Each pair uses the same integration key and value. The REST examples leave out \u0022context\u0022: {}, which every 200 response includes. The REST.li read example also omits statuses. The REST.li write result\u0027s 204 is an entry status, not a REST HTTP status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li request",
+      "Anchor": "before-restli-request",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Read integrations",
+        "Before: REST.li request"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/integrations?ids=List((integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:ONE_CLICK_EXPORT,tenantType:RECRUITER))\nAuthorization: Bearer {token}\nLinkedIn-Version: 202604\nX-Restli-Protocol-Version: 2.0.0",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST request",
+      "Anchor": "after-rest-request",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Read integrations",
+        "After: REST request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrations:batchGet\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022keys\u0022: [\n    {\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n      \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li result body",
+      "Anchor": "before-restli-result-body",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Read integrations",
+        "Before: REST.li result body"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:ONE_CLICK_EXPORT,tenantType:RECRUITER)\u0022: {\n      \u0022integrationName\u0022: \u0022Example ATS\u0022,\n      \u0022onboardingStatus\u0022: \u0022ENABLED\u0022\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST result body",
+      "Anchor": "after-rest-result-body",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Read integrations",
+        "After: REST result body"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022\n      },\n      \u0022value\u0022: {\n        \u0022integrationName\u0022: \u0022Example ATS\u0022,\n        \u0022onboardingStatus\u0022: \u0022ENABLED\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li request",
+      "Anchor": "before-restli-request-1",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Submit an onboarding update",
+        "Before: REST.li request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrations?ids=List((integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:ONE_CLICK_EXPORT,tenantType:RECRUITER))\nAuthorization: Bearer {token}\nLinkedIn-Version: 202604\nX-Restli-Protocol-Version: 2.0.0\nX-RestLi-Method: batch_partial_update\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022(integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:ONE_CLICK_EXPORT,tenantType:RECRUITER)\u0022: {\n      \u0022patch\u0022: {\n        \u0022$set\u0022: {\n          \u0022integrationName\u0022: \u0022Example ATS\u0022\n        }\n      }\n    }\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST request",
+      "Anchor": "after-rest-request-1",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Submit an onboarding update",
+        "After: REST request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrations:batchPartialUpdate\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022\n      },\n      \u0022patch\u0022: {\n        \u0022integrationName\u0022: \u0022Example ATS\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li result body",
+      "Anchor": "before-restli-result-body-1",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Submit an onboarding update",
+        "Before: REST.li result body"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:ONE_CLICK_EXPORT,tenantType:RECRUITER)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST result body",
+      "Anchor": "after-rest-result-body-1",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Submit an onboarding update",
+        "After: REST result body"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li request",
+      "Anchor": "before-restli-request-2",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Delete a development integration",
+        "Before: REST.li request"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/integrations?ids=List((integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:ONE_CLICK_EXPORT,tenantType:RECRUITER))\nAuthorization: Bearer {token}\nLinkedIn-Version: 202604\nX-Restli-Protocol-Version: 2.0.0",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST request",
+      "Anchor": "after-rest-request-2",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Delete a development integration",
+        "After: REST request"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrations:batchDelete\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022keys\u0022: [\n    {\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n      \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li result body",
+      "Anchor": "before-restli-result-body-2",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Delete a development integration",
+        "Before: REST.li result body"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(integrationContext:urn%3Ali%3Aorganization%3A1234,integrationType:ONE_CLICK_EXPORT,tenantType:RECRUITER)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST result body",
+      "Anchor": "after-rest-result-body-2",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Delete a development integration",
+        "After: REST result body"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Find an onboarding request",
+      "Anchor": "find-an-onboarding-request",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Find an onboarding request"
+      ],
+      "Text": "Use the id from the push notification as requestId; example-request-id is a placeholder. Both response excerpts show the same integration as the batch example. The REST.li excerpt omits paging. The REST excerpt omits \u0022context\u0022: {} and \u0022cacheKey\u0022: \u0022\u0022 in paging.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li request",
+      "Anchor": "before-restli-request-3",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Find an onboarding request",
+        "Before: REST.li request"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/integrations?q=request\u0026requestId=example-request-id\nAuthorization: Bearer {token}\nLinkedIn-Version: 202604\nX-Restli-Protocol-Version: 2.0.0",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST request",
+      "Anchor": "after-rest-request-3",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Find an onboarding request",
+        "After: REST request"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/integrations:findByRequest?requestId=example-request-id\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Before: REST.li result body excerpt",
+      "Anchor": "before-restli-result-body-excerpt",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Find an onboarding request",
+        "Before: REST.li result body excerpt"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n      \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022,\n      \u0022integrationName\u0022: \u0022Example ATS\u0022,\n      \u0022onboardingStatus\u0022: \u0022ENABLED\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "After: REST result body excerpt",
+      "Anchor": "after-rest-result-body-excerpt",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Find an onboarding request",
+        "After: REST result body excerpt"
+      ],
+      "Text": "{\n  \u0022values\u0022: [\n    {\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n      \u0022integrationType\u0022: \u0022ONE_CLICK_EXPORT\u0022,\n      \u0022integrationName\u0022: \u0022Example ATS\u0022,\n      \u0022onboardingStatus\u0022: \u0022ENABLED\u0022\n    }\n  ],\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 1\n  }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "After: REST result body excerpt",
+      "Anchor": "after-rest-result-body-excerpt",
+      "SectionPath": [
+        "Compare requests and responses",
+        "Find an onboarding request",
+        "After: REST result body excerpt"
+      ],
+      "Text": "The REST finder returns the entire matched list. Its paging inputs don\u0027t select a page, so don\u0027t implement continuation from the returned metadata. With no matches, values is [], and count and total are 0.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare fields and presence",
+      "Anchor": "compare-fields-and-presence",
+      "SectionPath": [
+        "Compare fields and presence"
+      ],
+      "Text": "Each POST accepts an optional JSON body with up to 100 items in keys or envelopes. No body, {}, a missing or null array, and an empty array each return 200 with empty responses and do no work. A null body or invalid JSON fails with 400. LinkedIn doesn\u0027t fill in a default for an absent entity field.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compare fields and presence",
+      "Anchor": "compare-fields-and-presence",
+      "SectionPath": [
+        "Compare fields and presence"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; Encoded compound-key component",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; JSON key member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Representation changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the assigned customer context URN and move it into the JSON key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; Compound-key component",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; JSON key member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Representation changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the assigned enum value. There is no new default.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; Compound-key component",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; required in each key; JSON key member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Representation changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the integration type assigned during onboarding. Combinations aren\u0027t validated.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; $set.integrationName in an entity patch; legacy omission/null acceptance isn\u0027t established here",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; optional; envelopes[].patch.integrationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Representation changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move the writable field into patch. Omitted or null keeps the stored name; \u0022\u0022 stores an empty name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "onboardingStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; read-only; Returned entity field",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; read-only; Read value or finder field",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read-only; response location changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t send this field in a patch. A patch with it gets an error row with code 3.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch, finder, and envelope comparison",
+      "Anchor": "batch-finder-and-envelope-comparison",
+      "SectionPath": [
+        "Compare fields and presence",
+        "Batch, finder, and envelope comparison"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "REST.li representation (202604)",
+        "REST representation",
+        "Type",
+        "Required",
+        "Client change and presence details"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Batch input",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ids query and, for writes, entities map",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "keys or envelopes array",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key[] or Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional, up to 100 items",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Move batch inputs into the JSON body. Send each key once. With no items, the response has no rows.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Returned key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Map key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Compound key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "On every row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Identify each row by key, never by position. There can be fewer rows than keys.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entry failure",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "errors map",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "In a failed row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read code and message. An error row comes in a 200 response; its code is not an HTTP status.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "patch",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "REST.li patch document",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Plain object, without $set or $delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required in each envelope",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An empty patch keeps the name but requests PARTNER_READY. A missing or null patch fails the whole request with 400.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requestId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Finder query parameter",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Finder query parameter",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required and nonblank",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the identifier in the URL and URL-encode it. There is no default.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Finder collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always; [] when nothing matches",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read values and handle zero or multiple matches. Paging inputs don\u0027t paginate.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Batch duplicates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keyed map or set representation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Repeated keys in keys or envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Compound key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unique submitted keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send each key once. Repeated keys fail all three batch calls with 400. On 202604, a batch read returned one result for a repeated key.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Update result handling",
+      "Anchor": "update-result-handling",
+      "SectionPath": [
+        "Update result handling"
+      ],
+      "Text": "",
+      "Headers": [
+        "REST.li representation",
+        "REST representation",
+        "Client change"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Keyed results and errors maps",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses array with a key on each row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Index results by the compound key, not array position.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Successful write result with a numeric status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "success: {} on a write row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check the result branch rather than looking for a legacy 204 entry status.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Returned entity in a read result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value on a read row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the entity from value, not success.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "REST.li entry error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "error.code and error.message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep entry codes separate from the HTTP status. Do not port HTTP retry rules by numeric equality.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Update result handling",
+      "Anchor": "update-result-handling",
+      "SectionPath": [
+        "Update result handling"
+      ],
+      "Text": "Match rows by key. A read has no row for a key that isn\u0027t found or couldn\u0027t be read. Writes aren\u0027t exactly-once. After a lost response, follow Process results and failures.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update result handling",
+      "Anchor": "update-result-handling",
+      "SectionPath": [
+        "Update result handling"
+      ],
+      "Text": "For batch reads, get integrationName and onboardingStatus from value and identify each row by key. For the finder, replace the elements parser with a values parser.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Each application can make up to 5,000 calls a day to these REST operations, counted separately from REST.li calls to integrations. The limit resets at midnight UTC. Calls return 429 after the daily limit is reached, until the reset.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Keep batches to at most 100 keys or envelopes. Delete integrations only on development applications.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "Every accepted onboarding patch requests PARTNER_READY, even without a name. Omitted or null integrationName keeps the name; an empty string stores an empty name. Depending on type and configuration, the integration becomes PARTNER_READY or ENABLED. Don\u0027t send onboardingStatus. REST.li $delete has no REST equivalent.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "For whole-request failures and entry errors, refer to Process results and failures. After a timeout or 5xx, read the keys back before resending anything.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "On 202604, a REST.li batch read fails with 400 for a blank or malformed context, non-numeric organization ID, or missing key field. REST returns an error row with code 3 in a 200 response and processes the other keys. Member URNs, non-numeric contract IDs, and unknown enum strings still fail the whole request with 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Validate before switching",
+      "Anchor": "validate-before-switching",
+      "SectionPath": [
+        "Validate before switching"
+      ],
+      "Text": "Confirm the customer application has API access; the same access covers all four operations.\nUpdate request builders using the four operation mappings and paired requests. Move batch keys into JSON, replace REST.li patch documents with plain patch objects, and keep requestId in the URL.\nUpdate response parsers to match batch rows by key and distinguish value, success, and error. Read finder entities from values; do not implement continuation from its paging metadata.\nTest builders locally with 100 and 101 distinct keys, duplicate keys, missing and null patches, omitted/null/empty names, a prohibited onboardingStatus, and a blank requestId. An empty patch requests an onboarding transition; do not use it as a no-op test against customer data.\nTest parsers locally with empty results, missing rows, and entry errors. In an approved test environment, compare responses for your test integrations and distinguish whole-request failures from per-entry failures.\nTest recovery in an approved test environment. After a timeout, wait a few minutes, read the keys with batchGet, and resend only what\u0027s still needed. Handle absent read rows without assuming deletion, and do not resend an ENABLED key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Validate before switching",
+      "Anchor": "validate-before-switching",
+      "SectionPath": [
+        "Validate before switching"
+      ],
+      "Text": "This guide does not establish certification or recertification requirements, broaden program access, or change historical version support.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

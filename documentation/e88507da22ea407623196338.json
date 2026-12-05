@@ -1,0 +1,233 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/developer-applications-security",
+  "Title": "Migrate application secret management from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/application-secret-management",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/application-secret-management",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/developer-applications-security",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate application secret management from REST.li to REST",
+      "Anchor": "migrate-application-secret-management-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to migrate your developerApplicationsSecurity integration from the REST.li /v2 routes to REST at API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Review the application secret management reference for request and response definitions.\nReview the current REST.li calls in Application Secret Management.\nKeep using OAuth bearer-token authentication with the credentials of the calling parent developer application. All four REST actions in 202611 require a parent application caller.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Roll an application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /v2/developerApplicationsSecurity?action=rollDeveloperApplicationSecret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/developerApplicationsSecurity:rollDeveloperApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Remove an application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /v2/developerApplicationsSecurity?action=removeDeveloperApplicationSecret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/developerApplicationsSecurity:removeDeveloperApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Roll the shared child application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not documented",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/developerApplicationsSecurity:rollSharedChildApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Remove a shared child application secret",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not documented",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/developerApplicationsSecurity:removeSharedChildApplicationSecret",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Send LinkedIn-Version: 202611 with every REST request. Remove the X-RestLi-Method and X-RestLi-Protocol-Version headers. The REST URL names the action.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request bodies",
+      "Anchor": "request-bodies",
+      "SectionPath": [
+        "Request bodies"
+      ],
+      "Text": "The request bodies and field names are unchanged.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request bodies",
+      "Anchor": "request-bodies",
+      "SectionPath": [
+        "Request bodies"
+      ],
+      "Text": "Send {} to roll the secret of the calling application.\nSend childDeveloperApplication to roll or remove the secret of a child application. The value is urn:li:developerApplication:{child_application_id}.\nSend secret to remove a secret. It can\u0027t be blank.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request bodies",
+      "Anchor": "request-bodies",
+      "SectionPath": [
+        "Request bodies"
+      ],
+      "Text": "LinkedIn identifies the calling parent application from the access token. Omit childDeveloperApplication to manage the secret of the calling parent application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response handling",
+      "Anchor": "response-handling",
+      "SectionPath": [
+        "Response handling"
+      ],
+      "Text": "The roll response still returns the new secret in value.client_secret. The response doesn\u0027t return the client ID.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response handling",
+      "Anchor": "response-handling",
+      "SectionPath": [
+        "Response handling"
+      ],
+      "Text": "The remove response body has no fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response handling",
+      "Anchor": "response-handling",
+      "SectionPath": [
+        "Response handling"
+      ],
+      "Text": "For the REST error messages, refer to Error conditions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Shared child application secrets",
+      "Anchor": "shared-child-application-secrets",
+      "SectionPath": [
+        "Shared child application secrets"
+      ],
+      "Text": "The REST reference documents two actions for child applications that share one secret. Call them from the parent application. They take no child URN.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Shared child application secrets",
+      "Anchor": "shared-child-application-secrets",
+      "SectionPath": [
+        "Shared child application secrets"
+      ],
+      "Text": "rollSharedChildApplicationSecret creates a new shared secret and returns it in value.client_secret.\nremoveSharedChildApplicationSecret removes the shared secret that you send in secret.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adopt REST calls",
+      "Anchor": "adopt-rest-calls",
+      "SectionPath": [
+        "Adopt REST calls"
+      ],
+      "Text": "Change each URL from /v2/developerApplicationsSecurity?action={action} to /rest/developerApplicationsSecurity:{action}.\nAdd the LinkedIn-Version: 202611 header, and remove the REST.li headers.\nKeep the request bodies and the value.client_secret parsing.\nStore each new secret in your secret store before you remove an old secret.\nTest each action you use with a test child application before you switch production traffic.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

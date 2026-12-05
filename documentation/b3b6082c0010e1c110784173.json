@@ -1,0 +1,1332 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/mail-stubs",
+  "Title": "InMail stub profiles",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "InMail stub profiles",
+      "Anchor": "inmail-stub-profiles",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use mailStubs to retrieve the limited profile information a member agrees to share after responding to a Recruiter InMail. A reply alone does not grant consent. If the member does not elect to share contact information, no mail stub is created for that reply.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For existing REST.li callers, follow Migrate InMail stub profile calls from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Use an authorized OAuth 2.0 client-credentials token. The caller\u0027s application identity is taken from the token; do not provide a partner or application ID in the query.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "To call this finder, you need all of the following:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "API access granted by LinkedIn for either the Recruiter System Connect (RSC) or CRM Connect program. The programs are alternatives, not joint requirements. Without API access, requests return 403.\nAn integration between your application and the contract that the customer has enabled, with onboardingStatus set to ENABLED: CSA_API for RSC or CRM_CSA_API for CRM Connect. Follow the existing RSC customer configuration or CRM Connect customer configuration steps. Without an enabled integration, requests return 401.\nInMail stub profiles turned on for that integration. For CRM Connect, they turn on when the customer enables the integration. For RSC, the customer\u0027s Recruiter admin turns on InMail Stub Profile for each contract in Product settings \u003E Manage integrations \u003E Edit, or through the onboarding widget. Activating RSC for all contracts doesn\u0027t turn on this setting. Without it, requests return 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For program context, refer to RSC InMail stub profiles and CRM Connect InMail stub profiles.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Provide the bearer token in Authorization and the API version in LinkedIn-Version, as shown in the example. This GET request has no body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "Each application can make up to 100,000 calls a day. The limit resets at midnight UTC. REST and REST.li requests are counted separately.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Find profiles",
+      "Anchor": "find-profiles",
+      "SectionPath": [
+        "Find profiles"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/mailStubs:findByContract",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request example",
+      "Anchor": "request-example",
+      "SectionPath": [
+        "Find profiles",
+        "Request example"
+      ],
+      "Text": "This example filters by contract, seats, and creation dates.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request example",
+      "Anchor": "request-example",
+      "SectionPath": [
+        "Find profiles",
+        "Request example"
+      ],
+      "Text": "curl --get \\\n  \u0027https://api.linkedin.com/rest/mailStubs:findByContract\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027contract=urn:li:contract:123\u0027 \\\n  --data-urlencode \u0027owners=urn:li:seat:123\u0027 \\\n  --data-urlencode \u0027owners=urn:li:seat:456\u0027 \\\n  --data-urlencode \u0027createdDateStart=1790000000000\u0027 \\\n  --data-urlencode \u0027createdDateEnd=1790086400000\u0027 \\\n  --data-urlencode \u0027start=0\u0027 \\\n  --data-urlencode \u0027count=10\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Find profiles",
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required",
+        "Omission behavior"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "contract",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nonblank contract URN identifies the Recruiter contract.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Rejected.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "owners",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The seat URNs filter the owners; repeat owners for multiple seats, up to 100.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Selects all associated owners.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdDateStart",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The inclusive start time is an integer in epoch milliseconds, encoded as a decimal query string, from 0 through 9223372036854775807.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Leaves the start time unset.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdDateEnd",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The exclusive end time uses the same range and encoding as createdDateStart and must not precede it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Leaves the end time unset.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The page offset is a nonnegative 32-bit integer. The sum of start and count must not exceed 20,000.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Defaults to 0.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested page size is a nonnegative 32-bit integer. The sum of start and count must not exceed 20,000.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Defaults to 10.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Query parameters",
+      "Anchor": "query-parameters",
+      "SectionPath": [
+        "Find profiles",
+        "Query parameters"
+      ],
+      "Text": "Provide seat and date filters when possible to narrow the search. URL-encode each query value, as --data-urlencode does in the example. Use top-level start and count; paging.start and paging.count return 400. Use a count from 1 to 100. count=0 returns no profiles, and very large pages can fail with a 500 error on every attempt. If both creation-time filters are omitted, all creation times are searched. To read more than 20,000 profiles, follow Retrieve all profiles.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Find profiles",
+        "Response"
+      ],
+      "Text": "Read profiles from values, not elements. paging.count is the requested page size, not the number of profiles returned. total and paging.total are paging hints, not counts of matching profiles. To page through results, send start=0 first, then increase start by count for each next request. Use a positive count and stop when values is empty, not when a page is short. Stay within the search window described in Retrieve all profiles. Don\u0027t use total or paging.total to count matching profiles or to decide when to stop. With count=0, the API returns 200, empty values, paging.count=0, and total=1 in both total fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response",
+      "Anchor": "response",
+      "SectionPath": [
+        "Find profiles",
+        "Response"
+      ],
+      "Text": "The createdAt value is an integer from 0 through 9223372036854775807, serialized as a decimal JSON string in epoch milliseconds. location is the current profile location, while position describes the position at sharing time. Phone country code is not populated by this operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Find profiles",
+        "Response",
+        "Response example"
+      ],
+      "Text": "This example shows a page with one profile. Optional profile fields without a value are omitted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Find profiles",
+        "Response",
+        "Response example"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 10,\n    \u0022total\u0022: 1,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022firstName\u0022: \u0022Alex\u0022,\n      \u0022lastName\u0022: \u0022Example\u0022,\n      \u0022member\u0022: \u0022urn:li:person:example-person\u0022,\n      \u0022seat\u0022: \u0022urn:li:seat:123\u0022,\n      \u0022createdAt\u0022: \u00221790000000000\u0022,\n      \u0022location\u0022: {\n        \u0022locationName\u0022: \u0022Example city\u0022,\n        \u0022countryCode\u0022: \u0022US\u0022\n      },\n      \u0022position\u0022: {\n        \u0022title\u0022: \u0022Engineer\u0022,\n        \u0022company\u0022: \u0022Example company\u0022\n      }\n    }\n  ],\n  \u0022total\u0022: 1,\n  \u0022context\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response fields",
+      "Anchor": "response-fields",
+      "SectionPath": [
+        "Find profiles",
+        "Response",
+        "Response fields"
+      ],
+      "Text": "The tables describe fields within each named object. Optional fields without a value are omitted. values is an empty array when no profiles match, and the paging members are returned even when their value is 0.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "MailStub",
+      "Anchor": "mailstub",
+      "SectionPath": [
+        "Find profiles",
+        "Response",
+        "Response fields",
+        "MailStub"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The member\u0027s first name is always set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The member\u0027s last name is always set.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The partner-scoped person URN identifies the member, not a raw member ID.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "email",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The email address is the address shared by the member.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "phone",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The phone object contains the shared phone details.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Phone",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The location object describes the current profile location.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ProfileLocation",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "position",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The position object describes the position at sharing time.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Position",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "seat",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The Recruiter seat URN identifies the seat with which the profile was shared.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The creation time is an integer value serialized as a string, in epoch milliseconds.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "headline",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The member headline appears when provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "profileUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The public profile URL appears when provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Phone",
+      "Anchor": "phone",
+      "SectionPath": [
+        "Find profiles",
+        "Response",
+        "Response fields",
+        "Phone"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "number",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The formatted phone number appears when provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "extension",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The phone extension appears when provided.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "ProfileLocation",
+      "Anchor": "profilelocation",
+      "SectionPath": [
+        "Find profiles",
+        "Response",
+        "Response fields",
+        "ProfileLocation"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "locationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The current profile location is a human-readable name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "countryCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The country code contains two letters.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Position",
+      "Anchor": "position",
+      "SectionPath": [
+        "Find profiles",
+        "Response",
+        "Response fields",
+        "Position"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "title",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The job title describes the position at sharing time.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "company",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The company is the employer at sharing time.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "MailStubsResponse",
+      "Anchor": "mailstubsresponse",
+      "SectionPath": [
+        "Find profiles",
+        "Response",
+        "Response fields",
+        "MailStubsResponse"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The collection contains profiles on this page and is empty when no profiles match.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MailStub[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The paging object describes the request\u0027s window.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The paging hint equals start \u002B count \u002B 1 when the page is full; otherwise it is the number of profiles on the page. It isn\u0027t an exact count of matching profiles; 0 means only that this page is empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "context",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The object is unused by this finder and is always empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Paging",
+      "Anchor": "paging",
+      "SectionPath": [
+        "Find profiles",
+        "Response",
+        "Response fields",
+        "Paging"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The 32-bit integer offset echoes the request\u0027s start, or 0 if omitted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The 32-bit integer page size echoes the request\u0027s count, or 10 if omitted. It isn\u0027t the number of profiles returned.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The 32-bit integer paging hint has the same value as top-level total.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The string is unused by this finder and is always empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve all profiles",
+      "Anchor": "retrieve-all-profiles",
+      "SectionPath": [
+        "Find profiles",
+        "Retrieve all profiles"
+      ],
+      "Text": "A search returns at most 20,000 profiles: requests where start plus count exceeds 20,000 return 400. Profiles have no defined order, so don\u0027t resume from the last profile. Split larger searches into creation-time windows:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve all profiles",
+      "Anchor": "retrieve-all-profiles",
+      "SectionPath": [
+        "Find profiles",
+        "Retrieve all profiles"
+      ],
+      "Text": "Start with createdDateStart=0 and a fixed createdDateEnd, such as the time the run starts.\nCheck the window with start=19900 and count=100. If that page contains profiles and the window is wider than one millisecond, split it at its midpoint. Check each half the same way.\nPage through each window from start=0, increasing start by a positive count. Stop when values is empty, not when a page is short. Never send a request whose start plus count exceeds 20,000. If the window reaches that boundary, split it further where possible rather than request a page beyond the limit.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve all profiles",
+      "Anchor": "retrieve-all-profiles",
+      "SectionPath": [
+        "Find profiles",
+        "Retrieve all profiles"
+      ],
+      "Text": "The start time is inclusive and the end time is exclusive, so adjacent windows don\u0027t overlap or leave gaps. Equal start and end times return an empty page. Profiles with the same createdAt stay in the same window. If more than 20,000 profiles share one millisecond, only 20,000 of them can be read; splitting that one-millisecond window cannot retrieve the rest.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve all profiles",
+      "Anchor": "retrieve-all-profiles",
+      "SectionPath": [
+        "Find profiles",
+        "Retrieve all profiles"
+      ],
+      "Text": "New profiles can reach search results after a delay. For scheduled synchronization, overlap each run\u0027s window with the previous run\u0027s. Skip profiles already stored by matching member, seat, and createdAt.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Handle errors",
+      "Anchor": "handle-errors",
+      "SectionPath": [
+        "Find profiles",
+        "Handle errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Cause",
+        "Resolution"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The version header is missing, or a query parameter is invalid: a missing, blank, or malformed contract; a blank or malformed owner URN; a negative or overflowing bound; an inverted date range; nested paging; a noninteger or empty count; start plus count over 20,000; or an undefined query parameter.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the request before retrying. Don\u0027t retry it unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The contract\u0027s integration doesn\u0027t have InMail stub profiles turned on.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Ask the customer to turn on InMail stub profiles. Follow Before you begin.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/mail-stubs?view=li-lts-2026-11#before-you-begin"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing or invalid, or the customer hasn\u0027t enabled your application\u0027s integration with the contract.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get a valid token, or check the contract and its integration with your application.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application doesn\u0027t have API access for this finder.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check the application\u0027s RSC or CRM Connect API access with LinkedIn.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request includes q=contract with :findByContract, or uses :findByContract with version 202604.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the route and version together as shown in the request example, without q.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "414, 431",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request URL is too long.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide up to 100 owners values per request; reduce the URL length.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested version isn\u0027t active.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use an active version. Refer to Supported versions.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-04\u0026preserve-view=true#supported-versions"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application reached a call limit.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff. After the daily limit is reached, requests fail until it resets at midnight UTC. The response has no Retry-After header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API encountered an error or timeout.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff. If the same request keeps failing, use a smaller count.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors",
+      "Anchor": "handle-errors",
+      "SectionPath": [
+        "Find profiles",
+        "Handle errors"
+      ],
+      "Text": "Use the HTTP status code to handle errors. Don\u0027t parse the error body or depend on its media type; its fields can change. Use message only for logs.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

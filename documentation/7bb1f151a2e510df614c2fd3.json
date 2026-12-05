@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-module4-upgrade-downgrade",
   "Title": "Module 4 - Inline Upgrade / Downgrade",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools",
@@ -32,7 +31,7 @@
       "Section": "Module 4 - Inline Upgrade / Downgrade",
       "Anchor": "module-4---inline-upgrade--downgrade",
       "SectionPath": [],
-      "Text": "Note",
+      "Text": "As a LinkedIn partner, distinguish the requested listing change from its effect on a customer contract. The REST operation enum contains UPGRADE for basic-to-premium and DOWNGRADE for premium-to-basic.",
       "Headers": [],
       "Rows": []
     },
@@ -41,7 +40,18 @@
       "Section": "Module 4 - Inline Upgrade / Downgrade",
       "Anchor": "module-4---inline-upgrade--downgrade",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The request shapes below describe the REST model. Business-required fields remain unconfirmed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Use the authentication and access guidance in the posting reference.\nPosting access alone does not establish upgrade or downgrade eligibility.",
       "Headers": [],
       "Rows": []
     },
@@ -49,6 +59,168 @@
       "Kind": "text",
       "Section": "Overview",
       "Anchor": "overview",
+      "SectionPath": [
+        "Overview"
+      ],
+      "Text": "Keep the existing job\u0027s externalJobPostingId when preparing the requested operation. The enum values do not establish that your integration is eligible to upgrade or downgrade a job.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "Overview",
+        "API endpoint"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/simpleJobPostings:batchCreate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "Overview",
+        "API endpoint"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/simpleJobPostings:batchCreate\nAuthorization: Bearer {access_token}\nLinkedIn-Version: 202611\nContent-Type: application/json",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API endpoint",
+      "Anchor": "api-endpoint",
+      "SectionPath": [
+        "Overview",
+        "API endpoint"
+      ],
+      "Text": "The batch body contains elements. To submit one posting, send an elements array with one posting object. Don\u0027t use the earlier UPDATE substitution or REST.li method header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request for upgrade jobs",
+      "Anchor": "sample-request-for-upgrade-jobs",
+      "SectionPath": [
+        "Sample request for upgrade jobs"
+      ],
+      "Text": "This partial example shows the operation and target listing type, not a complete accepted upgrade:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request for upgrade jobs",
+      "Anchor": "sample-request-for-upgrade-jobs",
+      "SectionPath": [
+        "Sample request for upgrade jobs"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022externalJobPostingId\u0022: \u0022example-job-1\u0022,\n      \u0022jobPostingOperationType\u0022: \u0022UPGRADE\u0022,\n      \u0022listingType\u0022: \u0022PREMIUM\u0022,\n      \u0022contract\u0022: \u0022urn:li:contract:1234\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request for downgrade jobs",
+      "Anchor": "sample-request-for-downgrade-jobs",
+      "SectionPath": [
+        "Sample request for downgrade jobs"
+      ],
+      "Text": "This partial example shows the downgrade operation, not a complete accepted request:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request for downgrade jobs",
+      "Anchor": "sample-request-for-downgrade-jobs",
+      "SectionPath": [
+        "Sample request for downgrade jobs"
+      ],
+      "Text": "{\n  \u0022elements\u0022: [\n    {\n      \u0022externalJobPostingId\u0022: \u0022example-job-1\u0022,\n      \u0022jobPostingOperationType\u0022: \u0022DOWNGRADE\u0022,\n      \u0022listingType\u0022: \u0022BASIC\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check the result",
+      "Anchor": "check-the-result",
+      "SectionPath": [
+        "Check the result"
+      ],
+      "Text": "Use the response model and error guidance for batch submissions. Match each result to the request element at the same array position, not by job ID. A submission is not confirmation that the job is listed or closed. Task polling uses a separate API.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check the result",
+      "Anchor": "check-the-result",
+      "SectionPath": [
+        "Check the result"
+      ],
+      "Text": "Don\u0027t assume the earlier 30-, 90-, or 180-day expiration rules, URL preservation, or URL replacement apply to 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check the result",
+      "Anchor": "check-the-result",
+      "SectionPath": [
+        "Check the result"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check the result",
+      "Anchor": "check-the-result",
+      "SectionPath": [
+        "Check the result"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check the result",
+      "Anchor": "check-the-result",
+      "SectionPath": [
+        "Check the result"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -59,7 +231,7 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -70,7 +242,7 @@
     {
       "Kind": "text",
       "Section": "Overview",
-      "Anchor": "overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview"
       ],
@@ -81,7 +253,7 @@
     {
       "Kind": "text",
       "Section": "API Overview",
-      "Anchor": "api-overview",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Overview"
@@ -93,7 +265,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Endpoint"
@@ -105,7 +277,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Endpoint"
@@ -117,7 +289,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Authorization"
@@ -129,7 +301,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Authorization"
@@ -141,7 +313,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization",
+      "Anchor": "",
       "SectionPath": [
         "Overview",
         "API Authorization"
@@ -153,7 +325,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Upgrade Jobs",
-      "Anchor": "sample-request-for-upgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs"
       ],
@@ -164,7 +336,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Upgrade Jobs",
-      "Anchor": "sample-request-for-upgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs"
       ],
@@ -175,7 +347,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Upgrade Jobs",
-      "Anchor": "sample-request-for-upgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs"
       ],
@@ -186,7 +358,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Upgrade Jobs",
-      "Anchor": "sample-request-for-upgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs"
       ],
@@ -197,7 +369,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Upgrade Jobs",
-      "Anchor": "sample-request-for-upgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs"
       ],
@@ -208,7 +380,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Upgrade Jobs",
-      "Anchor": "sample-request-for-upgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs"
       ],
@@ -219,7 +391,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Upgrade Jobs",
-      "Anchor": "sample-request-for-upgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs"
       ],
@@ -230,7 +402,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Upgrade Jobs",
-      "Anchor": "sample-request-for-upgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs"
       ],
@@ -241,7 +413,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Upgrade Jobs",
-      "Anchor": "sample-request-for-upgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs"
       ],
@@ -252,7 +424,7 @@
     {
       "Kind": "text",
       "Section": "API Header",
-      "Anchor": "api-header",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs",
         "API Header"
@@ -264,7 +436,7 @@
     {
       "Kind": "code",
       "Section": "API Header",
-      "Anchor": "api-header",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs",
         "API Header"
@@ -276,7 +448,7 @@
     {
       "Kind": "code",
       "Section": "Sample Upgrade Request Body",
-      "Anchor": "sample-upgrade-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs",
         "Sample Upgrade Request Body"
@@ -288,7 +460,7 @@
     {
       "Kind": "code",
       "Section": "Sample Upgrade Request Body",
-      "Anchor": "sample-upgrade-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Upgrade Jobs",
         "Sample Upgrade Request Body"
@@ -300,7 +472,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Downgrade Jobs",
-      "Anchor": "sample-request-for-downgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs"
       ],
@@ -311,7 +483,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Downgrade Jobs",
-      "Anchor": "sample-request-for-downgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs"
       ],
@@ -322,7 +494,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Downgrade Jobs",
-      "Anchor": "sample-request-for-downgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs"
       ],
@@ -333,7 +505,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Downgrade Jobs",
-      "Anchor": "sample-request-for-downgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs"
       ],
@@ -344,7 +516,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Downgrade Jobs",
-      "Anchor": "sample-request-for-downgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs"
       ],
@@ -355,7 +527,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Downgrade Jobs",
-      "Anchor": "sample-request-for-downgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs"
       ],
@@ -366,7 +538,7 @@
     {
       "Kind": "text",
       "Section": "Sample Request for Downgrade Jobs",
-      "Anchor": "sample-request-for-downgrade-jobs",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs"
       ],
@@ -377,7 +549,7 @@
     {
       "Kind": "text",
       "Section": "API Header",
-      "Anchor": "api-header-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs",
         "API Header"
@@ -389,7 +561,7 @@
     {
       "Kind": "code",
       "Section": "API Header",
-      "Anchor": "api-header-1",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs",
         "API Header"
@@ -401,7 +573,7 @@
     {
       "Kind": "code",
       "Section": "Sample Downgrade Request Body",
-      "Anchor": "sample-downgrade-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs",
         "Sample Downgrade Request Body"
@@ -413,7 +585,7 @@
     {
       "Kind": "code",
       "Section": "Sample Downgrade Request Body",
-      "Anchor": "sample-downgrade-request-body",
+      "Anchor": "",
       "SectionPath": [
         "Sample Request for Downgrade Jobs",
         "Sample Downgrade Request Body"
@@ -425,7 +597,7 @@
     {
       "Kind": "text",
       "Section": "Get Job Posting Status",
-      "Anchor": "get-job-posting-status",
+      "Anchor": "",
       "SectionPath": [
         "Get Job Posting Status"
       ],
@@ -436,7 +608,7 @@
     {
       "Kind": "text",
       "Section": "Error Codes",
-      "Anchor": "error-codes",
+      "Anchor": "",
       "SectionPath": [
         "Error Codes"
       ],
@@ -447,7 +619,7 @@
     {
       "Kind": "table",
       "Section": "Error Codes",
-      "Anchor": "error-codes",
+      "Anchor": "",
       "SectionPath": [
         "Error Codes"
       ],
@@ -484,7 +656,7 @@
           {
             "Text": "Refer to module-2, to onboard the customer app with the contract",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-customer-configuration?view=li-lts-2026-04"
+              "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-customer-configuration?view=li-lts-2026-11"
             ],
             "Values": []
           }

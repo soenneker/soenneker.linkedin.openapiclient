@@ -1,10 +1,9 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration",
   "Title": "Module 1 - Configure Customer Applications \u0026 CRM Integrations",
-  "Version": "li-lts-2026-04",
+  "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/provisioning-api",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
@@ -17,7 +16,10 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-types",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integrations-api",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
@@ -36,7 +38,16 @@
       "Section": "Module 1 - Configure Customer Applications \u0026 CRM Integrations",
       "Anchor": "module-1---configure-customer-applications--crm-integrations",
       "SectionPath": [],
-      "Text": "The latest API version is 202604. Use this version in the LinkedIn-Version header for all API requests to access the most recent features and improvements.",
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Module 1 - Configure Customer Applications \u0026 CRM Integrations",
+      "Anchor": "module-1---configure-customer-applications--crm-integrations",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
       "Headers": [],
       "Rows": []
     },
@@ -486,9 +497,992 @@
       "Rows": []
     },
     {
+      "Kind": "text",
+      "Section": "Onboarding update REST authorization and request headers",
+      "Anchor": "onboarding-update-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update REST authorization and request headers"
+      ],
+      "Text": "Use the customer application\u0027s client-credentials access token. Both application API access and an integration created during onboarding are required. An application without API access receives 403. Make calls server-side and in real time; don\u0027t resend an enabled integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Onboarding update REST authorization and request headers",
+      "Anchor": "onboarding-update-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update REST authorization and request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer application access token, formatted as Bearer {token}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version in YYYYMM format, such as 202611.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type for a JSON request body. Use application/json for POST operations.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Conditional: required when sending a JSON body",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update REST authorization and request headers",
+      "Anchor": "onboarding-update-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update REST authorization and request headers"
+      ],
+      "Text": "Each POST accepts an optional JSON body with up to 100 items in keys or envelopes. No body, {}, a missing or null array, and an empty array each return 200 with {\u0022context\u0022: {}, \u0022responses\u0022: []} and do no work. A null body or invalid JSON fails with 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update REST authorization and request headers",
+      "Anchor": "onboarding-update-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update REST authorization and request headers"
+      ],
+      "Text": "Caution",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update REST authorization and request headers",
+      "Anchor": "onboarding-update-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update REST authorization and request headers"
+      ],
+      "Text": "Generate the token with the customer application\u0027s client ID and secret. Make these calls server-side and in real time, never from browser code. Leave enabled integrations out of update batches.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update REST authorization and request headers",
+      "Anchor": "onboarding-update-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update REST authorization and request headers"
+      ],
+      "Text": "Each application can make up to 5,000 calls a day to these REST operations, counted separately from REST.li calls to integrations. The limit resets at midnight UTC. Calls return 429 after the daily limit is reached, until the reset.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update integration key",
+      "Anchor": "onboarding-update-integration-key",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update REST authorization and request headers",
+        "Onboarding update integration key"
+      ],
+      "Text": "Provide these three fields in each integration key. The containing array has separate presence requirements in the operation\u0027s request fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Onboarding update integration key",
+      "Anchor": "onboarding-update-integration-key",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update REST authorization and request headers",
+        "Onboarding update integration key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s context from onboarding, urn:li:organization:{id} or urn:li:contract:{id}, where {id} is a number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenant for the integration. Supported values in this contract are RECRUITER and JOBS; use the value assigned to your integration.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feature assigned to the customer integration. Use the program\u0027s documented integration type, such as ONE_CLICK_EXPORT for RSC or CRM_ONE_CLICK_EXPORT for CRM.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update integration key",
+      "Anchor": "onboarding-update-integration-key",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update REST authorization and request headers",
+        "Onboarding update integration key"
+      ],
+      "Text": "Refer to integration types and CRM integration types for program-specific combinations. LinkedIn doesn\u0027t validate tenantType and integrationType combinations. For a key not created for your application, batchGet returns no row, an update returns an error row with code 5, and a delete returns success without deleting anything.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Onboarding update submit the partner\u0027s onboarding update",
+      "Anchor": "onboarding-update-submit-the-partners-onboarding-update",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update submit the partner\u0027s onboarding update"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/integrations:batchPartialUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update submit the partner\u0027s onboarding update",
+      "Anchor": "onboarding-update-submit-the-partners-onboarding-update",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update submit the partner\u0027s onboarding update"
+      ],
+      "Text": "After the customer requests an integration and you complete its onboarding prerequisites, provide the integration name. Every accepted update requests the PARTNER_READY transition, even without a name. Depending on the integration type and configuration, LinkedIn stores PARTNER_READY or enables the integration immediately. Read the integration to check its status; this is not a general-purpose rename operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update submit the partner\u0027s onboarding update",
+      "Anchor": "onboarding-update-submit-the-partners-onboarding-update",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update submit the partner\u0027s onboarding update"
+      ],
+      "Text": "Provide identity fields in key and the onboarding name in patch. Don\u0027t provide onboardingStatus; it is rejected. Don\u0027t send REST.li $set or $delete documents. LinkedIn ignores unrecognized fields, so they keep the stored name but still request PARTNER_READY. An omitted or null integrationName keeps the stored name. An empty string replaces the name with an empty one.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update submit the partner\u0027s onboarding update",
+      "Anchor": "onboarding-update-submit-the-partners-onboarding-update",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update submit the partner\u0027s onboarding update"
+      ],
+      "Text": "Use each key once. A missing or null patch or duplicate key rejects the whole request before the write is issued. Invalid key fields or a prohibited onboardingStatus can instead fail an entry while other entries are processed. Refer to Process results and failures.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Onboarding update request example",
+      "Anchor": "onboarding-update-request-example",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update submit the partner\u0027s onboarding update",
+        "Onboarding update request example"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrations:batchPartialUpdate\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022CRM_ONE_CLICK_EXPORT\u0022\n      },\n      \u0022patch\u0022: {\n        \u0022integrationName\u0022: \u0022Example CRM\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Onboarding update request fields",
+      "Anchor": "onboarding-update-request-fields",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update submit the partner\u0027s onboarding update",
+        "Onboarding update request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The updates to submit, up to 100. Send each key once. With no envelopes, the response has no rows.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Update envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "envelopes[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The existing integration to update. Provide all three key fields.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "envelopes[].patch",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The fields to set. Only integrationName is writable. An empty patch requests PARTNER_READY and keeps the name. A missing or null patch fails the whole request with 400.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "envelopes[].patch.integrationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer-facing name. Omit it or send null to keep the stored name. An empty string stores an empty name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update response example",
+      "Anchor": "onboarding-update-response-example",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update submit the partner\u0027s onboarding update",
+        "Onboarding update response example"
+      ],
+      "Text": "This example response shows one successful update.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Onboarding update response example",
+      "Anchor": "onboarding-update-response-example",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update submit the partner\u0027s onboarding update",
+        "Onboarding update response example"
+      ],
+      "Text": "{\n  \u0022context\u0022: {},\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022CRM_ONE_CLICK_EXPORT\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update process results and failures",
+      "Anchor": "onboarding-update-process-results-and-failures",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update process results and failures"
+      ],
+      "Text": "Match each batch result to its submitted key, not its array position. Read rows use value or error; write rows use success or error. A success: {} acknowledges only that row. A read has no row for a key that isn\u0027t found or couldn\u0027t be read. Read a missing key again before treating it as absent. Writes return one row per key, except an update for REPORTING_INSIGHTS, which changes nothing and returns no row.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Onboarding update process results and failures",
+      "Anchor": "onboarding-update-process-results-and-failures",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update process results and failures"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results returned for this batch.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Result[]",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key associated with the result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration key",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The returned entity for a successful read. It is absent for writes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The acknowledgment for a successful write. It is an empty object, absent for reads.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The failure for this result, rather than a whole-request HTTP error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error code. Do not interpret it as an HTTP status.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The explanation of the entry failure.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update process results and failures",
+      "Anchor": "onboarding-update-process-results-and-failures",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update process results and failures"
+      ],
+      "Text": "Each returned row is constructed with a key and one result branch: value or error for reads, success or error for writes. The result key identifies the submitted input, including a key that failed entry validation. Every 200 batch response includes \u0022context\u0022: {} and responses, which is [] when there are no rows. Successful write rows always contain \u0022success\u0022: {}. Error rows contain code and message. Entity fields without a stored value are omitted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update process results and failures",
+      "Anchor": "onboarding-update-process-results-and-failures",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update process results and failures"
+      ],
+      "Text": "A whole-request 4xx writes nothing. After a 5xx or timeout, some keys might have been written. Batches aren\u0027t all-or-nothing and writes aren\u0027t exactly-once. Reads can show the earlier state for a few minutes after a write. Wait a few minutes, read the keys with batchGet, and then:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update process results and failures",
+      "Anchor": "onboarding-update-process-results-and-failures",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update process results and failures"
+      ],
+      "Text": "For updates, resend only keys still REQUESTED or with the wrong name. Don\u0027t resend an ENABLED key; it fails the whole request with 400. Resending an accepted update can send another INTEGRATION_STATUS_CHANGE notification.\nFor deletes, resend keys still returned and keys with an error row; their configurations might already be gone. A repeated delete returns success even if the integration no longer exists.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update process results and failures",
+      "Anchor": "onboarding-update-process-results-and-failures",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update process results and failures"
+      ],
+      "Text": "A key gets an error row with code 3 for a blank or malformed context, a non-numeric organization ID, a missing key field, or a patch containing onboardingStatus. Correct that key or patch before resending it. A missing read row does not distinguish absence from a failed read; it is not proof of deletion.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding update request errors",
+      "Anchor": "onboarding-update-request-errors",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update process results and failures",
+        "Onboarding update request errors"
+      ],
+      "Text": "If the whole request fails, the API returns one of the following HTTP errors. Branch on the HTTP status, not the response body. Errors for single keys are returned in error rows, as described above.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Onboarding update request errors",
+      "Anchor": "onboarding-update-request-errors",
+      "SectionPath": [
+        "Step 3. Enable Customer Integrations",
+        "Onboarding update process results and failures",
+        "Onboarding update request errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP Status",
+        "Cause",
+        "Resolution"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "VERSION_MISSING: the LinkedIn-Version header is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add the LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ILLEGAL_ARGUMENT: the request body is null or isn\u0027t valid JSON.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the JSON syntax. For :batchPartialUpdate, use the onboarding update request example with envelopes, key, and patch.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has more than 100 keys or envelopes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send no more than 100 in each request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A key is repeated in the keys or envelopes array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send each key once.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An envelope in a :batchPartialUpdate request has no patch, or patch is null.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add a patch to each envelope.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A :batchPartialUpdate request includes an integration that the customer already enabled.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Leave enabled integrations out of the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext is a member URN, or a contract URN whose ID isn\u0027t a number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the urn:li:organization:{id} or urn:li:contract:{id} value from onboarding.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "tenantType or integrationType isn\u0027t one of the documented values, for example a lowercase value or UNKNOWN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the values from onboarding, in uppercase.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has an unknown query parameter, for example start or count on :findByRequest.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send only the documented query parameters.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestId is missing, blank or isn\u0027t an id from a push notification.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the id from the push notification, unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EMPTY_ACCESS_TOKEN or INVALID_ACCESS_TOKEN: the access token is missing, expired or not valid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get a new token with the client credentials flow, then retry once.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "On :findByRequest, LinkedIn sent the requestId to another application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the token of the application that got the push notification.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Your application doesn\u0027t have the required permissions.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the customer application\u0027s credentials. If the error continues, contact your LinkedIn partner manager.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The method, path or version is wrong, for example a GET request to :batchGet, q=request sent to :findByRequest, or an earlier version such as 202604.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the method and URL shown for the operation, with LinkedIn-Version: 202611.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NONEXISTENT_VERSION: the LinkedIn-Version value isn\u0027t active for this request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use an active version enabled for your integration. Don\u0027t retry an inactive version unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "TOO_MANY_REQUESTS: your application reached a call limit.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff. After the daily limit is reached, requests fail until the limit resets at midnight UTC. The response has no Retry-After header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An error or a timeout on LinkedIn.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry reads with exponential backoff. For an update or a delete, read the keys back before you resend anything. If the same request keeps failing, send fewer keys, and only send requestId values returned by LinkedIn, unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
       "Kind": "table",
       "Section": "API Headers",
-      "Anchor": "api-headers",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Headers"
@@ -540,7 +1534,7 @@
     {
       "Kind": "table",
       "Section": "API Headers",
-      "Anchor": "api-headers",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Headers"
@@ -580,7 +1574,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Request Parameters"
@@ -664,7 +1658,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Request Parameters"
@@ -794,7 +1788,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request-2",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "Sample Request"
@@ -806,7 +1800,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "Sample Response"
@@ -818,7 +1812,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "Sample Response"
@@ -878,7 +1872,7 @@
     {
       "Kind": "table",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Request Body Fields"
@@ -984,7 +1978,7 @@
     {
       "Kind": "table",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Request Body Fields"
@@ -1112,7 +2106,7 @@
     {
       "Kind": "text",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Request Body Fields"
@@ -1124,7 +2118,7 @@
     {
       "Kind": "text",
       "Section": "API Request Body Fields",
-      "Anchor": "api-request-body-fields",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Request Body Fields"
@@ -1136,7 +2130,7 @@
     {
       "Kind": "text",
       "Section": "API Error Details",
-      "Anchor": "api-error-details",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Error Details"
@@ -1148,7 +2142,7 @@
     {
       "Kind": "table",
       "Section": "API Error Details",
-      "Anchor": "api-error-details",
+      "Anchor": "",
       "SectionPath": [
         "Step 3. Enable Customer Integrations",
         "API Error Details"
@@ -1186,7 +2180,7 @@
           {
             "Text": "Verify the status of the Integration request and check for onBoardingStatus. Use Verify the Customer Configuration is Enabled API to verify the status",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04#step-5-verify-customer-integrations"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#step-5-verify-customer-integrations"
             ],
             "Values": []
           }
@@ -1296,7 +2290,7 @@
           {
             "Text": "Regenerate a new access token Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04#api-authorization"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#api-authorization"
             ],
             "Values": []
           }
@@ -1325,7 +2319,7 @@
           {
             "Text": "Regenerate a new access token.Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04#api-authorization"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#api-authorization"
             ],
             "Values": []
           }
@@ -1354,7 +2348,7 @@
           {
             "Text": "Make sure the customer has initiated Apply with LinkedIn integration request using Step 2",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04#step-2-display-the-onboarding-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#step-2-display-the-onboarding-configuration-plugin"
             ],
             "Values": []
           }
@@ -1368,7 +2362,7 @@
       "SectionPath": [
         "Step 4: Sync Integration Configurations"
       ],
-      "Text": "CRM Connect requires additional configuration to enable customers. Configurations are a set of key-value pairs which are defined for a specific integration. CRM Connect requires a callback URL for One Click Export to CRM functionalty to be configurated before the state of the customer\u0027s integration changes to ENABLED. You can define the callback URL as in the example below:",
+      "Text": "CRM Connect requires additional configuration to enable customers. Configurations are a set of key-value pairs which are defined for a specific integration. CRM Connect requires a callback URL for One Click Export to CRM functionalty to be configurated before the state of the customer\u0027s integration changes to ENABLED.",
       "Headers": [],
       "Rows": []
     },
@@ -1379,6 +2373,1334 @@
       "SectionPath": [
         "Step 4: Sync Integration Configurations"
       ],
+      "Text": "Keep the customer application, onboarding plugin, integration types, configuration names, callback URLs, and program-specific value requirements. Only the API request and response formats change. Match results by key. After an update fails or times out, read the settings back before sending it again.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Step 4: Sync Integration Configurations",
+      "Anchor": "step-4-sync-integration-configurations",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations"
+      ],
+      "Text": "This step covers configuration reads and writes. Customer-app setup, plugin load/callback, multiple-contract handling and integration enablement remain part of the onboarding workflow. It does not change certification requirements or introduce a delete operation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Before you begin"
+      ],
+      "Text": "Use the customer application\u0027s credentials and the OAuth 2.0 client credentials flow. Provide the bearer token in Authorization. Access to these operations and supported integration types depend on your program and application; this reference does not grant access.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Before you begin"
+      ],
+      "Text": "Get the customer\u0027s integration context, tenant, and integration type through the onboarding flow on this page. The calls use the same customer application and access token; no new grant is needed.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Before you begin"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer application access token, formatted as Bearer {token}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version in YYYYMM format, such as 202611.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type of the POST request body, application/json.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Conditional: required when sending a JSON body",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Before you begin"
+      ],
+      "Text": "Send a JSON body for both operations, as shown in the examples. An empty body, {}, or a missing or empty collection returns 200 with \u0022responses\u0022: []; no settings are written by an empty update. For a bodyless read, send Content-Length: 0; the gateway can return 411 without it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Configuration key",
+      "Anchor": "configuration-key",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Configuration key"
+      ],
+      "Text": "Each provided key has four required fields. The request-field tables describe the containing arrays.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Configuration key",
+      "Anchor": "configuration-key",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Configuration key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the organization URN or contract URN from customer onboarding as integrationContext. A member URN or blank value returns 400. Use the same context consistently.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenant for the integration, RECRUITER or JOBS. Use the value assigned to your integration.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feature assigned to the customer integration. Use the program\u0027s documented type, such as ONE_CLICK_EXPORT for RSC or CRM_ONE_CLICK_EXPORT for CRM.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "configurationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The name of the setting for this integration type, such as CALLBACK_URL. Provide a nonempty name from your program guide.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Set a callback URL",
+      "Anchor": "set-a-callback-url",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Set a callback URL"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/integrationConfigurations:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Set a callback URL",
+      "Anchor": "set-a-callback-url",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Set a callback URL"
+      ],
+      "Text": "Each envelope creates a setting or replaces its complete value. Settings not included in the request stay unchanged. Do not send $set, $delete, or a deletion marker.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request example",
+      "Anchor": "request-example",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Set a callback URL",
+        "Request example"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrationConfigurations:batchUpdate\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022CRM_ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022\n      },\n      \u0022value\u0022: {\n        \u0022configurationValue\u0022: {\n          \u0022string\u0022: \u0022https://crm.example.com/customers/1234/exports\u0022\n        }\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Set a callback URL",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The settings to create or replace. Send up to 100 envelopes, each with a different key. If envelopes is missing or empty, nothing is written and the response is 200 with an empty responses array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "envelopes[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The configuration key. All four fields are required for each provided key.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#configuration-key"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "envelopes[].value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The configuration payload. Identity comes from the key and calling application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "envelopes[].value.configurationValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The typed value for the setting.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "envelopes[].value.configurationValue.string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The string value for the named setting. Use the JSON field string, not stringValue. Empty-string acceptance depends on the setting and is not a general default.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request fields",
+      "Anchor": "request-fields",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Set a callback URL",
+        "Request fields"
+      ],
+      "Text": "Do not repeat identity fields in value. Duplicate compound keys reject the whole request with 400 before any write, even if the values are identical. A missing key or value, or a key rejected by request validation, also rejects the whole request before any write. If configurationValue or its string member is missing, only that row gets an error; other entries can proceed. A setting that rejects its value can return 400 after other settings have been written.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Set a callback URL",
+        "Response example"
+      ],
+      "Text": "This example shows a successful write result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Response example",
+      "Anchor": "response-example",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Set a callback URL",
+        "Response example"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022CRM_ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Read configuration settings",
+      "Anchor": "read-configuration-settings",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Read configuration settings"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/integrationConfigurations:batchGet",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Read configuration settings",
+      "Anchor": "read-configuration-settings",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Read configuration settings"
+      ],
+      "Text": "Use the same configuration key to read a setting. A key that appears more than once is read once, and a key with no stored setting returns no row. Match rows by key, not by position.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request example",
+      "Anchor": "request-example-1",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Read configuration settings",
+        "Request example"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrationConfigurations:batchGet\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022keys\u0022: [\n    {\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n      \u0022integrationType\u0022: \u0022CRM_ONE_CLICK_EXPORT\u0022,\n      \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request fields",
+      "Anchor": "request-fields-1",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Read configuration settings",
+        "Request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The configuration keys to read. Send up to 100 keys. Duplicate keys count toward the limit and are read once. If keys is missing or empty, the response is 200 with an empty responses array.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#configuration-key"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response example",
+      "Anchor": "response-example-1",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Read configuration settings",
+        "Response example"
+      ],
+      "Text": "This example shows a returned configuration setting.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Response example",
+      "Anchor": "response-example-1",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Read configuration settings",
+        "Response example"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022CRM_ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022\n      },\n      \u0022value\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022CRM_ONE_CLICK_EXPORT\u0022,\n        \u0022configurationName\u0022: \u0022CALLBACK_URL\u0022,\n        \u0022configurationValue\u0022: {\n          \u0022string\u0022: \u0022https://crm.example.com/customers/1234/exports\u0022\n        }\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Configuration response fields",
+      "Anchor": "configuration-response-fields",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Read configuration settings",
+        "Configuration response fields"
+      ],
+      "Text": "Each returned value has the four key fields and configurationValue.string. Use the result\u0027s key to identify a row.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Configuration response fields",
+      "Anchor": "configuration-response-fields",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Read configuration settings",
+        "Configuration response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Presence"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer context.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenant.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration type.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "configurationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The setting name.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "configurationValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The returned setting value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "configurationValue.string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The string value of the setting. The JSON name remains string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Process results and failures",
+      "Anchor": "process-results-and-failures",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Process results and failures"
+      ],
+      "Text": "Match each row to your request by key, not by position. A read row has key and either value or error. A write row has key and either success or error. success: {} applies only to that row. A read key with no row has no stored setting; don\u0027t assume a default value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Process results and failures",
+      "Anchor": "process-results-and-failures",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Process results and failures"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Presence"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The result rows. The array is empty when no rows are returned.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key associated with the result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The returned entity for a successful read. Absent for writes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Alternative to error on reads",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The acknowledgement for a successful write. Absent for reads.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Alternative to error on writes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error for this row. The HTTP status of the response is still 200.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Alternative to the successful branch",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error code. Do not interpret it as an HTTP status.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "With error",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The explanation of the entry failure.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "With error",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response codes",
+      "Anchor": "response-codes",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Process results and failures",
+        "Response codes"
+      ],
+      "Text": "A row error comes in a 200 response and affects only that row. The statuses below describe whole-request failures. Branch on the HTTP status. Some errors include a code, shown in parentheses; error bodies aren\u0027t consistent. Use message only for logs because its text can change.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response codes",
+      "Anchor": "response-codes",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Process results and failures",
+        "Response codes"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Operation",
+        "Cause",
+        "Resolution"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Both",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version header is missing (VERSION_MISSING), the body isn\u0027t valid JSON (ILLEGAL_ARGUMENT), the batch has more than 100 keys or envelopes (duplicates count), or a key field is missing, empty, or not valid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the request. Nothing was written. Refer to Input checks.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#input-checks"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": ":batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An envelope has no key or value, or two envelopes have the same key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Fix the request. Nothing was written.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": ":batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A setting rejects its value, such as a CALLBACK_URL that isn\u0027t HTTPS. Some settings can already be written.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the settings back, then send a value from the setting\u0027s program guide.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Both",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing, expired, or not valid (EMPTY_ACCESS_TOKEN or INVALID_ACCESS_TOKEN).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get a new token through the client credentials flow, then retry once.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Both",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request uses GET, a wrong path, or LinkedIn-Version: 202604.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send POST to the documented operation URL with the applicable version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Both",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version value isn\u0027t active (NONEXISTENT_VERSION).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use an active version enabled for your integration. Don\u0027t retry an inactive version unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Both",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The application reached a call limit (TOO_MANY_REQUESTS).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff. After the daily limit is reached, calls fail until midnight UTC. The response has no Retry-After header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": ":batchGet",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API encountered an error or timeout.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff. If it keeps failing, send fewer keys in each request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": ":batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API encountered an error or timeout. Some settings can already be written.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the settings back before sending the update again.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response codes",
+      "Anchor": "response-codes",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Process results and failures",
+        "Response codes"
+      ],
+      "Text": "Retry 429, 500, 503, and 504 responses to reads with exponential backoff. After an update fails, times out, or gets no response, read the settings back with batchGet before sending the update again.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Input checks",
+      "Anchor": "input-checks",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Process results and failures",
+        "Input checks"
+      ],
+      "Text": "",
+      "Headers": [
+        "Condition",
+        "Failure scope",
+        "Corrective action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "More than 100 keys or envelopes, a missing key or value, a missing, empty, or invalid key field, or a duplicate update key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request (400); nothing is written",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Split the batch, provide all key fields and values, and send each update key once.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "An integrationContext that is blank or is a member URN",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request (400); nothing is written",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the organization URN or contract URN from customer onboarding.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Missing configurationValue or its string member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Row error in a 200 response",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide configurationValue with its string member.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "A value that the setting doesn\u0027t accept, such as a CALLBACK_URL that isn\u0027t HTTPS",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whole request (400); some settings can already be written",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the settings back, then provide a value from the setting\u0027s program guide.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "A read key with no stored setting",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No row",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The setting isn\u0027t set. Don\u0027t assume a default value.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Throttle limits"
+      ],
+      "Text": "Each application can make up to 5,000 calls a day to these REST operations, counted separately from REST.li calls to integrationConfigurations. The limit resets at midnight UTC. Calls return 429 after the daily limit is reached, until the reset.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Throttle limits"
+      ],
+      "Text": "You can define the callback URL as in the example below:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Step 4: Sync Integration Configurations",
+        "Throttle limits"
+      ],
       "Text": "Here is an example request that sets the CALLBACK_URL key for the CRM_ONE_CLICK_EXPORT configuration type:",
       "Headers": [],
       "Rows": []
@@ -1386,7 +3708,7 @@
     {
       "Kind": "code",
       "Section": "Sample Integration Configuration Upsert Request",
-      "Anchor": "sample-integration-configuration-upsert-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Request"
@@ -1398,7 +3720,7 @@
     {
       "Kind": "code",
       "Section": "Sample Integration Configuration Upsert Request",
-      "Anchor": "sample-integration-configuration-upsert-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Request"
@@ -1410,7 +3732,7 @@
     {
       "Kind": "code",
       "Section": "Sample Integration Configuration Upsert Request",
-      "Anchor": "sample-integration-configuration-upsert-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Request"
@@ -1422,7 +3744,7 @@
     {
       "Kind": "text",
       "Section": "Sample Integration Configuration Upsert Request",
-      "Anchor": "sample-integration-configuration-upsert-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Request"
@@ -1434,7 +3756,7 @@
     {
       "Kind": "code",
       "Section": "Sample Integration Configuration Upsert Request",
-      "Anchor": "sample-integration-configuration-upsert-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Request"
@@ -1446,7 +3768,7 @@
     {
       "Kind": "text",
       "Section": "Sample Integration Configuration Upsert Request",
-      "Anchor": "sample-integration-configuration-upsert-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Request"
@@ -1458,7 +3780,7 @@
     {
       "Kind": "code",
       "Section": "Sample Integration Configuration Upsert Request",
-      "Anchor": "sample-integration-configuration-upsert-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Request"
@@ -1470,7 +3792,7 @@
     {
       "Kind": "text",
       "Section": "Sample Integration Configuration Upsert Request",
-      "Anchor": "sample-integration-configuration-upsert-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Request"
@@ -1482,7 +3804,7 @@
     {
       "Kind": "code",
       "Section": "Sample Integration Configuration Upsert Request",
-      "Anchor": "sample-integration-configuration-upsert-request",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Request"
@@ -1494,7 +3816,7 @@
     {
       "Kind": "code",
       "Section": "Sample Integration Configuration Upsert Response",
-      "Anchor": "sample-integration-configuration-upsert-response",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Response"
@@ -1506,7 +3828,7 @@
     {
       "Kind": "code",
       "Section": "Sample Integration Configuration Upsert Response",
-      "Anchor": "sample-integration-configuration-upsert-response",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Response"
@@ -1518,7 +3840,7 @@
     {
       "Kind": "text",
       "Section": "Sample Integration Configuration Upsert Response",
-      "Anchor": "sample-integration-configuration-upsert-response",
+      "Anchor": "",
       "SectionPath": [
         "Step 4: Sync Integration Configurations",
         "Sample Integration Configuration Upsert Response"
@@ -1573,12 +3895,918 @@
       "Rows": []
     },
     {
-      "Kind": "table",
-      "Section": "API Headers",
-      "Anchor": "api-headers-1",
+      "Kind": "text",
+      "Section": "Read REST authorization and request headers",
+      "Anchor": "read-rest-authorization-and-request-headers",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
-        "API Authorization",
+        "Read REST authorization and request headers"
+      ],
+      "Text": "Use the customer application\u0027s client-credentials access token. Both application API access and an integration created during onboarding are required. An application without API access receives 403. Make calls server-side and in real time; don\u0027t resend an enabled integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Read REST authorization and request headers",
+      "Anchor": "read-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read REST authorization and request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer application access token, formatted as Bearer {token}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version in YYYYMM format, such as 202611.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type for a JSON request body. Use application/json for POST operations.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Conditional: required when sending a JSON body",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Read REST authorization and request headers",
+      "Anchor": "read-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read REST authorization and request headers"
+      ],
+      "Text": "Each POST accepts an optional JSON body with up to 100 items in keys or envelopes. No body, {}, a missing or null array, and an empty array each return 200 with {\u0022context\u0022: {}, \u0022responses\u0022: []} and do no work. A null body or invalid JSON fails with 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read REST authorization and request headers",
+      "Anchor": "read-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read REST authorization and request headers"
+      ],
+      "Text": "Caution",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read REST authorization and request headers",
+      "Anchor": "read-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read REST authorization and request headers"
+      ],
+      "Text": "Generate the token with the customer application\u0027s client ID and secret. Make these calls server-side and in real time, never from browser code. Leave enabled integrations out of update batches.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read REST authorization and request headers",
+      "Anchor": "read-rest-authorization-and-request-headers",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read REST authorization and request headers"
+      ],
+      "Text": "Each application can make up to 5,000 calls a day to these REST operations, counted separately from REST.li calls to integrations. The limit resets at midnight UTC. Calls return 429 after the daily limit is reached, until the reset.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read integration key",
+      "Anchor": "read-integration-key",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read REST authorization and request headers",
+        "Read integration key"
+      ],
+      "Text": "Provide these three fields in each integration key. The containing array has separate presence requirements in the operation\u0027s request fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Read integration key",
+      "Anchor": "read-integration-key",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read REST authorization and request headers",
+        "Read integration key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s context from onboarding, urn:li:organization:{id} or urn:li:contract:{id}, where {id} is a number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenant for the integration. Supported values in this contract are RECRUITER and JOBS; use the value assigned to your integration.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feature assigned to the customer integration. Use the program\u0027s documented integration type, such as ONE_CLICK_EXPORT for RSC or CRM_ONE_CLICK_EXPORT for CRM.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Read integration key",
+      "Anchor": "read-integration-key",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read REST authorization and request headers",
+        "Read integration key"
+      ],
+      "Text": "Refer to integration types and CRM integration types for program-specific combinations. LinkedIn doesn\u0027t validate tenantType and integrationType combinations. For a key not created for your application, batchGet returns no row, an update returns an error row with code 5, and a delete returns success without deleting anything.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Read read integrations",
+      "Anchor": "read-read-integrations",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read read integrations"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/integrations:batchGet",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Read read integrations",
+      "Anchor": "read-read-integrations",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read read integrations"
+      ],
+      "Text": "Provide up to 100 keys in keys, each once. A repeated key fails the whole request with 400 in all three batch operations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Read request example",
+      "Anchor": "read-request-example",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read read integrations",
+        "Read request example"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/integrations:batchGet\nAuthorization: Bearer {token}\nLinkedIn-Version: 202611\nContent-Type: application/json\n\n{\n  \u0022keys\u0022: [\n    {\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n      \u0022integrationType\u0022: \u0022CRM_ONE_CLICK_EXPORT\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Read request fields",
+      "Anchor": "read-request-fields",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read read integrations",
+        "Read request fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration keys to read, up to 100. Send each key once. With no keys, the response has no rows.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration key[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Read response example",
+      "Anchor": "read-response-example",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read read integrations",
+        "Read response example"
+      ],
+      "Text": "This example response shows one returned integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Read response example",
+      "Anchor": "read-response-example",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read read integrations",
+        "Read response example"
+      ],
+      "Text": "{\n  \u0022context\u0022: {},\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022tenantType\u0022: \u0022RECRUITER\u0022,\n        \u0022integrationType\u0022: \u0022CRM_ONE_CLICK_EXPORT\u0022\n      },\n      \u0022value\u0022: {\n        \u0022integrationName\u0022: \u0022Example CRM\u0022,\n        \u0022onboardingStatus\u0022: \u0022PARTNER_READY\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read response example",
+      "Anchor": "read-response-example",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read read integrations",
+        "Read response example"
+      ],
+      "Text": "Read integrationName and onboardingStatus from each returned value. Identify the integration by the result\u0027s key; don\u0027t require identity fields to appear again in value. Refer to Process results and failures for missing rows and entry errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read process results and failures",
+      "Anchor": "read-process-results-and-failures",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read process results and failures"
+      ],
+      "Text": "Match each batch result to its submitted key, not its array position. Read rows use value or error; write rows use success or error. A success: {} acknowledges only that row. A read has no row for a key that isn\u0027t found or couldn\u0027t be read. Read a missing key again before treating it as absent. Writes return one row per key, except an update for REPORTING_INSIGHTS, which changes nothing and returns no row.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Read process results and failures",
+      "Anchor": "read-process-results-and-failures",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read process results and failures"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Type"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results returned for this batch.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Result[]",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key associated with the result.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integration key",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The returned entity for a successful read. It is absent for writes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The acknowledgment for a successful write. It is an empty object, absent for reads.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The failure for this result, rather than a whole-request HTTP error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error code. Do not interpret it as an HTTP status.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The explanation of the entry failure.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Read process results and failures",
+      "Anchor": "read-process-results-and-failures",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read process results and failures"
+      ],
+      "Text": "Each returned row is constructed with a key and one result branch: value or error for reads, success or error for writes. The result key identifies the submitted input, including a key that failed entry validation. Every 200 batch response includes \u0022context\u0022: {} and responses, which is [] when there are no rows. Successful write rows always contain \u0022success\u0022: {}. Error rows contain code and message. Entity fields without a stored value are omitted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read process results and failures",
+      "Anchor": "read-process-results-and-failures",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read process results and failures"
+      ],
+      "Text": "A whole-request 4xx writes nothing. After a 5xx or timeout, some keys might have been written. Batches aren\u0027t all-or-nothing and writes aren\u0027t exactly-once. Reads can show the earlier state for a few minutes after a write. Wait a few minutes, read the keys with batchGet, and then:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read process results and failures",
+      "Anchor": "read-process-results-and-failures",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read process results and failures"
+      ],
+      "Text": "For updates, resend only keys still REQUESTED or with the wrong name. Don\u0027t resend an ENABLED key; it fails the whole request with 400. Resending an accepted update can send another INTEGRATION_STATUS_CHANGE notification.\nFor deletes, resend keys still returned and keys with an error row; their configurations might already be gone. A repeated delete returns success even if the integration no longer exists.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read process results and failures",
+      "Anchor": "read-process-results-and-failures",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read process results and failures"
+      ],
+      "Text": "A key gets an error row with code 3 for a blank or malformed context, a non-numeric organization ID, a missing key field, or a patch containing onboardingStatus. Correct that key or patch before resending it. A missing read row does not distinguish absence from a failed read; it is not proof of deletion.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Read request errors",
+      "Anchor": "read-request-errors",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read process results and failures",
+        "Read request errors"
+      ],
+      "Text": "If the whole request fails, the API returns one of the following HTTP errors. Branch on the HTTP status, not the response body. Errors for single keys are returned in error rows, as described above.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Read request errors",
+      "Anchor": "read-request-errors",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read process results and failures",
+        "Read request errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP Status",
+        "Cause",
+        "Resolution"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "VERSION_MISSING: the LinkedIn-Version header is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add the LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ILLEGAL_ARGUMENT: the request body is null or isn\u0027t valid JSON.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send a JSON body, for example {\u0022keys\u0022: [...]}.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has more than 100 keys or envelopes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send no more than 100 in each request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A key is repeated in the keys or envelopes array.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send each key once.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An envelope in a :batchPartialUpdate request has no patch, or patch is null.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add a patch to each envelope.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A :batchPartialUpdate request includes an integration that the customer already enabled.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Leave enabled integrations out of the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext is a member URN, or a contract URN whose ID isn\u0027t a number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the urn:li:organization:{id} or urn:li:contract:{id} value from onboarding.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "tenantType or integrationType isn\u0027t one of the documented values, for example a lowercase value or UNKNOWN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the values from onboarding, in uppercase.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has an unknown query parameter, for example start or count on :findByRequest.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send only the documented query parameters.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "requestId is missing, blank or isn\u0027t an id from a push notification.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the id from the push notification, unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EMPTY_ACCESS_TOKEN or INVALID_ACCESS_TOKEN: the access token is missing, expired or not valid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get a new token with the client credentials flow, then retry once.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "On :findByRequest, LinkedIn sent the requestId to another application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the token of the application that got the push notification.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Your application doesn\u0027t have the required permissions.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the customer application\u0027s credentials. If the error continues, contact your LinkedIn partner manager.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "404",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The method, path or version is wrong, for example a GET request to :batchGet, q=request sent to :findByRequest, or an earlier version such as 202604.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the method and URL shown for the operation, with LinkedIn-Version: 202611.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NONEXISTENT_VERSION: the LinkedIn-Version value isn\u0027t active for this request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use an active version enabled for your integration. Don\u0027t retry an inactive version unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "TOO_MANY_REQUESTS: your application reached a call limit.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff. After the daily limit is reached, requests fail until the limit resets at midnight UTC. The response has no Retry-After header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500, 503, 504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An error or a timeout on LinkedIn.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry reads with exponential backoff. For an update or a delete, read the keys back before you resend anything. If the same request keeps failing, send fewer keys, and only send requestId values returned by LinkedIn, unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API Headers",
+      "Anchor": "",
+      "SectionPath": [
+        "Step 5: Verify Customer Integrations",
+        "Read process results and failures",
         "API Headers"
       ],
       "Text": "",
@@ -1616,10 +4844,10 @@
     {
       "Kind": "table",
       "Section": "API Headers",
-      "Anchor": "api-headers-1",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
-        "API Authorization",
+        "Read process results and failures",
         "API Headers"
       ],
       "Text": "",
@@ -1645,10 +4873,10 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-1",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
-        "API Authorization",
+        "Read process results and failures",
         "API Request Parameters"
       ],
       "Text": "",
@@ -1730,10 +4958,10 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-1",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
-        "API Authorization",
+        "Read process results and failures",
         "API Request Parameters"
       ],
       "Text": "",
@@ -1837,7 +5065,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request-3",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
         "Sample Request"
@@ -1849,7 +5077,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request-3",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
         "Sample Request"
@@ -1861,7 +5089,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request-3",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
         "Sample Request"
@@ -1873,7 +5101,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response-1",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
         "Sample Response"
@@ -1885,7 +5113,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-1",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
         "Sample Response Body"
@@ -1945,7 +5173,7 @@
     {
       "Kind": "text",
       "Section": "API Error Details",
-      "Anchor": "api-error-details-1",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
         "API Error Details"
@@ -1957,7 +5185,7 @@
     {
       "Kind": "table",
       "Section": "API Error Details",
-      "Anchor": "api-error-details-1",
+      "Anchor": "",
       "SectionPath": [
         "Step 5: Verify Customer Integrations",
         "API Error Details"
@@ -1995,7 +5223,7 @@
           {
             "Text": "Ensure that the customer has initiated Apply with LinkedIn integration request using Step 2",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04#step-2-display-the-onboarding-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#step-2-display-the-onboarding-configuration-plugin"
             ],
             "Values": []
           }
@@ -2024,7 +5252,7 @@
           {
             "Text": "Ensure that you pass the correct integrationContext value in the request parameter. The integrationContext value is obtained in Step 2 .",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04#step-2-display-the-onboarding-configuration-plugin"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#step-2-display-the-onboarding-configuration-plugin"
             ],
             "Values": []
           }
@@ -2053,7 +5281,7 @@
           {
             "Text": "1.Ensure that you provide all the mandatory fields in the request parameter and provide correct values to the fields 2. Refer to API Request Parameter section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04#api-request-parameters-1"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#api-request-parameters-1"
             ],
             "Values": []
           }
@@ -2082,7 +5310,7 @@
           {
             "Text": "Regenerate a new access token.Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04#api-authorization-1"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#api-authorization-1"
             ],
             "Values": []
           }
@@ -2111,12 +5339,23 @@
           {
             "Text": "Regenerate a new access token.Use API Authorization section for more details",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-04#api-authorization-1"
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration?view=li-lts-2026-11#api-authorization-1"
             ],
             "Values": []
           }
         ]
       ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Integrations REST operations",
+      "Anchor": "integrations-rest-operations",
+      "SectionPath": [
+        "Integrations REST operations"
+      ],
+      "Text": "The onboarding steps on this page apply to version 202611 unchanged. Only the request and response formats change. Refer to the Integrations API reference and the REST.li to REST migration guide.",
+      "Headers": [],
+      "Rows": []
     }
   ]
 }

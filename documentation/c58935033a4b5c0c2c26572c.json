@@ -1,0 +1,417 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+  "Title": "Migrate resume upload URLs from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate resume upload URLs from REST.li to REST",
+      "Anchor": "migrate-resume-upload-urls-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to move resume upload URL requests from the unversioned REST.li call to the versioned REST call. The request body keeps the same field names. Update the URL, the headers, and the code that reads the signed URL.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "The examples compare the unversioned REST.li request with the REST request using LinkedIn-Version: 202611. Both use a client-credentials token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Item",
+        "REST.li",
+        "REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Create URL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST https://api.linkedin.com/v2/hireMediaUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST https://api.linkedin.com/rest/hireMediaUrl:create",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Change the URL.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Request body",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "usageParameters, contentType, fileName, blobTtl, hiringContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The same fields at the root of the JSON body",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep the body. Send exactly one usage parameter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Signed URL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "x-linkedin-id response header",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "signedUrl in the JSON body",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the signed URL from the body.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "location response header",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "location in the JSON body, when available",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read the body field if you use it.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Application identity",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Derived from authentication",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Derived from authentication",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t add an application field to the body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "REST.li",
+        "REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not used.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "X-RestLi-Protocol-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "2.0.0",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not used.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Use the REST reference for field requirements.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "These example requests ask for an upload URL for the same Recruiter System Connect resume. For a CRM Connect resume, replace recruiterSystemConnectResumeParameters with tcrmResumeParameters in both requests.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request",
+      "SectionPath": [
+        "Compare requests",
+        "REST.li request"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/v2/hireMediaUrl\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027Accept: application/json\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n  --data \u0027{\n  \u0022usageParameters\u0022: {\n    \u0022recruiterSystemConnectResumeParameters\u0022: {}\n  },\n  \u0022contentType\u0022: \u0022application/pdf\u0022,\n  \u0022fileName\u0022: \u0022resume.pdf\u0022,\n  \u0022hiringContext\u0022: \u0022urn:li:contract:123456\u0022\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Compare requests",
+        "REST request"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/hireMediaUrl:create\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022usageParameters\u0022: {\n    \u0022recruiterSystemConnectResumeParameters\u0022: {}\n  },\n  \u0022contentType\u0022: \u0022application/pdf\u0022,\n  \u0022fileName\u0022: \u0022resume.pdf\u0022,\n  \u0022hiringContext\u0022: \u0022urn:li:contract:123456\u0022\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li response",
+      "Anchor": "restli-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST.li response"
+      ],
+      "Text": "A successful REST.li request returns 201 with an empty body. The signed URL is in the x-linkedin-id header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response",
+      "Anchor": "restli-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST.li response"
+      ],
+      "Text": "x-linkedin-id: {signed_upload_url}\nlocation: /hireMediaUrl/{encoded_signed_upload_url}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST response"
+      ],
+      "Text": "The REST call returns 200 with the signed URL in the JSON body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST response"
+      ],
+      "Text": "{\n  \u0022signedUrl\u0022: \u0022{signed_upload_url}\u0022,\n  \u0022location\u0022: \u0022{location}\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST response"
+      ],
+      "Text": "The REST location value uses the /hireBlobUploadSignedUrlRequests/ path. The REST.li location header used /hireMediaUrl/. Don\u0027t parse location or depend on its format.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Compare successful responses",
+        "REST response"
+      ],
+      "Text": "Read signedUrl from the body. Don\u0027t read the signed URL from x-linkedin-id or decode it from location. Then upload the resume file to signedUrl with your existing upload step. The upload and sync steps don\u0027t change. You can migrate this call and your program\u0027s sync call in either order. Files uploaded to a signed URL from 202611 can be synced with your current sync API version.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and failure handling",
+      "Anchor": "limits-and-failure-handling",
+      "SectionPath": [
+        "Limits and failure handling"
+      ],
+      "Text": "The REST call rejects the whole request with 400 when contentType is blank or missing, hiringContext is missing or isn\u0027t a numeric contract URN, usageParameters has no usage parameter, or blobTtl.unit isn\u0027t a listed unit. No signed URL is created. Use the error conditions and actions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Change the URL to /rest/hireMediaUrl:create, add LinkedIn-Version: 202611, and remove X-RestLi-Protocol-Version.\nKeep the request body. Send exactly one of recruiterSystemConnectResumeParameters or tcrmResumeParameters, and always send contentType and hiringContext.\nRead the signed URL from signedUrl in the JSON body instead of the x-linkedin-id header.\nSend a test request without contentType. Confirm that your integration handles the rejection and doesn\u0027t try an upload.\nBefore you move production traffic, confirm with your LinkedIn contact that your application can call API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update the integration",
+      "Anchor": "update-the-integration",
+      "SectionPath": [
+        "Update the integration"
+      ],
+      "Text": "Review the REST reference.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}
