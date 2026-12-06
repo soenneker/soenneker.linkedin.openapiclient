@@ -578,7 +578,7 @@
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-videos": {
     "error": null,
     "file": "73d5b5d6bb13e4afb77be7dc.json",
-    "sha256": "cd258b2bb48d21055f062c632cbcef9e8023f7289df379dc7ccd328590ec2ad5",
+    "sha256": "b545f37d6b56e386cf456e168d02d6e33dfe6ac400c66108a81aaf94f2a7efc2",
     "version": "li-dma-data-portability-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-viewer-count-analytics": {
@@ -2882,7 +2882,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/integrations/communications/invitations": {
     "error": null,
     "file": "ca9441db8da1a901157d0dbb.json",
-    "sha256": "8bb218876c7c9053a5e8e94917beff17c5952946094a75350310162f9e4dfdd3",
+    "sha256": "774e77544eed2f7fecbcca89173d6aea4cfb9981913b29a73602b2e2b3d8a47d",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/integrations/communications/messages": {
@@ -3062,7 +3062,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes": {
     "error": null,
     "file": "d6ce35dbbe1068df0fc4351b.json",
-    "sha256": "7abaab70c23d34ff2b3ef10d0a82ad492cfce18c40ec99928580e7db9744ea19",
+    "sha256": "b4dd7c44316bce33f201e02168f7212f3e9d6dde652abca50a5e8b8fe089742e",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/currency-codes": {
@@ -4652,7 +4652,7 @@
   "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes": {
     "error": null,
     "file": "b8d90efc74577877bbe443f2.json",
-    "sha256": "2d6249c02a72af441c03e39d3a3c01f16b969f9b1827dd15ca0af5ec1435e700",
+    "sha256": "5085367f33858805ece8679d8628fe64f130178ca87303e60d8623d3d3d3c58c",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-support-resources": {

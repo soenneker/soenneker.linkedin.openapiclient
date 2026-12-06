@@ -7,8 +7,10 @@
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/application-secret-management",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-premium-api-jobs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/bind-customer-users",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration",
@@ -54,7 +56,9 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-support-resources",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/unified-search",
-    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement"
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
   "Blocks": [
     {
