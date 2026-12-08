@@ -445315,6 +445315,107 @@
           ]
         }
       },
+      "LearnLearningReferenceLearningclassificationsContentcertificationDisciplines": {
+        "required": [
+          "locale",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "locale": {
+            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
+          },
+          "value": {
+            "type": "string",
+            "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
+          }
+        },
+        "description": "An array of fields of study associated with the certification content.\n\nDocumented type: LocaleString\n\nRequirement: No"
+      },
+      "LearnLearningReferenceLearningclassificationsContentcertificationMetric": {
+        "required": [
+          "name",
+          "units"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsMetricName"
+          },
+          "units": {
+            "type": "number",
+            "description": "The number of education credit units associated with the certification content.\n\nDocumented type: float\n\nRequirement: Yes"
+          }
+        },
+        "description": "The education credit measurement for the certification content\n\nDocumented type: Metric\n\nRequirement: No"
+      },
+      "LearnLearningReferenceLearningclassificationsLocalestringLocale": {
+        "required": [
+          "language"
+        ],
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "If present, an uppercase two-letter country code as defined by ISO-3166.\n\nDocumented type: String\n\nRequirement: No"
+          },
+          "language": {
+            "type": "string",
+            "description": "A lowercase two-letter language code as defined by ISO-639.\n\nDocumented type: String\n\nRequirement: Yes"
+          },
+          "variant": {
+            "type": "string",
+            "description": "If present, a vendor or browser-specific code.\n\nDocumented type: String\n\nRequirement: No"
+          }
+        },
+        "description": "The locale of the localized string.\n\nDocumented type: Locale\n\nRequirement: Yes"
+      },
+      "LearnLearningReferenceLearningclassificationsMetricName": {
+        "required": [
+          "locale",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "locale": {
+            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
+          },
+          "value": {
+            "type": "string",
+            "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
+          }
+        },
+        "description": "The name of the education credit units associated with the certification content, localized if available.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
+      },
+      "LearnLearningReferenceLearningclassificationsNamedpartyName": {
+        "required": [
+          "locale",
+          "value"
+        ],
+        "type": "object",
+        "properties": {
+          "locale": {
+            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
+          },
+          "value": {
+            "type": "string",
+            "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
+          }
+        },
+        "description": "The name of a person or organization, localized if available.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
+      },
+      "LearnLearningReferenceLearningclassificationsSupplementaldetailValueCertificationDetails": {
+        "type": "object",
+        "properties": {
+          "disciplines": {
+            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsContentcertificationDisciplines"
+          },
+          "metric": {
+            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsContentcertificationMetric"
+          }
+        },
+        "description": "This indicates the education credit measurement for the certification content. It will conly be included if the classification type is \u0027CONTINUING_EDUCATION_UNIT\u0027.\n\nDocumented type: ContentCertification\n\nRequirement: No"
+      },
       "LearnMarketingCommunityManagementOrganizationsOrganizationLookupApiLocalestringLocale": {
         "type": "object",
         "properties": {
@@ -446269,6 +446370,14 @@
           }
         },
         "description": "The title of this media.\n\nDocumented type: "
+      },
+      "LearnLearningReferenceLearningclassificationsSupplementaldetailValue": {
+        "type": "object",
+        "properties": {
+          "certificationDetails": {
+            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsSupplementaldetailValueCertificationDetails"
+          }
+        }
       },
       "LearnMarketingCommunityManagementSharesUgcPostApiSharecontentShareCommentary": {
         "type": "object",
@@ -456170,6 +456279,25 @@
         },
         "x-linkedin-inferred-from-example": true
       },
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemName": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf1Branch"
+          },
+          {
+            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf2Branch"
+          }
+        ]
+      },
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemUrn": {
+        "type": "string",
+        "anyOf": [
+          {
+            "type": "string",
+            "description": "The URN of the learning classification. The URN is a unique identifier whose value should be treated as opaque.\n\nDocumented type: String\n\nRequirement: Yes"
+          }
+        ]
+      },
       "LearningContentLearningClassificationByLocaleAndType2XxResponseName": {
         "anyOf": [
           {
@@ -464618,16 +464746,24 @@
       "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItem": {
         "type": "object",
         "properties": {
+          "details": {
+            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemDetails"
+          },
           "name": {
             "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemName"
           },
+          "owner": {
+            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemOwner"
+          },
           "type": {
-            "type": "string"
+            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemType"
           },
           "urn": {
-            "type": "string"
+            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemUrn"
           }
-        }
+        },
+        "x-linkedin-schema": "learning_reference_learningclassifications_response_fields",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/learning/reference/learningclassifications#response-fields"
       },
       "LearningContentLearningClassificationByLocaleAndType2XxResponsePaging": {
         "type": "object",
@@ -472455,6 +472591,17 @@
         },
         "x-linkedin-inferred-from-example": true
       },
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameLocale": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          }
+        }
+      },
       "PagesDataPortabilityDmaLiveVideosBatchgetDefaultResponseAnyOf2Errors": {
         "type": "object",
         "additionalProperties": {
@@ -478255,16 +478402,31 @@
           }
         }
       },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemName": {
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemDetails": {
         "type": "object",
         "properties": {
-          "locale": {
-            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameLocale"
-          },
           "value": {
-            "type": "string"
+            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsSupplementaldetailValue"
           }
-        }
+        },
+        "description": "Specifies additional details for this classification\n\nDocumented type: SupplementalDetail\n\nRequirement: No"
+      },
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemOwner": {
+        "required": [
+          "name",
+          "urn"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsNamedpartyName"
+          },
+          "urn": {
+            "type": "string",
+            "description": "The URN identifying a person or organization.\n\nDocumented type: String\n\nRequirement: Yes"
+          }
+        },
+        "description": "Specifies which person or organization is responsible for originally creating this classification.\n\nDocumented type: NamedParty\n\nRequirement: Yes"
       },
       "LearningContentLearningClassificationByLocaleAndType2XxResponsePagingLinksItem": {
         "type": "object",
@@ -490185,17 +490347,6 @@
         "description": "Additional profile attributes provided by the enterprise. This data is generally provided to LinkedIn Learning through a manual or automated user provisioning process during account configuration.\n\nDocumented type: Object\n\nRequirement: No"
       },
       "LearningContentLearningAssetsByCriteriaFinder200ResponseElementsItemTitleLocale": {
-        "type": "object",
-        "properties": {
-          "country": {
-            "type": "string"
-          },
-          "language": {
-            "type": "string"
-          }
-        }
-      },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameLocale": {
         "type": "object",
         "properties": {
           "country": {
@@ -507801,6 +507952,54 @@
           ]
         }
       },
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemType": {
+        "enum": [
+          "SKILL",
+          "LIBRARY",
+          "SUBJECT",
+          "TOPIC",
+          "CONTINUING_EDUCATION_UNIT",
+          "PROFESSIONAL_CERTIFICATE",
+          "HANDS_ON_PRACTICE"
+        ],
+        "type": "string",
+        "description": "Indicates which type of classification this summary represents.\n\nDocumented type: ClassificationType\n\nRequirement: Yes",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/learning/reference/learningclassifications#classificationtype",
+        "x-ms-enum": {
+          "name": "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "SKILL",
+              "name": "Skill"
+            },
+            {
+              "value": "LIBRARY",
+              "name": "Library"
+            },
+            {
+              "value": "SUBJECT",
+              "name": "Subject"
+            },
+            {
+              "value": "TOPIC",
+              "name": "Topic"
+            },
+            {
+              "value": "CONTINUING_EDUCATION_UNIT",
+              "name": "ContinuingEducationUnit"
+            },
+            {
+              "value": "PROFESSIONAL_CERTIFICATE",
+              "name": "ProfessionalCertificate"
+            },
+            {
+              "value": "HANDS_ON_PRACTICE",
+              "name": "HandsOnPractice"
+            }
+          ]
+        }
+      },
       "PagesDataPortabilityDmaCareerPageSettingsGet200ResponseAutomaticJobPostingSettingsPostSchedule": {
         "enum": [
           "DAILY",
@@ -511371,6 +511570,49 @@
           },
           "userInfo": {
             "$ref": "#/components/schemas/ConversionsApiOperation8AStreamConversionEventToTheConversionRuleRequestUserUserInfo"
+          }
+        }
+      },
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf1Branch": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "object",
+            "properties": {
+              "country": {
+                "type": "string"
+              },
+              "language": {
+                "type": "string"
+              },
+              "variant": {
+                "type": "string",
+                "description": "If present, a vendor or browser-specific code.\n\nDocumented type: String\n\nRequirement: No"
+              }
+            },
+            "required": [
+              "language"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
+          }
+        },
+        "required": [
+          "locale",
+          "value"
+        ]
+      },
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf2Branch": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "x-linkedin-inferred-from-example": true
+          },
+          "locale": {
+            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameLocale"
           }
         }
       },
@@ -557754,95 +557996,6 @@
         ]
       }
     },
-    "LearnLearningReferenceLearningclassificationsContentcertificationDisciplines": {
-      "required": [
-        "locale",
-        "value"
-      ],
-      "type": "object",
-      "properties": {
-        "locale": {
-          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
-        },
-        "value": {
-          "type": "string",
-          "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
-        }
-      },
-      "description": "An array of fields of study associated with the certification content.\n\nDocumented type: LocaleString\n\nRequirement: No"
-    },
-    "LearnLearningReferenceLearningclassificationsContentcertificationMetric": {
-      "required": [
-        "name",
-        "units"
-      ],
-      "type": "object",
-      "properties": {
-        "name": {
-          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsMetricName"
-        },
-        "units": {
-          "type": "number",
-          "description": "The number of education credit units associated with the certification content.\n\nDocumented type: float\n\nRequirement: Yes"
-        }
-      },
-      "description": "The education credit measurement for the certification content\n\nDocumented type: Metric\n\nRequirement: No"
-    },
-    "LearnLearningReferenceLearningclassificationsLocalestringLocale": {
-      "required": [
-        "language"
-      ],
-      "type": "object",
-      "properties": {
-        "country": {
-          "type": "string",
-          "description": "If present, an uppercase two-letter country code as defined by ISO-3166.\n\nDocumented type: String\n\nRequirement: No"
-        },
-        "language": {
-          "type": "string",
-          "description": "A lowercase two-letter language code as defined by ISO-639.\n\nDocumented type: String\n\nRequirement: Yes"
-        },
-        "variant": {
-          "type": "string",
-          "description": "If present, a vendor or browser-specific code.\n\nDocumented type: String\n\nRequirement: No"
-        }
-      },
-      "description": "The locale of the localized string.\n\nDocumented type: Locale\n\nRequirement: Yes"
-    },
-    "LearnLearningReferenceLearningclassificationsMetricName": {
-      "required": [
-        "locale",
-        "value"
-      ],
-      "type": "object",
-      "properties": {
-        "locale": {
-          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
-        },
-        "value": {
-          "type": "string",
-          "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
-        }
-      },
-      "description": "The name of the education credit units associated with the certification content, localized if available.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
-    },
-    "LearnLearningReferenceLearningclassificationsNamedpartyName": {
-      "required": [
-        "locale",
-        "value"
-      ],
-      "type": "object",
-      "properties": {
-        "locale": {
-          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
-        },
-        "value": {
-          "type": "string",
-          "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
-        }
-      },
-      "description": "The name of a person or organization, localized if available.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
-    },
     "LearnLearningReferenceLearningclassificationsResponseFieldsDetails": {
       "type": "object",
       "properties": {
@@ -557933,18 +558086,6 @@
           }
         ]
       }
-    },
-    "LearnLearningReferenceLearningclassificationsSupplementaldetailValueCertificationDetails": {
-      "type": "object",
-      "properties": {
-        "disciplines": {
-          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsContentcertificationDisciplines"
-        },
-        "metric": {
-          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsContentcertificationMetric"
-        }
-      },
-      "description": "This indicates the education credit measurement for the certification content. It will conly be included if the classification type is \u0027CONTINUING_EDUCATION_UNIT\u0027.\n\nDocumented type: ContentCertification\n\nRequirement: No"
     },
     "LearnMarketingCommunityManagementBoostMemberPostBoostExcludeAnyItem": {
       "type": "object",
@@ -567323,14 +567464,6 @@
       "type": "object",
       "description": "Additional profile attributes provided by the enterprise. This data is generally provided to LinkedIn Learning through a manual or automated user provisioning process during account configuration.\n\nDocumented type: Object\n\nRequirement: No"
     },
-    "LearnLearningReferenceLearningclassificationsSupplementaldetailValue": {
-      "type": "object",
-      "properties": {
-        "certificationDetails": {
-          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsSupplementaldetailValueCertificationDetails"
-        }
-      }
-    },
     "LearnMarketingCommunityManagementBoostBoostAnalyticsResponseBodyFieldsPaging": {
       "type": "object",
       "description": "Pagination metadata for the response, including count, start, and links.\n\nDocumented type: Object\n\nRequirement: Yes"
@@ -570685,6 +570818,33 @@
       "type": "string",
       "x-linkedin-inferred-from-example": true,
       "x-client-inline-scalar": true
+    },
+    "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf1": {
+      "required": [
+        "locale",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "locale": {
+          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
+        },
+        "value": {
+          "type": "string",
+          "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "description": "The localized name of the skill or category.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
+    },
+    "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf2": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "x-linkedin-inferred-from-example": true
+        }
+      },
+      "x-linkedin-inferred-from-example": true
     },
     "LinkedinLiveEventsUgcPostsCreateRequestResponseContextAnyOf1": {
       "type": "object",

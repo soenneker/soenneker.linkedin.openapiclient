@@ -4,23 +4,7 @@
   "Version": "li-dma-data-portability-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/dma/error-responses",
-    "https://learn.microsoft.com/en-us/linkedin/dma/migrations",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/activities",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/comment",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/feed-content-public-url",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/feed-content-resource-api",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/feed-social-metadata",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/ingested-content-summaries",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/instantrepost",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/organizational-page-content-ingestion-sources",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/organizational-page-credibility",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/pages-featured-content-groups",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/posts",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/reaction",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-data-portability-overview",
-    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/recent-changes",
-    "https://learn.microsoft.com/en-us/linkedin/dma/versioning"
+    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/activities"
   ],
   "Blocks": [
     {
