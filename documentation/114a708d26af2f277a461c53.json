@@ -18,6 +18,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
@@ -351,7 +352,7 @@
       "SectionPath": [
         "Compare request fields"
       ],
-      "Text": "REST.li key fields belong to the compound key; entity fields are relative to one object in entities. REST paths below are relative to one object in envelopes. Both protocols use milliseconds since the Unix epoch. The nonblank-field, list-size, paired-name, email, and timestamp-order rules also apply to REST.li. Unspecified REST.li omission behavior remains unconfirmed.",
+      "Text": "REST.li key fields belong to the compound key; entity fields are relative to one object in entities. REST paths below are relative to one object in envelopes. Both protocols use milliseconds since the Unix epoch. The nonblank-field, list-size, paired-name, email, and timestamp-order rules also apply to REST.li.",
       "Headers": [],
       "Rows": []
     },
@@ -941,7 +942,7 @@
       "SectionPath": [
         "Limits and failure handling"
       ],
-      "Text": "An absent body, an empty object, or an omitted, null, or empty collection processes no entries and returns HTTP 200. The service makes no backend call. For a zero-entry response, handle either an omitted responses member or responses: []; the authenticated serialization has not been confirmed.",
+      "Text": "An absent body, an empty object, or an omitted, null, or empty collection processes no entries and returns HTTP 200. The service makes no backend call. For a zero-entry response, handle either an omitted responses member or responses: [].",
       "Headers": [],
       "Rows": []
     },
@@ -975,17 +976,6 @@
         "Limits and failure handling"
       ],
       "Text": "Do not resend a 400 unchanged. For entry code 13, resend the latest data for that entry with backoff. After a 5xx, timeout, or dropped connection, resend the latest data for every key in the batch with backoff. Never send older data after newer data. An update replaces the pipeline, and deleting a missing key succeeds. Exactly-once processing is not guaranteed. Treat a missing result as an unknown outcome; this API has no read operation.",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "text",
-      "Section": "Limits and failure handling",
-      "Anchor": "limits-and-failure-handling",
-      "SectionPath": [
-        "Limits and failure handling"
-      ],
-      "Text": "The quota accounting scope, quota-exceeded status and retry headers, and customer-onboarding-failure status remain unconfirmed.",
       "Headers": [],
       "Rows": []
     },

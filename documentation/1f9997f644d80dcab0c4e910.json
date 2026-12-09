@@ -8,9 +8,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/hire-media-url",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes",
@@ -1723,7 +1721,7 @@
             "Values": []
           },
           {
-            "Text": "The value identifies the associated entity type. Send APPLICATION; CANDIDATE isn\u0027t a partner request value.",
+            "Text": "The value identifies the associated entity type. Send APPLICATION.",
             "Links": [],
             "Values": []
           },
@@ -2315,7 +2313,7 @@
             "Values": []
           },
           {
-            "Text": "The value identifies the associated entity type. Send APPLICATION; CANDIDATE isn\u0027t a partner request value.",
+            "Text": "The value identifies the associated entity type. Send APPLICATION.",
             "Links": [],
             "Values": []
           },
@@ -2522,7 +2520,7 @@
         "Response key",
         "AttachmentKey schema (response key)"
       ],
-      "Text": "The response key identifies the submitted attachment. All five fields are returned. The response schema\u0027s enum values do not authorize CANDIDATE in partner requests.",
+      "Text": "The response key identifies the submitted attachment. All five fields are returned.",
       "Headers": [],
       "Rows": []
     },

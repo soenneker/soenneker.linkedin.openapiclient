@@ -223055,7 +223055,7 @@
             "url": "https://api.linkedin.com"
           }
         ],
-        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#",
+        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#safe-recovery-after-a-timeout-or-lost-response",
         "x-postman-variants": [
           {
             "effectiveAuth": {
@@ -227089,7 +227089,7 @@
             "url": "https://api.linkedin.com"
           }
         ],
-        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#delete-entity-acl-assignees-api-endpoint",
+        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#",
         "x-postman-variants": [
           {
             "effectiveAuth": {
@@ -227285,7 +227285,7 @@
             "url": "https://api.linkedin.com"
           }
         ],
-        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#create-or-update-entity-acl-assignees-api-endpoint",
+        "x-linkedin-learn-source": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#",
         "x-postman-variants": [
           {
             "effectiveAuth": {
@@ -227639,8 +227639,8 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Use the same value as in the request key.",
-              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#request-body-fields-1"
+              "description": "The customer organization URN, for example urn:li:organization:1234.",
+              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#acl-assignee-key"
             },
             "examples": {
               "example1": {
@@ -232145,8 +232145,8 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Use the same value as in the request key. Read-only key field.",
-              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#request-body-fields-2"
+              "description": "The person URN for a bound customer user, for example urn:li:person:{person_id}. Use the person URN returned when you bound the user.",
+              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#acl-assignee-key"
             },
             "examples": {
               "example1": {
@@ -232173,8 +232173,8 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Use the same value as in the request key.",
-              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#request-body-fields-1"
+              "description": "The customer organization URN, for example urn:li:organization:1234.",
+              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#acl-assignee-key"
             },
             "examples": {
               "example1": {
@@ -232199,7 +232199,15 @@
         ],
         "responses": {
           "200": {
-            "description": "A successful request will return 200 OK response code with the following response body:"
+            "description": "A successful request will return 200 OK response code with the following response body:",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecruiterSystemConnectVersionedRetrieveEntityAclAssignees200Response"
+                },
+                "x-linkedin-learn-schema": true
+              }
+            }
           },
           "default": {
             "description": "No response examples were saved in the Postman collection; status codes and response schemas are unknown."
@@ -235053,7 +235061,7 @@
         },
         "responses": {
           "200": {
-            "description": "A successful request to upsert or delete will return a 200 OK response code with the following response body:"
+            "description": "Create, update, and delete requests are batches of entries. In a create or update request, each envelope (a key and its value) is one entry. In a delete request, each key is one entry. LinkedIn validates each entry separately and returns one result for each entry. Each batch accepts up to 100 entries. An empty batch returns 200 OK with no results."
           },
           "default": {
             "description": "No response examples were saved in the Postman collection; status codes and response schemas are unknown."
@@ -235157,8 +235165,8 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Use the same value as in the request key. Read-only key field.",
-              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#request-body-fields-2"
+              "description": "The person URN for a bound customer user, for example urn:li:person:{person_id}. Use the person URN returned when you bound the user.",
+              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#acl-assignee-key"
             },
             "examples": {
               "example1": {
@@ -235185,8 +235193,8 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Use the same value as in the request key.",
-              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#request-body-fields-1"
+              "description": "The customer organization URN, for example urn:li:organization:1234.",
+              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#acl-assignee-key"
             },
             "examples": {
               "example1": {
@@ -235211,7 +235219,15 @@
         ],
         "responses": {
           "200": {
-            "description": "A successful request will return 200 OK response code with the following response body:"
+            "description": "A successful request will return 200 OK response code with the following response body:",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecruiterSystemConnectRetrieveEntityAclAssignees200Response"
+                },
+                "x-linkedin-learn-schema": true
+              }
+            }
           },
           "default": {
             "description": "No response examples were saved in the Postman collection; status codes and response schemas are unknown."
@@ -235738,8 +235754,8 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Use the same value as in the request key.",
-              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#request-body-fields-1"
+              "description": "The customer organization URN, for example urn:li:organization:1234.",
+              "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#acl-assignee-key"
             },
             "examples": {
               "example1": {
@@ -445315,107 +445331,6 @@
           ]
         }
       },
-      "LearnLearningReferenceLearningclassificationsContentcertificationDisciplines": {
-        "required": [
-          "locale",
-          "value"
-        ],
-        "type": "object",
-        "properties": {
-          "locale": {
-            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
-          },
-          "value": {
-            "type": "string",
-            "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
-          }
-        },
-        "description": "An array of fields of study associated with the certification content.\n\nDocumented type: LocaleString\n\nRequirement: No"
-      },
-      "LearnLearningReferenceLearningclassificationsContentcertificationMetric": {
-        "required": [
-          "name",
-          "units"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsMetricName"
-          },
-          "units": {
-            "type": "number",
-            "description": "The number of education credit units associated with the certification content.\n\nDocumented type: float\n\nRequirement: Yes"
-          }
-        },
-        "description": "The education credit measurement for the certification content\n\nDocumented type: Metric\n\nRequirement: No"
-      },
-      "LearnLearningReferenceLearningclassificationsLocalestringLocale": {
-        "required": [
-          "language"
-        ],
-        "type": "object",
-        "properties": {
-          "country": {
-            "type": "string",
-            "description": "If present, an uppercase two-letter country code as defined by ISO-3166.\n\nDocumented type: String\n\nRequirement: No"
-          },
-          "language": {
-            "type": "string",
-            "description": "A lowercase two-letter language code as defined by ISO-639.\n\nDocumented type: String\n\nRequirement: Yes"
-          },
-          "variant": {
-            "type": "string",
-            "description": "If present, a vendor or browser-specific code.\n\nDocumented type: String\n\nRequirement: No"
-          }
-        },
-        "description": "The locale of the localized string.\n\nDocumented type: Locale\n\nRequirement: Yes"
-      },
-      "LearnLearningReferenceLearningclassificationsMetricName": {
-        "required": [
-          "locale",
-          "value"
-        ],
-        "type": "object",
-        "properties": {
-          "locale": {
-            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
-          },
-          "value": {
-            "type": "string",
-            "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
-          }
-        },
-        "description": "The name of the education credit units associated with the certification content, localized if available.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
-      },
-      "LearnLearningReferenceLearningclassificationsNamedpartyName": {
-        "required": [
-          "locale",
-          "value"
-        ],
-        "type": "object",
-        "properties": {
-          "locale": {
-            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
-          },
-          "value": {
-            "type": "string",
-            "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
-          }
-        },
-        "description": "The name of a person or organization, localized if available.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
-      },
-      "LearnLearningReferenceLearningclassificationsSupplementaldetailValueCertificationDetails": {
-        "type": "object",
-        "properties": {
-          "disciplines": {
-            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsContentcertificationDisciplines"
-          },
-          "metric": {
-            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsContentcertificationMetric"
-          }
-        },
-        "description": "This indicates the education credit measurement for the certification content. It will conly be included if the classification type is \u0027CONTINUING_EDUCATION_UNIT\u0027.\n\nDocumented type: ContentCertification\n\nRequirement: No"
-      },
       "LearnMarketingCommunityManagementOrganizationsOrganizationLookupApiLocalestringLocale": {
         "type": "object",
         "properties": {
@@ -446370,14 +446285,6 @@
           }
         },
         "description": "The title of this media.\n\nDocumented type: "
-      },
-      "LearnLearningReferenceLearningclassificationsSupplementaldetailValue": {
-        "type": "object",
-        "properties": {
-          "certificationDetails": {
-            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsSupplementaldetailValueCertificationDetails"
-          }
-        }
       },
       "LearnMarketingCommunityManagementSharesUgcPostApiSharecontentShareCommentary": {
         "type": "object",
@@ -454787,6 +454694,17 @@
           }
         }
       },
+      "RecruiterSystemConnectVersionedRetrieveEntityAclAssignees200Response": {
+        "type": "object",
+        "properties": {
+          "elements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecruiterSystemConnectVersionedRetrieveEntityAclAssignees200ResponseElementsItem"
+            }
+          }
+        }
+      },
       "RecruiterSystemConnectSyncJobApplicationsResumeRequest": {
         "type": "object",
         "properties": {
@@ -454842,6 +454760,17 @@
           }
         ],
         "x-postman-invalid-json": true
+      },
+      "RecruiterSystemConnectRetrieveEntityAclAssignees200Response": {
+        "type": "object",
+        "properties": {
+          "elements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecruiterSystemConnectRetrieveEntityAclAssignees200ResponseElementsItem"
+            }
+          }
+        }
       },
       "RecruiterSystemConnectUpsertEntityAclAssigneesRequest": {
         "type": "object",
@@ -456278,25 +456207,6 @@
           }
         },
         "x-linkedin-inferred-from-example": true
-      },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemName": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf1Branch"
-          },
-          {
-            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf2Branch"
-          }
-        ]
-      },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemUrn": {
-        "type": "string",
-        "anyOf": [
-          {
-            "type": "string",
-            "description": "The URN of the learning classification. The URN is a unique identifier whose value should be treated as opaque.\n\nDocumented type: String\n\nRequirement: Yes"
-          }
-        ]
       },
       "LearningContentLearningClassificationByLocaleAndType2XxResponseName": {
         "anyOf": [
@@ -464746,24 +464656,16 @@
       "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItem": {
         "type": "object",
         "properties": {
-          "details": {
-            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemDetails"
-          },
           "name": {
             "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemName"
           },
-          "owner": {
-            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemOwner"
-          },
           "type": {
-            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemType"
+            "type": "string"
           },
           "urn": {
-            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemUrn"
+            "type": "string"
           }
-        },
-        "x-linkedin-schema": "learning_reference_learningclassifications_response_fields",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/learning/reference/learningclassifications#response-fields"
+        }
       },
       "LearningContentLearningClassificationByLocaleAndType2XxResponsePaging": {
         "type": "object",
@@ -470858,6 +470760,27 @@
           }
         }
       },
+      "RecruiterSystemConnectVersionedRetrieveEntityAclAssignees200ResponseElementsItem": {
+        "type": "object",
+        "properties": {
+          "assignee": {
+            "type": "string",
+            "description": "The person URN for a bound customer user, for example urn:li:person:{person_id}. Use the person URN returned when you bound the user.\n\nDocumented type: String\n\nRequirement: Yes",
+            "x-client-inline-scalar": true
+          },
+          "externalEntityAclId": {
+            "type": "string",
+            "description": "The nonempty ACL identifier in your CRM.\n\nDocumented type: String\n\nRequirement: Yes"
+          },
+          "integrationContext": {
+            "type": "string",
+            "description": "The customer organization URN, for example urn:li:organization:1234.\n\nDocumented type: String\n\nRequirement: Yes",
+            "x-client-inline-scalar": true
+          }
+        },
+        "x-linkedin-schema": "talent_crm_connect_sync_crm_acl_assignees_acl_assignee_key",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#acl-assignee-key"
+      },
       "RecruiterSystemConnectSyncJobApplicationsResumeRequestEntities": {
         "type": "object",
         "properties": {
@@ -470892,6 +470815,27 @@
             "$ref": "#/components/schemas/RecruiterSystemConnectOneClickExportAttachPersonUrnRequestEntitiesAtsCandidateIdCandidateIdDataProviderAtsIntegrationContextUrnLiOrganizationOrgId"
           }
         }
+      },
+      "RecruiterSystemConnectRetrieveEntityAclAssignees200ResponseElementsItem": {
+        "type": "object",
+        "properties": {
+          "assignee": {
+            "type": "string",
+            "description": "The person URN for a bound customer user, for example urn:li:person:{person_id}. Use the person URN returned when you bound the user.\n\nDocumented type: String\n\nRequirement: Yes",
+            "x-client-inline-scalar": true
+          },
+          "externalEntityAclId": {
+            "type": "string",
+            "description": "The nonempty ACL identifier in your CRM.\n\nDocumented type: String\n\nRequirement: Yes"
+          },
+          "integrationContext": {
+            "type": "string",
+            "description": "The customer organization URN, for example urn:li:organization:1234.\n\nDocumented type: String\n\nRequirement: Yes",
+            "x-client-inline-scalar": true
+          }
+        },
+        "x-linkedin-schema": "talent_crm_connect_sync_crm_acl_assignees_acl_assignee_key",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#acl-assignee-key"
       },
       "RecruiterSystemConnectUpsertEntityAclAssigneesRequestEntities": {
         "type": "object",
@@ -472590,17 +472534,6 @@
           }
         },
         "x-linkedin-inferred-from-example": true
-      },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameLocale": {
-        "type": "object",
-        "properties": {
-          "country": {
-            "type": "string"
-          },
-          "language": {
-            "type": "string"
-          }
-        }
       },
       "PagesDataPortabilityDmaLiveVideosBatchgetDefaultResponseAnyOf2Errors": {
         "type": "object",
@@ -478402,31 +478335,16 @@
           }
         }
       },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemDetails": {
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemName": {
         "type": "object",
         "properties": {
-          "value": {
-            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsSupplementaldetailValue"
-          }
-        },
-        "description": "Specifies additional details for this classification\n\nDocumented type: SupplementalDetail\n\nRequirement: No"
-      },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemOwner": {
-        "required": [
-          "name",
-          "urn"
-        ],
-        "type": "object",
-        "properties": {
-          "name": {
-            "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsNamedpartyName"
+          "locale": {
+            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameLocale"
           },
-          "urn": {
-            "type": "string",
-            "description": "The URN identifying a person or organization.\n\nDocumented type: String\n\nRequirement: Yes"
+          "value": {
+            "type": "string"
           }
-        },
-        "description": "Specifies which person or organization is responsible for originally creating this classification.\n\nDocumented type: NamedParty\n\nRequirement: Yes"
+        }
       },
       "LearningContentLearningClassificationByLocaleAndType2XxResponsePagingLinksItem": {
         "type": "object",
@@ -490347,6 +490265,17 @@
         "description": "Additional profile attributes provided by the enterprise. This data is generally provided to LinkedIn Learning through a manual or automated user provisioning process during account configuration.\n\nDocumented type: Object\n\nRequirement: No"
       },
       "LearningContentLearningAssetsByCriteriaFinder200ResponseElementsItemTitleLocale": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          }
+        }
+      },
+      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameLocale": {
         "type": "object",
         "properties": {
           "country": {
@@ -507952,54 +507881,6 @@
           ]
         }
       },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemType": {
-        "enum": [
-          "SKILL",
-          "LIBRARY",
-          "SUBJECT",
-          "TOPIC",
-          "CONTINUING_EDUCATION_UNIT",
-          "PROFESSIONAL_CERTIFICATE",
-          "HANDS_ON_PRACTICE"
-        ],
-        "type": "string",
-        "description": "Indicates which type of classification this summary represents.\n\nDocumented type: ClassificationType\n\nRequirement: Yes",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/learning/reference/learningclassifications#classificationtype",
-        "x-ms-enum": {
-          "name": "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemType",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "SKILL",
-              "name": "Skill"
-            },
-            {
-              "value": "LIBRARY",
-              "name": "Library"
-            },
-            {
-              "value": "SUBJECT",
-              "name": "Subject"
-            },
-            {
-              "value": "TOPIC",
-              "name": "Topic"
-            },
-            {
-              "value": "CONTINUING_EDUCATION_UNIT",
-              "name": "ContinuingEducationUnit"
-            },
-            {
-              "value": "PROFESSIONAL_CERTIFICATE",
-              "name": "ProfessionalCertificate"
-            },
-            {
-              "value": "HANDS_ON_PRACTICE",
-              "name": "HandsOnPractice"
-            }
-          ]
-        }
-      },
       "PagesDataPortabilityDmaCareerPageSettingsGet200ResponseAutomaticJobPostingSettingsPostSchedule": {
         "enum": [
           "DAILY",
@@ -511570,49 +511451,6 @@
           },
           "userInfo": {
             "$ref": "#/components/schemas/ConversionsApiOperation8AStreamConversionEventToTheConversionRuleRequestUserUserInfo"
-          }
-        }
-      },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf1Branch": {
-        "type": "object",
-        "properties": {
-          "locale": {
-            "type": "object",
-            "properties": {
-              "country": {
-                "type": "string"
-              },
-              "language": {
-                "type": "string"
-              },
-              "variant": {
-                "type": "string",
-                "description": "If present, a vendor or browser-specific code.\n\nDocumented type: String\n\nRequirement: No"
-              }
-            },
-            "required": [
-              "language"
-            ]
-          },
-          "value": {
-            "type": "string",
-            "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
-          }
-        },
-        "required": [
-          "locale",
-          "value"
-        ]
-      },
-      "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf2Branch": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "string",
-            "x-linkedin-inferred-from-example": true
-          },
-          "locale": {
-            "$ref": "#/components/schemas/LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameLocale"
           }
         }
       },
@@ -543556,7 +543394,7 @@
         ]
       }
     },
-    "LearnTalentCrmConnectSyncCrmAclAssigneesRequestBodyFields": {
+    "LearnTalentCrmConnectSyncCrmAclAssignees": {
       "type": "object",
       "properties": {
         "externalCreatedAt": {
@@ -543568,7 +543406,146 @@
           "description": "The timestamp indicating when this entityAclAssignee entry was last modified in the partner system, represented in milliseconds since epoch. This value must be greater than 0.\n\nDocumented type: Milliseconds\n\nRequirement: No"
         }
       },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#request-body-fields"
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#"
+    },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesAclAssigneeKey": {
+      "required": [
+        "assignee",
+        "integrationContext",
+        "externalEntityAclId"
+      ],
+      "type": "object",
+      "properties": {
+        "assignee": {
+          "type": "string",
+          "description": "The person URN for a bound customer user, for example urn:li:person:{person_id}. Use the person URN returned when you bound the user.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalEntityAclId": {
+          "type": "string",
+          "description": "The nonempty ACL identifier in your CRM.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "integrationContext": {
+          "type": "string",
+          "description": "The customer organization URN, for example urn:li:organization:1234.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#acl-assignee-key"
+    },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesAclAssigneeValue": {
+      "required": [
+        "externalCreatedAt",
+        "externalLastModifiedAt"
+      ],
+      "type": "object",
+      "properties": {
+        "externalCreatedAt": {
+          "type": "string",
+          "description": "The time the assignee was added to the ACL in your CRM, in milliseconds since the Unix epoch. Send the value as a string of digits, for example \u00221792454400000\u0022.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalLastModifiedAt": {
+          "type": "string",
+          "description": "The time the assignee was last modified in your CRM, in milliseconds since the Unix epoch. Send the value as a string of digits.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#acl-assignee-value"
+    },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesBatchResponses": {
+      "type": "object",
+      "properties": {
+        "responses": {
+          "type": "array",
+          "items": {},
+          "description": "The entry results.\n\nDocumented type: Result[]"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#batch-responses"
+    },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesDeleteRequest": {
+      "required": [
+        "keys"
+      ],
+      "type": "object",
+      "properties": {
+        "keys": {
+          "type": "array",
+          "items": {},
+          "description": "The keys to delete. Provide up to 100 keys.\n\nDocumented type: EntityAclAssigneeKey[]\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#delete-request"
+    },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesEnvelope": {
+      "required": [
+        "key",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "key": {
+          "description": "The compound key that identifies the ACL assignee.\n\nDocumented type: EntityAclAssigneeKey\n\nRequirement: Yes"
+        },
+        "value": {
+          "description": "The timestamps for the ACL assignee.\n\nDocumented type: EntityAclAssigneeValue\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#envelope"
+    },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesFinderResponses": {
+      "type": "object",
+      "properties": {
+        "paging": {
+          "$ref": "#/components/schemas/LearnTalentCrmConnectSyncCrmAclAssigneesFinderResponsesPaging"
+        },
+        "values": {
+          "type": "array",
+          "items": {},
+          "description": "The matching ACL assignees. Empty when nothing matches.\n\nDocumented type: EntityAclAssignee[]"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#finder-responses"
+    },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesRequestHeaders": {
+      "enum": [
+        "Bearer {access_token}",
+        "202611",
+        "application/json"
+      ],
+      "type": "string",
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#request-headers",
+      "x-ms-enum": {
+        "name": "LearnTalentCrmConnectSyncCrmAclAssigneesRequestHeaders",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "Bearer {access_token}",
+            "name": "BearerLeftBraceAccessTokenRightBrace"
+          },
+          {
+            "value": "202611",
+            "name": "Value202611"
+          },
+          {
+            "value": "application/json",
+            "name": "ApplicationJson"
+          }
+        ]
+      }
+    },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesUpdateRequest": {
+      "required": [
+        "envelopes"
+      ],
+      "type": "object",
+      "properties": {
+        "envelopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LearnTalentCrmConnectSyncCrmAclAssigneesUpdateRequestEnvelopesItem"
+          },
+          "description": "The entries to create or update. Provide up to 100 entries.\n\nDocumented type: Envelope[]\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees#update-request"
     },
     "LearnTalentCrmConnectSyncCrmAclsRequestBodyFields": {
       "required": [
@@ -543617,7 +543594,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidatePipelineStages1039": {
+    "LearnTalentCrmConnectSyncCrmCandidatePipelineStages1047": {
       "required": [
         "integrationContext",
         "externalCandidatePipelineStageId",
@@ -543853,7 +543830,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidatePipelines1051": {
+    "LearnTalentCrmConnectSyncCrmCandidatePipelines1059": {
       "required": [
         "sources",
         "externalCreatedAt",
@@ -544225,7 +544202,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1055": {
+    "LearnTalentCrmConnectSyncCrmCandidates1063": {
       "type": "object",
       "properties": {
         "city": {
@@ -544270,7 +544247,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1056": {
+    "LearnTalentCrmConnectSyncCrmCandidates1064": {
       "type": "object",
       "properties": {
         "latitude": {
@@ -544284,7 +544261,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1057": {
+    "LearnTalentCrmConnectSyncCrmCandidates1065": {
       "required": [
         "number"
       ],
@@ -544305,7 +544282,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1058": {
+    "LearnTalentCrmConnectSyncCrmCandidates1066": {
       "required": [
         "sourceCategory",
         "sourceDetails"
@@ -544313,7 +544290,7 @@
       "type": "object",
       "properties": {
         "sourceCategory": {
-          "$ref": "#/components/schemas/LearnTalentCrmConnectSyncCrmCandidates1058SourceCategory"
+          "$ref": "#/components/schemas/LearnTalentCrmConnectSyncCrmCandidates1066SourceCategory"
         },
         "sourceDetails": {
           "type": "string",
@@ -544322,7 +544299,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1059": {
+    "LearnTalentCrmConnectSyncCrmCandidates1067": {
       "required": [
         "addresses",
         "externalProfileUrl",
@@ -544427,7 +544404,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1060": {
+    "LearnTalentCrmConnectSyncCrmCandidates1068": {
       "type": "object",
       "properties": {
         "city": {
@@ -544472,7 +544449,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1061": {
+    "LearnTalentCrmConnectSyncCrmCandidates1069": {
       "type": "object",
       "properties": {
         "latitude": {
@@ -544486,7 +544463,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1062": {
+    "LearnTalentCrmConnectSyncCrmCandidates1070": {
       "required": [
         "number"
       ],
@@ -544507,7 +544484,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1063": {
+    "LearnTalentCrmConnectSyncCrmCandidates1071": {
       "required": [
         "sourceCategory",
         "sourceDetails"
@@ -544515,7 +544492,7 @@
       "type": "object",
       "properties": {
         "sourceCategory": {
-          "$ref": "#/components/schemas/LearnTalentCrmConnectSyncCrmCandidates1063SourceCategory"
+          "$ref": "#/components/schemas/LearnTalentCrmConnectSyncCrmCandidates1071SourceCategory"
         },
         "sourceDetails": {
           "type": "string",
@@ -544524,7 +544501,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1064": {
+    "LearnTalentCrmConnectSyncCrmCandidates1072": {
       "type": "object",
       "properties": {
         "manualMatchedMember": {
@@ -544917,7 +544894,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#"
     },
-    "LearnTalentJobPostingsApiCheckJobPostingStatus1078": {
+    "LearnTalentJobPostingsApiCheckJobPostingStatus1086": {
       "required": [
         "listedAt",
         "location"
@@ -544929,7 +544906,7 @@
           "description": "Represents alternate locations for a job with multiple locations. This field takes the locations as input (including the one set in the location field). This field is null if the job has only one location. Maximum up to seven alternate locations are allowed.\n\nDocumented type: String\n\nRequirement: Optional"
         },
         "companyDetails": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiCheckJobPostingStatus1078CompanyDetails"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiCheckJobPostingStatus1086CompanyDetails"
         },
         "expireAt": {
           "type": "integer",
@@ -544951,7 +544928,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#"
     },
-    "LearnTalentJobPostingsApiCheckJobPostingStatus1079": {
+    "LearnTalentJobPostingsApiCheckJobPostingStatus1087": {
       "required": [
         "companyName",
         "companyPage"
@@ -544969,7 +544946,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#"
     },
-    "LearnTalentJobPostingsApiCheckJobPostingStatus1080": {
+    "LearnTalentJobPostingsApiCheckJobPostingStatus1088": {
       "enum": [
         "PRIVATE",
         "TEST",
@@ -544980,7 +544957,7 @@
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#",
       "x-ms-enum": {
-        "name": "LearnTalentJobPostingsApiCheckJobPostingStatus1080",
+        "name": "LearnTalentJobPostingsApiCheckJobPostingStatus1088",
         "modelAsString": false,
         "values": [
           {
@@ -545006,7 +544983,7 @@
         ]
       }
     },
-    "LearnTalentJobPostingsApiCheckJobPostingStatus1081": {
+    "LearnTalentJobPostingsApiCheckJobPostingStatus1089": {
       "required": [
         "statusMessage"
       ],
@@ -545018,7 +544995,7 @@
           "format": "int32"
         },
         "errorType": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiCheckJobPostingStatus1081ErrorType"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiCheckJobPostingStatus1089ErrorType"
         },
         "statusMessage": {
           "type": "string",
@@ -545107,7 +545084,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#jobpostinginfo-schema"
     },
-    "LearnTalentJobPostingsApiCheckJobPostingStatusJobpostinginfoSchema1089": {
+    "LearnTalentJobPostingsApiCheckJobPostingStatusJobpostinginfoSchema1097": {
       "enum": [
         "UNKNOWN",
         "PRIVATE",
@@ -545119,7 +545096,7 @@
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#jobpostinginfo-schema",
       "x-ms-enum": {
-        "name": "LearnTalentJobPostingsApiCheckJobPostingStatusJobpostinginfoSchema1089",
+        "name": "LearnTalentJobPostingsApiCheckJobPostingStatusJobpostinginfoSchema1097",
         "modelAsString": false,
         "values": [
           {
@@ -545640,7 +545617,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1102": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1110": {
       "required": [
         "jobPostingOperationType",
         "companyApplyUrl",
@@ -545693,7 +545670,7 @@
           "description": "The URL of the customer\u2019s LinkedIn Company Page they would like their jobs posted to (e.g. https://www.linkedin.com/company/{company_page}/)\n\nDocumented type: String\n\nRequirement: Yes if neither company nor companyName is available."
         },
         "compensation": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1102Compensation"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1110Compensation"
         },
         "description": {
           "type": "string",
@@ -545770,7 +545747,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1103": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1111": {
       "required": [
         "compensations"
       ],
@@ -545779,14 +545756,14 @@
         "compensations": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1103CompensationsItem"
+            "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1111CompensationsItem"
           },
           "description": "Compensation detail\n\nDocumented type: Array of compensation\n\nRequirement: Yes"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1104": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1112": {
       "required": [
         "value",
         "period",
@@ -545795,7 +545772,7 @@
       "type": "object",
       "properties": {
         "amount": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1104Amount"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1112Amount"
         },
         "period": {
           "type": "string",
@@ -545806,12 +545783,12 @@
           "description": "The type of compensation. Valid values are BASE_SALARY and OTHER.\n\nDocumented type: String\n\nRequirement: Yes"
         },
         "value": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1104Value"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1112Value"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1105": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1113": {
       "required": [
         "currencyCode",
         "amount"
@@ -545829,7 +545806,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1106": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1114": {
       "required": [
         "start",
         "end"
@@ -545837,15 +545814,15 @@
       "type": "object",
       "properties": {
         "end": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1106End"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1114End"
         },
         "start": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1106Start"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1114Start"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1107": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1115": {
       "required": [
         "contract"
       ],
@@ -545862,7 +545839,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1108": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1116": {
       "required": [
         "availability"
       ],
@@ -545891,7 +545868,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1109": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1117": {
       "required": [
         "onsiteApplyConfiguration"
       ],
@@ -545919,7 +545896,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-%26-location-lookup#"
     },
-    "LearnTalentJobPostingsApiJobPostingCompany26LocationLookup1118": {
+    "LearnTalentJobPostingsApiJobPostingCompany26LocationLookup1126": {
       "required": [
         "geoUrn"
       ],
@@ -545936,7 +545913,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-%26-location-lookup#"
     },
-    "LearnTalentJobPostingsApiJobPostingCompany26LocationLookup1119": {
+    "LearnTalentJobPostingsApiJobPostingCompany26LocationLookup1127": {
       "required": [
         "company"
       ],
@@ -545949,7 +545926,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-%26-location-lookup#"
     },
-    "LearnTalentJobPostingsApiJobPostingCompany26LocationLookup1120": {
+    "LearnTalentJobPostingsApiJobPostingCompany26LocationLookup1128": {
       "required": [
         "companyName",
         "entityUrn"
@@ -547307,7 +547284,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration#"
     },
-    "LearnTalentMiddlewarePlatformCustomerConfiguration1193": {
+    "LearnTalentMiddlewarePlatformCustomerConfiguration1201": {
       "type": "object",
       "properties": {
         "integrationName": {
@@ -547633,7 +547610,7 @@
         ]
       }
     },
-    "LearnTalentMiddlewarePlatformDeleteIntegrations1195": {
+    "LearnTalentMiddlewarePlatformDeleteIntegrations1203": {
       "enum": [
         "Bearer {accessToken}",
         "202603",
@@ -547642,7 +547619,7 @@
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/delete-integrations#",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformDeleteIntegrations1195",
+        "name": "LearnTalentMiddlewarePlatformDeleteIntegrations1203",
         "modelAsString": false,
         "values": [
           {
@@ -547660,7 +547637,7 @@
         ]
       }
     },
-    "LearnTalentMiddlewarePlatformDeleteIntegrations1196": {
+    "LearnTalentMiddlewarePlatformDeleteIntegrations1204": {
       "enum": [
         "Bearer {accessToken}",
         "202604",
@@ -547669,7 +547646,7 @@
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/delete-integrations#",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformDeleteIntegrations1196",
+        "name": "LearnTalentMiddlewarePlatformDeleteIntegrations1204",
         "modelAsString": false,
         "values": [
           {
@@ -547687,14 +547664,14 @@
         ]
       }
     },
-    "LearnTalentMiddlewarePlatformDeleteIntegrations1197": {
+    "LearnTalentMiddlewarePlatformDeleteIntegrations1205": {
       "enum": [
         "Bearer {accessToken}"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/delete-integrations#",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformDeleteIntegrations1197",
+        "name": "LearnTalentMiddlewarePlatformDeleteIntegrations1205",
         "modelAsString": false,
         "values": [
           {
@@ -548944,7 +548921,108 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#"
     },
-    "LearnTalentMiddlewarePlatformSyncAcls1266": {
+    "LearnTalentMiddlewarePlatformSyncAcls1279": {
+      "required": [
+        "assignee",
+        "integrationContext",
+        "externalEntityAclId",
+        "externalCreatedAt",
+        "externalLastModifiedAt"
+      ],
+      "type": "object",
+      "properties": {
+        "assignee": {
+          "type": "string",
+          "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Use the same value as in the request key. Read-only key field.\n\nDocumented type: PersonUrn\n\nRequirement: Yes"
+        },
+        "externalCreatedAt": {
+          "type": "integer",
+          "description": "The timestamp indicating when this entityAclAssignee was created in the partner system, represented in milliseconds since epoch. This value must be greater than 0.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
+          "format": "int64"
+        },
+        "externalEntityAclId": {
+          "type": "string",
+          "description": "Your security group or role id. Use the same value as in the request key. Read-only key field.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalLastModifiedAt": {
+          "type": "integer",
+          "description": "The timestamp indicating when this entityAclAssignee was last modified in the partner system, represented in milliseconds since epoch. This value must be greater than 0.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
+          "format": "int64"
+        },
+        "integrationContext": {
+          "type": "string",
+          "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Use the same value as in the request key. Read-only key field.\n\nDocumented type: OrganizationUrn\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#"
+    },
+    "LearnTalentMiddlewarePlatformSyncAcls1280": {
+      "required": [
+        "assignee",
+        "integrationContext",
+        "externalEntityAclId"
+      ],
+      "type": "object",
+      "properties": {
+        "assignee": {
+          "type": "string",
+          "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Read-only key field.\n\nDocumented type: PersonUrn\n\nRequirement: Yes"
+        },
+        "externalCreatedAt": {
+          "type": "integer",
+          "description": "The timestamp indicating when this entityAclAssignee was created in the partner system, represented in milliseconds since epoch.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
+          "format": "int64"
+        },
+        "externalEntityAclId": {
+          "type": "string",
+          "description": "Your security group or role id. Read-only key field.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalLastModifiedAt": {
+          "type": "integer",
+          "description": "The timestamp indicating when this entityAclAssignee was last modified in the partner system, represented in milliseconds since epoch.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
+          "format": "int64"
+        },
+        "integrationContext": {
+          "type": "string",
+          "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Read-only key field.\n\nDocumented type: OrganizationUrn\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#"
+    },
+    "LearnTalentMiddlewarePlatformSyncAcls1281": {
+      "required": [
+        "assignee",
+        "integrationContext",
+        "externalEntityAclId"
+      ],
+      "type": "object",
+      "properties": {
+        "assignee": {
+          "type": "string",
+          "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Read-only key field.\n\nDocumented type: PersonUrn\n\nRequirement: Yes"
+        },
+        "externalCreatedAt": {
+          "type": "integer",
+          "description": "The timestamp indicating when this entityAclAssignee was created in the partner system, represented in milliseconds since epoch.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
+          "format": "int64"
+        },
+        "externalEntityAclId": {
+          "type": "string",
+          "description": "Your security group or role id. Read-only key field.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalLastModifiedAt": {
+          "type": "integer",
+          "description": "The timestamp indicating when this entityAclAssignee was last modified in the partner system, represented in milliseconds since epoch.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
+          "format": "int64"
+        },
+        "integrationContext": {
+          "type": "string",
+          "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Read-only key field.\n\nDocumented type: OrganizationUrn\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#"
+    },
+    "LearnTalentMiddlewarePlatformSyncAcls1282": {
       "required": [
         "externalCreatedAt",
         "externalLastModifiedAt"
@@ -548963,6 +549041,102 @@
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#"
+    },
+    "LearnTalentMiddlewarePlatformSyncAclsAclAssigneeKey": {
+      "required": [
+        "assignee",
+        "integrationContext",
+        "externalEntityAclId"
+      ],
+      "type": "object",
+      "properties": {
+        "assignee": {
+          "type": "string",
+          "description": "The person URN for a bound customer user, for example urn:li:person:{person_id}. Use the person URN returned when you bound the user.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalEntityAclId": {
+          "type": "string",
+          "description": "The nonempty ACL identifier in your ATS or CRM.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "integrationContext": {
+          "type": "string",
+          "description": "The customer organization URN, for example urn:li:organization:1234.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#acl-assignee-key"
+    },
+    "LearnTalentMiddlewarePlatformSyncAclsAclAssigneeValue": {
+      "required": [
+        "externalCreatedAt",
+        "externalLastModifiedAt"
+      ],
+      "type": "object",
+      "properties": {
+        "externalCreatedAt": {
+          "type": "string",
+          "description": "The time the assignee was added to the ACL in your system, in milliseconds since the Unix epoch. Send the value as a string of digits, for example \u00221792454400000\u0022.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalLastModifiedAt": {
+          "type": "string",
+          "description": "The time the assignee was last modified in your system, in milliseconds since the Unix epoch. Send the value as a string of digits.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#acl-assignee-value"
+    },
+    "LearnTalentMiddlewarePlatformSyncAclsBatchResponses": {
+      "type": "object",
+      "properties": {
+        "responses": {
+          "type": "array",
+          "items": {},
+          "description": "The entry results.\n\nDocumented type: Result[]"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#batch-responses"
+    },
+    "LearnTalentMiddlewarePlatformSyncAclsDeleteRequest": {
+      "required": [
+        "keys"
+      ],
+      "type": "object",
+      "properties": {
+        "keys": {
+          "type": "array",
+          "items": {},
+          "description": "The keys to delete. Provide up to 100 keys.\n\nDocumented type: EntityAclAssigneeKey[]\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#delete-request"
+    },
+    "LearnTalentMiddlewarePlatformSyncAclsEnvelope": {
+      "required": [
+        "key",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "key": {
+          "description": "The compound key that identifies the ACL assignee.\n\nDocumented type: EntityAclAssigneeKey\n\nRequirement: Yes"
+        },
+        "value": {
+          "description": "The timestamps for the ACL assignee.\n\nDocumented type: EntityAclAssigneeValue\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#envelope"
+    },
+    "LearnTalentMiddlewarePlatformSyncAclsFinderResponses": {
+      "type": "object",
+      "properties": {
+        "paging": {
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncAclsFinderResponsesPaging"
+        },
+        "values": {
+          "type": "array",
+          "items": {},
+          "description": "The matching ACL assignees. Empty when nothing matches.\n\nDocumented type: EntityAclAssignee[]"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#finder-responses"
     },
     "LearnTalentMiddlewarePlatformSyncAclsRequestBodyFields1": {
       "required": [
@@ -549003,40 +549177,32 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#request-body-fields-1"
     },
-    "LearnTalentMiddlewarePlatformSyncAclsRequestBodyFields2": {
-      "required": [
-        "assignee",
-        "integrationContext",
-        "externalEntityAclId",
-        "externalCreatedAt",
-        "externalLastModifiedAt"
+    "LearnTalentMiddlewarePlatformSyncAclsRequestHeaders": {
+      "enum": [
+        "Bearer {access_token}",
+        "202611",
+        "application/json"
       ],
-      "type": "object",
-      "properties": {
-        "assignee": {
-          "type": "string",
-          "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Use the same value as in the request key. Read-only key field.\n\nDocumented type: PersonUrn\n\nRequirement: Yes"
-        },
-        "externalCreatedAt": {
-          "type": "integer",
-          "description": "The timestamp indicating when this entityAclAssignee was created in the partner system, represented in milliseconds since epoch. This value must be greater than 0.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
-          "format": "int64"
-        },
-        "externalEntityAclId": {
-          "type": "string",
-          "description": "Your security group or role id. Use the same value as in the request key. Read-only key field.\n\nDocumented type: String\n\nRequirement: Yes"
-        },
-        "externalLastModifiedAt": {
-          "type": "integer",
-          "description": "The timestamp indicating when this entityAclAssignee was last modified in the partner system, represented in milliseconds since epoch. This value must be greater than 0.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
-          "format": "int64"
-        },
-        "integrationContext": {
-          "type": "string",
-          "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Use the same value as in the request key. Read-only key field.\n\nDocumented type: OrganizationUrn\n\nRequirement: Yes"
-        }
-      },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#request-body-fields-2"
+      "type": "string",
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#request-headers",
+      "x-ms-enum": {
+        "name": "LearnTalentMiddlewarePlatformSyncAclsRequestHeaders",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "Bearer {access_token}",
+            "name": "BearerLeftBraceAccessTokenRightBrace"
+          },
+          {
+            "value": "202611",
+            "name": "Value202611"
+          },
+          {
+            "value": "application/json",
+            "name": "ApplicationJson"
+          }
+        ]
+      }
     },
     "LearnTalentMiddlewarePlatformSyncAclsResponseFields": {
       "required": [
@@ -549075,72 +549241,6 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#response-fields"
     },
-    "LearnTalentMiddlewarePlatformSyncAclsResponseFields1": {
-      "required": [
-        "assignee",
-        "integrationContext",
-        "externalEntityAclId"
-      ],
-      "type": "object",
-      "properties": {
-        "assignee": {
-          "type": "string",
-          "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Read-only key field.\n\nDocumented type: PersonUrn\n\nRequirement: Yes"
-        },
-        "externalCreatedAt": {
-          "type": "integer",
-          "description": "The timestamp indicating when this entityAclAssignee was created in the partner system, represented in milliseconds since epoch.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
-          "format": "int64"
-        },
-        "externalEntityAclId": {
-          "type": "string",
-          "description": "Your security group or role id. Read-only key field.\n\nDocumented type: String\n\nRequirement: Yes"
-        },
-        "externalLastModifiedAt": {
-          "type": "integer",
-          "description": "The timestamp indicating when this entityAclAssignee was last modified in the partner system, represented in milliseconds since epoch.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
-          "format": "int64"
-        },
-        "integrationContext": {
-          "type": "string",
-          "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Read-only key field.\n\nDocumented type: OrganizationUrn\n\nRequirement: Yes"
-        }
-      },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#response-fields-1"
-    },
-    "LearnTalentMiddlewarePlatformSyncAclsResponseFields2": {
-      "required": [
-        "assignee",
-        "integrationContext",
-        "externalEntityAclId"
-      ],
-      "type": "object",
-      "properties": {
-        "assignee": {
-          "type": "string",
-          "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Read-only key field.\n\nDocumented type: PersonUrn\n\nRequirement: Yes"
-        },
-        "externalCreatedAt": {
-          "type": "integer",
-          "description": "The timestamp indicating when this entityAclAssignee was created in the partner system, represented in milliseconds since epoch.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
-          "format": "int64"
-        },
-        "externalEntityAclId": {
-          "type": "string",
-          "description": "Your security group or role id. Read-only key field.\n\nDocumented type: String\n\nRequirement: Yes"
-        },
-        "externalLastModifiedAt": {
-          "type": "integer",
-          "description": "The timestamp indicating when this entityAclAssignee was last modified in the partner system, represented in milliseconds since epoch.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: No",
-          "format": "int64"
-        },
-        "integrationContext": {
-          "type": "string",
-          "description": "The customer\u0027s organization, in the format urn:li:organization:{id}. Read-only key field.\n\nDocumented type: OrganizationUrn\n\nRequirement: Yes"
-        }
-      },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#response-fields-2"
-    },
     "LearnTalentMiddlewarePlatformSyncAclsSecurableEntityTypes": {
       "enum": [
         "JOB_POSTING"
@@ -549158,14 +549258,14 @@
         ]
       }
     },
-    "LearnTalentMiddlewarePlatformSyncAclsSecurableEntityTypes1258": {
+    "LearnTalentMiddlewarePlatformSyncAclsSecurableEntityTypes1266": {
       "enum": [
         "JOB_REQUISITION"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#securable-entity-types",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformSyncAclsSecurableEntityTypes1258",
+        "name": "LearnTalentMiddlewarePlatformSyncAclsSecurableEntityTypes1266",
         "modelAsString": false,
         "values": [
           {
@@ -549175,7 +549275,7 @@
         ]
       }
     },
-    "LearnTalentMiddlewarePlatformSyncAclsSecurableEntityTypes1259": {
+    "LearnTalentMiddlewarePlatformSyncAclsSecurableEntityTypes1267": {
       "enum": [
         "JOB_REQUISITION",
         "PIPELINE",
@@ -549184,7 +549284,7 @@
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#securable-entity-types",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformSyncAclsSecurableEntityTypes1259",
+        "name": "LearnTalentMiddlewarePlatformSyncAclsSecurableEntityTypes1267",
         "modelAsString": false,
         "values": [
           {
@@ -549201,6 +549301,22 @@
           }
         ]
       }
+    },
+    "LearnTalentMiddlewarePlatformSyncAclsUpdateRequest": {
+      "required": [
+        "envelopes"
+      ],
+      "type": "object",
+      "properties": {
+        "envelopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncAclsUpdateRequestEnvelopesItem"
+          },
+          "description": "The entries to create or update. Provide up to 100 entries.\n\nDocumented type: Envelope[]\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#update-request"
     },
     "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedback": {
       "type": "object",
@@ -549228,7 +549344,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedback1268": {
+    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedback1284": {
       "required": [
         "firstName",
         "lastName"
@@ -549246,7 +549362,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedback1269": {
+    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedback1285": {
       "required": [
         "attribute"
       ],
@@ -549263,7 +549379,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedback1270": {
+    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedback1286": {
       "required": [
         "feedback",
         "evaluations",
@@ -549479,7 +549595,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#nested-request-fields-for-batchupdateapplicationinterviewfeedbacks"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackNestedRequestFieldsForBatchupdateapplicationinterviewfeedbacks1274": {
+    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackNestedRequestFieldsForBatchupdateapplicationinterviewfeedbacks1290": {
       "required": [
         "externalApplicationId",
         "integrationContext",
@@ -549502,7 +549618,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#nested-request-fields-for-batchupdateapplicationinterviewfeedbacks"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackNestedRequestFieldsForBatchupdateapplicationinterviewfeedbacks1275": {
+    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackNestedRequestFieldsForBatchupdateapplicationinterviewfeedbacks1291": {
       "required": [
         "feedback",
         "evaluations",
@@ -549538,7 +549654,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#nested-request-fields-for-batchupdateapplicationinterviewfeedbacks"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackNestedRequestFieldsForBatchupdateapplicationinterviewfeedbacks1276": {
+    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackNestedRequestFieldsForBatchupdateapplicationinterviewfeedbacks1292": {
       "required": [
         "firstName",
         "lastName"
@@ -549556,7 +549672,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#nested-request-fields-for-batchupdateapplicationinterviewfeedbacks"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackNestedRequestFieldsForBatchupdateapplicationinterviewfeedbacks1277": {
+    "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackNestedRequestFieldsForBatchupdateapplicationinterviewfeedbacks1293": {
       "required": [
         "attribute"
       ],
@@ -549703,7 +549819,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationNotes1291": {
+    "LearnTalentMiddlewarePlatformSyncApplicationNotes1307": {
       "required": [
         "firstName",
         "lastName"
@@ -549721,25 +549837,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationNotesActorSchema1": {
-      "required": [
-        "firstName",
-        "lastName"
-      ],
-      "type": "object",
-      "properties": {
-        "firstName": {
-          "type": "string",
-          "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required"
-        },
-        "lastName": {
-          "type": "string",
-          "description": "The last name of the actor.\n\nDocumented type: String\n\nRequirement: Required"
-        }
-      },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#actor-schema-1"
-    },
-    "LearnTalentMiddlewarePlatformSyncApplicationNotesRequestBodyFields1": {
+    "LearnTalentMiddlewarePlatformSyncApplicationNotes1316": {
       "required": [
         "note",
         "externalCreatedAt",
@@ -549765,7 +549863,171 @@
           "description": "A note about the application.\n\nDocumented type: String\n\nRequirement: Yes"
         }
       },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#request-body-fields-1"
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotes1317": {
+      "required": [
+        "firstName",
+        "lastName"
+      ],
+      "type": "object",
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required"
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the actor.\n\nDocumented type: String\n\nRequirement: Required"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesActor": {
+      "required": [
+        "firstName"
+      ],
+      "type": "object",
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "description": "The author\u0027s first name.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The author\u0027s last name.\n\nDocumented type: String\n\nRequirement: No"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#actor"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesApplicationNoteKey": {
+      "required": [
+        "externalApplicationId",
+        "integrationContext",
+        "externalNoteId"
+      ],
+      "type": "object",
+      "properties": {
+        "externalApplicationId": {
+          "type": "string",
+          "description": "The nonempty identifier of the job application in your ATS. Use at most 50 characters.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalNoteId": {
+          "type": "string",
+          "description": "The nonempty identifier of the note in your ATS. Use at most 50 characters.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "integrationContext": {
+          "type": "string",
+          "description": "The customer organization URN, for example urn:li:organization:1234.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#application-note-key"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesApplicationNoteValue": {
+      "required": [
+        "note",
+        "externalCreatedAt",
+        "externalLastModifiedAt"
+      ],
+      "type": "object",
+      "properties": {
+        "author": {
+          "description": "The person who wrote the note.\n\nDocumented type: Actor\n\nRequirement: No"
+        },
+        "externalCreatedAt": {
+          "type": "string",
+          "description": "The time the note was created in your ATS, in milliseconds since the Unix epoch. Send the value as a string of digits, for example \u00221792454400000\u0022.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalLastModifiedAt": {
+          "type": "string",
+          "description": "The time the note was last modified in your ATS, in milliseconds since the Unix epoch. Send the value as a string of digits.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "note": {
+          "type": "string",
+          "description": "The note text. Unicode text is supported, and notes of 4,096 characters are stored. Send \u0022\u0022 to clear the saved text.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#application-note-value"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesDeleteRequest": {
+      "type": "object",
+      "properties": {
+        "keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncApplicationNotesDeleteRequestKeysItem"
+          },
+          "description": "The keys to delete. Provide up to 100 keys. If you omit keys or send null or an empty array, LinkedIn returns 200 OK with no results. null items are ignored and get no result.\n\nDocumented type: ApplicationNoteKey[]\n\nRequirement: No"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#delete-request"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesEnvelope": {
+      "required": [
+        "key",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncApplicationNotesEnvelopeKey"
+        },
+        "value": {
+          "description": "The note text, author, and timestamps.\n\nDocumented type: ApplicationNote\n\nRequirement: Yes"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#envelope"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesHandleResponses": {
+      "type": "object",
+      "properties": {
+        "responses": {
+          "type": "array",
+          "items": {},
+          "description": "The entry results. Empty when the request has no entries.\n\nDocumented type: Result[]"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#handle-responses"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesRequestHeaders": {
+      "enum": [
+        "Bearer {access_token}",
+        "202611",
+        "application/json"
+      ],
+      "type": "string",
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#request-headers",
+      "x-ms-enum": {
+        "name": "LearnTalentMiddlewarePlatformSyncApplicationNotesRequestHeaders",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "Bearer {access_token}",
+            "name": "BearerLeftBraceAccessTokenRightBrace"
+          },
+          {
+            "value": "202611",
+            "name": "Value202611"
+          },
+          {
+            "value": "application/json",
+            "name": "ApplicationJson"
+          }
+        ]
+      }
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesUpdateRequest": {
+      "type": "object",
+      "properties": {
+        "envelopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncApplicationNotesUpdateRequestEnvelopesItem"
+          },
+          "description": "The entries to create or update. Provide up to 100 entries. If you omit envelopes or send null or an empty array, LinkedIn returns 200 OK with no results. null items are ignored and get no result.\n\nDocumented type: Envelope[]\n\nRequirement: No"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#update-request"
     },
     "LearnTalentMiddlewarePlatformSyncApplicationStages": {
       "required": [
@@ -549786,7 +550048,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationStages1295": {
+    "LearnTalentMiddlewarePlatformSyncApplicationStages1319": {
       "required": [
         "integrationContext",
         "jobApplicationId",
@@ -550101,7 +550363,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplications1310": {
+    "LearnTalentMiddlewarePlatformSyncApplications1334": {
       "required": [
         "atsCreatedAt",
         "atsLastModifiedAt",
@@ -550165,7 +550427,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplications1311": {
+    "LearnTalentMiddlewarePlatformSyncApplications1335": {
       "required": [
         "integrationContext",
         "externalApplicationId",
@@ -550231,7 +550493,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplications1312": {
+    "LearnTalentMiddlewarePlatformSyncApplications1336": {
       "required": [
         "usageParameter",
         "contentType",
@@ -550257,7 +550519,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#"
     },
-    "LearnTalentMiddlewarePlatformSyncApplications1326": {
+    "LearnTalentMiddlewarePlatformSyncApplications1350": {
       "required": [
         "atsCreatedAt",
         "resumeFile"
@@ -550377,7 +550639,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#delete-request-fields"
     },
-    "LearnTalentMiddlewarePlatformSyncApplicationsDeleteRequestFields1321": {
+    "LearnTalentMiddlewarePlatformSyncApplicationsDeleteRequestFields1345": {
       "required": [
         "externalApplicationId",
         "integrationContext"
@@ -550551,7 +550813,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidateNotes1341": {
+    "LearnTalentMiddlewarePlatformSyncCandidateNotes1365": {
       "required": [
         "firstName",
         "lastName"
@@ -550569,7 +550831,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidateNotes1342": {
+    "LearnTalentMiddlewarePlatformSyncCandidateNotes1366": {
       "required": [
         "note",
         "externalCreatedAt",
@@ -550597,7 +550859,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidateNotes1343": {
+    "LearnTalentMiddlewarePlatformSyncCandidateNotes1367": {
       "required": [
         "firstName",
         "lastName"
@@ -550952,7 +551214,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1355": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1379": {
       "type": "object",
       "properties": {
         "city": {
@@ -550994,7 +551256,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1356": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1380": {
       "required": [
         "number"
       ],
@@ -551015,7 +551277,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1357": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1381": {
       "required": [
         "sourceCategory",
         "sourceDetails"
@@ -551023,7 +551285,7 @@
       "type": "object",
       "properties": {
         "sourceCategory": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncCandidates1357SourceCategory"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncCandidates1381SourceCategory"
         },
         "sourceDetails": {
           "type": "string",
@@ -551032,7 +551294,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1358": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1382": {
       "required": [
         "addresses",
         "externalCreatedAt",
@@ -551134,7 +551396,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1359": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1383": {
       "type": "object",
       "properties": {
         "city": {
@@ -551176,7 +551438,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1360": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1384": {
       "required": [
         "number"
       ],
@@ -551197,7 +551459,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1361": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1385": {
       "required": [
         "sourceCategory",
         "sourceDetails"
@@ -551205,7 +551467,7 @@
       "type": "object",
       "properties": {
         "sourceCategory": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncCandidates1361SourceCategory"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncCandidates1385SourceCategory"
         },
         "sourceDetails": {
           "type": "string",
@@ -551214,7 +551476,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1362": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1386": {
       "type": "object",
       "properties": {
         "manualMatchedMember": {
@@ -551231,7 +551493,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1363": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1387": {
       "required": [
         "manualMatchedMember"
       ],
@@ -551560,7 +551822,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionStages1375": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionStages1399": {
       "required": [
         "stageName",
         "stageOrder",
@@ -551808,7 +552070,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1389": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1413": {
       "required": [
         "accessRestricted",
         "title",
@@ -551840,7 +552102,7 @@
           "description": "Job-specific duties (e.g., Accounting, Marketing, Sales), similar to a \u0022department\u0022 for Job Requisition. Refer to the JobRequisitionJobFunction enum Job Requisition Job Functions reference table. Ensure to provide job function codes in uppercase.\n\nDocumented type: String[]\n\nRequirement: Optional"
         },
         "compensation": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1389Compensation"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1413Compensation"
         },
         "description": {
           "type": "string",
@@ -551928,7 +552190,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1390": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1414": {
       "required": [
         "accessRestricted",
         "title",
@@ -551960,7 +552222,7 @@
           "description": "Job-specific duties (e.g., Accounting, Marketing, Sales), similar to a \u0022department\u0022 for Job Requisition. Refer to the JobRequisitionJobFunction enum Job Requisition Job Functions reference table. Ensure to provide job function codes in uppercase.\n\nDocumented type: String[]\n\nRequirement: Optional"
         },
         "compensation": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1390Compensation"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1414Compensation"
         },
         "description": {
           "type": "string",
@@ -552057,7 +552319,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1391": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1415": {
       "required": [
         "locationType"
       ],
@@ -552078,7 +552340,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1392": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1416": {
       "required": [
         "compensations"
       ],
@@ -552098,7 +552360,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1393": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1417": {
       "required": [
         "value",
         "period",
@@ -552115,12 +552377,12 @@
           "description": "Type of compensation, valid value are BASE_SALARY,TIPS,COMMISSION,PROFIT_SHARING,STOCK_OPTIONS,STOCK,BONUS,SIGN_ON_BONUS,OVER_TIME,OTHER\n\nDocumented type: String\n\nRequirement: Yes"
         },
         "value": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1393Value"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1417Value"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1394": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1418": {
       "required": [
         "currencyCode",
         "amount"
@@ -552138,7 +552400,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1395": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1419": {
       "required": [
         "start",
         "end"
@@ -552146,15 +552408,15 @@
       "type": "object",
       "properties": {
         "end": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1395End"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1419End"
         },
         "start": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1395Start"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1419Start"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1396": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1420": {
       "required": [
         "emailAddress"
       ],
@@ -552175,7 +552437,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1397": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1421": {
       "required": [
         "emailAddress",
         "ownerType"
@@ -552371,7 +552633,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#batch-update-request-fields"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1378": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1402": {
       "required": [
         "key",
         "value"
@@ -552379,10 +552641,10 @@
       "type": "object",
       "properties": {
         "key": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1378Key"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1402Key"
         },
         "value": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1378Value"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1402Value"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#batch-update-request-fields"
@@ -552405,7 +552667,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#compensation-schema"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1383": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1407": {
       "required": [
         "period",
         "type",
@@ -552427,19 +552689,19 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#compensation-schema"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1384": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1408": {
       "type": "object",
       "properties": {
         "exactAmount": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1384ExactAmount"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1408ExactAmount"
         },
         "range": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1384Range"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1408Range"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#compensation-schema"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1385": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1409": {
       "required": [
         "start",
         "end"
@@ -552447,15 +552709,15 @@
       "type": "object",
       "properties": {
         "end": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1385End"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1409End"
         },
         "start": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1385Start"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1409Start"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#compensation-schema"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1386": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1410": {
       "required": [
         "amount",
         "currencyCode"
@@ -552554,7 +552816,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#"
     },
-    "LearnTalentMiddlewarePlatformUploadSyncDocuments1400": {
+    "LearnTalentMiddlewarePlatformUploadSyncDocuments1424": {
       "enum": [
         "PDF",
         "DOC",
@@ -552564,7 +552826,7 @@
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformUploadSyncDocuments1400",
+        "name": "LearnTalentMiddlewarePlatformUploadSyncDocuments1424",
         "modelAsString": false,
         "values": [
           {
@@ -552586,14 +552848,14 @@
         ]
       }
     },
-    "LearnTalentMiddlewarePlatformUploadSyncDocuments1401": {
+    "LearnTalentMiddlewarePlatformUploadSyncDocuments1425": {
       "enum": [
         "APPLICATION"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformUploadSyncDocuments1401",
+        "name": "LearnTalentMiddlewarePlatformUploadSyncDocuments1425",
         "modelAsString": false,
         "values": [
           {
@@ -552603,14 +552865,14 @@
         ]
       }
     },
-    "LearnTalentMiddlewarePlatformUploadSyncDocuments1402": {
+    "LearnTalentMiddlewarePlatformUploadSyncDocuments1426": {
       "enum": [
         "RESUME"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformUploadSyncDocuments1402",
+        "name": "LearnTalentMiddlewarePlatformUploadSyncDocuments1426",
         "modelAsString": false,
         "values": [
           {
@@ -552677,7 +552939,7 @@
         },
         "externalReferenceEntityType": {
           "type": "string",
-          "description": "The value identifies the associated entity type. Send APPLICATION; CANDIDATE isn\u0027t a partner request value.\n\nDocumented type: String\n\nRequirement: Yes"
+          "description": "The value identifies the associated entity type. Send APPLICATION.\n\nDocumented type: String\n\nRequirement: Yes"
         },
         "integrationContext": {
           "type": "string",
@@ -552710,7 +552972,7 @@
         },
         "externalReferenceEntityType": {
           "type": "string",
-          "description": "The value identifies the associated entity type. Send APPLICATION; CANDIDATE isn\u0027t a partner request value.\n\nDocumented type: String\n\nRequirement: Yes"
+          "description": "The value identifies the associated entity type. Send APPLICATION.\n\nDocumented type: String\n\nRequirement: Yes"
         },
         "integrationContext": {
           "type": "string",
@@ -553174,7 +553436,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/premium-job-posting/job-posting-field-schema#prepare-the-submission"
     },
-    "LearnTalentPremiumJobPostingJobPostingFieldSchemaPrepareTheSubmission1424": {
+    "LearnTalentPremiumJobPostingJobPostingFieldSchemaPrepareTheSubmission1448": {
       "type": "object",
       "properties": {
         "alternateLocationGeoIds": {
@@ -553236,7 +553498,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailHistory1436": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailHistory1460": {
       "required": [
         "author",
         "content",
@@ -553252,7 +553514,7 @@
           "description": "The participant that created this event. If the mail is sent by the candidate this field will contain a Person URN else if the email is sent by the recruiter this field will contain a Recruiter seatholder URN.\n\nDocumented type: Author URN will be in format urn:li:seat:{id} or urn:li:person:{id}\n\nRequirement: Yes"
         },
         "content": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailHistory1436Content"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailHistory1460Content"
         },
         "createdAt": {
           "type": "integer",
@@ -553277,7 +553539,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailHistory1437": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailHistory1461": {
       "required": [
         "body",
         "subject"
@@ -553484,7 +553746,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1446": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1470": {
       "required": [
         "firstName",
         "lastName",
@@ -553523,7 +553785,7 @@
           "description": "Unique id of the member within LinkedIn system.\n\nDocumented type: PersonUrn in format urn:li:person:{id}\n\nRequirement: Yes"
         },
         "phone": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1446Phone"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1470Phone"
         },
         "position": {
           "type": "array",
@@ -553541,7 +553803,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1447": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1471": {
       "required": [
         "firstName",
         "lastName",
@@ -553581,7 +553843,7 @@
           "description": "Unique id of the member within LinkedIn system.\n\nDocumented type: PersonUrn in format urn:li:person:{id}\n\nRequirement: Yes"
         },
         "phone": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1447Phone"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1471Phone"
         },
         "position": {
           "type": "array",
@@ -553599,7 +553861,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1448": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1472": {
       "type": "object",
       "properties": {
         "countryCode": {
@@ -553613,7 +553875,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1449": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1473": {
       "type": "object",
       "properties": {
         "companyName": {
@@ -553637,7 +553899,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1450": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1474": {
       "required": [
         "number"
       ],
@@ -553923,7 +554185,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsRecruiterSeatholders1454": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsRecruiterSeatholders1478": {
       "required": [
         "actor",
         "time"
@@ -553942,7 +554204,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsRecruiterSeatholders1461": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsRecruiterSeatholders1485": {
       "required": [
         "firstName",
         "lastName",
@@ -553996,7 +554258,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders#"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsRecruiterSeatholders1462": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsRecruiterSeatholders1486": {
       "required": [
         "actor",
         "time"
@@ -554333,7 +554595,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields#candidate-and-application-fields"
     },
-    "LearnTalentRecruiterSystemConnectRequiredFieldsCandidateAndApplicationFields1467": {
+    "LearnTalentRecruiterSystemConnectRequiredFieldsCandidateAndApplicationFields1491": {
       "required": [
         "atsCreatedAt",
         "atsLastModifiedAt",
@@ -554439,7 +554701,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields#job-requisitions-with-stages"
     },
-    "LearnTalentRecruiterSystemConnectRequiredFieldsJobRequisitionsWithStages1465": {
+    "LearnTalentRecruiterSystemConnectRequiredFieldsJobRequisitionsWithStages1489": {
       "required": [
         "integrationContext",
         "jobRequisitionId",
@@ -554594,7 +554856,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-receive-push-notifications#request-body-fields"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationApplicationEvaluationReceivePushNotificationsRequestBodyFields1475": {
+    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationApplicationEvaluationReceivePushNotificationsRequestBodyFields1499": {
       "required": [
         "type",
         "id"
@@ -554650,7 +554912,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1477": {
+    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1501": {
       "type": "object",
       "properties": {
         "evaluatedAt": {
@@ -554659,7 +554921,7 @@
           "format": "int64"
         },
         "evaluationClassification": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1477EvaluationClassification"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1501EvaluationClassification"
         },
         "evaluationProfileUrl": {
           "type": "string",
@@ -554673,7 +554935,7 @@
         "preferredCriteriaExplanations": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1477PreferredCriteriaExplanationsItem"
+            "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1501PreferredCriteriaExplanationsItem"
           },
           "description": "The list of explanations for preferred qualifications.\n\nDocumented type: CandidateCriteriaExplanation[]"
         },
@@ -554690,7 +554952,7 @@
         "requiredCriteriaExplanations": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1477RequiredCriteriaExplanationsItem"
+            "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1501RequiredCriteriaExplanationsItem"
           },
           "description": "The list of explanations for required qualifications.\n\nDocumented type: CandidateCriteriaExplanation[]"
         },
@@ -554716,7 +554978,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1478": {
+    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1502": {
       "type": "object",
       "properties": {
         "criteria": {
@@ -554906,7 +555168,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#error-response-bodies"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluationErrorResponseBodies1490": {
+    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluationErrorResponseBodies1514": {
       "type": "object",
       "properties": {
         "message": {
@@ -555069,7 +555331,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages#error-response"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedApplicationStagesErrorResponse1496": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedApplicationStagesErrorResponse1520": {
       "type": "object",
       "properties": {
         "message": {
@@ -555199,7 +555461,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1508": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1532": {
       "required": [
         "candidate",
         "integrationContext",
@@ -555210,7 +555472,7 @@
       "type": "object",
       "properties": {
         "candidate": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1508Candidate"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1532Candidate"
         },
         "integrationContext": {
           "type": "string",
@@ -555233,7 +555495,7 @@
           "format": "int64"
         },
         "requester": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1508Requester"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1532Requester"
         },
         "source": {
           "type": "string",
@@ -555242,16 +555504,32 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1509": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1535": {
       "type": "object",
       "properties": {
         "timeRange": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1509TimeRange"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1535TimeRange"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1511": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1536": {
+      "required": [
+        "exportType"
+      ],
+      "type": "object",
+      "properties": {
+        "exportType": {
+          "type": "string",
+          "description": "Represents the feature that exports the candidate to an external Applicant Tracking System (ATS). You should always provide ONE_CLICK_EXPORT.\n\nDocumented type: Enum\n\nRequirement: Yes"
+        },
+        "timeRange": {
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1536TimeRange"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
+    },
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1537": {
       "required": [
         "candidate",
         "referenceEntityType",
@@ -555263,7 +555541,7 @@
       "type": "object",
       "properties": {
         "candidate": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1511Candidate"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1537Candidate"
         },
         "integrationContext": {
           "type": "string",
@@ -555287,7 +555565,20 @@
           "format": "int64"
         },
         "requester": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1511Requester"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1537Requester"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
+    },
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1538": {
+      "required": [
+        "candidate"
+      ],
+      "type": "object",
+      "properties": {
+        "candidate": {
+          "type": "string",
+          "description": "Candidate that was exported and profile is now closed.\n\nDocumented type: PersonUrn in format urn:li:person:{id}\n\nRequirement: Yes"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
@@ -555474,6 +555765,20 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#profilelocation"
     },
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesPurgedCandidatesResponseFields": {
+      "type": "object",
+      "properties": {
+        "paging": {
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesPurgedCandidatesResponseFieldsPaging"
+        },
+        "values": {
+          "type": "array",
+          "items": {},
+          "description": "The purged candidates on this page. An empty array when nothing matches. If values is missing, treat it as an empty array.\n\nDocumented type: PurgedExportedCandidate[]"
+        }
+      },
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#purged-candidates-response-fields"
+    },
     "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesQueryParameters": {
       "required": [
         "requestId"
@@ -555490,21 +555795,27 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#query-parameters"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesQueryParameters2": {
-      "required": [
-        "exportType"
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesRequestHeaders": {
+      "enum": [
+        "Bearer {access_token}",
+        "202611"
       ],
-      "type": "object",
-      "properties": {
-        "exportType": {
-          "type": "string",
-          "description": "Represents the feature that exports the candidate to an external Applicant Tracking System (ATS). You should always provide ONE_CLICK_EXPORT.\n\nDocumented type: Enum\n\nRequirement: Yes"
-        },
-        "timeRange": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesQueryParameters2TimeRange"
-        }
-      },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#query-parameters-2"
+      "type": "string",
+      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#request-headers",
+      "x-ms-enum": {
+        "name": "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesRequestHeaders",
+        "modelAsString": false,
+        "values": [
+          {
+            "value": "Bearer {access_token}",
+            "name": "BearerLeftBraceAccessTokenRightBrace"
+          },
+          {
+            "value": "202611",
+            "name": "Value202611"
+          }
+        ]
+      }
     },
     "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesRequester": {
       "required": [
@@ -555551,19 +555862,6 @@
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester#requester-fields"
-    },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesResponseBodyFields3": {
-      "required": [
-        "candidate"
-      ],
-      "type": "object",
-      "properties": {
-        "candidate": {
-          "type": "string",
-          "description": "Candidate that was exported and profile is now closed.\n\nDocumented type: PersonUrn in format urn:li:person:{id}\n\nRequirement: Yes"
-        }
-      },
-      "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#response-body-fields-3"
     },
     "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofile": {
       "required": [
@@ -555669,7 +555967,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile#education-schema"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileEducationSchema1517": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileEducationSchema1543": {
       "type": "object",
       "properties": {
         "degreeName": {
@@ -555717,7 +556015,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile#position-schema"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofilePositionSchema1519": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofilePositionSchema1545": {
       "type": "object",
       "properties": {
         "companyName": {
@@ -555831,7 +556129,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile#stubprofile-fields"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileStubprofileFields1515": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileStubprofileFields1541": {
       "required": [
         "currentEmployerNames",
         "firstName",
@@ -555875,7 +556173,7 @@
           "description": "The last name of the member.\n\nDocumented type: string\n\nRequirement: Yes"
         },
         "location": {
-          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileStubprofileFields1515Location"
+          "$ref": "#/components/schemas/LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileStubprofileFields1541Location"
         },
         "member": {
           "type": "string",
@@ -555920,7 +556218,7 @@
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration#"
     },
-    "LearnTalentRecruiterSystemConnectRscCustomerConfiguration1538": {
+    "LearnTalentRecruiterSystemConnectRscCustomerConfiguration1564": {
       "type": "object",
       "properties": {
         "integrationName": {
@@ -556236,14 +556534,14 @@
         ]
       }
     },
-    "LearnTalentRecruiterSystemConnectRscDataDeletion1542": {
+    "LearnTalentRecruiterSystemConnectRscDataDeletion1568": {
       "enum": [
         "Bearer {accessToken}"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#",
       "x-ms-enum": {
-        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1542",
+        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1568",
         "modelAsString": false,
         "values": [
           {
@@ -556253,14 +556551,14 @@
         ]
       }
     },
-    "LearnTalentRecruiterSystemConnectRscDataDeletion1546": {
+    "LearnTalentRecruiterSystemConnectRscDataDeletion1572": {
       "enum": [
         "Bearer {accessToken}"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#",
       "x-ms-enum": {
-        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1546",
+        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1572",
         "modelAsString": false,
         "values": [
           {
@@ -556270,14 +556568,14 @@
         ]
       }
     },
-    "LearnTalentRecruiterSystemConnectRscDataDeletion1548": {
+    "LearnTalentRecruiterSystemConnectRscDataDeletion1574": {
       "enum": [
         "Bearer {accessToken}"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#",
       "x-ms-enum": {
-        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1548",
+        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1574",
         "modelAsString": false,
         "values": [
           {
@@ -556287,14 +556585,14 @@
         ]
       }
     },
-    "LearnTalentRecruiterSystemConnectRscDataDeletion1550": {
+    "LearnTalentRecruiterSystemConnectRscDataDeletion1576": {
       "enum": [
         "Bearer {accessToken}"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#",
       "x-ms-enum": {
-        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1550",
+        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1576",
         "modelAsString": false,
         "values": [
           {
@@ -556304,14 +556602,14 @@
         ]
       }
     },
-    "LearnTalentRecruiterSystemConnectRscDataDeletion1552": {
+    "LearnTalentRecruiterSystemConnectRscDataDeletion1578": {
       "enum": [
         "Bearer {accessToken}"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#",
       "x-ms-enum": {
-        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1552",
+        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1578",
         "modelAsString": false,
         "values": [
           {
@@ -556321,14 +556619,14 @@
         ]
       }
     },
-    "LearnTalentRecruiterSystemConnectRscDataDeletion1553": {
+    "LearnTalentRecruiterSystemConnectRscDataDeletion1579": {
       "enum": [
         "Bearer {accessToken}"
       ],
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#",
       "x-ms-enum": {
-        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1553",
+        "name": "LearnTalentRecruiterSystemConnectRscDataDeletion1579",
         "modelAsString": false,
         "values": [
           {
@@ -556394,7 +556692,7 @@
         ]
       }
     },
-    "LearnTalentRecruiterSystemConnectRscDataDeletionApiRequestHeaders11541": {
+    "LearnTalentRecruiterSystemConnectRscDataDeletionApiRequestHeaders11567": {
       "enum": [
         "Bearer {accessToken}",
         "202603"
@@ -556402,7 +556700,7 @@
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#api-request-headers-1",
       "x-ms-enum": {
-        "name": "LearnTalentRecruiterSystemConnectRscDataDeletionApiRequestHeaders11541",
+        "name": "LearnTalentRecruiterSystemConnectRscDataDeletionApiRequestHeaders11567",
         "modelAsString": false,
         "values": [
           {
@@ -556455,7 +556753,7 @@
         ]
       }
     },
-    "LearnTalentRecruiterSystemConnectRscDataDeletionApiRequestHeaders41545": {
+    "LearnTalentRecruiterSystemConnectRscDataDeletionApiRequestHeaders41571": {
       "enum": [
         "Bearer {token}",
         "Refer to per-version sample requests below."
@@ -556463,7 +556761,7 @@
       "type": "string",
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#api-request-headers-4",
       "x-ms-enum": {
-        "name": "LearnTalentRecruiterSystemConnectRscDataDeletionApiRequestHeaders41545",
+        "name": "LearnTalentRecruiterSystemConnectRscDataDeletionApiRequestHeaders41571",
         "modelAsString": false,
         "values": [
           {
@@ -557996,6 +558294,95 @@
         ]
       }
     },
+    "LearnLearningReferenceLearningclassificationsContentcertificationDisciplines": {
+      "required": [
+        "locale",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "locale": {
+          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
+        },
+        "value": {
+          "type": "string",
+          "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "description": "An array of fields of study associated with the certification content.\n\nDocumented type: LocaleString\n\nRequirement: No"
+    },
+    "LearnLearningReferenceLearningclassificationsContentcertificationMetric": {
+      "required": [
+        "name",
+        "units"
+      ],
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsMetricName"
+        },
+        "units": {
+          "type": "number",
+          "description": "The number of education credit units associated with the certification content.\n\nDocumented type: float\n\nRequirement: Yes"
+        }
+      },
+      "description": "The education credit measurement for the certification content\n\nDocumented type: Metric\n\nRequirement: No"
+    },
+    "LearnLearningReferenceLearningclassificationsLocalestringLocale": {
+      "required": [
+        "language"
+      ],
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string",
+          "description": "If present, an uppercase two-letter country code as defined by ISO-3166.\n\nDocumented type: String\n\nRequirement: No"
+        },
+        "language": {
+          "type": "string",
+          "description": "A lowercase two-letter language code as defined by ISO-639.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "variant": {
+          "type": "string",
+          "description": "If present, a vendor or browser-specific code.\n\nDocumented type: String\n\nRequirement: No"
+        }
+      },
+      "description": "The locale of the localized string.\n\nDocumented type: Locale\n\nRequirement: Yes"
+    },
+    "LearnLearningReferenceLearningclassificationsMetricName": {
+      "required": [
+        "locale",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "locale": {
+          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
+        },
+        "value": {
+          "type": "string",
+          "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "description": "The name of the education credit units associated with the certification content, localized if available.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
+    },
+    "LearnLearningReferenceLearningclassificationsNamedpartyName": {
+      "required": [
+        "locale",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "locale": {
+          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
+        },
+        "value": {
+          "type": "string",
+          "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "description": "The name of a person or organization, localized if available.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
+    },
     "LearnLearningReferenceLearningclassificationsResponseFieldsDetails": {
       "type": "object",
       "properties": {
@@ -558086,6 +558473,18 @@
           }
         ]
       }
+    },
+    "LearnLearningReferenceLearningclassificationsSupplementaldetailValueCertificationDetails": {
+      "type": "object",
+      "properties": {
+        "disciplines": {
+          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsContentcertificationDisciplines"
+        },
+        "metric": {
+          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsContentcertificationMetric"
+        }
+      },
+      "description": "This indicates the education credit measurement for the certification content. It will conly be included if the classification type is \u0027CONTINUING_EDUCATION_UNIT\u0027.\n\nDocumented type: ContentCertification\n\nRequirement: No"
     },
     "LearnMarketingCommunityManagementBoostMemberPostBoostExcludeAnyItem": {
       "type": "object",
@@ -564135,6 +564534,21 @@
         }
       }
     },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesUpdateRequestEnvelopesItem": {
+      "required": [
+        "key",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "key": {
+          "description": "The compound key that identifies the ACL assignee.\n\nDocumented type: EntityAclAssigneeKey\n\nRequirement: Yes"
+        },
+        "value": {
+          "description": "The timestamps for the ACL assignee.\n\nDocumented type: EntityAclAssigneeValue\n\nRequirement: Yes"
+        }
+      }
+    },
     "LearnTalentCrmConnectSyncCrmCandidatePipelineStagesDeleteRequestKeysItem": {
       "required": [
         "externalCandidatePipelineStageId",
@@ -564485,7 +564899,7 @@
       },
       "description": "Instruction message to manage job promotion.\n\nDocumented type: JobPostingStatusDetail\n\nRequirement: Optional"
     },
-    "LearnTalentJobPostingsApiCheckJobPostingStatus1078CompanyDetails": {
+    "LearnTalentJobPostingsApiCheckJobPostingStatus1086CompanyDetails": {
       "required": [
         "companyName"
       ],
@@ -564616,14 +565030,14 @@
         "compensations": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1103CompensationsItem"
+            "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1111CompensationsItem"
           },
           "description": "Compensation detail\n\nDocumented type: Array of compensation\n\nRequirement: Yes"
         }
       },
       "description": "Compensation provided by the job poster.\n\nDocumented type: PosterProvidedCompensation\n\nRequirement: No"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1102Compensation": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1110Compensation": {
       "required": [
         "compensations"
       ],
@@ -564632,14 +565046,14 @@
         "compensations": {
           "type": "array",
           "items": {
-            "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1103CompensationsItem"
+            "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1111CompensationsItem"
           },
           "description": "Compensation detail\n\nDocumented type: Array of compensation\n\nRequirement: Yes"
         }
       },
       "description": "Compensation provided by the job poster.\n\nDocumented type: PosterProvidedCompensation\n\nRequirement: No"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1103CompensationsItem": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1111CompensationsItem": {
       "required": [
         "value",
         "period",
@@ -564648,7 +565062,7 @@
       "type": "object",
       "properties": {
         "amount": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1104Amount"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1112Amount"
         },
         "period": {
           "type": "string",
@@ -564659,11 +565073,11 @@
           "description": "The type of compensation. Valid values are BASE_SALARY and OTHER.\n\nDocumented type: String\n\nRequirement: Yes"
         },
         "value": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1104Value"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1112Value"
         }
       }
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1104Amount": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1112Amount": {
       "required": [
         "currencyCode",
         "amount"
@@ -564681,7 +565095,7 @@
       },
       "description": "The amount of compensation.\n\nDocumented type: MoneyAmount\n\nRequirement: No"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1104Value": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1112Value": {
       "required": [
         "start",
         "end"
@@ -564689,15 +565103,15 @@
       "type": "object",
       "properties": {
         "end": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1106End"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1114End"
         },
         "start": {
-          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1106Start"
+          "$ref": "#/components/schemas/LearnTalentJobPostingsApiJobPostingApiSchema1114Start"
         }
       },
       "description": "The compensation amount, which may be either \u0022range\u0022 or \u0022exactAmount\u0022\n\nDocumented type: MoneyAmountRange\n\nRequirement: Yes"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1106End": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1114End": {
       "required": [
         "currencyCode",
         "amount"
@@ -564715,7 +565129,7 @@
       },
       "description": "Represents the inclusive (less than or equal to) value in which to end the range. This field is optional. An unset field indicates an open range; for example if start is 2 it means everything greater than or equal to 2.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes"
     },
-    "LearnTalentJobPostingsApiJobPostingApiSchema1106Start": {
+    "LearnTalentJobPostingsApiJobPostingApiSchema1114Start": {
       "required": [
         "currencyCode",
         "amount"
@@ -565355,6 +565769,21 @@
         ]
       }
     },
+    "LearnTalentMiddlewarePlatformSyncAclsUpdateRequestEnvelopesItem": {
+      "required": [
+        "key",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "key": {
+          "description": "The compound key that identifies the ACL assignee.\n\nDocumented type: EntityAclAssigneeKey\n\nRequirement: Yes"
+        },
+        "value": {
+          "description": "The timestamps for the ACL assignee.\n\nDocumented type: EntityAclAssigneeValue\n\nRequirement: Yes"
+        }
+      }
+    },
     "LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackBatchdeleteapplicationinterviewfeedbacksresponsebatchdeleteindividualresponseSchemaKey": {
       "required": [
         "externalApplicationId",
@@ -565581,6 +566010,66 @@
         },
         "success": {
           "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncApplicationInterviewFeedbackResponseFields1ResponsesItemSuccess"
+        }
+      }
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesDeleteRequestKeysItem": {
+      "required": [
+        "externalApplicationId",
+        "integrationContext",
+        "externalNoteId"
+      ],
+      "type": "object",
+      "properties": {
+        "externalApplicationId": {
+          "type": "string",
+          "description": "The nonempty identifier of the job application in your ATS. Use at most 50 characters.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalNoteId": {
+          "type": "string",
+          "description": "The nonempty identifier of the note in your ATS. Use at most 50 characters.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "integrationContext": {
+          "type": "string",
+          "description": "The customer organization URN, for example urn:li:organization:1234.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      }
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesEnvelopeKey": {
+      "required": [
+        "externalApplicationId",
+        "integrationContext",
+        "externalNoteId"
+      ],
+      "type": "object",
+      "properties": {
+        "externalApplicationId": {
+          "type": "string",
+          "description": "The nonempty identifier of the job application in your ATS. Use at most 50 characters.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "externalNoteId": {
+          "type": "string",
+          "description": "The nonempty identifier of the note in your ATS. Use at most 50 characters.\n\nDocumented type: String\n\nRequirement: Yes"
+        },
+        "integrationContext": {
+          "type": "string",
+          "description": "The customer organization URN, for example urn:li:organization:1234.\n\nDocumented type: String\n\nRequirement: Yes"
+        }
+      },
+      "description": "The compound key that identifies the note.\n\nDocumented type: ApplicationNoteKey\n\nRequirement: Yes"
+    },
+    "LearnTalentMiddlewarePlatformSyncApplicationNotesUpdateRequestEnvelopesItem": {
+      "required": [
+        "key",
+        "value"
+      ],
+      "type": "object",
+      "properties": {
+        "key": {
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncApplicationNotesEnvelopeKey"
+        },
+        "value": {
+          "description": "The note text, author, and timestamps.\n\nDocumented type: ApplicationNote\n\nRequirement: Yes"
         }
       }
     },
@@ -565813,7 +566302,7 @@
       },
       "description": "The compound key identifying this result.\n\nDocumented type: JobRequisitionStageKey"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1389Compensation": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1413Compensation": {
       "required": [
         "compensations"
       ],
@@ -565833,7 +566322,7 @@
       },
       "description": "Compensation provided for the job requisition.\n\nDocumented type: PosterProvidedCompensation\n\nRequirement: Optional"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1390Compensation": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1414Compensation": {
       "required": [
         "compensations"
       ],
@@ -565853,7 +566342,7 @@
       },
       "description": "Compensation provided for the job requisition.\n\nDocumented type: PosterProvidedCompensation\n\nRequirement: Optional"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1393Value": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1417Value": {
       "required": [
         "start",
         "end"
@@ -565861,15 +566350,15 @@
       "type": "object",
       "properties": {
         "end": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1395End"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1419End"
         },
         "start": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1395Start"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1419Start"
         }
       },
       "description": "The compensation amount, which may be either \u0022range\u0022 or \u0022exactAmount\u0022\n\nDocumented type: MoneyAmountRange\n\nRequirement: Yes"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1395End": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1419End": {
       "required": [
         "currencyCode",
         "amount"
@@ -565887,7 +566376,7 @@
       },
       "description": "Represents the inclusive (less than or equal to) value in which to end the range. This field is optional. An unset field indicates an open range; For example, if end is 5, it means everything less than or equal to 5.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitions1395Start": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitions1419Start": {
       "required": [
         "currencyCode",
         "amount"
@@ -565925,7 +566414,7 @@
       },
       "description": "The compensation details for the job requisition.\n\nDocumented type: PosterProvidedCompensation\n\nRequirement: No"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1378Key": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1402Key": {
       "required": [
         "externalJobRequisitionId",
         "integrationContext"
@@ -565943,7 +566432,7 @@
       },
       "description": "The identifiers described in API request parameters.\n\nDocumented type: Requisition key\n\nRequirement: Yes"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1378Value": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsBatchUpdateRequestFields1402Value": {
       "required": [
         "accessRestricted",
         "title",
@@ -566065,7 +566554,7 @@
       },
       "description": "The requisition fields described in API request body fields.\n\nDocumented type: Job requisition\n\nRequirement: Yes"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1384ExactAmount": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1408ExactAmount": {
       "required": [
         "currencyCode",
         "amount"
@@ -566083,7 +566572,7 @@
       },
       "description": "An exact money amount.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes, unless range is provided"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1384Range": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1408Range": {
       "required": [
         "start",
         "end"
@@ -566091,15 +566580,15 @@
       "type": "object",
       "properties": {
         "end": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1395End"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1419End"
         },
         "start": {
-          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1395Start"
+          "$ref": "#/components/schemas/LearnTalentMiddlewarePlatformSyncJobRequisitions1419Start"
         }
       },
       "description": "A range of money amounts.\n\nDocumented type: MoneyAmountRange\n\nRequirement: Yes, unless exactAmount is provided"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1385End": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1409End": {
       "required": [
         "currencyCode",
         "amount"
@@ -566117,7 +566606,7 @@
       },
       "description": "The maximum amount, included in the range, within a provided value.range object.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes"
     },
-    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1385Start": {
+    "LearnTalentMiddlewarePlatformSyncJobRequisitionsCompensationSchema1409Start": {
       "required": [
         "currencyCode",
         "amount"
@@ -566202,7 +566691,7 @@
         }
       }
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailHistory1436Content": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailHistory1460Content": {
       "type": "object",
       "properties": {
         "body": {
@@ -566257,7 +566746,7 @@
       },
       "description": "The message body. Missing when the message has no body.\n\nDocumented type: AttributedText object\n\nRequirement: Optional"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1446Phone": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1470Phone": {
       "required": [
         "number"
       ],
@@ -566278,7 +566767,7 @@
       },
       "description": "Prospect\u0027s phone number at the time of sharing\n\nDocumented type: phoneNumber\n\nRequirement: No"
     },
-    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1447Phone": {
+    "LearnTalentRecruiterSystemConnectRecruiterProspectInteractionsInmailStubProfiles1471Phone": {
       "required": [
         "number"
       ],
@@ -566476,7 +566965,7 @@
       },
       "description": "The application evaluation information.\n\nDocumented type: ApplicationEvaluation"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1477PreferredCriteriaExplanationsItem": {
+    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1501PreferredCriteriaExplanationsItem": {
       "required": [
         "criteria",
         "criteriaClassification"
@@ -566497,7 +566986,7 @@
         }
       }
     },
-    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1477RequiredCriteriaExplanationsItem": {
+    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1501RequiredCriteriaExplanationsItem": {
       "required": [
         "criteria",
         "criteriaClassification"
@@ -566875,7 +567364,7 @@
       },
       "description": "The requester who initiated the request to export the candidate.\n\nDocumented type: Requester\n\nRequirement: Yes"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1508Candidate": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1532Candidate": {
       "required": [
         "member",
         "firstName",
@@ -566955,7 +567444,7 @@
       },
       "description": "The LinkedIn stub profile of the candidate being exported.\n\nDocumented type: StubProfile\n\nRequirement: Yes"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1508Requester": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1532Requester": {
       "required": [
         "firstName",
         "lastName",
@@ -566978,7 +567467,7 @@
       },
       "description": "The requester who initiated the request to export the candidate.\n\nDocumented type: Requester\n\nRequirement: Yes"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1511Candidate": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1537Candidate": {
       "required": [
         "member",
         "firstName",
@@ -567058,7 +567547,7 @@
       },
       "description": "The LinkedIn stub profile of the candidate being exported.\n\nDocumented type: StubProfile\n\nRequirement: Yes"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1511Requester": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1537Requester": {
       "required": [
         "firstName",
         "lastName",
@@ -567259,7 +567748,7 @@
         }
       }
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileStubprofileFields1515Location": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileStubprofileFields1541Location": {
       "type": "object",
       "properties": {
         "countryCode": {
@@ -567463,6 +567952,14 @@
     "LearnLearningReferenceLearningActivityReportsReferenceLearnerdetailsCustomAttributes": {
       "type": "object",
       "description": "Additional profile attributes provided by the enterprise. This data is generally provided to LinkedIn Learning through a manual or automated user provisioning process during account configuration.\n\nDocumented type: Object\n\nRequirement: No"
+    },
+    "LearnLearningReferenceLearningclassificationsSupplementaldetailValue": {
+      "type": "object",
+      "properties": {
+        "certificationDetails": {
+          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsSupplementaldetailValueCertificationDetails"
+        }
+      }
     },
     "LearnMarketingCommunityManagementBoostBoostAnalyticsResponseBodyFieldsPaging": {
       "type": "object",
@@ -568942,6 +569439,30 @@
         }
       }
     },
+    "LearnTalentCrmConnectSyncCrmAclAssigneesFinderResponsesPaging": {
+      "type": "object",
+      "properties": {
+        "cacheKey": {
+          "type": "string",
+          "description": "Always empty. Ignore it.\n\nDocumented type: String"
+        },
+        "count": {
+          "type": "integer",
+          "description": "The number of values returned on this page, not the page size you requested.\n\nDocumented type: Integer",
+          "format": "int32"
+        },
+        "start": {
+          "type": "integer",
+          "description": "The offset of the first result.\n\nDocumented type: Integer",
+          "format": "int32"
+        },
+        "total": {
+          "type": "integer",
+          "description": "Always 0. Don\u0027t use it to count results.\n\nDocumented type: Integer",
+          "format": "int32"
+        }
+      }
+    },
     "LearnTalentCrmConnectSyncCrmCandidatePipelineStagesResultFieldsSuccess": {
       "type": "object",
       "description": "The empty success acknowledgement. No entity is returned.\n\nDocumented type: Object"
@@ -569097,6 +569618,30 @@
         "client_secret": {
           "type": "string",
           "description": "Client Secret value used during OAuth 2.0 token request flow. May be up to 256 characters in length and contain non-alphanumeric characters.\n\nDocumented type: String"
+        }
+      }
+    },
+    "LearnTalentMiddlewarePlatformSyncAclsFinderResponsesPaging": {
+      "type": "object",
+      "properties": {
+        "cacheKey": {
+          "type": "string",
+          "description": "Always empty. Ignore it.\n\nDocumented type: String"
+        },
+        "count": {
+          "type": "integer",
+          "description": "The number of values returned on this page, not the page size you requested.\n\nDocumented type: Integer",
+          "format": "int32"
+        },
+        "start": {
+          "type": "integer",
+          "description": "The offset of the first result.\n\nDocumented type: Integer",
+          "format": "int32"
+        },
+        "total": {
+          "type": "integer",
+          "description": "Always 0. Don\u0027t use it to count results.\n\nDocumented type: Integer",
+          "format": "int32"
         }
       }
     },
@@ -569279,7 +569824,7 @@
     "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationApplicationEvaluationCustomerConfigurationRequestFieldsEnvelopesItem": {
       "type": "object"
     },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1509TimeRange": {
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1535TimeRange": {
       "type": "object",
       "properties": {
         "end": {
@@ -569291,6 +569836,45 @@
           "type": "integer",
           "description": "Inclusive lower date boundary\n\nDocumented type: Epoch in milliseconds (UTC)\n\nRequirement: Yes",
           "format": "int64"
+        }
+      }
+    },
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidates1536TimeRange": {
+      "type": "object",
+      "properties": {
+        "end": {
+          "type": "integer",
+          "description": "Inclusive upper date boundary\n\nDocumented type: Epoch in milliseconds (UTC)\n\nRequirement: Yes",
+          "format": "int64"
+        },
+        "start": {
+          "type": "integer",
+          "description": "Inclusive lower date boundary\n\nDocumented type: Epoch in milliseconds (UTC)\n\nRequirement: Yes",
+          "format": "int64"
+        }
+      }
+    },
+    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesPurgedCandidatesResponseFieldsPaging": {
+      "type": "object",
+      "properties": {
+        "cacheKey": {
+          "type": "string",
+          "description": "Returned as an empty string. Ignore it.\n\nDocumented type: String"
+        },
+        "count": {
+          "type": "integer",
+          "description": "The number of values returned on this page.\n\nDocumented type: Integer",
+          "format": "int32"
+        },
+        "start": {
+          "type": "integer",
+          "description": "The offset of the first result on this page.\n\nDocumented type: Integer",
+          "format": "int32"
+        },
+        "total": {
+          "type": "integer",
+          "description": "Returned as 0, even when the page contains candidates. Don\u0027t use it to count results.\n\nDocumented type: Integer",
+          "format": "int32"
         }
       }
     },
@@ -569306,21 +569890,6 @@
           "type": "integer",
           "description": "The zero-based record offset, as an unsigned 32-bit integer.\n\nDocumented type: Integer\n\nRequirement: Optional",
           "format": "int32"
-        }
-      }
-    },
-    "LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesQueryParameters2TimeRange": {
-      "type": "object",
-      "properties": {
-        "end": {
-          "type": "integer",
-          "description": "Inclusive upper date boundary\n\nDocumented type: Epoch in milliseconds (UTC)\n\nRequirement: Yes",
-          "format": "int64"
-        },
-        "start": {
-          "type": "integer",
-          "description": "Inclusive lower date boundary\n\nDocumented type: Epoch in milliseconds (UTC)\n\nRequirement: Yes",
-          "format": "int64"
         }
       }
     },
@@ -570490,6 +571059,26 @@
       "description": "Source of the export (Always be \u0022LINKEDIN\u0022).\n\nDocumented type: String\n\nRequirement: Required",
       "x-client-inline-scalar": true
     },
+    "RecruiterSystemConnectVersionedRetrieveEntityAclAssignees200ResponseElementsItemAssignee": {
+      "type": "string",
+      "description": "The person URN for a bound customer user, for example urn:li:person:{person_id}. Use the person URN returned when you bound the user.\n\nDocumented type: String\n\nRequirement: Yes",
+      "x-client-inline-scalar": true
+    },
+    "RecruiterSystemConnectVersionedRetrieveEntityAclAssignees200ResponseElementsItemIntegrationContext": {
+      "type": "string",
+      "description": "The customer organization URN, for example urn:li:organization:1234.\n\nDocumented type: String\n\nRequirement: Yes",
+      "x-client-inline-scalar": true
+    },
+    "RecruiterSystemConnectRetrieveEntityAclAssignees200ResponseElementsItemAssignee": {
+      "type": "string",
+      "description": "The person URN for a bound customer user, for example urn:li:person:{person_id}. Use the person URN returned when you bound the user.\n\nDocumented type: String\n\nRequirement: Yes",
+      "x-client-inline-scalar": true
+    },
+    "RecruiterSystemConnectRetrieveEntityAclAssignees200ResponseElementsItemIntegrationContext": {
+      "type": "string",
+      "description": "The customer organization URN, for example urn:li:organization:1234.\n\nDocumented type: String\n\nRequirement: Yes",
+      "x-client-inline-scalar": true
+    },
     "RecruiterSystemConnectGetPersonIdWith3LeggedOAuthFlowRLiteprofilePermissionDefaultResponseId": {
       "anyOf": [
         {
@@ -570818,33 +571407,6 @@
       "type": "string",
       "x-linkedin-inferred-from-example": true,
       "x-client-inline-scalar": true
-    },
-    "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf1": {
-      "required": [
-        "locale",
-        "value"
-      ],
-      "type": "object",
-      "properties": {
-        "locale": {
-          "$ref": "#/components/schemas/LearnLearningReferenceLearningclassificationsLocalestringLocale"
-        },
-        "value": {
-          "type": "string",
-          "description": "The localized string.\n\nDocumented type: String\n\nRequirement: Yes"
-        }
-      },
-      "description": "The localized name of the skill or category.\n\nDocumented type: LocaleString\n\nRequirement: Yes"
-    },
-    "LearningContentLearningClassificationByLocaleAndType2XxResponseElementsItemNameAnyOf2": {
-      "type": "object",
-      "properties": {
-        "value": {
-          "type": "string",
-          "x-linkedin-inferred-from-example": true
-        }
-      },
-      "x-linkedin-inferred-from-example": true
     },
     "LinkedinLiveEventsUgcPostsCreateRequestResponseContextAnyOf1": {
       "type": "object",
@@ -580403,7 +580965,7 @@
         ]
       }
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1058SourceCategory": {
+    "LearnTalentCrmConnectSyncCrmCandidates1066SourceCategory": {
       "enum": [
         "LINKEDIN",
         "EMAIL",
@@ -580419,7 +580981,7 @@
       "type": "string",
       "description": "Category of the candidate\u0027s source. Must be one of these source category type : LINKEDINEMAILSOCIAL_MEDIAEVENTCAREER_SITEAGENCYREFERRALINTERNALJOB_POSTINGOTHER\n\nDocumented type: Enum\n\nRequirement: Required",
       "x-ms-enum": {
-        "name": "LearnTalentCrmConnectSyncCrmCandidates1058SourceCategory",
+        "name": "LearnTalentCrmConnectSyncCrmCandidates1066SourceCategory",
         "modelAsString": false,
         "values": [
           {
@@ -580465,7 +581027,7 @@
         ]
       }
     },
-    "LearnTalentCrmConnectSyncCrmCandidates1063SourceCategory": {
+    "LearnTalentCrmConnectSyncCrmCandidates1071SourceCategory": {
       "enum": [
         "LINKEDIN",
         "EMAIL",
@@ -580481,7 +581043,7 @@
       "type": "string",
       "description": "Category of the candidate\u0027s source. Must be one of these source category type : LINKEDINEMAILSOCIAL_MEDIAEVENTCAREER_SITEAGENCYREFERRALINTERNALJOB_POSTINGOTHER\n\nDocumented type: Enum\n\nRequirement: Required",
       "x-ms-enum": {
-        "name": "LearnTalentCrmConnectSyncCrmCandidates1063SourceCategory",
+        "name": "LearnTalentCrmConnectSyncCrmCandidates1071SourceCategory",
         "modelAsString": false,
         "values": [
           {
@@ -580710,7 +581272,7 @@
         ]
       }
     },
-    "LearnTalentJobPostingsApiCheckJobPostingStatus1081ErrorType": {
+    "LearnTalentJobPostingsApiCheckJobPostingStatus1089ErrorType": {
       "enum": [
         "CUSTOMER_ERROR",
         "PARTNER_ERROR",
@@ -580719,7 +581281,7 @@
       "type": "string",
       "description": "Error description. Will be one of CUSTOMER_ERRORCustomer inputted data contains errors. PARTNER_ERRORPartner API request contains errors. LINKEDIN_ERRORAn error occurred on LinkedIn.\n\nDocumented type: enum\n\nRequirement: Optional",
       "x-ms-enum": {
-        "name": "LearnTalentJobPostingsApiCheckJobPostingStatus1081ErrorType",
+        "name": "LearnTalentJobPostingsApiCheckJobPostingStatus1089ErrorType",
         "modelAsString": false,
         "values": [
           {
@@ -580764,7 +581326,7 @@
         ]
       }
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1357SourceCategory": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1381SourceCategory": {
       "enum": [
         "LINKEDIN",
         "EMAIL",
@@ -580780,7 +581342,7 @@
       "type": "string",
       "description": "Category of where the candidate originated from. Must be one of these source category type : LINKEDINEMAILSOCIAL_MEDIAEVENTCAREER_SITEAGENCYREFERRALINTERNALJOB_POSTINGOTHER\n\nDocumented type: Enum\n\nRequirement: Required",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformSyncCandidates1357SourceCategory",
+        "name": "LearnTalentMiddlewarePlatformSyncCandidates1381SourceCategory",
         "modelAsString": false,
         "values": [
           {
@@ -580826,7 +581388,7 @@
         ]
       }
     },
-    "LearnTalentMiddlewarePlatformSyncCandidates1361SourceCategory": {
+    "LearnTalentMiddlewarePlatformSyncCandidates1385SourceCategory": {
       "enum": [
         "LINKEDIN",
         "EMAIL",
@@ -580842,7 +581404,7 @@
       "type": "string",
       "description": "Category of where the candidate originated from. Must be one of these source category type : LINKEDINEMAILSOCIAL_MEDIAEVENTCAREER_SITEAGENCYREFERRALINTERNALJOB_POSTINGOTHER\n\nDocumented type: Enum\n\nRequirement: Required",
       "x-ms-enum": {
-        "name": "LearnTalentMiddlewarePlatformSyncCandidates1361SourceCategory",
+        "name": "LearnTalentMiddlewarePlatformSyncCandidates1385SourceCategory",
         "modelAsString": false,
         "values": [
           {
@@ -580950,7 +581512,7 @@
         ]
       }
     },
-    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1477EvaluationClassification": {
+    "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1501EvaluationClassification": {
       "enum": [
         "TOP_FIT",
         "MIGHT_BE_FIT",
@@ -580960,7 +581522,7 @@
       "type": "string",
       "description": "The overall classification of the candidate\u0027s application evaluation. This indicates the fit of the candidate for the role. The value would be any one of the following: TOP_FITMIGHT_BE_FITMIGHT_NOT_BE_FITUNKNOWN\n\nDocumented type: Enum",
       "x-ms-enum": {
-        "name": "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1477EvaluationClassification",
+        "name": "LearnTalentRecruiterSystemConnectRetrieveApplicationEvaluationExportedApplicationEvaluation1501EvaluationClassification",
         "modelAsString": false,
         "values": [
           {

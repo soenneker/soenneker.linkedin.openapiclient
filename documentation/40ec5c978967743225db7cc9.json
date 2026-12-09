@@ -8,6 +8,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/sync-job-application-status-updates",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-history",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/retrieve-crm-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipeline-stages",
@@ -29,7 +30,9 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-companies",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/job-posting-geo-locations",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes",
@@ -44,12 +47,15 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipeline-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/purged-exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
@@ -287,6 +293,27 @@
         ],
         [
           {
+            "Text": "/applicationNotes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Application notes API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Application notes",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-notes?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
             "Text": "/attachments",
             "Links": [],
             "Values": []
@@ -363,6 +390,27 @@
             "Text": "Exported candidates",
             "Links": [
               "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/purgedExportedCandidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Purged exported candidates API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-11\u0026preserve-view=true#retrieving-closed-candidate-profiles"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Purged exported candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/purged-exported-candidates?view=li-lts-2026-11\u0026preserve-view=true"
             ],
             "Values": []
           }
@@ -468,6 +516,27 @@
             "Text": "Integration configurations",
             "Links": [
               "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/entityAclAssignees",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entity ACL assignees API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Entity ACL assignees",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees?view=li-lts-2026-11\u0026preserve-view=true"
             ],
             "Values": []
           }
@@ -658,6 +727,27 @@
         ],
         [
           {
+            "Text": "/purgedExportedCandidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Purged exported candidates API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates?view=li-lts-2026-11\u0026preserve-view=true#retrieving-closed-candidate-profiles"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Purged exported candidates",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/purged-exported-candidates?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
             "Text": "/seatsV2",
             "Links": [],
             "Values": []
@@ -715,6 +805,27 @@
             "Text": "Integration configurations",
             "Links": [
               "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/entityAclAssignees",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entity ACL assignees API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Entity ACL assignees",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees?view=li-lts-2026-11\u0026preserve-view=true"
             ],
             "Values": []
           }

@@ -1,0 +1,426 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/purged-exported-candidates",
+  "Title": "Migrate purged exported candidate calls",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/purged-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate purged exported candidate calls",
+      "Anchor": "migrate-purged-exported-candidate-calls",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, replace your REST.li atsPurgedExportedCandidates requests that use q=criteria with GET /rest/purgedExportedCandidates:findByCriteria in API version 202611. Update the request URL, query parameters, and response parser together.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate purged exported candidate calls",
+      "Anchor": "migrate-purged-exported-candidate-calls",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate purged exported candidate calls",
+      "Anchor": "migrate-purged-exported-candidate-calls",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST framework migration by July 31, 2028. This deadline does not extend API version support; support for the April 2026 version ends in April 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate purged exported candidate calls",
+      "Anchor": "migrate-purged-exported-candidate-calls",
+      "SectionPath": [],
+      "Text": "For the full operation reference, refer to Retrieve closed candidate profiles. Both finders return only candidates exported by the calling application, and both return the same application-scoped Person URN for the same candidate. The REST finder supports One Click Export only.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls, headers, and field changes",
+      "Anchor": "calls-headers-and-field-changes",
+      "SectionPath": [
+        "Calls, headers, and field changes"
+      ],
+      "Text": "The comparison uses REST.li version 202604 and REST version 202611. Both requests use OAuth bearer-token authentication and have no body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls, headers, and field changes",
+      "Anchor": "calls-headers-and-field-changes",
+      "SectionPath": [
+        "Calls, headers, and field changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Item",
+        "REST.li",
+        "REST",
+        "Action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Finder",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/atsPurgedExportedCandidates?q=criteria",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/purgedExportedCandidates:findByCriteria",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove q=criteria; the finder name is part of the REST URL.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Protocol header",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "X-Restli-Protocol-Version: 2.0.0",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not used",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove the header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Time range",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "One timeRange tuple, such as timeRange=(start:1589747047000,end:1592425447000)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Two parameters, timeRange.start and timeRange.end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Split the tuple into two separately URL-encoded parameters. Both remain required, and both bounds remain inclusive. Don\u0027t send a tuple or a JSON object as a REST timeRange value.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Export filter",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "exportType, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "exportType, optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send ONE_CLICK_EXPORT, or omit the parameter to get the same results.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "start, count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.start, paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Rename the query parameters. Flat start and count return 400. If you omit paging.count or set it to 0, LinkedIn uses a default page size.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read candidates from values.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Candidate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements[].candidate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values[].candidate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Keep the Person URN string as returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The page size you requested",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of candidates returned on this page",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t read paging.count as the requested page size.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Other paging metadata",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.start, paging.links",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "paging.start, paging.total, paging.cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stop reading links. Ignore total, which is 0 even when candidates are returned, and cacheKey, which is an empty string.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Empty result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "elements is an empty array",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "values is an empty array",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Treat an empty values array, or a missing values field, as no candidates.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Keep the REST.li tuple delimiters literal",
+      "Anchor": "keep-the-restli-tuple-delimiters-literal",
+      "SectionPath": [
+        "Calls, headers, and field changes",
+        "Keep the REST.li tuple delimiters literal"
+      ],
+      "Text": "While you still call the REST.li finder, send the parentheses, colons, and comma in the timeRange tuple as literal characters, as in the following example. If you percent-encode the whole tuple, the REST.li finder returns 400 with the message Parameter \u0027timeRange\u0027 is invalid. The REST finder has no tuple; URL-encode each REST parameter value separately.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li request",
+      "Anchor": "restli-request",
+      "SectionPath": [
+        "Request examples",
+        "REST.li request"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/atsPurgedExportedCandidates\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202604\u0027 \\\n  --header \u0027X-Restli-Protocol-Version: 2.0.0\u0027 \\\n  --data-urlencode \u0027q=criteria\u0027 \\\n  --data-raw \u0027timeRange=(start:1589747047000,end:1592425447000)\u0027 \\\n  --data-urlencode \u0027start=0\u0027 \\\n  --data-urlencode \u0027count=25\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Request examples",
+        "REST request"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/purgedExportedCandidates:findByCriteria\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027timeRange.start=1589747047000\u0027 \\\n  --data-urlencode \u0027timeRange.end=1592425447000\u0027 \\\n  --data-urlencode \u0027paging.start=0\u0027 \\\n  --data-urlencode \u0027paging.count=25\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response examples",
+      "Anchor": "response-examples",
+      "SectionPath": [
+        "Response examples"
+      ],
+      "Text": "Both requests ask for 25 candidates, and one candidate matches. The REST.li paging.count is the requested page size, 25. The REST paging.count is the number of candidates returned, 1.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li response",
+      "Anchor": "restli-response",
+      "SectionPath": [
+        "Response examples",
+        "REST.li response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 25,\n    \u0022links\u0022: []\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022candidate\u0022: \u0022urn:li:person:{person_id}\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST response",
+      "Anchor": "rest-response",
+      "SectionPath": [
+        "Response examples",
+        "REST response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 0,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022candidate\u0022: \u0022urn:li:person:{person_id}\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update paging",
+      "Anchor": "update-paging",
+      "SectionPath": [
+        "Update paging"
+      ],
+      "Text": "Page through REST results by offset. Start with paging.start=0, and for each next request, add the number of values returned to paging.start. Stop when a page returns no values. Don\u0027t use paging.total or a comparison of paging.count with the page size you requested to detect the last page.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Update error handling",
+      "Anchor": "update-error-handling",
+      "SectionPath": [
+        "Update error handling"
+      ],
+      "Text": "Both finders fail the whole request on an error and don\u0027t return errors for individual candidates. A REST request missing either time bound returns 400 with the message timeRange must have both start and end set. The REST.li message is TimeRange must have both start and end fields set. If you match on error text, update the match or use the HTTP status. For the full list of REST error conditions, quota, and retry guidance, refer to Error conditions and recovery.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migration steps",
+      "Anchor": "migration-steps",
+      "SectionPath": [
+        "Migration steps"
+      ],
+      "Text": "Change the URL, remove q=criteria, and remove the X-Restli-Protocol-Version header.\nSet LinkedIn-Version: 202611, and keep your bearer token.\nSend timeRange.start and timeRange.end as separate query parameters, and rename start and count to paging.start and paging.count.\nRead candidates from values, and keep each Person URN string as returned.\nBase paging on the number of values returned. Don\u0027t use paging.count or paging.total to detect the last page.\nTest populated and empty results, paging to an empty page, and requests missing a time bound, in your integration environment.\nDeploy the updated request and response parser together.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

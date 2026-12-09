@@ -4,7 +4,10 @@
   "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-bind-customer-users",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-acl-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
@@ -14,6 +17,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
@@ -201,6 +205,17 @@
           }
         ]
       ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle Limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle Limits"
+      ],
+      "Text": "Both entity ACL assignee batch actions accept at most 100 entries. A batch with more than 100 entries fails with 400 Bad Request, and LinkedIn processes none of its entries. See Error conditions and recovery.",
+      "Headers": [],
+      "Rows": []
     },
     {
       "Kind": "text",
@@ -864,6 +879,1751 @@
         "Sample Response"
       ],
       "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.\nUpon success, all copies of data will be deleted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Entity ACL Assignees",
+        "Sample Response"
+      ],
+      "Text": "Use /entityAclAssignees to sync ACL assignees from your applicant tracking system (ATS) or candidate relationship management (CRM) system. An ACL assignee associates a customer user with an ACL, so that the user can view records restricted to that ACL.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Entity ACL Assignees",
+        "Sample Response"
+      ],
+      "Text": "Sync an assignee whenever ACL membership changes in your system. When a customer first activates the integration, sync all of their existing ACL memberships.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "To move an existing REST.li integration, review the REST.li to REST migration guide.\nUse a client-credentials token from a developer application configured for Recruiter System Connect (RSC) or CRM Connect.\nComplete ACL setup in the ACL overview for RSC or the CRM ACL overview for CRM Connect. Bind each customer user through Bind Customer Users for RSC or Bind CRM Users for CRM Connect to get the person URN that you send as assignee.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Available to"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Find assignees by ACL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Create or update, find ACL associations by assignee, and delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC and CRM Connect",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "For operations available to both programs, an application configured for either program can call them.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Operations",
+      "Anchor": "operations",
+      "SectionPath": [
+        "Operations"
+      ],
+      "Text": "Create, update, and delete requests are batches of entries. In a create or update request, each envelope (a key and its value) is one entry. In a delete request, each key is one entry. LinkedIn validates each entry separately and returns one result for each entry. Each batch accepts up to 100 entries. An empty batch returns 200 OK with no results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "Provide these headers with every request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The client-credentials token for the customer integration.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type for the JSON body. Required for create, update, and delete requests.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "The following examples address the same ACL assignee. Replace {person_id}, the organization ID, and the ACL identifier with your own values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Create or update ACL assignees",
+      "Anchor": "create-or-update-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Create or update ACL assignees"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/entityAclAssignees:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update ACL assignees",
+      "Anchor": "create-or-update-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Create or update ACL assignees"
+      ],
+      "Text": "Provide envelopes in the request body. Each envelope pairs a key with a value. Refer to update request fields, response handling, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Create or update ACL assignees",
+      "Anchor": "create-or-update-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Create or update ACL assignees"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/entityAclAssignees:batchUpdate\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022assignee\u0022: \u0022urn:li:person:{person_id}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalEntityAclId\u0022: \u0022acl-example\u0022\n      },\n      \u0022value\u0022: {\n        \u0022externalCreatedAt\u0022: \u00221792454400000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221792454400000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update ACL assignees",
+      "Anchor": "create-or-update-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Create or update ACL assignees"
+      ],
+      "Text": "A successful request returns 200 OK with one result for each entry:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Create or update ACL assignees",
+      "Anchor": "create-or-update-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Create or update ACL assignees"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022assignee\u0022: \u0022urn:li:person:{person_id}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalEntityAclId\u0022: \u0022acl-example\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Find assignees by ACL",
+      "Anchor": "find-assignees-by-acl",
+      "SectionPath": [
+        "Operations",
+        "Find assignees by ACL"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/entityAclAssignees:findByAcl",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Find assignees by ACL",
+      "Anchor": "find-assignees-by-acl",
+      "SectionPath": [
+        "Operations",
+        "Find assignees by ACL"
+      ],
+      "Text": "Find the customer users assigned to an ACL. This operation is available to RSC only. Provide the parameters as URL-encoded query parameters. This request has no body. Refer to query parameters, finder responses, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Find assignees by ACL",
+      "Anchor": "find-assignees-by-acl",
+      "SectionPath": [
+        "Operations",
+        "Find assignees by ACL"
+      ],
+      "Text": "curl --get \\\n  \u0027https://api.linkedin.com/rest/entityAclAssignees:findByAcl\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027externalEntityAclId=acl-example\u0027 \\\n  --data-urlencode \u0027integrationContext=urn:li:organization:1234\u0027 \\\n  --data-urlencode \u0027paging.start=0\u0027 \\\n  --data-urlencode \u0027paging.count=10\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Find assignees by ACL",
+      "Anchor": "find-assignees-by-acl",
+      "SectionPath": [
+        "Operations",
+        "Find assignees by ACL"
+      ],
+      "Text": "A successful request returns 200 OK. Find by ACL returns the key fields of each assignee, without timestamps:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Find assignees by ACL",
+      "Anchor": "find-assignees-by-acl",
+      "SectionPath": [
+        "Operations",
+        "Find assignees by ACL"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 0,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022assignee\u0022: \u0022urn:li:person:{person_id}\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022externalEntityAclId\u0022: \u0022acl-example\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Find ACL associations by assignee",
+      "Anchor": "find-acl-associations-by-assignee",
+      "SectionPath": [
+        "Operations",
+        "Find ACL associations by assignee"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/entityAclAssignees:findByCriteria",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Find ACL associations by assignee",
+      "Anchor": "find-acl-associations-by-assignee",
+      "SectionPath": [
+        "Operations",
+        "Find ACL associations by assignee"
+      ],
+      "Text": "Find the ACLs that a customer user is assigned to. Provide the parameters as URL-encoded query parameters. This request has no body. Refer to query parameters, finder responses, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Find ACL associations by assignee",
+      "Anchor": "find-acl-associations-by-assignee",
+      "SectionPath": [
+        "Operations",
+        "Find ACL associations by assignee"
+      ],
+      "Text": "curl --get \\\n  \u0027https://api.linkedin.com/rest/entityAclAssignees:findByCriteria\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027assignee=urn:li:person:{person_id}\u0027 \\\n  --data-urlencode \u0027integrationContext=urn:li:organization:1234\u0027 \\\n  --data-urlencode \u0027paging.start=0\u0027 \\\n  --data-urlencode \u0027paging.count=10\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Find ACL associations by assignee",
+      "Anchor": "find-acl-associations-by-assignee",
+      "SectionPath": [
+        "Operations",
+        "Find ACL associations by assignee"
+      ],
+      "Text": "A successful request returns 200 OK. Find by assignee returns the key fields and timestamps of each ACL association:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Find ACL associations by assignee",
+      "Anchor": "find-acl-associations-by-assignee",
+      "SectionPath": [
+        "Operations",
+        "Find ACL associations by assignee"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 0,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022assignee\u0022: \u0022urn:li:person:{person_id}\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022externalEntityAclId\u0022: \u0022acl-example\u0022,\n      \u0022externalCreatedAt\u0022: \u00221792454400000\u0022,\n      \u0022externalLastModifiedAt\u0022: \u00221792454400000\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete ACL assignees",
+      "Anchor": "delete-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Delete ACL assignees"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/entityAclAssignees:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete ACL assignees",
+      "Anchor": "delete-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Delete ACL assignees"
+      ],
+      "Text": "Provide keys in the request body without entity values. Refer to delete request fields, response handling, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete ACL assignees",
+      "Anchor": "delete-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Delete ACL assignees"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/entityAclAssignees:batchDelete\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022assignee\u0022: \u0022urn:li:person:{person_id}\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022externalEntityAclId\u0022: \u0022acl-example\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete ACL assignees",
+      "Anchor": "delete-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Delete ACL assignees"
+      ],
+      "Text": "A successful request returns 200 OK with one result for each entry:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete ACL assignees",
+      "Anchor": "delete-acl-assignees",
+      "SectionPath": [
+        "Operations",
+        "Delete ACL assignees"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022assignee\u0022: \u0022urn:li:person:{person_id}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalEntityAclId\u0022: \u0022acl-example\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Update request",
+      "Anchor": "update-request",
+      "SectionPath": [
+        "Request fields",
+        "Update request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entries to create or update. Provide up to 100 entries.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Envelope",
+      "Anchor": "envelope",
+      "SectionPath": [
+        "Request fields",
+        "Envelope"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntityAclAssigneeKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key that identifies the ACL assignee.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntityAclAssigneeValue",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The timestamps for the ACL assignee.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete request",
+      "Anchor": "delete-request",
+      "SectionPath": [
+        "Request fields",
+        "Delete request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntityAclAssigneeKey[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The keys to delete. Provide up to 100 keys.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "ACL assignee key",
+      "Anchor": "acl-assignee-key",
+      "SectionPath": [
+        "Request fields",
+        "ACL assignee key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "assignee",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The person URN for a bound customer user, for example urn:li:person:{person_id}. Use the person URN returned when you bound the user.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, for example urn:li:organization:1234.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalEntityAclId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nonempty ACL identifier in your ATS or CRM.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "ACL assignee key",
+      "Anchor": "acl-assignee-key",
+      "SectionPath": [
+        "Request fields",
+        "ACL assignee key"
+      ],
+      "Text": "Don\u0027t send the same key more than once in a batch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "ACL assignee value",
+      "Anchor": "acl-assignee-value",
+      "SectionPath": [
+        "Request fields",
+        "ACL assignee value"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time the assignee was added to the ACL in your system, in milliseconds since the Unix epoch. Send the value as a string of digits, for example \u00221792454400000\u0022.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time the assignee was last modified in your system, in milliseconds since the Unix epoch. Send the value as a string of digits.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "ACL assignee value",
+      "Anchor": "acl-assignee-value",
+      "SectionPath": [
+        "Request fields",
+        "ACL assignee value"
+      ],
+      "Text": "Provide assignee, integrationContext, and externalEntityAclId only in the key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Find by ACL query parameters",
+      "Anchor": "find-by-acl-query-parameters",
+      "SectionPath": [
+        "Request fields",
+        "Find by ACL query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalEntityAclId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nonempty ACL identifier in your ATS.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The zero-based offset of the first result. The default is 0.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The maximum number of results to return. If you omit it or set it to 0, LinkedIn uses a default page size.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Find by assignee query parameters",
+      "Anchor": "find-by-assignee-query-parameters",
+      "SectionPath": [
+        "Request fields",
+        "Find by assignee query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "assignee",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The person URN for a bound customer user.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The zero-based offset of the first result. The default is 0.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The maximum number of results to return. If you omit it or set it to 0, LinkedIn uses a default page size.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch responses",
+      "Anchor": "batch-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Batch responses"
+      ],
+      "Text": "A create, update, or delete response contains one result for each entry you send. Each result contains the entry\u0027s key and either success: {} or error, and doesn\u0027t include the stored entity. A 200 OK response can include entry errors, so check every result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch responses",
+      "Anchor": "batch-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Batch responses"
+      ],
+      "Text": "Results can be in a different order from the request. Match each result to its entry by key:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch responses",
+      "Anchor": "batch-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Batch responses"
+      ],
+      "Text": "Each result\u0027s key contains the key fields you sent.\nIf a key field was missing, it\u0027s also missing from the result\u0027s key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Batch responses",
+      "Anchor": "batch-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Batch responses"
+      ],
+      "Text": "Example response in which the first entry succeeds and the second fails validation:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Batch responses",
+      "Anchor": "batch-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Batch responses"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022assignee\u0022: \u0022urn:li:person:{person_id}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalEntityAclId\u0022: \u0022acl-example\u0022\n      },\n      \u0022success\u0022: {}\n    },\n    {\n      \u0022key\u0022: {\n        \u0022assignee\u0022: \u0022urn:li:member:{member_id}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalEntityAclId\u0022: \u0022acl-example-2\u0022\n      },\n      \u0022error\u0022: {\n        \u0022code\u0022: 3,\n        \u0022message\u0022: \u0022Entry at index 1: assignee is not a valid urn:li:person URN\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch responses",
+      "Anchor": "batch-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Batch responses"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Result[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry results.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntityAclAssigneeKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The key for this result.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An empty object when the entry succeeds. No entity is returned.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntryError",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error, present when success is absent.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error code. 3 means the entry failed validation.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error message. Don\u0027t depend on its exact wording.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder responses",
+      "Anchor": "finder-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Finder responses"
+      ],
+      "Text": "A find response contains the matching ACL assignees in values and the page position in paging.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder responses",
+      "Anchor": "finder-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Finder responses"
+      ],
+      "Text": "When nothing matches, or paging.start is past the last result, values is empty:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Finder responses",
+      "Anchor": "finder-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Finder responses"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 10,\n    \u0022count\u0022: 0,\n    \u0022total\u0022: 0,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: []\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Finder responses",
+      "Anchor": "finder-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Finder responses"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntityAclAssignee[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The matching ACL assignees. Empty when nothing matches.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values[].assignee",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The person URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values[].integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values[].externalEntityAclId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ACL identifier in your ATS or CRM.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values[].externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The creation time in milliseconds since the Unix epoch. Returned by find by assignee only.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values[].externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last-modified time in milliseconds since the Unix epoch. Returned by find by assignee only.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The offset of the first result.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of values returned on this page, not the page size you requested.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always 0. Don\u0027t use it to count results.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Always empty. Ignore it.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Finder responses",
+      "Anchor": "finder-responses",
+      "SectionPath": [
+        "Handle responses",
+        "Finder responses"
+      ],
+      "Text": "To get all results, start with paging.start=0. For each next request, add the number of values returned to paging.start. Stop when a page returns no values. paging.total doesn\u0027t report the number of results, and the response doesn\u0027t include a link to the next page, and results can change between pages if ACL memberships change.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Error conditions and recovery"
+      ],
+      "Text": "An entry error returns 200 OK. Only the affected entry\u0027s result contains an error object, and LinkedIn still processes the other entries. All other errors fail the whole request. A 400 or 401 error applies no entries. Batches aren\u0027t atomic, so after a timeout or a server error, some entries might already be applied. Read the error message to identify the condition.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Error conditions and recovery"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Condition",
+        "Action",
+        "Error message"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "200 OK (entry error, code: 3)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A key field is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n}: {field} is required, where {field} is assignee, integrationContext, or externalEntityAclId",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error, code: 3)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "assignee isn\u0027t a urn:li:person URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n}: assignee is not a valid urn:li:person URN",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error, code: 3)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "assignee isn\u0027t a person URN issued to your application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n}: one or more member references could not be resolved",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error, code: 3)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext doesn\u0027t start with urn:li:organization:.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n}: Unsupported integration context URN format: {value}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error, code: 3)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ID in integrationContext isn\u0027t a number.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n}: Invalid integrationContext URN - organizationId must be a long: {value}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error, code: 3)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalCreatedAt or externalLastModifiedAt is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n}: {field} is required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version header is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A version must be present. Please specify a version by adding the LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request body isn\u0027t valid JSON.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Request body could not be converted to data map",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The batch has more than 100 entries.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Batch size {n} exceeds maximum of 100",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "assignee isn\u0027t a urn:li:person URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Find by assignee",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "assignee is not a valid urn:li:person URN",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext isn\u0027t a valid organization URN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Find by ACL, find by assignee",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unsupported integration context URN format: {value} or Invalid integrationContext URN - organizationId must be a long: {value}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 Unauthorized",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing, expired, or invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty oauth2 access token or Invalid access token",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Safe recovery after a timeout or lost response",
+      "Anchor": "safe-recovery-after-a-timeout-or-lost-response",
+      "SectionPath": [
+        "Error conditions and recovery",
+        "Safe recovery after a timeout or lost response"
+      ],
+      "Text": "Create or update: The action is idempotent by key, and the stored assignee matches the last value you send. If a request times out, resend the same entries. If you\u0027ve since sent a later change for the same assignee, reconcile first instead, so that the resend doesn\u0027t undo the later change.\nDelete: Deleting an assignee that doesn\u0027t exist returns success. If a delete times out, resend the same keys. If you\u0027ve since re-added the same assignee, reconcile first instead, so that the resend doesn\u0027t remove it.\nReconcile when unsure: Find the current ACL associations with a finder available to your program, and resend only the entries that still need the change.\nEntry errors: Correct the entry and resend only that entry. LinkedIn already processed the other entries in the batch.\nServer errors: Retry with exponential backoff. Don\u0027t retry 400 or 401 errors until you correct the request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity ACLs",
+      "Anchor": "entity-acls",
+      "SectionPath": [
+        "Entity ACLs"
+      ],
+      "Text": "Entity ACL operations (entityAcls) aren\u0027t part of the 202611 REST API. Continue to call them through REST.li, using the latest version that includes them. The following sections describe those operations.",
       "Headers": [],
       "Rows": []
     },
@@ -1880,7 +3640,7 @@
     {
       "Kind": "text",
       "Section": "Create or update entity ACL assignees",
-      "Anchor": "create-or-update-entity-acl-assignees-1",
+      "Anchor": "",
       "SectionPath": [
         "Create or update entity ACL assignees"
       ],
@@ -1891,7 +3651,7 @@
     {
       "Kind": "code",
       "Section": "Create or update entity ACL assignees",
-      "Anchor": "create-or-update-entity-acl-assignees-1",
+      "Anchor": "",
       "SectionPath": [
         "Create or update entity ACL assignees"
       ],
@@ -1902,7 +3662,7 @@
     {
       "Kind": "text",
       "Section": "Create or update entity ACL assignees",
-      "Anchor": "create-or-update-entity-acl-assignees-1",
+      "Anchor": "",
       "SectionPath": [
         "Create or update entity ACL assignees"
       ],
@@ -1913,7 +3673,7 @@
     {
       "Kind": "table",
       "Section": "Request parameters",
-      "Anchor": "request-parameters-3",
+      "Anchor": "",
       "SectionPath": [
         "Create or update entity ACL assignees",
         "Request parameters"
@@ -1999,7 +3759,7 @@
     {
       "Kind": "text",
       "Section": "Request body fields",
-      "Anchor": "request-body-fields-2",
+      "Anchor": "",
       "SectionPath": [
         "Create or update entity ACL assignees",
         "Request body fields"
@@ -2011,7 +3771,7 @@
     {
       "Kind": "table",
       "Section": "Request body fields",
-      "Anchor": "request-body-fields-2",
+      "Anchor": "",
       "SectionPath": [
         "Create or update entity ACL assignees",
         "Request body fields"
@@ -2139,7 +3899,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-1",
+      "Anchor": "",
       "SectionPath": [
         "Create or update entity ACL assignees",
         "Sample request (with query tunneling)"
@@ -2151,7 +3911,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-8",
+      "Anchor": "",
       "SectionPath": [
         "Create or update entity ACL assignees",
         "Sample request (without query tunneling)"
@@ -2163,7 +3923,7 @@
     {
       "Kind": "code",
       "Section": "Sample response",
-      "Anchor": "sample-response-7",
+      "Anchor": "",
       "SectionPath": [
         "Create or update entity ACL assignees",
         "Sample response"
@@ -2175,7 +3935,7 @@
     {
       "Kind": "text",
       "Section": "Retrieve entity ACL assignees",
-      "Anchor": "retrieve-entity-acl-assignees-1",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees"
       ],
@@ -2186,7 +3946,7 @@
     {
       "Kind": "code",
       "Section": "Retrieve entity ACL assignees",
-      "Anchor": "retrieve-entity-acl-assignees-1",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees"
       ],
@@ -2197,7 +3957,7 @@
     {
       "Kind": "table",
       "Section": "Request parameters",
-      "Anchor": "request-parameters-4",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees",
         "Request parameters"
@@ -2305,7 +4065,7 @@
     {
       "Kind": "text",
       "Section": "Response fields",
-      "Anchor": "response-fields-1",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees",
         "Response fields"
@@ -2317,7 +4077,7 @@
     {
       "Kind": "table",
       "Section": "Response fields",
-      "Anchor": "response-fields-1",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees",
         "Response fields"
@@ -2445,7 +4205,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-9",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees",
         "Sample request (without query tunneling)"
@@ -2457,7 +4217,7 @@
     {
       "Kind": "code",
       "Section": "Sample response",
-      "Anchor": "sample-response-8",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees",
         "Sample response"
@@ -2469,7 +4229,7 @@
     {
       "Kind": "text",
       "Section": "Retrieve entity ACL assignees by ACL",
-      "Anchor": "retrieve-entity-acl-assignees-by-acl",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees by ACL"
       ],
@@ -2480,7 +4240,7 @@
     {
       "Kind": "code",
       "Section": "Retrieve entity ACL assignees by ACL",
-      "Anchor": "retrieve-entity-acl-assignees-by-acl",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees by ACL"
       ],
@@ -2491,7 +4251,7 @@
     {
       "Kind": "table",
       "Section": "Request parameters",
-      "Anchor": "request-parameters-5",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees by ACL",
         "Request parameters"
@@ -2597,7 +4357,7 @@
     {
       "Kind": "text",
       "Section": "Response fields",
-      "Anchor": "response-fields-2",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees by ACL",
         "Response fields"
@@ -2609,7 +4369,7 @@
     {
       "Kind": "table",
       "Section": "Response fields",
-      "Anchor": "response-fields-2",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees by ACL",
         "Response fields"
@@ -2737,7 +4497,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-10",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees by ACL",
         "Sample request (without query tunneling)"
@@ -2749,7 +4509,7 @@
     {
       "Kind": "code",
       "Section": "Sample response",
-      "Anchor": "sample-response-9",
+      "Anchor": "",
       "SectionPath": [
         "Retrieve entity ACL assignees by ACL",
         "Sample response"
@@ -2761,7 +4521,7 @@
     {
       "Kind": "code",
       "Section": "Delete entity ACL assignees",
-      "Anchor": "delete-entity-acl-assignees-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete entity ACL assignees"
       ],
@@ -2772,7 +4532,7 @@
     {
       "Kind": "text",
       "Section": "Delete entity ACL assignees",
-      "Anchor": "delete-entity-acl-assignees-1",
+      "Anchor": "",
       "SectionPath": [
         "Delete entity ACL assignees"
       ],
@@ -2783,7 +4543,7 @@
     {
       "Kind": "table",
       "Section": "Request parameters",
-      "Anchor": "request-parameters-6",
+      "Anchor": "",
       "SectionPath": [
         "Delete entity ACL assignees",
         "Request parameters"
@@ -2867,7 +4627,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-11",
+      "Anchor": "",
       "SectionPath": [
         "Delete entity ACL assignees",
         "Sample request (without query tunneling)"
@@ -2879,7 +4639,7 @@
     {
       "Kind": "code",
       "Section": "Sample response",
-      "Anchor": "sample-response-10",
+      "Anchor": "",
       "SectionPath": [
         "Delete entity ACL assignees",
         "Sample response"
@@ -2891,7 +4651,7 @@
     {
       "Kind": "text",
       "Section": "Sample response",
-      "Anchor": "sample-response-10",
+      "Anchor": "",
       "SectionPath": [
         "Delete entity ACL assignees",
         "Sample response"
@@ -2903,7 +4663,7 @@
     {
       "Kind": "text",
       "Section": "Sample response",
-      "Anchor": "sample-response-10",
+      "Anchor": "",
       "SectionPath": [
         "Delete entity ACL assignees",
         "Sample response"

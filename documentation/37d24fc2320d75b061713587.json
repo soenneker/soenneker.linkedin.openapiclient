@@ -4,9 +4,9 @@
   "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages",
@@ -16,6 +16,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
@@ -64,7 +65,7 @@
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -97,7 +98,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -108,7 +109,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -119,7 +120,7 @@
     {
       "Kind": "text",
       "Section": "Create and Update Application Notes",
-      "Anchor": "create-and-update-application-notes",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes"
       ],
@@ -130,7 +131,7 @@
     {
       "Kind": "code",
       "Section": "Create and Update Application Notes",
-      "Anchor": "create-and-update-application-notes",
+      "Anchor": "",
       "SectionPath": [
         "Create and Update Application Notes"
       ],
@@ -406,19 +407,7 @@
         "Delete Application Notes",
         "API Details"
       ],
-      "Text": "Use the following endpoint to create and update application notes:",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
-      "Section": "API Details",
-      "Anchor": "",
-      "SectionPath": [
-        "Delete Application Notes",
-        "API Details"
-      ],
-      "Text": "PUT https://api.linkedin.com/rest/applicationNotes",
+      "Text": "Use /applicationNotes to sync application notes from your applicant tracking system (ATS). An application note is free-text that a user in your ATS wrote about a job application.",
       "Headers": [],
       "Rows": []
     },
@@ -430,6 +419,1306 @@
         "Delete Application Notes",
         "API Details"
       ],
+      "Text": "Sync a note whenever it\u0027s created, updated, or deleted in your ATS.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "To move an existing REST.li integration, review the REST.li to REST migration guide.\nUse a client-credentials token from a developer application configured for Recruiter System Connect (RSC).\nSync the job application that a note belongs to with the Applications API. Use the same externalApplicationId for its notes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits-1",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests per day (UTC)",
+        "Records per minute"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "rest/applicationNotes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "1,000,000",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "N/A",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Operations",
+      "Anchor": "operations",
+      "SectionPath": [
+        "Operations"
+      ],
+      "Text": "Create, update, and delete requests are batches of entries. In a create or update request, each envelope (a key and its value) is one entry. In a delete request, each key is one entry. LinkedIn validates each entry and returns a result for each entry. Each batch accepts up to 100 entries. An empty batch returns 200 OK with no results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "Provide these headers with every request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The client-credentials token for the customer integration.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The media type for the JSON body.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Operations",
+        "Request headers"
+      ],
+      "Text": "The following examples address the same note. Replace the application ID, organization ID, and note ID with your own values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Create or update application notes",
+      "Anchor": "create-or-update-application-notes",
+      "SectionPath": [
+        "Operations",
+        "Create or update application notes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/applicationNotes:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update application notes",
+      "Anchor": "create-or-update-application-notes",
+      "SectionPath": [
+        "Operations",
+        "Create or update application notes"
+      ],
+      "Text": "Provide envelopes in the request body. Each envelope pairs a key with a value. If a note with the same key exists, the request replaces it. Refer to update request fields, response handling, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Create or update application notes",
+      "Anchor": "create-or-update-application-notes",
+      "SectionPath": [
+        "Operations",
+        "Create or update application notes"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/applicationNotes:batchUpdate\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalNoteId\u0022: \u0022note-456\u0022\n      },\n      \u0022value\u0022: {\n        \u0022note\u0022: \u0022Interview scheduled for next week.\u0022,\n        \u0022author\u0022: {\n          \u0022firstName\u0022: \u0022Jane\u0022,\n          \u0022lastName\u0022: \u0022Doe\u0022\n        },\n        \u0022externalCreatedAt\u0022: \u00221792454400000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221792454400000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Create or update application notes",
+      "Anchor": "create-or-update-application-notes",
+      "SectionPath": [
+        "Operations",
+        "Create or update application notes"
+      ],
+      "Text": "A successful request returns 200 OK with one result for each entry:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Create or update application notes",
+      "Anchor": "create-or-update-application-notes",
+      "SectionPath": [
+        "Operations",
+        "Create or update application notes"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalNoteId\u0022: \u0022note-456\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete application notes",
+      "Anchor": "delete-application-notes-1",
+      "SectionPath": [
+        "Operations",
+        "Delete application notes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/applicationNotes:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete application notes",
+      "Anchor": "delete-application-notes-1",
+      "SectionPath": [
+        "Operations",
+        "Delete application notes"
+      ],
+      "Text": "Provide the keys of the notes to delete in keys. Deleting a note that doesn\u0027t exist returns success. When you delete a job application with the Applications API, LinkedIn also deletes its notes. Refer to delete request fields, response handling, and error handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete application notes",
+      "Anchor": "delete-application-notes-1",
+      "SectionPath": [
+        "Operations",
+        "Delete application notes"
+      ],
+      "Text": "curl --request POST \\\n  \u0027https://api.linkedin.com/rest/applicationNotes:batchDelete\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --header \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalApplicationId\u0022: \u0022application-123\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022externalNoteId\u0022: \u0022note-456\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete application notes",
+      "Anchor": "delete-application-notes-1",
+      "SectionPath": [
+        "Operations",
+        "Delete application notes"
+      ],
+      "Text": "A successful request returns 200 OK with one result for each entry:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete application notes",
+      "Anchor": "delete-application-notes-1",
+      "SectionPath": [
+        "Operations",
+        "Delete application notes"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalNoteId\u0022: \u0022note-456\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Update request",
+      "Anchor": "update-request",
+      "SectionPath": [
+        "Request fields",
+        "Update request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Envelope[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entries to create or update. Provide up to 100 entries. If you omit envelopes or send null or an empty array, LinkedIn returns 200 OK with no results. null items are ignored and get no result.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Envelope",
+      "Anchor": "envelope",
+      "SectionPath": [
+        "Request fields",
+        "Envelope"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationNoteKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The compound key that identifies the note.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationNote",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The note text, author, and timestamps.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Delete request",
+      "Anchor": "delete-request",
+      "SectionPath": [
+        "Request fields",
+        "Delete request"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationNoteKey[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The keys to delete. Provide up to 100 keys. If you omit keys or send null or an empty array, LinkedIn returns 200 OK with no results. null items are ignored and get no result.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Application note key",
+      "Anchor": "application-note-key",
+      "SectionPath": [
+        "Request fields",
+        "Application note key"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nonempty identifier of the job application in your ATS. Use at most 50 characters.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, for example urn:li:organization:1234.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The nonempty identifier of the note in your ATS. Use at most 50 characters.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Application note key",
+      "Anchor": "application-note-key",
+      "SectionPath": [
+        "Request fields",
+        "Application note key"
+      ],
+      "Text": "LinkedIn derives the data provider from your access token, so notes that another developer application writes with the same key are separate notes. The same externalNoteId under different externalApplicationId values identifies different notes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application note key",
+      "Anchor": "application-note-key",
+      "SectionPath": [
+        "Request fields",
+        "Application note key"
+      ],
+      "Text": "Don\u0027t send the same key more than once in a batch. If you do, LinkedIn returns one success result for that key and stores the last valid value. A duplicate that fails validation also gets its own error result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application note key",
+      "Anchor": "application-note-key",
+      "SectionPath": [
+        "Request fields",
+        "Application note key"
+      ],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application note key",
+      "Anchor": "application-note-key",
+      "SectionPath": [
+        "Request fields",
+        "Application note key"
+      ],
+      "Text": "If an identifier is longer than 50 characters, LinkedIn returns success and doesn\u0027t store the note.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Application note value",
+      "Anchor": "application-note-value",
+      "SectionPath": [
+        "Request fields",
+        "Application note value"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "note",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The note text. Unicode text is supported, and notes of 4,096 characters are stored. Send \u0022\u0022 to clear the saved text.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "author",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The person who wrote the note.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time the note was created in your ATS, in milliseconds since the Unix epoch. Send the value as a string of digits, for example \u00221792454400000\u0022.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time the note was last modified in your ATS, in milliseconds since the Unix epoch. Send the value as a string of digits.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Application note value",
+      "Anchor": "application-note-value",
+      "SectionPath": [
+        "Request fields",
+        "Application note value"
+      ],
+      "Text": "Provide externalApplicationId, integrationContext, and externalNoteId only in the key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Application note value",
+      "Anchor": "application-note-value",
+      "SectionPath": [
+        "Request fields",
+        "Application note value"
+      ],
+      "Text": "Each timestamp must be a positive integer no greater than 9223372036854775807. A negative, fractional, or non-numeric value fails the whole request. A value of 0, or a value from 9223372036854775808 through 18446744073709551615, returns success and LinkedIn doesn\u0027t store the note.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Actor",
+      "Anchor": "actor",
+      "SectionPath": [
+        "Request fields",
+        "Actor"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The author\u0027s first name.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The author\u0027s last name.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle responses",
+      "Anchor": "handle-responses",
+      "SectionPath": [
+        "Handle responses"
+      ],
+      "Text": "A create, update, or delete response contains one result for each entry. Each result contains key and either success: {} or error. A 200 OK response can include entry errors, so check every result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle responses",
+      "Anchor": "handle-responses",
+      "SectionPath": [
+        "Handle responses"
+      ],
+      "Text": "Results can be in a different order from the request. Match each result to its entry by key. For an entry error, key is the key as you sent it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle responses",
+      "Anchor": "handle-responses",
+      "SectionPath": [
+        "Handle responses"
+      ],
+      "Text": "Example response in which the first entry succeeds and the second entry omits externalCreatedAt:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Handle responses",
+      "Anchor": "handle-responses",
+      "SectionPath": [
+        "Handle responses"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalNoteId\u0022: \u0022note-456\u0022\n      },\n      \u0022success\u0022: {}\n    },\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalNoteId\u0022: \u0022note-789\u0022\n      },\n      \u0022error\u0022: {\n        \u0022code\u0022: 3,\n        \u0022message\u0022: \u0022Entry at index 1 (externalApplicationId=\\\u0022application-123\\\u0022, externalNoteId=\\\u0022note-789\\\u0022): externalCreatedAt is required\u0022\n      }\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Handle responses",
+      "Anchor": "handle-responses",
+      "SectionPath": [
+        "Handle responses"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Result[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry results. Empty when the request has no entries.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ApplicationNoteKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The key for this result.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An empty object when the entry succeeds.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntryError",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error, present when success is absent.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entry error code. 3 means the entry failed validation.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "responses[].error.message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error message. Don\u0027t depend on its exact wording.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Error conditions and recovery"
+      ],
+      "Text": "An entry error returns 200 OK. Only the affected entry\u0027s result contains an error object, and LinkedIn still processes the other entries. All other errors fail the whole request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Error conditions and recovery"
+      ],
+      "Text": "LinkedIn processes a batch in groups, one for each externalApplicationId. Batches aren\u0027t atomic. If a 400 error is caused by one application\u0027s notes, LinkedIn still saves the valid notes for other applications in the same request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Error conditions and recovery"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Condition",
+        "Action",
+        "Error message"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "200 OK (entry error, code: 3)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value is missing or null, or externalCreatedAt is missing or null.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n} (externalApplicationId=\u0022{id}\u0022, externalNoteId=\u0022{id}\u0022): externalCreatedAt is required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "200 OK (entry error, code: 3)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalLastModifiedAt is missing or null.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n} (externalApplicationId=\u0022{id}\u0022, externalNoteId=\u0022{id}\u0022): externalLastModifiedAt is required",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version header is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A version must be present. Please specify a version by adding the LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request body is null.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Request body could not be converted to data map",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The batch has more than 100 entries.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Batch size {n} exceeds maximum of 100",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key or integrationContext is missing or null.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Unable to create urn from string:",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "integrationContext is empty or doesn\u0027t start with urn:li:organization:.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update, delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entry at index {n} (externalApplicationId=\u0022{id}\u0022, externalNoteId=\u0022{id}\u0022): Unsupported integration context URN format: {value}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalApplicationId is missing, null, or empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key atsJobApplicationId value should not be empty.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalNoteId is missing, null, or empty.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Note Id cannot be empty.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A timestamp is negative, fractional, non-numeric, or greater than 18446744073709551615.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bad Request",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "note is missing or null.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Begins with Error: note is a required field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "author is provided without firstName.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Begins with Error: The author\u0027s firstName is a required field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 Unauthorized",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing or invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "All actions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty oauth2 access token or Invalid access token",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Safe recovery after a timeout or lost response",
+      "Anchor": "safe-recovery-after-a-timeout-or-lost-response",
+      "SectionPath": [
+        "Error conditions and recovery",
+        "Safe recovery after a timeout or lost response"
+      ],
+      "Text": "Create or update: The action is idempotent by key, and the stored note matches the last value you send. If a request times out, resend the same entries. If you\u0027ve since sent a later change for the same note, resend that later change instead, so that the resend doesn\u0027t undo it.\nDelete: Deleting a note that doesn\u0027t exist returns success. If a delete times out, resend the same keys. If you\u0027ve since re-created the same note, don\u0027t resend the delete.\nEntry errors: Correct the entry and resend only that entry. LinkedIn already processed the other entries in the batch.\n400 errors: Correct the request, then resend the whole batch with the same checks as for a timeout: if you\u0027ve since sent a later change for a note, send that change, and if you\u0027ve since re-created a note, don\u0027t resend its delete.\n401 errors: Get a new access token, then resend the request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Safe recovery after a timeout or lost response",
+      "Anchor": "safe-recovery-after-a-timeout-or-lost-response",
+      "SectionPath": [
+        "Error conditions and recovery",
+        "Safe recovery after a timeout or lost response"
+      ],
+      "Text": "Use the following endpoint to create and update application notes:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Safe recovery after a timeout or lost response",
+      "Anchor": "safe-recovery-after-a-timeout-or-lost-response",
+      "SectionPath": [
+        "Error conditions and recovery",
+        "Safe recovery after a timeout or lost response"
+      ],
+      "Text": "PUT https://api.linkedin.com/rest/applicationNotes",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Safe recovery after a timeout or lost response",
+      "Anchor": "safe-recovery-after-a-timeout-or-lost-response",
+      "SectionPath": [
+        "Error conditions and recovery",
+        "Safe recovery after a timeout or lost response"
+      ],
       "Text": "Include the LinkedIn-Version header when calling this endpoint.",
       "Headers": [],
       "Rows": []
@@ -437,9 +1726,9 @@
     {
       "Kind": "table",
       "Section": "API Request Parameter",
-      "Anchor": "api-request-parameter",
+      "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "API Request Parameter"
       ],
       "Text": "",
@@ -521,9 +1810,9 @@
     {
       "Kind": "table",
       "Section": "Request Body Fields",
-      "Anchor": "request-body-fields-1",
+      "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Request Body Fields"
       ],
       "Text": "",
@@ -629,9 +1918,9 @@
     {
       "Kind": "table",
       "Section": "Actor Schema",
-      "Anchor": "actor-schema-1",
+      "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Actor Schema"
       ],
       "Text": "",
@@ -693,7 +1982,7 @@
       "Section": "Sample Request (with query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Sample Request (with query tunneling)"
       ],
       "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationNotes\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202512\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn:li:organization:12345\u0026ids[0].externalNoteId=note_20251219_0002\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022externalJobApplicationId=app_2025219_0001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022John\u0022,\n                \u0022lastName\u0022: \u0022Doe\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1767735410000,\n            \u0022externalCreatedAt\u0022:1767735410000\n    }\n  }\n}\n--xyz--\u0027",
@@ -705,7 +1994,7 @@
       "Section": "Sample Request (without query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/applicationNotes?ids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202512\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {\n    \u0022externalJobApplicationId=app_2025219_0001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022John\u0022,\n                \u0022lastName\u0022: \u0022Doe\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1766187260000,\n            \u0022externalCreatedAt\u0022:1766187260000\n\n    }\n  }\n}\u0027",
@@ -717,7 +2006,7 @@
       "Section": "Sample Request (with query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Sample Request (with query tunneling)"
       ],
       "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationNotes\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202602\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn:li:organization:12345\u0026ids[0].externalNoteId=note_20251219_0002\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022externalJobApplicationId=app_2025219_0001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022John\u0022,\n                \u0022lastName\u0022: \u0022Doe\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1767735410000,\n            \u0022externalCreatedAt\u0022:1767735410000\n    }\n  }\n}\n--xyz--\u0027",
@@ -729,7 +2018,7 @@
       "Section": "Sample Request (without query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/applicationNotes?ids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202602\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {\n    \u0022externalJobApplicationId=app_2025219_0001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022John\u0022,\n                \u0022lastName\u0022: \u0022Doe\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1766187260000,\n            \u0022externalCreatedAt\u0022:1766187260000\n\n    }\n  }\n}\u0027",
@@ -741,7 +2030,7 @@
       "Section": "Sample Request (with query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Sample Request (with query tunneling)"
       ],
       "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationNotes\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202603\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn:li:organization:12345\u0026ids[0].externalNoteId=note_20251219_0002\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022externalJobApplicationId=app_2025219_0001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022John\u0022,\n                \u0022lastName\u0022: \u0022Doe\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1767735410000,\n            \u0022externalCreatedAt\u0022:1767735410000\n    }\n  }\n}\n--xyz--\u0027",
@@ -753,7 +2042,7 @@
       "Section": "Sample Request (without query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/applicationNotes?ids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202603\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {\n    \u0022externalJobApplicationId=app_2025219_0001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022John\u0022,\n                \u0022lastName\u0022: \u0022Doe\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1766187260000,\n            \u0022externalCreatedAt\u0022:1766187260000\n\n    }\n  }\n}\u0027",
@@ -763,9 +2052,9 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-3",
+      "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Sample Request (with query tunneling)"
       ],
       "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationNotes\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn:li:organization:12345\u0026ids[0].externalNoteId=note_20251219_0002\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022externalJobApplicationId=app_2025219_0001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022Angela\u0022,\n                \u0022lastName\u0022: \u0022Smith\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1767735410000,\n            \u0022externalCreatedAt\u0022:1767735410000\n    }\n  }\n}\n--xyz--\u0027",
@@ -775,9 +2064,9 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-3",
+      "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/applicationNotes?ids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {\n    \u0022externalJobApplicationId=app_2025219_0001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022John\u0022,\n                \u0022lastName\u0022: \u0022Doe\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1766187260000,\n            \u0022externalCreatedAt\u0022:1766187260000\n\n    }\n  }\n}\u0027",
@@ -787,9 +2076,9 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-1",
+      "Anchor": "",
       "SectionPath": [
-        "Delete Application Notes",
+        "Error conditions and recovery",
         "Sample Response"
       ],
       "Text": "{\n  \u0022results\u0022: {\n    \u0022externalJobApplicationId=app_20251219_0001\u0026externalNoteId=note_20251219_0002\u0026integrationContext=urn%3Ali%3Aorganization%3A12345\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
@@ -871,7 +2160,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-7",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (with query tunneling)"
@@ -883,7 +2172,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-7",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (without query tunneling)"
@@ -895,7 +2184,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-2",
+      "Anchor": "",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Response"

@@ -1,0 +1,1295 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
+  "Title": "Migrate entity ACL assignees from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-acl-assignees",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/purged-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate entity ACL assignees from REST.li to REST",
+      "Anchor": "migrate-entity-acl-assignees-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, migrate your entityAclAssignees integration from REST.li to REST for API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate entity ACL assignees from REST.li to REST",
+      "Anchor": "migrate-entity-acl-assignees-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "For operation-specific permissions, user binding, and request and response definitions, refer to the entity ACL assignee reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate entity ACL assignees from REST.li to REST",
+      "Anchor": "migrate-entity-acl-assignees-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate entity ACL assignees from REST.li to REST",
+      "Anchor": "migrate-entity-acl-assignees-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028. This deadline does not extend API-version support.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Migrate the routes, batch bodies, finder queries, and response parser together.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "PUT /rest/entityAclAssignees",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/entityAclAssignees:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "DELETE /rest/entityAclAssignees",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/entityAclAssignees:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "GET /rest/entityAclAssignees?q=acl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/entityAclAssignees:findByAcl",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "GET /rest/entityAclAssignees?q=criteria",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "GET /rest/entityAclAssignees:findByCriteria",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Send LinkedIn-Version: 202611, and don\u0027t send X-Restli-Protocol-Version. REST.li retains its existing routes and versions. Both interfaces use the same associations under the same calling application; choose a version per request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "For batch writes, move compound keys and values into the operation\u0027s JSON body. For finders, use query parameters without a request body. Returned entities and paging metadata are not write acknowledgements.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "The 202604 references show the ACL identifier differently. The RSC reference uses externalEntityAclId. The CRM Connect reference uses entityAclId and includes dataProvider=ATS in the key and the criteria finder. In 202611, both programs send the ACL identifier as externalEntityAclId and don\u0027t send dataProvider. LinkedIn derives the provider from your authenticated application. Existing associations carry over without re-keying.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare requests",
+      "Anchor": "compare-requests",
+      "SectionPath": [
+        "Compare requests"
+      ],
+      "Text": "Replace the placeholders with your own values. Batch update provides identifiers in key and timestamps in value; batch delete provides identifiers in keys. Both batch responses use responses entries that contain a key and either success or error. A success marker does not return the entity. Match results by key; see batch responses.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/entityAclAssignees:batchUpdate",
+      "Anchor": "post-restentityaclassigneesbatchupdate",
+      "SectionPath": [
+        "Compare requests",
+        "POST /rest/entityAclAssignees:batchUpdate"
+      ],
+      "Text": "REST.li: PUT /rest/entityAclAssignees. Refer to the April RSC reference or CRM Connect reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/entityAclAssignees:batchUpdate",
+      "Anchor": "post-restentityaclassigneesbatchupdate",
+      "SectionPath": [
+        "Compare requests",
+        "POST /rest/entityAclAssignees:batchUpdate"
+      ],
+      "Text": "REST: send a JSON request object containing envelopes, each with a key and value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Compare requests",
+        "POST /rest/entityAclAssignees:batchUpdate",
+        "REST request"
+      ],
+      "Text": "This request creates or updates one association. Provide the person, organization, and ACL identifier in the key, and both timestamps as JSON strings in the value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request",
+      "SectionPath": [
+        "Compare requests",
+        "POST /rest/entityAclAssignees:batchUpdate",
+        "REST request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/entityAclAssignees:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022assignee\u0022: \u0022urn:li:person:{person_id}\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalEntityAclId\u0022: \u0022acl-example\u0022\n      },\n      \u0022value\u0022: {\n        \u0022externalCreatedAt\u0022: \u00221792454400000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221792454400000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/entityAclAssignees:batchDelete",
+      "Anchor": "post-restentityaclassigneesbatchdelete",
+      "SectionPath": [
+        "Compare requests",
+        "POST /rest/entityAclAssignees:batchDelete"
+      ],
+      "Text": "REST.li: DELETE /rest/entityAclAssignees. Refer to the April RSC reference or CRM Connect reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "POST /rest/entityAclAssignees:batchDelete",
+      "Anchor": "post-restentityaclassigneesbatchdelete",
+      "SectionPath": [
+        "Compare requests",
+        "POST /rest/entityAclAssignees:batchDelete"
+      ],
+      "Text": "REST: send a JSON request object containing keys.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST request",
+      "Anchor": "rest-request-1",
+      "SectionPath": [
+        "Compare requests",
+        "POST /rest/entityAclAssignees:batchDelete",
+        "REST request"
+      ],
+      "Text": "This request deletes the association identified by the person, owning organization, and access control group. It has no timestamp fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request-1",
+      "SectionPath": [
+        "Compare requests",
+        "POST /rest/entityAclAssignees:batchDelete",
+        "REST request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/entityAclAssignees:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022assignee\u0022: \u0022{assignee}\u0022,\n      \u0022integrationContext\u0022: \u0022{integrationContext}\u0022,\n      \u0022externalEntityAclId\u0022: \u0022{externalEntityAclId}\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "GET /rest/entityAclAssignees:findByAcl",
+      "Anchor": "get-restentityaclassigneesfindbyacl",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByAcl"
+      ],
+      "Text": "REST.li: GET /rest/entityAclAssignees?q=acl.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li query filters",
+      "Anchor": "restli-query-filters",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByAcl",
+        "REST.li query filters"
+      ],
+      "Text": "The April REST.li finder requires these filters. It takes neither assignee nor dataProvider.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST.li query filters",
+      "Anchor": "restli-query-filters",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByAcl",
+        "REST.li query filters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalEntityAclId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not declared",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not declared",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li query filters",
+      "Anchor": "restli-query-filters",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByAcl",
+        "REST.li query filters"
+      ],
+      "Text": "REST.li paging is optional and defaults to start=0 and count=10. It reports the requested page size as paging.count, has no total, and provides a next link for a full page at the current start plus the returned count. A short page or count=0 provides no next link.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByAcl",
+        "REST query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Query parameter",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "0",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn default page size",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalEntityAclId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not declared",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not declared",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByAcl",
+        "REST query parameters"
+      ],
+      "Text": "There is no request body. paging.start and paging.count are dotted query names, not fields in a JSON body. URL-encode the externalEntityAclId and integrationContext values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByAcl",
+        "REST query parameters"
+      ],
+      "Text": "The REST response model contains values and paging.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByAcl",
+        "REST query parameters"
+      ],
+      "Text": "Use the finder reference for the example request and query parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request-2",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByAcl",
+        "REST request"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/entityAclAssignees:findByAcl\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027paging.start=0\u0027 \\\n  --data-urlencode \u0027paging.count=1\u0027 \\\n  --data-urlencode \u0027externalEntityAclId={externalEntityAclId}\u0027 \\\n  --data-urlencode \u0027integrationContext={integrationContext}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "GET /rest/entityAclAssignees:findByCriteria",
+      "Anchor": "get-restentityaclassigneesfindbycriteria",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByCriteria"
+      ],
+      "Text": "REST.li: GET /rest/entityAclAssignees?q=criteria. Refer to the April RSC reference or CRM Connect reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST.li query filters",
+      "Anchor": "restli-query-filters-1",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByCriteria",
+        "REST.li query filters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "assignee",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not declared",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not declared",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li query filters",
+      "Anchor": "restli-query-filters-1",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByCriteria",
+        "REST.li query filters"
+      ],
+      "Text": "If your April criteria requests include dataProvider=ATS, remove it in 202611. LinkedIn derives the provider from your authenticated application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST.li query filters",
+      "Anchor": "restli-query-filters-1",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByCriteria",
+        "REST.li query filters"
+      ],
+      "Text": "REST.li supports paging separately from these filters, with defaults of start=0 and count=10. Its paging.count reports the requested size. A full page has a next link at start plus returned count; a short page or count=0 has none. No total is provided.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters-1",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByCriteria",
+        "REST query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Query parameter",
+        "Type",
+        "Required",
+        "Default"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "0",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn default page size",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "assignee",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not declared",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not declared",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters-1",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByCriteria",
+        "REST query parameters"
+      ],
+      "Text": "There is no request body. paging.start and paging.count are dotted query names, not fields in a JSON body. URL-encode the assignee and integrationContext URNs.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters-1",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByCriteria",
+        "REST query parameters"
+      ],
+      "Text": "The REST response model contains values and paging.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST query parameters",
+      "Anchor": "rest-query-parameters-1",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByCriteria",
+        "REST query parameters"
+      ],
+      "Text": "Use the finder reference for the example request and query parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST request",
+      "Anchor": "rest-request-3",
+      "SectionPath": [
+        "Compare requests",
+        "GET /rest/entityAclAssignees:findByCriteria",
+        "REST request"
+      ],
+      "Text": "curl --get \u0027https://api.linkedin.com/rest/entityAclAssignees:findByCriteria\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027paging.start=0\u0027 \\\n  --data-urlencode \u0027paging.count=1\u0027 \\\n  --data-urlencode \u0027assignee={assignee}\u0027 \\\n  --data-urlencode \u0027integrationContext={integrationContext}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "The REST field paths below are relative to a batch-update envelope. Delete requests use the same identity fields directly in each keys element. Use each operation\u0027s request definitions for requiredness. The request fields have no declared enums.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Before: REST.li",
+        "After: REST",
+        "Status",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key.assignee",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required for each valid update or delete entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide a decodable partner-scoped person URN in each key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.externalEntityAclId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "externalEntityAclId in the RSC reference, entityAclId in the CRM Connect reference; String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required for each valid update or delete entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "renamed for CRM Connect",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the same ACL identifier as externalEntityAclId, and provide a nonempty value.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required for each valid update or delete entry",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "unchanged",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Provide a valid organization URN in each key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.dataProvider",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; ATS, in the CRM Connect reference only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Not part of the key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "removed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Don\u0027t send it. LinkedIn derives the provider from your authenticated application.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.assignee",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required; Read only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Optional and ignored on batch update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not send value identity; provide the key instead.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number (64-bit integer); required for RSC and CRM in 202604, with no omission default.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String (64-bit integer as digits); required in each update value, optional in finder responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send a JSON string of digits in milliseconds since the Unix epoch.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalEntityAclId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required; Read only in the comparison model.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Optional and ignored on batch update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not send value identity; provide the key instead.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number (64-bit integer); required for RSC and CRM in 202604, with no omission default.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String (64-bit integer as digits); required in each update value, optional in finder responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send a JSON string of digits in milliseconds since the Unix epoch.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Required; Read only",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String; Optional and ignored on batch update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "changed",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not send value identity; provide the key instead.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Fields, types, and enum values",
+      "Anchor": "fields-types-and-enum-values",
+      "SectionPath": [
+        "Fields, types, and enum values"
+      ],
+      "Text": "Both timestamps are required for RSC and CRM updates in 202604 and 202611; the retained CRM optional labels are incorrect for 202604. Omission is rejected with no default. In 202611, a missing timestamp fails that entry with entry error code 3. See the assignee value fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Compare responses",
+      "Anchor": "compare-responses",
+      "SectionPath": [
+        "Compare responses"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "REST.li representation",
+        "REST representation",
+        "Parser change"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Batch update and delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The REST.li examples contain keyed results with an entry status and a separate errors object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The REST response model contains a responses array with a compound key and either success or error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Account for incomplete keys in validation errors. Interpret success as an acknowledgement, not an entity. Do not interpret a canonical entry error code as an HTTP status.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Find by criteria and find by ACL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "REST.li returns elements and paging, including start, requested count, and links.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "REST returns values and paging, with returned count, a total that is always 0, and no next link.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read entities from values; use the explicit paging procedure below rather than REST.li next links.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare responses",
+      "Anchor": "compare-responses",
+      "SectionPath": [
+        "Compare responses"
+      ],
+      "Text": "Results can be in a different order from the request. Each result echoes the key fields you sent, so the key for an entry with a missing key field is incomplete. Don\u0027t send the same key more than once in a batch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare responses",
+      "Anchor": "compare-responses",
+      "SectionPath": [
+        "Compare responses"
+      ],
+      "Text": "Each returned finder value contains assignee, integrationContext, and externalEntityAclId. Find by criteria also returns externalCreatedAt and externalLastModifiedAt as JSON strings; find by ACL doesn\u0027t return timestamps. When nothing matches, values is an empty array. See finder responses.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Compare responses",
+      "Anchor": "compare-responses",
+      "SectionPath": [
+        "Compare responses"
+      ],
+      "Text": "An entry error.code is a canonical status code, not an HTTP status. For entry errors, whole-request errors, and safe retries, see Error conditions and recovery.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "REST.li batch limit",
+        "REST batch maximum"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST /rest/entityAclAssignees:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "POST /rest/entityAclAssignees:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "The four REST operations share a single rest/entityAclAssignees quota of 100,000 requests per day (UTC), for both RSC and CRM Connect. Records per minute is N/A.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "Both finders accept optional paging.start and paging.count query parameters. Omitting paging.start starts at the first result; omitting paging.count or setting it to 0 uses the LinkedIn default page size. To get all results, start with paging.start=0 and add the number of values returned for each next request. Stop when a page returns no values. Results can change between pages if ACL memberships change.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and retries",
+      "Anchor": "limits-and-retries",
+      "SectionPath": [
+        "Limits and retries"
+      ],
+      "Text": "A batch with more than 100 entries fails with 400 Bad Request. Deleting an association that doesn\u0027t exist returns success. For all error conditions and safe retry guidance, see Error conditions and recovery.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adoption checklist",
+      "Anchor": "adoption-checklist",
+      "SectionPath": [
+        "Adoption checklist"
+      ],
+      "Text": "Prepare the following caller and parser changes:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adoption checklist",
+      "Anchor": "adoption-checklist",
+      "SectionPath": [
+        "Adoption checklist"
+      ],
+      "Text": "Replace REST.li batch routes and envelopes with the corresponding POST action routes and keys or envelopes bodies.\nProvide all compound-key identity fields in each update envelope\u0027s key and both timestamps in its value. Serialize timestamps as JSON strings and omit ignored value identity fields.\nReplace finder q selectors with :findByAcl or :findByCriteria routes. Keep filters and dotted paging members in the query, not a JSON body.\nUpdate batch parsing to match results by key, without relying on result order, and to handle incomplete keys in validation errors. Read finder results from values and account for optional timestamps. Advance paging.start by the number of values returned, and stop when a page returns no values.\nCheck update and delete payloads against the request definitions, including complete keys, both write timestamps, and the schema\u0027s 100-entry maximum.\nTest paging through to an empty page, and reconcile indeterminate writes before retrying.\nCompare returned identities, and record whole-request failures separately from batch-entry failures.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

@@ -20,8 +20,10 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/interactions",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/crm-connect/pipelines",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
@@ -49,6 +51,15 @@
       "Section": "CRM ACL Overview",
       "Anchor": "crm-acl-overview",
       "SectionPath": [],
+      "Text": "For entity ACL assignee batch writes and finders, use the Sync ACLs reference and REST.li to REST migration guide.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "CRM ACL Overview",
+      "Anchor": "crm-acl-overview",
+      "SectionPath": [],
       "Text": "Certain entities in your system may be visible to some users and not others. These security policies are represented as access control lists (ACLs) within LinkedIn.",
       "Headers": [],
       "Rows": []
@@ -59,6 +70,15 @@
       "Anchor": "crm-acl-overview",
       "SectionPath": [],
       "Text": "ACLs consist of 3 parts - atsEntityAcls, atsEntityAclAssignees, and record level settings that define whether ACLs apply. You will create atsEntityAcl records to associate your entities with security groups or roles in your system. Then, you\u0027ll create atsEntityAclAssignee records to associate your users with security groups or roles in your system for a specific entity type. Finally, you will define if ACLs are applicable on any record you sync to LinkedIn. These steps can happen in any order and ACL-restricted records will only be visible when all three elements are defined.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "CRM ACL Overview",
+      "Anchor": "crm-acl-overview",
+      "SectionPath": [],
+      "Text": "Use the REST entityAclAssignees compound key to identify a person-to-ACL association through assignee, integrationContext, and externalEntityAclId. Keep these assignee operations separate from ACL-to-record associations and record-level visibility settings.",
       "Headers": [],
       "Rows": []
     },
@@ -92,7 +112,7 @@
     {
       "Kind": "table",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -125,7 +145,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -136,7 +156,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -147,7 +167,7 @@
     {
       "Kind": "text",
       "Section": "Throttle Limits",
-      "Anchor": "throttle-limits",
+      "Anchor": "",
       "SectionPath": [
         "Throttle Limits"
       ],
@@ -489,6 +509,30 @@
           }
         ]
       ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST entity ACL assignee operations",
+      "Anchor": "rest-entity-acl-assignee-operations",
+      "SectionPath": [
+        "Securable Entity Types",
+        "REST entity ACL assignee operations"
+      ],
+      "Text": "Use the entity ACL assignee reference for :batchUpdate, :batchDelete, and :findByCriteria, which are shared by CRM Connect and RSC. The separate :findByAcl route is RSC-only. Either the RSC or the crm_connect program alone grants access to the shared operations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "REST entity ACL assignee operations",
+      "Anchor": "rest-entity-acl-assignee-operations",
+      "SectionPath": [
+        "Securable Entity Types",
+        "REST entity ACL assignee operations"
+      ],
+      "Text": "The separate entity ACL reference continues to describe ACL-to-record associations; this guide\u0027s assignee migration does not replace those operations.",
+      "Headers": [],
+      "Rows": []
     },
     {
       "Kind": "text",

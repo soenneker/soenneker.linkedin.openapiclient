@@ -12,60 +12,95 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/integration-types",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
   ],
   "Blocks": [
     {
       "Kind": "text",
-      "Section": "ACL Overview",
-      "Anchor": "acl-overview",
-      "SectionPath": [],
+      "Section": "Entity ACL assignee REST.li to REST migration",
+      "Anchor": "entity-acl-assignee-restli-to-rest-migration",
+      "SectionPath": [
+        "Entity ACL assignee REST.li to REST migration"
+      ],
+      "Text": "Use the migration guide to compare entity ACL assignee batch writes and finder calls. The REST API reference defines compound keys, write timestamps, finder query parameters, and response models.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity ACL assignee REST.li to REST migration",
+      "Anchor": "entity-acl-assignee-restli-to-rest-migration",
+      "SectionPath": [
+        "Entity ACL assignee REST.li to REST migration"
+      ],
       "Text": "Certain entities in your system may be visible to some users and not others. These security policies are represented as access control lists (ACLs) in the Middleware Platform.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "ACL Overview",
-      "Anchor": "acl-overview",
-      "SectionPath": [],
+      "Section": "Entity ACL assignee REST.li to REST migration",
+      "Anchor": "entity-acl-assignee-restli-to-rest-migration",
+      "SectionPath": [
+        "Entity ACL assignee REST.li to REST migration"
+      ],
       "Text": "ACLs consist of two parts - atsEntityAcls and atsEntityAclAssignees . You will create atsEntityAcl records to associate your entities with security groups or roles in your system. Then, you\u0027ll create atsEntityAclAssignee records to associate your users with security groups or roles in your system for a specific entity type.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "ACL Overview",
-      "Anchor": "acl-overview",
-      "SectionPath": [],
+      "Section": "Entity ACL assignee REST.li to REST migration",
+      "Anchor": "entity-acl-assignee-restli-to-rest-migration",
+      "SectionPath": [
+        "Entity ACL assignee REST.li to REST migration"
+      ],
       "Text": "ACLs consist of two parts - entityAcls and entityAclAssignees . You will create entityAcl records to associate your entities with security groups or roles in your system. Then, you\u0027ll create entityAclAssignee records to associate your users with those security groups or roles.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "ACL Overview",
-      "Anchor": "acl-overview",
-      "SectionPath": [],
+      "Section": "Entity ACL assignee REST.li to REST migration",
+      "Anchor": "entity-acl-assignee-restli-to-rest-migration",
+      "SectionPath": [
+        "Entity ACL assignee REST.li to REST migration"
+      ],
+      "Text": "Use the REST entityAclAssignees compound key to identify a person-to-ACL association through assignee, integrationContext, and externalEntityAclId. Keep these assignee operations separate from ACL-to-record associations and record-level visibility settings.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity ACL assignee REST.li to REST migration",
+      "Anchor": "entity-acl-assignee-restli-to-rest-migration",
+      "SectionPath": [
+        "Entity ACL assignee REST.li to REST migration"
+      ],
       "Text": "The visibility of your customer\u0027s synced entities within LinkedIn products will depend on the ACLs you sync. Before syncing ACLs, there are a few steps you must complete:",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "ACL Overview",
-      "Anchor": "acl-overview",
-      "SectionPath": [],
+      "Section": "Entity ACL assignee REST.li to REST migration",
+      "Anchor": "entity-acl-assignee-restli-to-rest-migration",
+      "SectionPath": [
+        "Entity ACL assignee REST.li to REST migration"
+      ],
       "Text": "Configure entity visibility defaults for the customer\nBind the customer\u0027s users with LinkedIn Person Ids\nSync ACLs",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "ACL Overview",
-      "Anchor": "acl-overview",
-      "SectionPath": [],
+      "Section": "Entity ACL assignee REST.li to REST migration",
+      "Anchor": "entity-acl-assignee-restli-to-rest-migration",
+      "SectionPath": [
+        "Entity ACL assignee REST.li to REST migration"
+      ],
       "Text": "Details for each step are below.",
       "Headers": [],
       "Rows": []
@@ -302,6 +337,17 @@
         "2. Bind Customer Users"
       ],
       "Text": "You must store a mapping to a LinkedIn Person Id for each user in your system. This Person Id will be used to specify the target of this security rule when syncing entityAclAssignee records.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "2. Bind Customer Users",
+      "Anchor": "2-bind-customer-users",
+      "SectionPath": [
+        "2. Bind Customer Users"
+      ],
+      "Text": "Use the person\u0027s mapped LinkedIn person URN as assignee in each REST entity ACL assignee compound key.",
       "Headers": [],
       "Rows": []
     },

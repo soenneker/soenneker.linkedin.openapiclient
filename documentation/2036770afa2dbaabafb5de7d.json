@@ -1,0 +1,862 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-notes",
+  "Title": "Migrate application notes from REST.li to REST",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/hire-media-url",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/purged-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-posting-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/mail-stubs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/seats-v2",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/simple-job-postings",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Migrate application notes from REST.li to REST",
+      "Anchor": "migrate-application-notes-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner syncing application notes from your applicant tracking system (ATS), use this guide to migrate REST.li applicationNotes calls to the REST batch operations in API version 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate application notes from REST.li to REST",
+      "Anchor": "migrate-application-notes-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "For request headers, field definitions, response handling, and errors, refer to the application notes reference.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate application notes from REST.li to REST",
+      "Anchor": "migrate-application-notes-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "REST.li 202604 and REST 202611 use the same stored note, identified by externalApplicationId (externalJobApplicationId in REST.li), integrationContext, and externalNoteId. You can use both versions at the same time, and either version can update or delete a note created with the other. Use the same developer application that created the note.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate application notes from REST.li to REST",
+      "Anchor": "migrate-application-notes-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Migrate application notes from REST.li to REST",
+      "Anchor": "migrate-application-notes-from-restli-to-rest",
+      "SectionPath": [],
+      "Text": "Complete the application notes REST.li to REST migration by July 31, 2028.\nThis deadline does not extend API version support. Follow the API version migration timeline for your current version.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Before: REST.li",
+        "After: REST"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "PUT /rest/applicationNotes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/applicationNotes:batchUpdate",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "DELETE /rest/applicationNotes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "POST /rest/applicationNotes:batchDelete",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Calls and headers",
+      "Anchor": "calls-and-headers",
+      "SectionPath": [
+        "Calls and headers"
+      ],
+      "Text": "Send LinkedIn-Version: 202611, Authorization: Bearer {access_token}, and Content-Type: application/json with each REST request. Remove the x-restli-method and X-HTTP-Method-Override headers.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request bodies and compound keys",
+      "Anchor": "request-bodies-and-compound-keys",
+      "SectionPath": [
+        "Request bodies and compound keys"
+      ],
+      "Text": "Both REST operations take a JSON request body. For updates, provide envelopes, each pairing a key with a value. For deletes, provide compound keys in keys. The compound key contains externalApplicationId, integrationContext, and externalNoteId. LinkedIn derives the data provider from your access token, so don\u0027t provide it in the key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request bodies and compound keys",
+      "Anchor": "request-bodies-and-compound-keys",
+      "SectionPath": [
+        "Request bodies and compound keys"
+      ],
+      "Text": "In REST.li, ids[0].externalJobApplicationId, ids[0].integrationContext, and ids[0].externalNoteId are query parameters for the first note. Additional notes use the next index. URL-encode the organization URN in the URL. The update body uses entities, indexed by a serialized compound key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request bodies and compound keys",
+      "Anchor": "request-bodies-and-compound-keys",
+      "SectionPath": [
+        "Request bodies and compound keys"
+      ],
+      "Text": "In REST, move these identifiers into JSON and rename externalJobApplicationId to externalApplicationId. Keep integrationContext and externalNoteId. Don\u0027t put identity fields inside the note value. Send both timestamps as strings of digits representing milliseconds since the Unix epoch.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before and after requests",
+      "Anchor": "before-and-after-requests",
+      "SectionPath": [
+        "Before and after requests"
+      ],
+      "Text": "Each pair uses the same application, organization, and note identifiers. The update pair also keeps the note, author, and timestamp values unchanged. The REST.li examples use the 202604 request format without query tunneling. The 202604 reference also contains the corresponding query-tunneling examples.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li update request",
+      "Anchor": "restli-update-request",
+      "SectionPath": [
+        "Before and after requests",
+        "REST.li update request"
+      ],
+      "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/applicationNotes?ids[0].externalJobApplicationId=application-123\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A1234\u0026ids[0].externalNoteId=note-456\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  -H \u0027x-restli-method: batch_update\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  --data \u0027{\n  \u0022entities\u0022: {\n    \u0022externalJobApplicationId=application-123\u0026integrationContext=urn:li:organization:1234\u0026externalNoteId=note-456\u0022: {\n      \u0022note\u0022: \u0022Interview scheduled for next week.\u0022,\n      \u0022author\u0022: {\n        \u0022firstName\u0022: \u0022Jane\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022\n      },\n      \u0022externalCreatedAt\u0022: 1792454400000,\n      \u0022externalLastModifiedAt\u0022: 1792454400000\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST update request",
+      "Anchor": "rest-update-request",
+      "SectionPath": [
+        "Before and after requests",
+        "REST update request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationNotes:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalNoteId\u0022: \u0022note-456\u0022\n      },\n      \u0022value\u0022: {\n        \u0022note\u0022: \u0022Interview scheduled for next week.\u0022,\n        \u0022author\u0022: {\n          \u0022firstName\u0022: \u0022Jane\u0022,\n          \u0022lastName\u0022: \u0022Doe\u0022\n        },\n        \u0022externalCreatedAt\u0022: \u00221792454400000\u0022,\n        \u0022externalLastModifiedAt\u0022: \u00221792454400000\u0022\n      }\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li delete request",
+      "Anchor": "restli-delete-request",
+      "SectionPath": [
+        "Before and after requests",
+        "REST.li delete request"
+      ],
+      "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/applicationNotes?ids[0].externalJobApplicationId=application-123\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A1234\u0026ids[0].externalNoteId=note-456\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  -H \u0027LinkedIn-Version: 202604\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST delete request",
+      "Anchor": "rest-delete-request",
+      "SectionPath": [
+        "Before and after requests",
+        "REST delete request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/applicationNotes:batchDelete\u0027 \\\n  -H \u0027Authorization: Bearer {access_token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022keys\u0022: [\n    {\n      \u0022externalApplicationId\u0022: \u0022application-123\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022externalNoteId\u0022: \u0022note-456\u0022\n    }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Field and type changes",
+      "Anchor": "field-and-type-changes",
+      "SectionPath": [
+        "Field and type changes"
+      ],
+      "Text": "The paths below are relative to a note\u0027s compound key or value. In REST.li 202604, the identity fields are supplied only in the compound key, and the request value contains the note text, author, and timestamps.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Field and type changes",
+      "Anchor": "field-and-type-changes",
+      "SectionPath": [
+        "Field and type changes"
+      ],
+      "Text": "",
+      "Headers": [
+        "REST.li field",
+        "REST field",
+        "REST.li type",
+        "REST type",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key.externalJobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Rename the application identifier in the compound key.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "key.externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "key.externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.note",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.note",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Send \u0022\u0022 to clear the saved text.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.author",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.author",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.author.firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.author.firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No change. Required when you provide author.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.author.lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.author.lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Optional in REST.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the creation time as a string of digits.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "value.externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "value.externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Number",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send the modification time as a string of digits.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Field and type changes",
+      "Anchor": "field-and-type-changes",
+      "SectionPath": [
+        "Field and type changes"
+      ],
+      "Text": "Keep identifiers of at most 50 characters, and send timestamps as positive integers no greater than 9223372036854775807. Refer to the application note value for the full constraints.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request requirements",
+      "Anchor": "request-requirements",
+      "SectionPath": [
+        "Request requirements"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Field",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No. If omitted, null, or empty, LinkedIn returns 200 OK with no results.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].key, with externalApplicationId, integrationContext, and externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value, with note, externalCreatedAt, and externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Create or update",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "envelopes[].value.author",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No. If provided, firstName is required.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No. If omitted, null, or empty, LinkedIn returns 200 OK with no results.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Delete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "keys[], with externalApplicationId, integrationContext, and externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response mapping",
+      "Anchor": "response-mapping",
+      "SectionPath": [
+        "Response mapping"
+      ],
+      "Text": "REST.li returns a map of results indexed by a serialized compound key. REST returns a responses array with one result for each entry. Results can be in a different order from the request, so match each result by key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST.li example response",
+      "Anchor": "restli-example-response",
+      "SectionPath": [
+        "Response mapping",
+        "REST.li example response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022externalJobApplicationId=application-123\u0026externalNoteId=note-456\u0026integrationContext=urn%3Ali%3Aorganization%3A1234\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "REST example response",
+      "Anchor": "rest-example-response",
+      "SectionPath": [
+        "Response mapping",
+        "REST example response"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    {\n      \u0022key\u0022: {\n        \u0022externalApplicationId\u0022: \u0022application-123\u0022,\n        \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n        \u0022externalNoteId\u0022: \u0022note-456\u0022\n      },\n      \u0022success\u0022: {}\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "REST example response",
+      "Anchor": "rest-example-response",
+      "SectionPath": [
+        "Response mapping",
+        "REST example response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Response area",
+        "REST.li",
+        "REST",
+        "Partner action"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Result collection",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results, indexed by a serialized compound key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Read results from the responses array. An empty request returns {\u0022responses\u0022:[]}.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Result identity",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The results map key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Match each result by its compound key, which uses the renamed externalApplicationId.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Successful result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "results[{key}].status is 204",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].success is {}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check for success.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Failed result",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The separate errors map",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "responses[].error, with code and message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Handle entry errors in the same array as successful results. Code 3 means the entry failed validation.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "REST example response",
+      "Anchor": "rest-example-response",
+      "SectionPath": [
+        "Response mapping",
+        "REST example response"
+      ],
+      "Text": "If you send the same key more than once in a batch, REST returns one success result for that key and stores the last valid value. A duplicate that fails validation also gets its own error result.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Limits and errors",
+      "Anchor": "limits-and-errors",
+      "SectionPath": [
+        "Limits and errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "REST.li limit",
+        "REST limit"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST /rest/applicationNotes:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100 entries",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100 entries",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "POST /rest/applicationNotes:batchDelete",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100 keys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100 keys",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and errors",
+      "Anchor": "limits-and-errors",
+      "SectionPath": [
+        "Limits and errors"
+      ],
+      "Text": "A missing externalCreatedAt or externalLastModifiedAt, or a missing value, fails only that entry with 200 OK and code 3. Other errors fail the whole request with 400 or 401, including an invalid key, an invalid timestamp, a missing note, an author without firstName, and a batch of more than 100 entries. Batches aren\u0027t atomic. If a 400 error is caused by one application\u0027s notes, LinkedIn still saves the valid notes for other applications in the same request. Correct the request and resend the whole batch, but don\u0027t resend an entry if you\u0027ve since sent a later change for that note or re-created a note you deleted. Refer to error conditions and recovery for each error message.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Limits and errors",
+      "Anchor": "limits-and-errors",
+      "SectionPath": [
+        "Limits and errors"
+      ],
+      "Text": "Deleting a note that doesn\u0027t exist returns success, and deleting a job application also deletes its notes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Adoption checklist",
+      "Anchor": "adoption-checklist",
+      "SectionPath": [
+        "Adoption checklist"
+      ],
+      "Text": "Replace the REST.li PUT and DELETE calls with the REST POST routes in Calls and headers.\nBuild update bodies with envelopes and delete bodies with keys. Rename externalJobApplicationId to externalApplicationId, and keep identity fields out of value.\nSend both timestamps as strings of digits.\nLimit each request to 100 entries.\nParse responses by key, and handle success and error separately. Keep entry errors separate from whole-request HTTP errors.\nTest your parser with a mixed response, results in a different order, and an empty responses array.",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

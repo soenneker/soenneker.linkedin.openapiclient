@@ -7,9 +7,9 @@
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/purged-exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/profile-plugin",
@@ -2440,11 +2440,739 @@
       "Rows": []
     },
     {
-      "Kind": "code",
+      "Kind": "text",
       "Section": "Retrieving Closed Candidate Profiles",
       "Anchor": "retrieving-closed-candidate-profiles",
       "SectionPath": [
         "Retrieving Closed Candidate Profiles"
+      ],
+      "Text": "Use purgedExportedCandidates to find candidates exported by your application whose LinkedIn accounts have since been purged. Each result identifies one candidate by a Person URN scoped to your application. Use the results to find the matching records in your applicant tracking system (ATS).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Prerequisites for purged candidates",
+      "Anchor": "prerequisites-for-purged-candidates",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Prerequisites for purged candidates"
+      ],
+      "Text": "If your integration calls the REST.li atsPurgedExportedCandidates finder, refer to Migrate purged exported candidate calls.\nUse an authorized OAuth client-credentials token from your Recruiter System Connect (RSC) or CRM Connect developer application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Prerequisites for purged candidates",
+      "Anchor": "prerequisites-for-purged-candidates",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Prerequisites for purged candidates"
+      ],
+      "Text": "",
+      "Headers": [
+        "Operation",
+        "Available to"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Find purged exported candidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC, CRM Connect",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Prerequisites for purged candidates",
+      "Anchor": "prerequisites-for-purged-candidates",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Prerequisites for purged candidates"
+      ],
+      "Text": "Results include only candidates exported through One Click Export by the calling application, which LinkedIn identifies from the access token. Another application querying the same time range gets its own results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Find purged exported candidates",
+      "Anchor": "find-purged-exported-candidates",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Find purged exported candidates"
+      ],
+      "Text": "",
+      "Headers": [
+        "Method",
+        "URL"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "https://api.linkedin.com/rest/purgedExportedCandidates:findByCriteria",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Find purged exported candidates",
+      "Anchor": "find-purged-exported-candidates",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Find purged exported candidates"
+      ],
+      "Text": "Find the candidates purged within a time range. Provide the parameters as URL-encoded query parameters. This request has no body. Refer to query parameters, response fields, and error conditions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Find purged exported candidates",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {access_token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The client-credentials token for your application.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requested API version.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Find purged exported candidates",
+        "Request headers"
+      ],
+      "Text": "curl --get \\\n  \u0027https://api.linkedin.com/rest/purgedExportedCandidates:findByCriteria\u0027 \\\n  --header \u0027Authorization: Bearer {access_token}\u0027 \\\n  --header \u0027LinkedIn-Version: 202611\u0027 \\\n  --data-urlencode \u0027timeRange.start=1589747047000\u0027 \\\n  --data-urlencode \u0027timeRange.end=1592425447000\u0027 \\\n  --data-urlencode \u0027paging.start=0\u0027 \\\n  --data-urlencode \u0027paging.count=25\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Find purged exported candidates",
+        "Request headers"
+      ],
+      "Text": "A successful request returns 200 OK. Each value contains only the candidate\u0027s Person URN:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Find purged exported candidates",
+        "Request headers"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 1,\n    \u0022total\u0022: 0,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: [\n    {\n      \u0022candidate\u0022: \u0022urn:li:person:{person_id}\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Find purged exported candidates",
+        "Request headers"
+      ],
+      "Text": "When no candidates match, or paging.start is past the last result, the request also returns 200 OK, and values is an empty array:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Find purged exported candidates",
+        "Request headers"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 0,\n    \u0022total\u0022: 0,\n    \u0022cacheKey\u0022: \u0022\u0022\n  },\n  \u0022values\u0022: []\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Purged candidates query parameters",
+      "Anchor": "purged-candidates-query-parameters",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Purged candidates query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Type",
+        "Required",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "timeRange.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The start of the purge-time range, in milliseconds since the Unix epoch, as a string of digits. The start time is inclusive.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange.end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The end of the purge-time range, in milliseconds since the Unix epoch, as a string of digits. The end time is inclusive.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "exportType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The export feature. The supported value is ONE_CLICK_EXPORT. If you omit it, ONE_CLICK_EXPORT is used.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The zero-based offset of the first result. The default is 0.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The maximum number of results to return. If you omit it or set it to 0, LinkedIn uses a default page size.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Purged candidates query parameters",
+      "Anchor": "purged-candidates-query-parameters",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Purged candidates query parameters"
+      ],
+      "Text": "The dots are part of the parameter names. Send timeRange.start and timeRange.end as two separate parameters. Use paging.start and paging.count for paging. Flat start and count return 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Purged candidates query parameters",
+      "Anchor": "purged-candidates-query-parameters",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Purged candidates query parameters"
+      ],
+      "Text": "A candidate purged exactly at timeRange.start or timeRange.end is included. If timeRange.start is later than timeRange.end, the request returns 200 OK with no candidates.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Purged candidates response fields",
+      "Anchor": "purged-candidates-response-fields",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Purged candidates response fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Type",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PurgedExportedCandidate[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The purged candidates on this page. An empty array when nothing matches. If values is missing, treat it as an empty array.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values[].candidate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The candidate\u0027s Person URN, scoped to your application. Present in every returned value.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The offset of the first result on this page.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of values returned on this page.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.total",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Returned as 0, even when the page contains candidates. Don\u0027t use it to count results.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "paging.cacheKey",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Returned as an empty string. Ignore it.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Purged candidates response fields",
+      "Anchor": "purged-candidates-response-fields",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Purged candidates response fields"
+      ],
+      "Text": "The response doesn\u0027t include a purge time, export type, or application identifier for each candidate.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Purged candidates response fields",
+      "Anchor": "purged-candidates-response-fields",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Purged candidates response fields"
+      ],
+      "Text": "To get all results, start with paging.start=0. For each next request, add the number of values returned to paging.start. Stop when a page returns no values.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request quota",
+      "Anchor": "request-quota",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Request quota"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests per day (UTC)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "rest/purgedExportedCandidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Error conditions and recovery"
+      ],
+      "Text": "An error fails the whole request. The finder doesn\u0027t return partial results or errors for individual candidates. Error responses don\u0027t have the values and paging fields, so check the HTTP status before you parse the response. Every error response includes status and message. Gateway errors, such as a missing version header or access token, also include code. Base your error handling on the HTTP status. For example, a request missing a time bound returns:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Error conditions and recovery"
+      ],
+      "Text": "{\n  \u0022message\u0022: \u0022timeRange must have both start and end set\u0022,\n  \u0022status\u0022: 400\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Error conditions and recovery"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Condition",
+        "Error message"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "timeRange.start, timeRange.end, or both are missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "timeRange must have both start and end set",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "exportType has an unsupported value, such as UNKNOWN or CRM.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bad Request",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request uses flat start or count.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bad Request",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version header is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A version must be present. Please specify a version by adding the LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 Unauthorized",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is missing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Empty oauth2 access token (code EMPTY_ACCESS_TOKEN)",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401 Unauthorized",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The access token is invalid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Invalid access token (code INVALID_ACCESS_TOKEN)",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500 Internal Server Error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn couldn\u0027t process the request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The message varies (code SERVICE_INTERNAL_ERROR).",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Error conditions and recovery"
+      ],
+      "Text": "Other malformed values, such as a time or paging value that isn\u0027t a nonnegative whole number, also fail the whole request. Depending on the value, the status can be 400 or 500. Validate each time and paging value before you send the request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Error conditions and recovery"
+      ],
+      "Text": "For 400 and 401 errors, correct the request or the token before you retry. For a 500 error, confirm that every parameter value is valid, then retry. This read-only GET request is safe to repeat. We recommend exponential backoff between retries.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Error conditions and recovery"
       ],
       "Text": "GET https://api.linkedin.com/v2/atsPurgedExportedCandidates?q=criteria",
       "Headers": [],
@@ -2452,10 +3180,11 @@
     },
     {
       "Kind": "code",
-      "Section": "Retrieving Closed Candidate Profiles",
-      "Anchor": "retrieving-closed-candidate-profiles",
+      "Section": "Error conditions and recovery",
+      "Anchor": "error-conditions-and-recovery",
       "SectionPath": [
-        "Retrieving Closed Candidate Profiles"
+        "Retrieving Closed Candidate Profiles",
+        "Error conditions and recovery"
       ],
       "Text": "GET https://api.linkedin.com/rest/atsPurgedExportedCandidates?q=criteria",
       "Headers": [],
@@ -2537,7 +3266,7 @@
     {
       "Kind": "table",
       "Section": "Query Parameters",
-      "Anchor": "query-parameters-2",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Closed Candidate Profiles",
         "Query Parameters"
@@ -2769,7 +3498,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request",
-      "Anchor": "sample-request-12",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Closed Candidate Profiles",
         "Sample Request"
@@ -2781,7 +3510,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-1",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Closed Candidate Profiles",
         "Sample Response"
@@ -2981,7 +3710,7 @@
     {
       "Kind": "table",
       "Section": "Response Body Fields",
-      "Anchor": "response-body-fields-3",
+      "Anchor": "",
       "SectionPath": [
         "Retrieving Closed Candidate Profiles",
         "Response Body Fields"

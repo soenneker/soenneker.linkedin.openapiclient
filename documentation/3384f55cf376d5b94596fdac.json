@@ -11,12 +11,15 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-interview-feedbacks",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/attachments",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/candidate-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/exported-application-evaluation",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/purged-exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/entity-acl-assignees",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/exported-candidates",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integration-configurations",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/integrations",
@@ -364,12 +367,12 @@
             "Values": []
           },
           {
-            "Text": "key.externalReferenceEntityType; Enum: APPLICATION, CANDIDATE; Required",
+            "Text": "key.externalReferenceEntityType; Enum: APPLICATION; Required",
             "Links": [],
             "Values": []
           },
           {
-            "Text": "key.externalReferenceEntityType; String; APPLICATION only for partner requests. Required in each key.",
+            "Text": "key.externalReferenceEntityType; String; APPLICATION. Required in each key.",
             "Links": [],
             "Values": []
           },
@@ -379,7 +382,7 @@
             "Values": []
           },
           {
-            "Text": "Send APPLICATION. The historical enum declaration does not authorize a candidate workflow.",
+            "Text": "Send APPLICATION.",
             "Links": [],
             "Values": []
           }
@@ -690,7 +693,7 @@
       "SectionPath": [
         "Fields, types, and enum values"
       ],
-      "Text": "APPLICATION is the only partner request value in both REST.li and REST. The historical CANDIDATE enum declaration does not authorize a partner candidate workflow.",
+      "Text": "Send APPLICATION in both REST.li and REST.",
       "Headers": [],
       "Rows": []
     },

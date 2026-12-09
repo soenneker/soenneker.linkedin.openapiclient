@@ -18,6 +18,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations/recruiter-system-connect/application-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations/shared/job-requisitions",
@@ -386,6 +387,18 @@
         "What You\u0027ll Do"
       ],
       "Text": "See Sync Application Notes \u0026 Interview Feedback for technical details.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "What You\u0027ll Do",
+      "Anchor": "what-youll-do-4",
+      "SectionPath": [
+        "Sync Job Application Notes \u0026 Interview Feedback",
+        "What You\u0027ll Do"
+      ],
+      "Text": "For application-note caller and response changes, follow Migrate application notes from REST.li to REST.",
       "Headers": [],
       "Rows": []
     },

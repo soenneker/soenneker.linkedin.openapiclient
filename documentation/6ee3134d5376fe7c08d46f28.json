@@ -326,7 +326,7 @@
       "SectionPath": [
         "Request fields"
       ],
-      "Text": "An absent body, an empty object, or an omitted, null, or empty collection processes no entries and returns HTTP 200. The exact zero-entry response JSON has not been confirmed.",
+      "Text": "An absent body, an empty object, or an omitted, null, or empty collection processes no entries and returns HTTP 200.",
       "Headers": [],
       "Rows": []
     },
@@ -1458,17 +1458,6 @@
         "Handle errors"
       ],
       "Text": "Do not resend a 400 unchanged. Retry an entry code 13 or a missing result with the latest data for those keys and backoff. After a 5xx, timeout, or dropped connection, resend the latest data for every key in the batch with backoff. Send updates for a key sequentially, never older data after newer data. An update replaces the interaction, and deleting a missing key succeeds. Exactly-once processing is not guaranteed. This API has no read operation.",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "text",
-      "Section": "Handle errors",
-      "Anchor": "handle-errors",
-      "SectionPath": [
-        "Handle errors"
-      ],
-      "Text": "The quota accounting scope, quota-exceeded status and retry headers, and customer-onboarding-failure status remain unconfirmed.",
       "Headers": [],
       "Rows": []
     }
