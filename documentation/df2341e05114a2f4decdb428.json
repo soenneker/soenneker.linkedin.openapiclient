@@ -644,6 +644,303 @@
       ]
     },
     {
+      "Kind": "table",
+      "Section": "StubProfile fields",
+      "Anchor": "stubprofile-fields",
+      "SectionPath": [
+        "StubProfile fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "currentEmployerNames",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The names of the member\u0027s current employers. This field remains empty if none are listed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The first name of the member.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "headline",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The headline of the member.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last name of the member.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The location of the member (e.g. San Francisco Bay Area or\u00A0Sunnyvale, California).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "profileLocation",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-11#profilelocation-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique ID of the member within LinkedIn system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PersonUrn in format urn:li:person:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "profileUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URL of the member\u0027s public LinkedIn profile.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "emailAddresses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The list of candidate email addresses manually entered by the recruiter user during 1-Click Export. Emails must follow X@X.X pattern. (Available for Enhanced 1CE)",
+            "Links": [],
+            "Values": [
+              "(Available for Enhanced 1CE)"
+            ]
+          },
+          {
+            "Text": "string[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "yearsOfExperience",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The years of experience calculated based on member\u0027s LinkedIn profile. (Available for Enhanced 1CE)",
+            "Links": [],
+            "Values": [
+              "(Available for Enhanced 1CE)"
+            ]
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "skills",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The top 3 skills (top 3 member-highlighted skills, or 3 most recent skills if member has not highlighted any skills). (Available for Enhanced 1CE)",
+            "Links": [],
+            "Values": [
+              "(Available for Enhanced 1CE)"
+            ]
+          },
+          {
+            "Text": "String[]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "positions",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The two most recent experiences from a member\u0027s profile. (Available for Enhanced 1CE)",
+            "Links": [],
+            "Values": [
+              "(Available for Enhanced 1CE)"
+            ]
+          },
+          {
+            "Text": "Position[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-11#position-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "educations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The member\u0027s education history. (Available for Enhanced 1CE)",
+            "Links": [],
+            "Values": [
+              "(Available for Enhanced 1CE)"
+            ]
+          },
+          {
+            "Text": "Education[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-11#education-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
       "Kind": "text",
       "Section": "StubProfile fields",
       "Anchor": "stubprofile-fields",

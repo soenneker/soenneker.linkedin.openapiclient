@@ -47,7 +47,7 @@
       "Section": "Sync Candidate Resumes",
       "Anchor": "sync-candidate-resumes",
       "SectionPath": [],
-      "Text": "Supported media formats are: PDF, DOC, or TXT\nEnsure that the media file size does not exceed 10MB for all file types\nUpload only one resume object per API call\nEnsure that all calls to upload resume use OAuth 2.0 authentication",
+      "Text": "Supported media formats are: PDF, DOC, DOCX, or TXT\nEnsure that the media file size does not exceed 10MB for all file types\nUpload only one resume object per API call\nEnsure that all calls to upload resume use OAuth 2.0 authentication",
       "Headers": [],
       "Rows": []
     },
@@ -157,13 +157,9 @@
             "Values": []
           },
           {
-            "Text": "Type of the resume file. Valid values are: \u0022text/plain\u0022 for TXT file \u0022application/pdf\u0022 for PDF file\u0022application/msword\u0022 for DOC file",
+            "Text": "The field specifies the resume file\u0027s media type. Set it to text/plain for TXT, application/pdf for PDF, application/msword for DOC, or application/vnd.openxmlformats-officedocument.wordprocessingml.document for DOCX.",
             "Links": [],
-            "Values": [
-              "\u0022text/plain\u0022 for TXT file",
-              "\u0022application/pdf\u0022 for PDF file",
-              "\u0022application/msword\u0022 for DOC file"
-            ]
+            "Values": []
           },
           {
             "Text": "String",
@@ -291,6 +287,18 @@
       "Rows": []
     },
     {
+      "Kind": "text",
+      "Section": "Upload Resume File",
+      "Anchor": "upload-resume-file",
+      "SectionPath": [
+        "Create URL",
+        "Upload Resume File"
+      ],
+      "Text": "The contentType you provide to /hireMediaUrl determines the file extension in the upload response\u0027s location header. The x-ambry-filename parameter sets filename metadata only; it doesn\u0027t determine that extension.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
       "Kind": "code",
       "Section": "Sample Upload Request",
       "Anchor": "sample-upload-request",
@@ -312,6 +320,19 @@
         "Sample Upload Response"
       ],
       "Text": "A successful request returns a 201 HTTP response code. The response has an empty body and contains file location in the location response header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Upload Response",
+      "Anchor": "sample-upload-response",
+      "SectionPath": [
+        "Create URL",
+        "Sample Upload Request",
+        "Sample Upload Response"
+      ],
+      "Text": "Keep the complete location value, including its extension. Use that unchanged value in urn:li:ambryBlob:{location} when setting resumeFile.",
       "Headers": [],
       "Rows": []
     },
@@ -573,7 +594,7 @@
             "Values": []
           },
           {
-            "Text": "URN using format urn:li:ambryBlob:{location}",
+            "Text": "The URN identifies an uploaded resume file and uses the format urn:li:ambryBlob:{location}. The file location must include a supported extension, such as .pdf, .doc, .docx, or .txt. The API rejects urn:li:ambryBlob:null and file locations without an extension with a per-record 400 Bad Request error.",
             "Links": [],
             "Values": []
           },
@@ -626,6 +647,87 @@
         "Sample Sync Uploaded Candidate Resumes Response"
       ],
       "Text": "{\n    \u0022results\u0022: {\n        \u0022dataProvider=PARTNER\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0026tcrmCandidateId=tcrmCandidateId200\u0026tcrmResumeId=resumeid200\u0022: {\n            \u0022status\u0022: 204\n        },\n        \u0022dataProvider=PARTNER\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0026tcrmCandidateId=tcrmCandidateId100\u0026tcrmResumeId=resumeid100\u0022: {\n            \u0022status\u0022: 204\n        }\n    },\n    \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors for invalid resume files",
+      "Anchor": "handle-errors-for-invalid-resume-files",
+      "SectionPath": [
+        "Sync Uploaded Candidate Resumes",
+        "Sync Candidate Resumes via Batch Update",
+        "Handle errors for invalid resume files"
+      ],
+      "Text": "A BATCH_UPDATE request returns a per-record 400 Bad Request error in the errors map for any resume that:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors for invalid resume files",
+      "Anchor": "handle-errors-for-invalid-resume-files",
+      "SectionPath": [
+        "Sync Uploaded Candidate Resumes",
+        "Sync Candidate Resumes via Batch Update",
+        "Handle errors for invalid resume files"
+      ],
+      "Text": "has no file attached (urn:li:ambryBlob:null), or\nhas a file path without a file extension (for example, .../resume instead of .../resume.pdf).",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle errors for invalid resume files",
+      "Anchor": "handle-errors-for-invalid-resume-files",
+      "SectionPath": [
+        "Sync Uploaded Candidate Resumes",
+        "Sync Candidate Resumes via Batch Update",
+        "Handle errors for invalid resume files"
+      ],
+      "Text": "The overall HTTP response is 200 OK, even when the batch contains rejected records. The 400 error applies only to the affected resume record; other valid resumes in the same batch are still processed and returned in results with status 204.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample partial-error response",
+      "Anchor": "sample-partial-error-response",
+      "SectionPath": [
+        "Sync Uploaded Candidate Resumes",
+        "Sync Candidate Resumes via Batch Update",
+        "Handle errors for invalid resume files",
+        "Sample partial-error response"
+      ],
+      "Text": "{\n    \u0022results\u0022: {\n        \u0022dataProvider=PARTNER\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0026tcrmCandidateId=tcrmCandidateId100\u0026tcrmResumeId=resumeid100\u0022: {\n            \u0022status\u0022: 204\n        }\n    },\n    \u0022errors\u0022: {\n        \u0022dataProvider=PARTNER\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0026tcrmCandidateId=tcrmCandidateId200\u0026tcrmResumeId=resumeid200\u0022: {\n            \u0022status\u0022: 400,\n            \u0022message\u0022: \u0022resumeFile is urn:li:ambryBlob:null, which has no Ambry blob behind it\u0022\n        },\n        \u0022dataProvider=PARTNER\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0026tcrmCandidateId=tcrmCandidateId300\u0026tcrmResumeId=resumeid300\u0022: {\n            \u0022status\u0022: 400,\n            \u0022message\u0022: \u0022resumeFile urn:li:ambryBlob:/AAYUAgCvAAkAAQAAAAJFyLgwRkz_TmebRMrAixANdQ has no file extension, so its file type cannot be resolved (e.g. .pdf, .docx)\u0022\n        }\n    }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample partial-error response",
+      "Anchor": "sample-partial-error-response",
+      "SectionPath": [
+        "Sync Uploaded Candidate Resumes",
+        "Sync Candidate Resumes via Batch Update",
+        "Handle errors for invalid resume files",
+        "Sample partial-error response"
+      ],
+      "Text": "Handle per-record 400 Bad Request errors on /tcrmCandidateResumes as follows:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample partial-error response",
+      "Anchor": "sample-partial-error-response",
+      "SectionPath": [
+        "Sync Uploaded Candidate Resumes",
+        "Sync Candidate Resumes via Batch Update",
+        "Handle errors for invalid resume files",
+        "Sample partial-error response"
+      ],
+      "Text": "Send only resume updates that reference an uploaded file with a supported file extension.\nContinue syncing valid records when individual records are rejected.\nCorrect the invalid file reference before retrying a rejected record.\nLog the rejected record details and the x-li-uuid response header for troubleshooting.",
       "Headers": [],
       "Rows": []
     },

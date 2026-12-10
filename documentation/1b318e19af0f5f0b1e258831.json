@@ -276,10 +276,352 @@
     },
     {
       "Kind": "text",
+      "Section": "Request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages",
+        "Request parameters"
+      ],
+      "Text": "Each application stage in the request is identified by the following key parameters:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ids[i].jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job application in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].jobApplicationStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the application stage in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages",
+        "Request body fields"
+      ],
+      "Text": "Tip",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages",
+        "Request body fields"
+      ],
+      "Text": "Send every field that your ATS has a value for, including optional fields. Complete records improve data quality.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages",
+        "Request body fields"
+      ],
+      "Text": "The request body contains the following fields:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages",
+        "Request body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The identifier of the customer organization, formatted as an organization URN (e.g., \u0022urn:li:organization:12345\u0022).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job application in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobApplicationStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the application stage in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "stage",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The name of the stage that the application has moved to. Examples include \u0022Phone Screen\u0022, \u0022Onsite Interview\u0022, \u0022Rejected\u0022, or \u0022Hired\u0022.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The timestamp indicating when this application stage was created in the partner system, represented in milliseconds since epoch. This value must be greater than 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UTC Epoch Milliseconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The timestamp indicating when this application stage was last modified in the partner system, represented in milliseconds since epoch. This value must be greater than 0.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UTC Epoch Milliseconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages",
+        "Request body fields"
+      ],
+      "Text": "Use the following endpoint to create and update application stages.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages",
+        "Request body fields"
+      ],
+      "Text": "PUT https://api.linkedin.com/rest/applicationStage?ids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A70540833\u0026ids[0].jobApplicationStageId=job_appstage_0001",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages",
+        "Request body fields"
+      ],
+      "Text": "Include the LinkedIn-Version header when calling this endpoint.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sync application stages (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages (with query tunneling)"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationStage\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn:li:organization:70540833\u0026ids[0].jobApplicationStageId=job_appstage_0001\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022jobApplicationId=test_app_0001\u0026integrationContext=urn:li:organization:70540833\u0026jobApplicationStageId=job_appstage_0001\u0022:\n    {\n            \u0022jobApplicationStageId\u0022: \u0022job_appstage_0001\u0022,\n            \u0022stage\u0022: \u0022interview\u0022,\n            \u0022integrationContext\u0022: \u0022urn:li:organization:70540833\u0022,\n            \u0022externalLastModifiedAt\u0022: 1755210989000,\n            \u0022externalCreatedAt\u0022:1755210989000,\n            \u0022jobApplicationId\u0022: \u0022test_app_0001\u0022\n    }\n  }\n}\n--xyz--\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sync application stages (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync application stages (without query tunneling)"
+      ],
+      "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/applicationStage?ids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A70540833\u0026ids[0].jobApplicationStageId=job_appstage_0001\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data-raw \u0027{\n  \u0022entities\u0022: {\n    \u0022jobApplicationId=test_app_0001\u0026integrationContext=urn:li:organization:70540833\u0026jobApplicationStageId=job_appstage_0001\u0022: {\n            \u0022jobApplicationStageId\u0022: \u0022job_appstage_0001\u0022,\n            \u0022stage\u0022: \u0022interview\u0022,\n            \u0022integrationContext\u0022: \u0022urn:li:organization:70540833\u0022,\n            \u0022externalLastModifiedAt\u0022: 1752860345000,\n            \u0022externalCreatedAt\u0022:1752860345000,\n            \u0022jobApplicationId\u0022: \u0022test_app_0001\u0022\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
       "Section": "Request Body Schema",
       "Anchor": "",
       "SectionPath": [
-        "Sync Application Stages",
+        "Sync application stages (without query tunneling)",
         "Request Body Schema"
       ],
       "Text": "The request body contains the following fields:",
@@ -291,7 +633,7 @@
       "Section": "Request Body Schema",
       "Anchor": "",
       "SectionPath": [
-        "Sync Application Stages",
+        "Sync application stages (without query tunneling)",
         "Request Body Schema"
       ],
       "Text": "",
@@ -443,7 +785,7 @@
       "Section": "Request Body Schema",
       "Anchor": "",
       "SectionPath": [
-        "Sync Application Stages",
+        "Sync application stages (without query tunneling)",
         "Request Body Schema"
       ],
       "Text": "Use the following endpoint to create and update application stages.",
@@ -455,7 +797,7 @@
       "Section": "Request Body Schema",
       "Anchor": "",
       "SectionPath": [
-        "Sync Application Stages",
+        "Sync application stages (without query tunneling)",
         "Request Body Schema"
       ],
       "Text": "PUT \u0027https://api.linkedin.com/rest/applicationStage?ids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A70540833\u0026ids[0].jobApplicationStageId=job_appstage_0001\u0027",
@@ -467,7 +809,7 @@
       "Section": "Request Body Schema",
       "Anchor": "",
       "SectionPath": [
-        "Sync Application Stages",
+        "Sync application stages (without query tunneling)",
         "Request Body Schema"
       ],
       "Text": "Include the LinkedIn-Version header when calling this endpoint.",
@@ -1394,28 +1736,6 @@
     },
     {
       "Kind": "code",
-      "Section": "Sync Application Stages (without query tunneling)",
-      "Anchor": "",
-      "SectionPath": [
-        "Sync Application Stages (without query tunneling)"
-      ],
-      "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/applicationStage?ids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A70540833\u0026ids[0].jobApplicationStageId=job_appstage_0001\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data-raw \u0027{\n  \u0022entities\u0022: {\n    \u0022jobApplicationId=test_app_0001\u0026integrationContext=urn:li:organization:70540833\u0026jobApplicationStageId=job_appstage_0001\u0022: {\n            \u0022jobApplicationStageId\u0022: \u0022job_appstage_0001\u0022,\n            \u0022stage\u0022: \u0022interview\u0022,\n            \u0022integrationContext\u0022: \u0022urn:li:organization:70540833\u0022,\n            \u0022externalLastModifiedAt\u0022: 1752860345000,\n            \u0022externalCreatedAt\u0022:1752860345000,\n            \u0022jobApplicationId\u0022: \u0022test_app_0001\u0022\n    }\n  }\n}\u0027",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
-      "Section": "Sync Application Stages (with query tunneling)",
-      "Anchor": "",
-      "SectionPath": [
-        "Sync Application Stages (with query tunneling)"
-      ],
-      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationStage\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn:li:organization:70540833\u0026ids[0].jobApplicationStageId=test_appstage_0001\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022jobApplicationId=test_app_0001\u0026integrationContext=urn:li:organization:70540833\u0026jobApplicationStageId=test_appstage_0001\u0022: \n    {\n            \u0022jobApplicationStageId\u0022: \u0022test_appstage_0001\u0022,\n            \u0022stage\u0022: \u0022interview\u0022,\n            \u0022integrationContext\u0022: \u0022urn:li:organization:70540833\u0022,\n            \u0022externalLastModifiedAt\u0022: 1755210989000,\n            \u0022externalCreatedAt\u0022:1755210989000,\n            \u0022jobApplicationId\u0022: \u0022test_app_0001\u0022\n    }\n  }\n}\n--xyz--",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
       "Section": "Sample Response",
       "Anchor": "",
       "SectionPath": [
@@ -1458,6 +1778,114 @@
       "Text": "Perform HTTP DELETE on the endpoint /atsApplications/{JobApplicationIdentifier}/stages to delete Job Application Stages. More information is available here.",
       "Headers": [],
       "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API Details",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "API Details"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/applicationStage?ids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A70540833\u0026ids[0].jobApplicationStageId=job_appstage_0001",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Details",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "API Details"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job application in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobApplicationStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the application stage in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
     },
     {
       "Kind": "code",
@@ -1576,6 +2004,30 @@
         "Sample API Request (without query tunneling)"
       ],
       "Text": "curl --location --globoff --request DELETE  \u0027https://api.linkedin.com/rest/applicationStage?ids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A70540833\u0026ids[0].jobApplicationStageId=job_appstage_0001\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "Sample response"
+      ],
+      "Text": "A successful request returns a 200 OK response code, and you will find the status of each entity in the response body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "Sample response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022integrationContext=urn%3Ali%3Aorganization%3A70540833\u0026jobApplicationId=test_app_0001\u0026jobApplicationStageId=job_appstage_0001\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
       "Headers": [],
       "Rows": []
     },

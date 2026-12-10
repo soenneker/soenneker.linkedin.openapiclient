@@ -885,6 +885,30 @@
       ]
     },
     {
+      "Kind": "text",
+      "Section": "API Request Body Fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Applications",
+        "API Request Body Fields"
+      ],
+      "Text": "Tip",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Request Body Fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Applications",
+        "API Request Body Fields"
+      ],
+      "Text": "Send every field that your ATS has a value for, including optional fields. Complete records improve data quality.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
       "Kind": "table",
       "Section": "API Request Body Fields",
       "Anchor": "",

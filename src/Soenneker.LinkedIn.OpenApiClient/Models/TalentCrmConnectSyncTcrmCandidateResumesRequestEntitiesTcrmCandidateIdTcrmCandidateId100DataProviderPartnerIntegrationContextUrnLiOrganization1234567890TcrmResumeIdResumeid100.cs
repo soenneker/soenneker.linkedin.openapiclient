@@ -25,7 +25,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>URN using format urn:li:ambryBlob:{location}Documented type: AmbryBlobUrnRequirement: Required</summary>
+        /// <summary>The URN identifies an uploaded resume file and uses the format urn:li:ambryBlob:{location}. The file location must include a supported extension, such as .pdf, .doc, .docx, or .txt. The API rejects urn:li:ambryBlob:null and file locations without an extension with a per-record 400 Bad Request error.Documented type: AmbryBlobUrnRequirement: Required</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ResumeFile { get => _explicitNullValueResumeFile; set { _explicitNullValueResumeFile = value; AdditionalData?.Remove("resumeFile"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("resumeFile"); else _explicitNullProperties?.Remove("resumeFile"); } }

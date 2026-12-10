@@ -119,6 +119,545 @@
       "Rows": [
         [
           {
+            "Text": "rest/seatsV2",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve seatholders",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve seatholders",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders"
+      ],
+      "Text": "The seatsV2 API returns paged results. To page through the seatholders, use the start and count pagination parameters.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve seatholders",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders"
+      ],
+      "Text": "Retrieve seatholders for a contract using the following endpoint:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Retrieve seatholders",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/seatsV2?q=attributes",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "contracts",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The Recruiter contract URNs to find seatholders for, in the format urn:li:contract:{id}. Multiple allowed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Array of ContractUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "states",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The seat states to filter by. Supported states: ACTIVE, INACTIVE, INVITED, PARKED. To retrieve only active seatholders, use ACTIVE. A request with states=INVITED can return ACTIVE and INACTIVE seats instead of filtering to INVITED seats.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Array of Enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The index of the first result to return.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of results to return.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2?q=attributes\u0026count=2\u0026start=0\u0026contracts=urn%3Ali%3Acontract%3A12345\u0026states=ACTIVE\u0026states=INACTIVE\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders",
+        "Sample response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 2,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/json\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A12345\u0026count=2\u0026q=attributes\u0026start=2\u0026states=ACTIVE\u0026states=INACTIVE\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022metadata\u0022: {\n    \u0022count\u0022: 2,\n    \u0022start\u0022: 0,\n    \u0022links\u0022: [\n      {\n        \u0022type\u0022: \u0022application/x-protobuf2\u0022,\n        \u0022rel\u0022: \u0022next\u0022,\n        \u0022href\u0022: \u0022/rest/seatsV2?contracts=urn%3Ali%3Acontract%3A12345\u0026count=2\u0026q=attributes\u0026start=2\u0026states=ACTIVE\u0026states=INACTIVE\u0022\n      }\n    ],\n    \u0022total\u0022: 38\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022John\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:123456789,987654300)\u0022,\n        \u0022time\u0022: 1631726149000\n      },\n      \u0022seatRoles\u0022: [],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:abcde\u0022,\n      \u0022seatId\u0022: 987654321,\n      \u0022state\u0022: \u0022INACTIVE\u0022,\n      \u0022email\u0022: \u0022john.doe@example.com\u0022\n    },\n    {\n      \u0022lastName\u0022: \u0022Doe\u0022,\n      \u0022firstName\u0022: \u0022Jane\u0022,\n      \u0022createdAt\u0022: {\n        \u0022actor\u0022: \u0022urn:li:enterpriseProfile:(urn:li:enterpriseAccount:123456789,987654321)\u0022,\n        \u0022time\u0022: 1754598917809\n      },\n      \u0022seatRoles\u0022: [\n        \u0022HP_SOURCER_SEAT\u0022,\n        \u0022SOURCER_SEAT\u0022,\n        \u0022HP_ADMIN_SEAT\u0022,\n        \u0022HP_PUBLIC_NOTE_VIEWER\u0022,\n        \u0022HP_RECRUITER_SEARCHER_SEAT\u0022,\n        \u0022SOURCER_ADD_PROSPECT\u0022,\n        \u0022SOURCER_EDIT_PROSPECT\u0022,\n        \u0022ADMIN_SEAT\u0022\n      ],\n      \u0022contract\u0022: \u0022urn:li:contract:12345\u0022,\n      \u0022member\u0022: \u0022urn:li:person:xyzwv\u0022,\n      \u0022seatId\u0022: 1544674653,\n      \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022email\u0022: \u0022jane.doe@example.com\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders",
+        "Response body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The first name of the seat holder.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last name of the seat holder.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "contract",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URN of the hiring platform contract the seat belongs to.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique ID of the member holding the seat within LinkedIn system, in format of urn:li:person:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "state",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The state of the seat.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "seatRoles",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The contract-level roles assigned to the seat. Possible values: ADMIN_SEAT, SOURCER_SEAT, SMB_SEAT, JOB_MANAGER_SEAT, HIRING_MANAGER_SEAT, REPORT_ADMIN, CS_ADMIN, SOURCER_ADD_PROSPECT, SOURCER_EDIT_PROSPECT, TALENT_PIPELINE_SEAT, PURCHASE_ADDONS, AGENCY2_SEAT, MINI_SEAT, EXTENDED_HIRING_MANAGER, REFERRAL_SCALE_SEAT, REFERRAL_STRATEGIC_SEAT, REFERRAL_FULL_SEAT, UNLIMITED_LI_SEARCH_SEAT, CONNECTIFIER_CORP_SEAT, CONNECTIFIER_STAFF_SEAT, AUTOMATED_SOURCING_SEAT, SOURCER_RECRUITER_USER_TYPE, SOURCER_HIRING_MANAGER_USER_TYPE, HP_SOURCER_SEAT, HP_MANAGER_SEAT, HP_EMPLOYEE_SEAT, HP_RECRUITER_SEARCHER_SEAT, HP_SMB_SEARCHER_SEAT, HP_CANDIDATE_PIPELINE_SEARCHER_SEAT, HP_RPS_SEARCHER_SEAT, HP_RECRUITER_LITE_SEARCHER_SEAT, HP_ADMIN_SEAT, HP_REQUISITION_APPROVER_SEAT, HP_REQUISITION_EXPORTER_SEAT, HP_REQUISITION_IMPORTER_SEAT, CCP_ADMIN_SEAT, HP_PUBLIC_NOTE_VIEWER, HP_PURCHASER_ADMIN_SEAT, HP_LTI_CORE_USER, HP_LTI_SEARCHER, HP_TALENT_AGENT_OWNER, HP_ONLINE_JOB_SEAT, HP_RPS_3_SEARCHER_SEAT, HP_RECRUITER_PLUS_SEARCHER_SEAT.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "array of roles",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "seatId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the seat.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "long",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "email",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The primary email to be used with the seat.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The auditStamp including actor and the timestamp corresponding to the creation of this record.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "AuditStamp",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders?view=li-lts-2026-11#auditstamp-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "AuditStamp schema",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders",
+        "AuditStamp schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "actor",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URN of the actor that created the seat.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Urn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "time",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Timestamp corresponding to the creation of this record represented as an epoch timestamp in milliseconds (UTC). The value must be positive and cannot be a future time.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in Milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "impersonator",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The impersonator of the actor, if any.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Urn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "AuditStamp schema",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders",
+        "AuditStamp schema"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "AuditStamp schema",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders",
+        "AuditStamp schema"
+      ],
+      "Text": "The latest API version is 202611. Starting with this version, legacy REST.li endpoints are not supported. Changing only the version header is not sufficient; migrate to the versioned REST endpoints and update your request and response handling.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "AuditStamp schema",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieve seatholders",
+        "AuditStamp schema"
+      ],
+      "Text": "Complete the REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle Limits",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests Per Day (UTC)"
+      ],
+      "Rows": [
+        [
+          {
             "Text": "/seatsV2",
             "Links": [],
             "Values": []
@@ -539,7 +1078,7 @@
     {
       "Kind": "text",
       "Section": "Throttle limits",
-      "Anchor": "throttle-limits-1",
+      "Anchor": "throttle-limits-2",
       "SectionPath": [
         "Before you begin",
         "Throttle limits"
@@ -1286,7 +1825,7 @@
     {
       "Kind": "text",
       "Section": "AuditStamp schema",
-      "Anchor": "auditstamp-schema-1",
+      "Anchor": "auditstamp-schema-2",
       "SectionPath": [
         "Find seatholders with REST",
         "Response schemas",
@@ -1299,7 +1838,7 @@
     {
       "Kind": "table",
       "Section": "AuditStamp schema",
-      "Anchor": "auditstamp-schema-1",
+      "Anchor": "auditstamp-schema-2",
       "SectionPath": [
         "Find seatholders with REST",
         "Response schemas",
@@ -1564,18 +2103,6 @@
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2?q=attributes\u0026count=2\u0026start=0\u0026contracts=urn%3Ali%3Acontract%3A12345\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202603\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
-      "Section": "Sample Request (without query tunneling)",
-      "Anchor": "",
-      "SectionPath": [
-        "Find seatholders with REST",
-        "Sample Request (without query tunneling)"
-      ],
-      "Text": "curl --location \u0027https://api.linkedin.com/rest/seatsV2?q=attributes\u0026count=2\u0026start=0\u0026contracts=urn%3Ali%3Acontract%3A12345\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
       "Headers": [],
       "Rows": []
     },

@@ -4,6 +4,7 @@
   "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
@@ -1731,6 +1732,463 @@
       "Rows": [
         [
           {
+            "Text": "rest/exportedCandidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100,000",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "rest/atsPurgedExportedCandidates",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Authentication",
+      "Anchor": "",
+      "SectionPath": [
+        "Before You Begin",
+        "Authentication"
+      ],
+      "Text": "All API requests should be authorized with a OAuth 2.0 Client Credentials token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sync All Jobs",
+      "Anchor": "",
+      "SectionPath": [
+        "Before You Begin",
+        "Sync All Jobs"
+      ],
+      "Text": "For the Recruiter to associate a candidate with an appropriate job, you must sync all of your customer\u0027s jobs with LinkedIn. Learn more about syncing jobs here .",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Push Notification Platform",
+      "Anchor": "",
+      "SectionPath": [
+        "Before You Begin",
+        "Push Notification Platform"
+      ],
+      "Text": "For customer export requests to be in real-time from LinkedIn, LinkedIn will be pushing notifications of export events to our partners. Read more about LinkedIn\u2019s push notification platform.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Receiving Push Notifications",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Receiving Push Notifications"
+      ],
+      "Text": "When an export event occurs within LinkedIn, a push notification will be sent to the registered callback URL for your customer. Each event will have an event-type of \u201CEXPORT_CANDIDATE_PROFILE\u201D.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieving Exported Candidate Information",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Retrieving Exported Candidate Information"
+      ],
+      "Text": "When the callback URL has received a notification event of \u201CEXPORT_CANDIDATE_PROFILE\u201D type, you should then make an API call to retrieve the limited profile information of the exported candidate.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieving Exported Candidate Information",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Retrieving Exported Candidate Information"
+      ],
+      "Text": "The integrationContext field will be included in the response. This field will contain an identifier unique to the customer for which this candidate was exported on behalf of. Since all callback URLs are unique per customer, you should verify that this identifier correlates to the callback URL the request was sent to.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Retrieving Exported Candidate Information",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Retrieving Exported Candidate Information"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/exportedCandidates?q=request\u0026requestId=1234abcd",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "requestId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request ID sent in the EXPORT_CANDIDATE_PROFILE push notification. It expires in 24 hours.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The index of the first result to return. Refer to pagination.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of results to return. Refer to pagination.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/exportedCandidates?q=request\u0026requestId=1234abcd\u0026start=0\u0026count=10\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "The requestId sent in the push notification will expire in 24 hours.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Response body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "candidate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn stub profile of the candidate being exported.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "StubProfile",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "notes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The notes entered by the customer during one click export.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "referenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of the entity associated with the export: REQUISITION, PIPELINE or UNKNOWN. This field is used to determine whether referenceEntityId is externalJobRequisitionId or externalPipelineId.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ReferenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "referenceEntityId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier within the ATS or CRM system associated with the export. It is used to represent the externalJobRequisitionId or externalPipelineId based on the value of referenceEntityType.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The ID of the customer on whose behalf the candidate was exported.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "urn:li:organization:{ID}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requestedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time when the candidate was exported.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Long (Number of milliseconds since midnight, January 1, 1970 UTC. It must be a positive number)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "requester",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requester who initiated the request to export the candidate.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Requester",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/requester?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "source",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The source from where the candidate is exported. When returned, the value is always LINKEDIN.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Exported Candidates",
+        "Sample response"
+      ],
+      "Text": "{\n  \u0022paging\u0022: {\n    \u0022start\u0022: 0,\n    \u0022count\u0022: 10,\n    \u0022links\u0022: [],\n    \u0022total\u0022: 1\n  },\n  \u0022elements\u0022: [\n    {\n      \u0022requester\u0022: {\n        \u0022member\u0022: \u0022urn:li:person:Xb9aWq3Kp2\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022,\n        \u0022firstName\u0022: \u0022John\u0022\n      },\n      \u0022candidate\u0022: {\n        \u0022profileUrl\u0022: \u0022https://www.linkedin.com/in/abc-35a72153\u0022,\n        \u0022lastName\u0022: \u0022Doe\u0022,\n        \u0022firstName\u0022: \u0022John\u0022,\n        \u0022currentEmployerNames\u0022: [\n          \u0022LinkedIn\u0022\n        ],\n        \u0022member\u0022: \u0022urn:li:person:k7elQHTTKX\u0022,\n        \u0022location\u0022: {\n          \u0022locationName\u0022: \u0022Mountain View, California, United States\u0022,\n          \u0022countryCode\u0022: \u0022US\u0022\n        },\n        \u0022headline\u0022: \u0022Software Engineer at LinkedIn\u0022,\n        \u0022emailAddresses\u0022: [\n          \u0022john.doe@example.com\u0022\n        ],\n        \u0022positions\u0022: [\n          {\n            \u0022companyName\u0022: \u0022LinkedIn\u0022,\n            \u0022description\u0022: \u0022Builds hiring integrations for recruiting teams.\u0022,\n            \u0022title\u0022: \u0022Software Engineer\u0022,\n            \u0022startedOn\u0022: {\n              \u0022day\u0022: 1,\n              \u0022month\u0022: 6,\n              \u0022year\u0022: 2021\n            }\n          },\n          {\n            \u0022companyName\u0022: \u0022Contoso\u0022,\n            \u0022description\u0022: \u0022Built internal web applications.\u0022,\n            \u0022title\u0022: \u0022Associate Software Engineer\u0022,\n            \u0022startedOn\u0022: {\n              \u0022day\u0022: 1,\n              \u0022month\u0022: 7,\n              \u0022year\u0022: 2019\n            },\n            \u0022endedOn\u0022: {\n              \u0022day\u0022: 31,\n              \u0022month\u0022: 5,\n              \u0022year\u0022: 2021\n            }\n          }\n        ],\n        \u0022educations\u0022: [\n          {\n            \u0022schoolName\u0022: \u0022University of California, Berkeley\u0022,\n            \u0022fieldOfStudy\u0022: \u0022Computer Science\u0022,\n            \u0022degreeName\u0022: \u0022Bachelor of Science\u0022,\n            \u0022startedOn\u0022: {\n              \u0022day\u0022: 1,\n              \u0022month\u0022: 8,\n              \u0022year\u0022: 2015\n            },\n            \u0022endedOn\u0022: {\n              \u0022day\u0022: 15,\n              \u0022month\u0022: 5,\n              \u0022year\u0022: 2019\n            }\n          }\n        ],\n        \u0022skills\u0022: [\n          \u0022Java\u0022,\n          \u0022Distributed Systems\u0022,\n          \u0022REST APIs\u0022\n        ],\n        \u0022yearsOfExperience\u0022: 6\n      },\n      \u0022notes\u0022: \u0022test note and emailAddresses\u0022,\n      \u0022requestedAt\u0022: 1748433986195,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234\u0022,\n      \u0022source\u0022: \u0022LINKEDIN\u0022,\n      \u0022referenceEntityType\u0022: \u0022REQUISITION\u0022,\n      \u0022referenceEntityId\u0022: \u0022Req-142b6d4a\u0022\n    }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle Limits",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests Per Day (UTC)"
+      ],
+      "Rows": [
+        [
+          {
             "Text": "v2/exportedCandidates",
             "Links": [],
             "Values": []
@@ -1968,18 +2426,6 @@
         "Sample Request"
       ],
       "Text": "curl --location \u0027https://api.linkedin.com/rest/exportedCandidates?q=request\u0026requestId=1234abcd\u0027 \\\n--header \u0027LinkedIn-Version: 202603\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
-      "Section": "Sample Request",
-      "Anchor": "",
-      "SectionPath": [
-        "Retrieving Exported Candidates",
-        "Sample Request"
-      ],
-      "Text": "curl --location \u0027https://api.linkedin.com/rest/exportedCandidates?q=request\u0026requestId=1234abcd\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
       "Headers": [],
       "Rows": []
     },
@@ -3265,6 +3711,203 @@
     },
     {
       "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required",
+        "Notes"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "exportType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feature that exports the candidate to an external Applicant Tracking System (ATS). Defaults to ONE_CLICK_EXPORT, the only supported value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time range in which the candidates closed their profiles, in the format (start:{start},end:{end}).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "TimeRange",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Set both start and end.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The inclusive lower date boundary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Find candidates who have closed their profiles on or after a specific date.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange.end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The upper boundary of the time range.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The index of the first result to return.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Refer to pagination.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of results to return.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Refer to pagination.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving Closed Candidate Profiles",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/atsPurgedExportedCandidates?timeRange=(start:0,end:10)\u0026exportType=ONE_CLICK_EXPORT\u0026start=0\u0026count=2\u0026q=criteria\u0027 \\\n--header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n--header \u0027Accept: application/json\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
       "Section": "Query Parameters",
       "Anchor": "",
       "SectionPath": [
@@ -3497,18 +4140,6 @@
     },
     {
       "Kind": "code",
-      "Section": "Sample Request",
-      "Anchor": "",
-      "SectionPath": [
-        "Retrieving Closed Candidate Profiles",
-        "Sample Request"
-      ],
-      "Text": "curl --location \u0027https://api.linkedin.com/rest/atsPurgedExportedCandidates?timeRange=(start:0,end:10)\u0026exportType=ONE_CLICK_EXPORT\u0026q=criteria\u0027 \\\n--header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n--header \u0027Accept: application/json\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
       "Section": "Sample Response",
       "Anchor": "",
       "SectionPath": [
@@ -3731,6 +4362,277 @@
           },
           {
             "Text": "Candidate that was exported and profile is now closed.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PersonUrn in format urn:li:person:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieving purged exported candidates",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving purged exported candidates"
+      ],
+      "Text": "The purgedExportedCandidates finder retrieves the exported candidates who have closed their LinkedIn member accounts. It takes the same query parameters and returns the same response fields as atsPurgedExportedCandidates. For how often to call it and how to handle the results, refer to Retrieving Closed Candidate Profiles.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Retrieving purged exported candidates",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving purged exported candidates"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/purgedExportedCandidates?q=criteria",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving purged exported candidates",
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required",
+        "Notes"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "exportType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feature that exports the candidate to an external Applicant Tracking System (ATS). Defaults to ONE_CLICK_EXPORT, the only supported value.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time range in which the candidates closed their profiles, in the format (start:{start},end:{end}).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "TimeRange",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Set both start and end.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange.start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The inclusive lower date boundary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Find candidates who have closed their profiles on or after a specific date.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "timeRange.end",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The upper boundary of the time range.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The index of the first result to return.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Refer to pagination.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of results to return.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Refer to pagination.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving purged exported candidates",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/purgedExportedCandidates?timeRange=(start:1796083200000,end:1796169600000)\u0026exportType=ONE_CLICK_EXPORT\u0026start=0\u0026count=2\u0026q=criteria\u0027 \\\n--header \u0027X-RestLi-Protocol-Version: 2.0.0\u0027 \\\n--header \u0027Accept: application/json\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving purged exported candidates",
+        "Sample response"
+      ],
+      "Text": "{\n    \u0022elements\u0022: [\n        {\n            \u0022candidate\u0022: \u0022urn:li:person:a1b2c3d4e5\u0022\n        },\n        {\n            \u0022candidate\u0022: \u0022urn:li:person:f6g7h8i9j0\u0022\n        }\n    ],\n    \u0022paging\u0022: {\n        \u0022count\u0022: 2,\n        \u0022start\u0022: 0,\n        \u0022links\u0022: []\n    }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Retrieving purged exported candidates",
+        "Response body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "candidate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The exported candidate whose LinkedIn member account is now closed.",
             "Links": [],
             "Values": []
           },

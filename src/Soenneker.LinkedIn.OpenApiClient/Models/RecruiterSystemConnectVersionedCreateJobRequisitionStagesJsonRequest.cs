@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.LinkedIn.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2"/>, <see cref="global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3"/>, List&lt;int&gt;
+    /// Composed type wrapper for classes <see cref="global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2"/>, <see cref="global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3"/>, <see cref="global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4"/>, List&lt;int&gt;
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequest : IComposedTypeWrapper, IParsable
@@ -42,6 +42,14 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 #else
         public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4? RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -58,19 +66,23 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
             else {
                 
                 
+                
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema18960(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema18983(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema19008(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema19037(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema19060(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
+            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 == null && result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 == null;
+            if (matchesUnionBranch2 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 == null && result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 == null && result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3(), parseNode);
-            if (result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 == null && result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4(), parseNode);
+            if (result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 == null && result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 == null && result.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -81,9 +93,9 @@ return result;
         {
             if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
 
-            if(RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 != null || RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 != null)
+            if(RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 != null || RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 != null || RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 != null)
             {
-                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3);
+                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4);
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -94,12 +106,14 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 == null && RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 == null && RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 == null && RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
             if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 != null) selectedUnionBranches++;
             if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 != null) selectedUnionBranches++;
+            if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 != null) selectedUnionBranches++;
             if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 != null && selectedUnionBranches == 1) { if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2); return; }
             if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 != null && selectedUnionBranches == 1) { if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3); return; }
+            if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 != null && selectedUnionBranches == 1) { if (RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             if(Integer != null)
@@ -107,7 +121,7 @@ return result;
                 writer.WriteCollectionOfPrimitiveValues<int?>(null, Integer);
             }
             else {
-                writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2>(null, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3);
+                writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2>(null, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf2, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf3, RecruiterSystemConnectVersionedCreateJobRequisitionStagesJsonRequestAnyOf4);
             }
         }
     }

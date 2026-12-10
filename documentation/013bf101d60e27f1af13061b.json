@@ -1846,10 +1846,586 @@
     },
     {
       "Kind": "table",
-      "Section": "API Request Parameters",
+      "Section": "Request parameters",
       "Anchor": "",
       "SectionPath": [
         "Sync Job Requisition Stages",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ids[i].jobRequisitionStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition stage in the partner ATS (maximum 50 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].jobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition in the partner ATS (maximum 100 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Job Requisition Stages",
+        "Request body fields"
+      ],
+      "Text": "Tip",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Job Requisition Stages",
+        "Request body fields"
+      ],
+      "Text": "Send every field that your ATS has a value for, including optional fields. Complete records improve data quality.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Job Requisition Stages",
+        "Request body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "jobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition in the partner ATS (maximum 100 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobRequisitionStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition stage in the partner ATS (maximum 50 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "stageName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The name of the stage in the partner system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "stageType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of stage, such as a pre-application or interview stage. Provide this field when the partner\u0027s stageName matches one of the supported types. Valid values are UNKNOWN, PRE_APPLICATION, CONTACTED, APPLIED, SCREEN, INTERVIEW, REFERENCE_CHECK, OFFER, PRE_HIRE, HIRED, DISPOSITIONED, SHORTLISTED, and HIRING_MANAGER_REVIEW.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "stageStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The status of the job requisition stage. Valid values are ACTIVE and INACTIVE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "stageOrder",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The position of the stage in the job requisition pipeline.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The timestamp when the stage was created in the partner system, in UTC epoch milliseconds. The value should not be a future time.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UTC Epoch Milliseconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The timestamp when the stage was last modified in the partner system, in UTC epoch milliseconds. The value should not be a future time.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UTC Epoch Milliseconds",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Job Requisition Stages",
+        "Sample request (with query tunneling)"
+      ],
+      "Text": "curl -L -X POST \u0027https://api.linkedin.com/rest/jobRequisitionStages\u0027 \\\n-H \u0027X-HTTP-Method-Override: PUT\u0027 \\\n-H \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n-H \u0027x-restli-method: batch_update\u0027 \\\n-H \u0027LinkedIn-Version: 202604\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027 \\\n--data $\u0027--xyz\\r\\nContent-Type: application/x-www-form-urlencoded\\r\\n\\r\\nids[0].jobRequisitionStageId=stage_12345\u0026ids[0].jobRequisitionId=req_67890\u0026ids[0].integrationContext=urn:li:organization:1234567890\u0026ids[1].jobRequisitionStageId=stage_67890\u0026ids[1].jobRequisitionId=req_67890\u0026ids[1].integrationContext=urn:li:organization:1234567890\\r\\n--xyz\\r\\nContent-Type: application/json\\r\\n\\r\\n{\n  \u0022entities\u0022: {\n    \u0022jobRequisitionStageId=stage_12345\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022jobRequisitionId\u0022: \u0022req_67890\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234567890\u0022,\n      \u0022jobRequisitionStageId\u0022: \u0022stage_12345\u0022,\n      \u0022stageName\u0022: \u0022Technical Interview\u0022,\n      \u0022stageType\u0022: \u0022INTERVIEW\u0022,\n      \u0022stageStatus\u0022: \u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 2,\n      \u0022externalCreatedAt\u0022: 1670935153000,\n      \u0022externalLastModifiedAt\u0022: 1670935160000\n    },\n    \u0022jobRequisitionStageId=stage_67890\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022jobRequisitionId\u0022: \u0022req_67890\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234567890\u0022,\n      \u0022jobRequisitionStageId\u0022: \u0022stage_67890\u0022,\n      \u0022stageName\u0022: \u0022Contact Candidate\u0022,\n      \u0022stageType\u0022: \u0022CONTACTED\u0022,\n      \u0022stageStatus\u0022: \u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 3,\n      \u0022externalCreatedAt\u0022: 1670935200000,\n      \u0022externalLastModifiedAt\u0022: 1670935260000\n    }\n  }\n}\\r\\n--xyz--\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Job Requisition Stages",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl -i -X PUT \u0027https://api.linkedin.com/rest/jobRequisitionStages?ids%5B0%5D.jobRequisitionStageId=stage_12345\u0026ids%5B0%5D.jobRequisitionId=req_67890\u0026ids%5B0%5D.integrationContext=urn:li:organization:1234567890\u0026ids%5B1%5D.jobRequisitionStageId=stage_67890\u0026ids%5B1%5D.jobRequisitionId=req_67890\u0026ids%5B1%5D.integrationContext=urn:li:organization:1234567890\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {\n    \u0022jobRequisitionStageId=stage_12345\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022jobRequisitionId\u0022: \u0022req_67890\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234567890\u0022,\n      \u0022jobRequisitionStageId\u0022: \u0022stage_12345\u0022,\n      \u0022stageName\u0022: \u0022Technical Interview\u0022,\n      \u0022stageType\u0022: \u0022INTERVIEW\u0022,\n      \u0022stageStatus\u0022: \u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 2,\n      \u0022externalCreatedAt\u0022: 1670935153000,\n      \u0022externalLastModifiedAt\u0022: 1670935160000\n    },\n    \u0022jobRequisitionStageId=stage_67890\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022jobRequisitionId\u0022: \u0022req_67890\u0022,\n      \u0022integrationContext\u0022: \u0022urn:li:organization:1234567890\u0022,\n      \u0022jobRequisitionStageId\u0022: \u0022stage_67890\u0022,\n      \u0022stageName\u0022: \u0022Contact Candidate\u0022,\n      \u0022stageType\u0022: \u0022CONTACTED\u0022,\n      \u0022stageStatus\u0022: \u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 3,\n      \u0022externalCreatedAt\u0022: 1670935200000,\n      \u0022externalLastModifiedAt\u0022: 1670935260000\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Job Requisition Stages",
+        "Sample response"
+      ],
+      "Text": "A successful request returns a 200 OK response code, and you will find the status of each entity in the response body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Job Requisition Stages",
+        "Sample response",
+        "Sample response body"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022integrationContext=urn%3Ali%3Aorganization%3A1234567890\u0026jobRequisitionId=req_67890\u0026jobRequisitionStageId=stage_12345\u0022: {\n      \u0022status\u0022: 204\n    },\n    \u0022integrationContext=urn%3Ali%3Aorganization%3A1234567890\u0026jobRequisitionId=req_67890\u0026jobRequisitionStageId=stage_67890\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Job Requisition Stages",
+        "Sample response",
+        "Sample response body"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Sync Job Requisition Stages",
+        "Sample response",
+        "Sample response body"
+      ],
+      "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete Job Requisition Stages",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages"
+      ],
+      "Text": "Use the following endpoint to delete records:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Delete Job Requisition Stages",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/jobRequisitionStages?ids=List((jobRequisitionId:{job_requisition_id},jobRequisitionStageId:{job_requisition_stage_id},integrationContext:{org_urn}))",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete Job Requisition Stages",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages"
+      ],
+      "Text": "If a requisition stage doesn\u0027t exist, its key returns a 404 status in errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "jobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition in the partner ATS (maximum 100 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobRequisitionStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition stage in the partner ATS (maximum 50 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample request"
+      ],
+      "Text": "curl -X DELETE \u0022https://api.linkedin.com/rest/jobRequisitionStages?ids=List((jobRequisitionId:EXT_REQS_13,jobRequisitionStageId:TEST_APP_ACL_2,integrationContext:urn%3Ali%3Aorganization%3A1000))\u0022 \\\n-H \u0027Accept:application/json\u0027 \\\n-H \u0027Content-Type:application/json\u0027 \\\n-H \u0027X-RestLi-Protocol-Version:2.0.0\u0027 \\\n-H \u0027LinkedIn-Version: 202604\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample response body"
+      ],
+      "Text": "A successful request returns a 200 OK response code, and you will find the status of each entity in the response body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample response body"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(integrationContext:urn%3Ali%3Aorganization%3A1000,jobRequisitionId:EXT_REQS_13,jobRequisitionStageId:TEST_APP_ACL_2)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample response body"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample response body"
+      ],
+      "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.\nUpon success, all copies of data will be deleted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API Request Parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
         "API Request Parameters"
       ],
       "Text": "",
@@ -1933,7 +2509,7 @@
       "Section": "Request Body Fields",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Request Body Fields"
       ],
       "Text": "",
@@ -2083,7 +2659,7 @@
       "Section": "Sample Request (with query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Request (with query tunneling)"
       ],
       "Text": "curl -L -X POST \u0027https://api.linkedin.com/rest/jobRequisitionStages\u0027 \\\n-H \u0027X-HTTP-Method-Override: PUT\u0027 \\\n-H \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n-H \u0027x-restli-method: batch_update\u0027 \\\n-H \u0027LinkedIn-Version: 202504\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\\r\\n\nContent-Type: application/x-www-form-urlencoded\\r\\n\\r\\nids[0].jobRequisitionStageId=stage_12345\u0026ids[0].jobRequisitionId=req_67890\u0026ids[0].integrationContext=urn:li:organization:1234567890\\r\\n--xyz\\r\\n \nContent-Type: application/json\\r\\n\\r\\n\n{\n  \u0022entities\u0022: {\n    \u0022jobRequisitionStageId=stage_12345\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Technical Interview\u0022,\n      \u0022stageType\u0022: \u0022INTERVIEW\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 2,\n      \u0022externalCreatedAt\u0022: 1670935153000,\n      \u0022externalLastModifiedAt\u0022: 1670935160000\n    },\n    \u0022jobRequisitionStageId=stage_67890\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Contact Candidate\u0022,\n      \u0022stageType\u0022: \u0022CONTACTED\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 3,\n      \u0022externalCreatedAt\u0022: 1670935200000,\n      \u0022externalLastModifiedAt\u0022: 1670935260000\n    }\n  }\n}\\r\\n--xyz--\u0027",
@@ -2095,7 +2671,7 @@
       "Section": "Sample Request (without query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl -i -X PUT \u0027https://api.linkedin.com/rest/jobRequisitionStages?ids%5B0%5D.jobRequisitionStageId=stage_12345\u0026ids%5B0%5D.jobRequisitionId=req_67890\u0026ids%5B0%5D.integrationContext=urn:li:organization:1234567890\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--header \u0027LinkedIn-Version: 202504\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {    \n    \u0022jobRequisitionStageId=stage_12345\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Technical Interview\u0022,\n      \u0022stageType\u0022: \u0022INTERVIEW\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 2,\n      \u0022externalCreatedAt\u0022: 1670935153000,\n      \u0022externalLastModifiedAt\u0022: 1670935160000\n    },\n    \u0022jobRequisitionStageId=stage_67890\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Contact Candidate\u0022,\n      \u0022stageType\u0022: \u0022CONTACTED\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 3,\n      \u0022externalCreatedAt\u0022: 1670935200000,\n      \u0022externalLastModifiedAt\u0022: 1670935260000\n    }\n  }\n}\u0027",
@@ -2107,7 +2683,7 @@
       "Section": "Sample Request (with query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Request (with query tunneling)"
       ],
       "Text": "curl -L -X POST \u0027https://api.linkedin.com/rest/jobRequisitionStages\u0027 \\\n-H \u0027X-HTTP-Method-Override: PUT\u0027 \\\n-H \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n-H \u0027x-restli-method: batch_update\u0027 \\\n-H \u0027LinkedIn-Version: 202505\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\\r\\n\nContent-Type: application/x-www-form-urlencoded\\r\\n\\r\\nids[0].jobRequisitionStageId=stage_12345\u0026ids[0].jobRequisitionId=req_67890\u0026ids[0].integrationContext=urn:li:organization:1234567890\\r\\n--xyz\\r\\n \nContent-Type: application/json\\r\\n\\r\\n\n{\n  \u0022entities\u0022: {\n    \u0022jobRequisitionStageId=stage_12345\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Technical Interview\u0022,\n      \u0022stageType\u0022: \u0022INTERVIEW\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 2,\n      \u0022externalCreatedAt\u0022: 1670935153000,\n      \u0022externalLastModifiedAt\u0022: 1670935160000\n    },\n    \u0022jobRequisitionStageId=stage_67890\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Contact Candidate\u0022,\n      \u0022stageType\u0022: \u0022CONTACTED\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 3,\n      \u0022externalCreatedAt\u0022: 1670935200000,\n      \u0022externalLastModifiedAt\u0022: 1670935260000\n    }\n  }\n}\\r\\n--xyz--\u0027",
@@ -2119,7 +2695,7 @@
       "Section": "Sample Request (without query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl -i -X PUT \u0027https://api.linkedin.com/rest/jobRequisitionStages?ids%5B0%5D.jobRequisitionStageId=stage_12345\u0026ids%5B0%5D.jobRequisitionId=req_67890\u0026ids%5B0%5D.integrationContext=urn:li:organization:1234567890\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--header \u0027LinkedIn-Version: 202505\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {    \n    \u0022jobRequisitionStageId=stage_12345\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Technical Interview\u0022,\n      \u0022stageType\u0022: \u0022INTERVIEW\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 2,\n      \u0022externalCreatedAt\u0022: 1670935153000,\n      \u0022externalLastModifiedAt\u0022: 1670935160000\n    },\n    \u0022jobRequisitionStageId=stage_67890\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Contact Candidate\u0022,\n      \u0022stageType\u0022: \u0022CONTACTED\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 3,\n      \u0022externalCreatedAt\u0022: 1670935200000,\n      \u0022externalLastModifiedAt\u0022: 1670935260000\n    }\n  }\n}\u0027",
@@ -2131,7 +2707,7 @@
       "Section": "Sample Request (with query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Request (with query tunneling)"
       ],
       "Text": "curl -L -X POST \u0027https://api.linkedin.com/rest/jobRequisitionStages\u0027 \\\n-H \u0027X-HTTP-Method-Override: PUT\u0027 \\\n-H \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n-H \u0027x-restli-method: batch_update\u0027 \\\n-H \u0027LinkedIn-Version: 202506\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\\r\\n\nContent-Type: application/x-www-form-urlencoded\\r\\n\\r\\nids[0].jobRequisitionStageId=stage_12345\u0026ids[0].jobRequisitionId=req_67890\u0026ids[0].integrationContext=urn:li:organization:1234567890\\r\\n--xyz\\r\\n \nContent-Type: application/json\\r\\n\\r\\n\n{\n  \u0022entities\u0022: {\n    \u0022jobRequisitionStageId=stage_12345\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Technical Interview\u0022,\n      \u0022stageType\u0022: \u0022INTERVIEW\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 2,\n      \u0022externalCreatedAt\u0022: 1670935153000,\n      \u0022externalLastModifiedAt\u0022: 1670935160000\n    },\n    \u0022jobRequisitionStageId=stage_67890\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Contact Candidate\u0022,\n      \u0022stageType\u0022: \u0022CONTACTED\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 3,\n      \u0022externalCreatedAt\u0022: 1670935200000,\n      \u0022externalLastModifiedAt\u0022: 1670935260000\n    }\n  }\n}\\r\\n--xyz--\u0027",
@@ -2143,7 +2719,7 @@
       "Section": "Sample Request (without query tunneling)",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Request (without query tunneling)"
       ],
       "Text": "curl -i -X PUT \u0027https://api.linkedin.com/rest/jobRequisitionStages?ids%5B0%5D.jobRequisitionStageId=stage_12345\u0026ids%5B0%5D.jobRequisitionId=req_67890\u0026ids%5B0%5D.integrationContext=urn:li:organization:1234567890\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--header \u0027LinkedIn-Version: 202506\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {    \n    \u0022jobRequisitionStageId=stage_12345\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Technical Interview\u0022,\n      \u0022stageType\u0022: \u0022INTERVIEW\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 2,\n      \u0022externalCreatedAt\u0022: 1670935153000,\n      \u0022externalLastModifiedAt\u0022: 1670935160000\n    },\n    \u0022jobRequisitionStageId=stage_67890\u0026jobRequisitionId=req_67890\u0026integrationContext=urn:li:organization:1234567890\u0022: {\n      \u0022stageName\u0022: \u0022Contact Candidate\u0022,\n      \u0022stageType\u0022: \u0022CONTACTED\u0022,\n      \u0022stageStatus\u0022:\u0022ACTIVE\u0022,\n      \u0022stageOrder\u0022: 3,\n      \u0022externalCreatedAt\u0022: 1670935200000,\n      \u0022externalLastModifiedAt\u0022: 1670935260000\n    }\n  }\n}\u0027",
@@ -2155,7 +2731,7 @@
       "Section": "Sample Response",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Response"
       ],
       "Text": "A successful request will return a 200 OK response code, and you will find the status of each entity in the response body.",
@@ -2167,7 +2743,7 @@
       "Section": "Sample Response Body",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Response",
         "Sample Response Body"
       ],
@@ -2180,7 +2756,7 @@
       "Section": "Sample Response Body",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Response",
         "Sample Response Body"
       ],
@@ -2193,7 +2769,7 @@
       "Section": "Sample Response Body",
       "Anchor": "",
       "SectionPath": [
-        "Sync Job Requisition Stages",
+        "Delete Job Requisition Stages",
         "Sample Response",
         "Sample Response Body"
       ],
@@ -2328,18 +2904,6 @@
         "Sample Request"
       ],
       "Text": "curl -X DELETE \u0022https://api.linkedin.com/rest/jobRequisitionStages?ids=List((jobRequisitionId:EXT_REQS_13,jobRequisitionStageId:TEST_APP_ACL_2,integrationContext:urn%3Ali%3Aorganization%3A1000))\u0022 \\\n-H \u0027Accept:application/json\u0027 \\\n-H \u0027Content-Type:application/json\u0027 \\\n-H \u0027X-RestLi-Protocol-Version:2.0.0\u0027 \\\n-H \u0027LinkedIn-Version: 202603\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
-      "Section": "Sample Request",
-      "Anchor": "",
-      "SectionPath": [
-        "Delete Job Requisition Stages",
-        "Sample Request"
-      ],
-      "Text": "curl -X DELETE \u0022https://api.linkedin.com/rest/jobRequisitionStages?ids=List((jobRequisitionId:EXT_REQS_13,jobRequisitionStageId:TEST_APP_ACL_2,integrationContext:urn%3Ali%3Aorganization%3A1000))\u0022 \\\n-H \u0027Accept:application/json\u0027 \\\n-H \u0027Content-Type:application/json\u0027 \\\n-H \u0027X-RestLi-Protocol-Version:2.0.0\u0027 \\\n-H \u0027LinkedIn-Version: 202604\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027",
       "Headers": [],
       "Rows": []
     },

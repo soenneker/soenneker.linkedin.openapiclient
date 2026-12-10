@@ -2118,6 +2118,410 @@
     },
     {
       "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ids[i].integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration context specifies who owns the note and identifies the customer who owns the data. The value must be in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the candidate to which the note belongs within the partner system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the note within the partner system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Request body fields"
+      ],
+      "Text": "Tip",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Request body fields"
+      ],
+      "Text": "Send every field that your ATS has a value for, including optional fields. Complete records improve data quality.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Request body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration context specifies who owns the note and identifies the customer who owns the data. The value must be in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the candidate to which the note belongs within the partner system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the note within the partner system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "author",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The person who wrote the note.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Actor",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes?view=li-lts-2026-11#actor-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "note",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A note about the candidate.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalCreatedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time when the note was created in the partner system, represented as an epoch timestamp in milliseconds (UTC). The value must be positive and cannot be a future time.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in Milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "externalLastModifiedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time when the note was last modified in the partner system, represented as an epoch timestamp in milliseconds (UTC). The value must be positive and cannot be a future time.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in Milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Actor schema",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Actor schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The first name of the actor.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last name of the actor.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample request (with query tunneling)"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/candidateNotes\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].externalCandidateId=candidate_20251219_001\u0026ids[0].integrationContext=urn:li:organization:12345\u0026ids[0].externalNoteId=note_20251219_0002\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022externalCandidateId=candidate_20251219_001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n            \u0022externalCandidateId\u0022: \u0022candidate_20251219_001\u0022,\n            \u0022externalNoteId\u0022: \u0022note_20251219_0002\u0022,\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022Angela\u0022,\n                \u0022lastName\u0022: \u0022Smith\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1767735901000,\n            \u0022externalCreatedAt\u0022:1767735901000\n    }\n  }\n}\n--xyz--\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/candidateNotes?ids[0].externalCandidateId=candidate_20251219_001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {\n    \u0022externalCandidateId=candidate_20251219_001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n     {\n            \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022,\n            \u0022externalCandidateId\u0022: \u0022candidate_20251219_001\u0022,\n            \u0022externalNoteId\u0022: \u0022note_20251219_0002\u0022,\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022Angela\u0022,\n                \u0022lastName\u0022: \u0022Smith\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1767735718000,\n            \u0022externalCreatedAt\u0022:1767735718000\n\n    }\n  }\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "Use the following endpoint to create and update candidate notes:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "PUT https://api.linkedin.com/rest/candidateNotes",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "Include the LinkedIn-Version header when calling this endpoint.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
       "Section": "API Request Parameter",
       "Anchor": "",
       "SectionPath": [
@@ -2444,30 +2848,6 @@
     },
     {
       "Kind": "code",
-      "Section": "Sample Request (with query tunneling)",
-      "Anchor": "",
-      "SectionPath": [
-        "Delete Candidate Notes",
-        "Sample Request (with query tunneling)"
-      ],
-      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/candidateNotes\u0027 \\\n--header \u0027Content-Type: multipart/mixed; boundary=xyz\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: PUT\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027--xyz\nContent-Type: application/x-www-form-urlencoded\n\nids[0].externalCandidateId=candidate_20251219_001\u0026ids[0].integrationContext=urn:li:organization:12345\u0026ids[0].externalNoteId=note_20251219_0002\n--xyz\nContent-Type: application/json\n\n{\n  \u0022entities\u0022: {\n    \u0022externalCandidateId=candidate_20251219_001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n    {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022Angela\u0022,\n                \u0022lastName\u0022: \u0022Smith\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1767735901000,\n            \u0022externalCreatedAt\u0022:1767735901000\n    }\n  }\n}\n--xyz--\u0027",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
-      "Section": "Sample Request (without query tunneling)",
-      "Anchor": "",
-      "SectionPath": [
-        "Delete Candidate Notes",
-        "Sample Request (without query tunneling)"
-      ],
-      "Text": "curl --location --globoff --request PUT \u0027https://api.linkedin.com/rest/candidateNotes?ids[0].externalCandidateId=candidate_20251219_001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027x-restli-method: batch_update\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027{\n  \u0022entities\u0022: {\n    \u0022externalCandidateId=candidate_20251219_001\u0026integrationContext=urn:li:organization:12345\u0026externalNoteId=note_20251219_0002\u0022: \n     {\n            \u0022author\u0022: {\n                \u0022firstName\u0022: \u0022Angela\u0022,\n                \u0022lastName\u0022: \u0022Smith\u0022\n            },\n            \u0022note\u0022: \u0022interview\u0022,           \n            \u0022externalLastModifiedAt\u0022: 1767735718000,\n            \u0022externalCreatedAt\u0022:1767735718000\n\n    }\n  }\n}\u0027",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
       "Section": "Sample Response",
       "Anchor": "",
       "SectionPath": [
@@ -2551,12 +2931,24 @@
       "Rows": []
     },
     {
-      "Kind": "code",
-      "Section": "Sample Request (with query tunneling)",
+      "Kind": "text",
+      "Section": "Sample Request (without query tunneling)",
       "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
-        "Sample Request (with query tunneling)"
+        "Sample Request (without query tunneling)"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample request (with query tunneling)"
       ],
       "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/candidateNotes\u0027 \\\n--header \u0027Content-Type: application/x-www-form-urlencoded\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: DELETE\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027ids[0].externalCandidateId=candidate_20251219_001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027",
       "Headers": [],
@@ -2564,11 +2956,11 @@
     },
     {
       "Kind": "code",
-      "Section": "Sample Request (without query tunneling)",
+      "Section": "Sample request (without query tunneling)",
       "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
-        "Sample Request (without query tunneling)"
+        "Sample request (without query tunneling)"
       ],
       "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/candidateNotes?ids[0].externalCandidateId=candidate_20251219_001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
       "Headers": [],

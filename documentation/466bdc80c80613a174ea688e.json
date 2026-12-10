@@ -5,7 +5,6 @@
   "Error": null,
   "Links": [
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/application-secret-management",
-    "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-bind-customer-users",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
@@ -31,15 +30,22 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-pipelines",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema",
     "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/sync-job-postings",
-    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
-    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile",
-    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
-    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
-    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+    "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement"
   ],
   "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Candidate resume file validation (tcrmCandidateResumes)",
+      "Anchor": "candidate-resume-file-validation-tcrmcandidateresumes",
+      "SectionPath": [
+        "Candidate resume file validation (tcrmCandidateResumes)"
+      ],
+      "Text": "Documented validation errors for invalid resume files. BATCH_UPDATE requests to /v2/tcrmCandidateResumes return per-record 400 Bad Request errors in the errors map for urn:li:ambryBlob:null or file locations without an extension. Valid records in the same batch continue to be processed. The guidance explains how to handle rejected records, correct file references before retrying, and log diagnostic details.",
+      "Headers": [],
+      "Rows": []
+    },
     {
       "Kind": "text",
       "Section": "Talent REST.li-to-REST migration",

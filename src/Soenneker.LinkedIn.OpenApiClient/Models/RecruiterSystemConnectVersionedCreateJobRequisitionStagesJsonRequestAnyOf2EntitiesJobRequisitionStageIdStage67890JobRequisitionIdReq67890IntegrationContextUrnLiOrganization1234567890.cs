@@ -21,6 +21,12 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
             else if (parseNode.GetChildNode("externalCreatedAt") is { } nullNodeExternalCreatedAt && nullNodeExternalCreatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExternalCreatedAt = null;
             if (parseNode.GetChildNode("externalLastModifiedAt") is null) { _explicitNullValueExternalLastModifiedAt = default!; _explicitNullProperties?.Remove("externalLastModifiedAt"); }
             else if (parseNode.GetChildNode("externalLastModifiedAt") is { } nullNodeExternalLastModifiedAt && nullNodeExternalLastModifiedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExternalLastModifiedAt = null;
+            if (parseNode.GetChildNode("integrationContext") is null) { _explicitNullValueIntegrationContext = default!; _explicitNullProperties?.Remove("integrationContext"); }
+            else if (parseNode.GetChildNode("integrationContext") is { } nullNodeIntegrationContext && nullNodeIntegrationContext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IntegrationContext = null;
+            if (parseNode.GetChildNode("jobRequisitionId") is null) { _explicitNullValueJobRequisitionId = default!; _explicitNullProperties?.Remove("jobRequisitionId"); }
+            else if (parseNode.GetChildNode("jobRequisitionId") is { } nullNodeJobRequisitionId && nullNodeJobRequisitionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobRequisitionId = null;
+            if (parseNode.GetChildNode("jobRequisitionStageId") is null) { _explicitNullValueJobRequisitionStageId = default!; _explicitNullProperties?.Remove("jobRequisitionStageId"); }
+            else if (parseNode.GetChildNode("jobRequisitionStageId") is { } nullNodeJobRequisitionStageId && nullNodeJobRequisitionStageId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) JobRequisitionStageId = null;
             if (parseNode.GetChildNode("stageName") is null) { _explicitNullValueStageName = default!; _explicitNullProperties?.Remove("stageName"); }
             else if (parseNode.GetChildNode("stageName") is { } nullNodeStageName && nullNodeStageName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StageName = null;
             if (parseNode.GetChildNode("stageOrder") is null) { _explicitNullValueStageOrder = default!; _explicitNullProperties?.Remove("stageOrder"); }
@@ -33,13 +39,43 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The externalCreatedAt property</summary>
-        public int? ExternalCreatedAt { get => _explicitNullValueExternalCreatedAt; set { _explicitNullValueExternalCreatedAt = value; AdditionalData?.Remove("externalCreatedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalCreatedAt"); else _explicitNullProperties?.Remove("externalCreatedAt"); } }
-        private int? _explicitNullValueExternalCreatedAt = default!;
-        /// <summary>The externalLastModifiedAt property</summary>
-        public int? ExternalLastModifiedAt { get => _explicitNullValueExternalLastModifiedAt; set { _explicitNullValueExternalLastModifiedAt = value; AdditionalData?.Remove("externalLastModifiedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalLastModifiedAt"); else _explicitNullProperties?.Remove("externalLastModifiedAt"); } }
-        private int? _explicitNullValueExternalLastModifiedAt = default!;
-        /// <summary>The stageName property</summary>
+        /// <summary>The timestamp when the stage was created in the partner system, in UTC epoch milliseconds. The value should not be a future time.Documented type: UTC Epoch MillisecondsRequirement: Yes</summary>
+        public long? ExternalCreatedAt { get => _explicitNullValueExternalCreatedAt; set { _explicitNullValueExternalCreatedAt = value; AdditionalData?.Remove("externalCreatedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalCreatedAt"); else _explicitNullProperties?.Remove("externalCreatedAt"); } }
+        private long? _explicitNullValueExternalCreatedAt = default!;
+        /// <summary>The timestamp when the stage was last modified in the partner system, in UTC epoch milliseconds. The value should not be a future time.Documented type: UTC Epoch MillisecondsRequirement: Yes</summary>
+        public long? ExternalLastModifiedAt { get => _explicitNullValueExternalLastModifiedAt; set { _explicitNullValueExternalLastModifiedAt = value; AdditionalData?.Remove("externalLastModifiedAt"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("externalLastModifiedAt"); else _explicitNullProperties?.Remove("externalLastModifiedAt"); } }
+        private long? _explicitNullValueExternalLastModifiedAt = default!;
+        /// <summary>The organization URN in the format urn:li:organization:{id}.Documented type: OrganizationUrnRequirement: No</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IntegrationContext { get => _explicitNullValueIntegrationContext; set { _explicitNullValueIntegrationContext = value; AdditionalData?.Remove("integrationContext"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationContext"); else _explicitNullProperties?.Remove("integrationContext"); } }
+        private string? _explicitNullValueIntegrationContext = default!;
+#nullable restore
+#else
+        public string IntegrationContext { get => _explicitNullValueIntegrationContext; set { _explicitNullValueIntegrationContext = value; AdditionalData?.Remove("integrationContext"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationContext"); else _explicitNullProperties?.Remove("integrationContext"); } }
+        private string _explicitNullValueIntegrationContext = default!;
+#endif
+        /// <summary>The unique identifier of the job requisition in the partner ATS (maximum 100 characters).Documented type: StringRequirement: No</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobRequisitionId { get => _explicitNullValueJobRequisitionId; set { _explicitNullValueJobRequisitionId = value; AdditionalData?.Remove("jobRequisitionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobRequisitionId"); else _explicitNullProperties?.Remove("jobRequisitionId"); } }
+        private string? _explicitNullValueJobRequisitionId = default!;
+#nullable restore
+#else
+        public string JobRequisitionId { get => _explicitNullValueJobRequisitionId; set { _explicitNullValueJobRequisitionId = value; AdditionalData?.Remove("jobRequisitionId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobRequisitionId"); else _explicitNullProperties?.Remove("jobRequisitionId"); } }
+        private string _explicitNullValueJobRequisitionId = default!;
+#endif
+        /// <summary>The unique identifier of the job requisition stage in the partner ATS (maximum 50 characters).Documented type: StringRequirement: No</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? JobRequisitionStageId { get => _explicitNullValueJobRequisitionStageId; set { _explicitNullValueJobRequisitionStageId = value; AdditionalData?.Remove("jobRequisitionStageId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobRequisitionStageId"); else _explicitNullProperties?.Remove("jobRequisitionStageId"); } }
+        private string? _explicitNullValueJobRequisitionStageId = default!;
+#nullable restore
+#else
+        public string JobRequisitionStageId { get => _explicitNullValueJobRequisitionStageId; set { _explicitNullValueJobRequisitionStageId = value; AdditionalData?.Remove("jobRequisitionStageId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("jobRequisitionStageId"); else _explicitNullProperties?.Remove("jobRequisitionStageId"); } }
+        private string _explicitNullValueJobRequisitionStageId = default!;
+#endif
+        /// <summary>The name of the stage in the partner system.Documented type: StringRequirement: Yes</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StageName { get => _explicitNullValueStageName; set { _explicitNullValueStageName = value; AdditionalData?.Remove("stageName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageName"); else _explicitNullProperties?.Remove("stageName"); } }
@@ -49,10 +85,10 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string StageName { get => _explicitNullValueStageName; set { _explicitNullValueStageName = value; AdditionalData?.Remove("stageName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageName"); else _explicitNullProperties?.Remove("stageName"); } }
         private string _explicitNullValueStageName = default!;
 #endif
-        /// <summary>The stageOrder property</summary>
+        /// <summary>The position of the stage in the job requisition pipeline.Documented type: IntegerRequirement: Yes</summary>
         public int? StageOrder { get => _explicitNullValueStageOrder; set { _explicitNullValueStageOrder = value; AdditionalData?.Remove("stageOrder"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageOrder"); else _explicitNullProperties?.Remove("stageOrder"); } }
         private int? _explicitNullValueStageOrder = default!;
-        /// <summary>The stageStatus property</summary>
+        /// <summary>The status of the job requisition stage. Valid values are ACTIVE and INACTIVE.Documented type: StringRequirement: No</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StageStatus { get => _explicitNullValueStageStatus; set { _explicitNullValueStageStatus = value; AdditionalData?.Remove("stageStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageStatus"); else _explicitNullProperties?.Remove("stageStatus"); } }
@@ -62,7 +98,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string StageStatus { get => _explicitNullValueStageStatus; set { _explicitNullValueStageStatus = value; AdditionalData?.Remove("stageStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageStatus"); else _explicitNullProperties?.Remove("stageStatus"); } }
         private string _explicitNullValueStageStatus = default!;
 #endif
-        /// <summary>The stageType property</summary>
+        /// <summary>The type of stage, such as a pre-application or interview stage. Provide this field when the partner&apos;s stageName matches one of the supported types. Valid values are UNKNOWN, PRE_APPLICATION, CONTACTED, APPLIED, SCREEN, INTERVIEW, REFERENCE_CHECK, OFFER, PRE_HIRE, HIRED, DISPOSITIONED, SHORTLISTED, and HIRING_MANAGER_REVIEW.Documented type: StringRequirement: No</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StageType { get => _explicitNullValueStageType; set { _explicitNullValueStageType = value; AdditionalData?.Remove("stageType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stageType"); else _explicitNullProperties?.Remove("stageType"); } }
@@ -95,10 +131,13 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
-                { "externalCreatedAt", n => { ExternalCreatedAt = n.GetIntValue(); } },
-                { "externalLastModifiedAt", n => { ExternalLastModifiedAt = n.GetIntValue(); } },
+                { "externalCreatedAt", n => { ExternalCreatedAt = n.GetLongValue(); } },
+                { "externalLastModifiedAt", n => { ExternalLastModifiedAt = n.GetLongValue(); } },
+                { "integrationContext", n => { IntegrationContext = n.GetStringValue(); } },
+                { "jobRequisitionId", n => { JobRequisitionId = n.GetStringValue(); } },
+                { "jobRequisitionStageId", n => { JobRequisitionStageId = n.GetStringValue(); } },
                 { "stageName", n => { StageName = n.GetStringValue(); } },
                 { "stageOrder", n => { StageOrder = n.GetIntValue(); } },
                 { "stageStatus", n => { StageStatus = n.GetStringValue(); } },
@@ -112,8 +151,11 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteIntValue("externalCreatedAt", ExternalCreatedAt);
-            writer.WriteIntValue("externalLastModifiedAt", ExternalLastModifiedAt);
+            writer.WriteLongValue("externalCreatedAt", ExternalCreatedAt);
+            writer.WriteLongValue("externalLastModifiedAt", ExternalLastModifiedAt);
+            writer.WriteStringValue("integrationContext", IntegrationContext);
+            writer.WriteStringValue("jobRequisitionId", JobRequisitionId);
+            writer.WriteStringValue("jobRequisitionStageId", JobRequisitionStageId);
             writer.WriteStringValue("stageName", StageName);
             writer.WriteIntValue("stageOrder", StageOrder);
             writer.WriteStringValue("stageStatus", StageStatus);

@@ -17,12 +17,24 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("exactAmount") is null) { _explicitNullValueExactAmount = default!; _explicitNullProperties?.Remove("exactAmount"); }
+            else if (parseNode.GetChildNode("exactAmount") is { } nullNodeExactAmount && nullNodeExactAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExactAmount = null;
             if (parseNode.GetChildNode("range") is null) { _explicitNullValueRange = default!; _explicitNullProperties?.Remove("range"); }
             else if (parseNode.GetChildNode("range") is { } nullNodeRange && nullNodeRange.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Range = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The exactAmount property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueExactAmount? ExactAmount { get => _explicitNullValueExactAmount; set { _explicitNullValueExactAmount = value; AdditionalData?.Remove("exactAmount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exactAmount"); else _explicitNullProperties?.Remove("exactAmount"); } }
+        private global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueExactAmount? _explicitNullValueExactAmount = default!;
+#nullable restore
+#else
+        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueExactAmount ExactAmount { get => _explicitNullValueExactAmount; set { _explicitNullValueExactAmount = value; AdditionalData?.Remove("exactAmount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exactAmount"); else _explicitNullProperties?.Remove("exactAmount"); } }
+        private global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueExactAmount _explicitNullValueExactAmount = default!;
+#endif
         /// <summary>The range property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +70,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "exactAmount", n => { ExactAmount = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueExactAmount>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueExactAmount.CreateFromDiscriminatorValue); } },
                 { "range", n => { Range = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueRange>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueRange.CreateFromDiscriminatorValue); } },
             };
         }
@@ -68,6 +81,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueExactAmount>("exactAmount", ExactAmount);
             writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedCreateJobRequisitionsJsonRequestAnyOf2EntitiesExternalJobRequisitionIdId12345IntegrationContextUrnLiOrganization1234567890CompensationCompensationsItemValueRange>("range", Range);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

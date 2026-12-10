@@ -414,6 +414,46 @@
             "Values": []
           },
           {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202604",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API Request Headers",
+      "Anchor": "api-request-headers-1",
+      "SectionPath": [
+        "Delete Candidates",
+        "API Request Headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
             "Text": "Bearer {accessToken}",
             "Links": [],
             "Values": []
@@ -516,6 +556,30 @@
         "Sample Delete Request (without query tunneling)"
       ],
       "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/candidates?ids[0].externalCandidateId=john_demo_candidate_1000\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A1234\u0027 \\\n--header \u0027LinkedIn-Version: 202602\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidates",
+        "Sample request (with query tunneling)"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/candidates\u0027 \\\n--header \u0027Content-Type: application/x-www-form-urlencoded\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: DELETE\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027ids[0].externalCandidateId=john_demo_candidate_1000\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A1234\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidates",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/candidates?ids[0].externalCandidateId=john_demo_candidate_1000\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A1234\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
       "Headers": [],
       "Rows": []
     },
@@ -793,8 +857,20 @@
     },
     {
       "Kind": "text",
+      "Section": "Sample Response Body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample Response Body"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details-3",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "API Details"
@@ -806,7 +882,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-3",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "API Endpoint"
@@ -818,7 +894,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-3",
+      "Anchor": "",
       "SectionPath": [
         "Delete Candidate Notes",
         "API Authorization"
@@ -830,7 +906,203 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-3",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "API Authorization"
+      ],
+      "Text": "OAuth Application: You must use your Customer Application\u0027s Client ID and Client Secret to obtain this access token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Refer to per-version sample requests below.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "API request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ids[i].externalCandidateId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the candidate in the partner ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the candidate note in the partner ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample request (with query tunneling)"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/candidateNotes\u0027 \\\n--header \u0027Content-Type: application/x-www-form-urlencoded\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: DELETE\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027ids[0].externalCandidateId=candidate_20251219_001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/candidateNotes?ids[0].externalCandidateId=candidate_20251219_001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Details",
+      "Anchor": "api-details-4",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "API Details"
+      ],
+      "Text": "Perform HTTP DELETE on the /candidateNotes endpoint to delete candidate notes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API Endpoint",
+      "Anchor": "api-endpoint-4",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "API Endpoint"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/candidateNotes?ids[0].externalCandidateId={externalCandidateId}\u0026ids[0].integrationContext={organization URN}\u0026ids[0].externalNoteId={externalNoteId}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Authorization",
+      "Anchor": "api-authorization-4",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "API Authorization"
+      ],
+      "Text": "This API is governed by OAuth 2 authorization and you must pass an access token of type Bearer in your request as Authorization header.\nThe access token is obtained via OAuth 2 Client Credentials flow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Authorization",
+      "Anchor": "api-authorization-4",
       "SectionPath": [
         "Delete Candidate Notes",
         "API Authorization"
@@ -842,7 +1114,7 @@
     {
       "Kind": "table",
       "Section": "API Request Headers",
-      "Anchor": "api-request-headers-3",
+      "Anchor": "api-request-headers-4",
       "SectionPath": [
         "Delete Candidate Notes",
         "API Request Headers"
@@ -882,7 +1154,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-3",
+      "Anchor": "api-request-parameters-4",
       "SectionPath": [
         "Delete Candidate Notes",
         "API Request Parameters"
@@ -1014,7 +1286,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-2",
+      "Anchor": "sample-request-with-query-tunneling-4",
       "SectionPath": [
         "Delete Candidate Notes",
         "Sample Request (with query tunneling)"
@@ -1026,7 +1298,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-2",
+      "Anchor": "sample-request-without-query-tunneling-4",
       "SectionPath": [
         "Delete Candidate Notes",
         "Sample Request (without query tunneling)"
@@ -1049,8 +1321,20 @@
     },
     {
       "Kind": "text",
+      "Section": "Sample Response",
+      "Anchor": "sample-response",
+      "SectionPath": [
+        "Delete Candidate Notes",
+        "Sample Response"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details-4",
+      "Anchor": "api-details-5",
       "SectionPath": [
         "Delete Applications",
         "API Details"
@@ -1062,7 +1346,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1074,7 +1358,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1086,7 +1370,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1098,7 +1382,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1110,7 +1394,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1122,7 +1406,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1134,7 +1418,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1146,7 +1430,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1158,7 +1442,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1170,7 +1454,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-4",
+      "Anchor": "api-endpoint-5",
       "SectionPath": [
         "Delete Applications",
         "API Endpoint"
@@ -1182,7 +1466,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-3",
+      "Anchor": "sample-request-with-query-tunneling-5",
       "SectionPath": [
         "Delete Applications",
         "Sample request (with query tunneling)"
@@ -1194,7 +1478,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-4",
+      "Anchor": "api-authorization-5",
       "SectionPath": [
         "Delete Applications",
         "API Authorization"
@@ -1206,7 +1490,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-4",
+      "Anchor": "api-authorization-5",
       "SectionPath": [
         "Delete Applications",
         "API Authorization"
@@ -1218,7 +1502,7 @@
     {
       "Kind": "table",
       "Section": "API Request Headers",
-      "Anchor": "api-request-headers-4",
+      "Anchor": "api-request-headers-5",
       "SectionPath": [
         "Delete Applications",
         "API Request Headers"
@@ -1246,7 +1530,7 @@
     {
       "Kind": "table",
       "Section": "API Request Headers",
-      "Anchor": "api-request-headers-4",
+      "Anchor": "api-request-headers-5",
       "SectionPath": [
         "Delete Applications",
         "API Request Headers"
@@ -1286,7 +1570,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-4",
+      "Anchor": "api-request-parameters-5",
       "SectionPath": [
         "Delete Applications",
         "API Request Parameters"
@@ -1370,7 +1654,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-4",
+      "Anchor": "api-request-parameters-5",
       "SectionPath": [
         "Delete Applications",
         "API Request Parameters"
@@ -1432,7 +1716,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-4",
+      "Anchor": "api-request-parameters-5",
       "SectionPath": [
         "Delete Applications",
         "API Request Parameters"
@@ -1602,7 +1886,7 @@
     {
       "Kind": "code",
       "Section": "Sample request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-3",
+      "Anchor": "sample-request-without-query-tunneling-5",
       "SectionPath": [
         "Delete Applications",
         "Sample request (without query tunneling)"
@@ -1667,6 +1951,18 @@
         "Delete Applications",
         "Sample Response Body"
       ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Response Body",
+      "Anchor": "sample-response-body-3",
+      "SectionPath": [
+        "Delete Applications",
+        "Sample Response Body"
+      ],
       "Text": "Note",
       "Headers": [],
       "Rows": []
@@ -1678,6 +1974,226 @@
       "SectionPath": [
         "Delete Applications",
         "Sample Response Body"
+      ],
+      "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.\nUpon success, all copies of data will be deleted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Details",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "API Details"
+      ],
+      "Text": "Perform HTTP DELETE on the /applicationNotes endpoint to delete application notes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API Endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "API Endpoint"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/applicationNotes?ids[0].externalJobApplicationId={externalJobApplicationId}\u0026ids[0].integrationContext={organization URN}\u0026ids[0].externalNoteId={externalNoteId}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "API Authorization"
+      ],
+      "Text": "This API is governed by OAuth 2 authorization and you must pass an access token of type Bearer in your request as Authorization header.\nThe access token is obtained via OAuth 2 Client Credentials flow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "API Authorization"
+      ],
+      "Text": "OAuth Application: You must use your Customer Application\u0027s Client ID and Client Secret to obtain this access token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Refer to per-version sample requests below.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "API request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ids[i].externalJobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job application in the partner ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].externalNoteId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the application note in the partner ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "Sample request (with query tunneling)"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationNotes\u0027 \\\n--header \u0027Content-Type: application/x-www-form-urlencoded\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: DELETE\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027ids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn:li:organization:12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/applicationNotes?ids[0].externalJobApplicationId=app_2025219_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A12345\u0026ids[0].externalNoteId=note_20251219_0002\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Notes",
+        "Sample request (without query tunneling)"
       ],
       "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.\nUpon success, all copies of data will be deleted.",
       "Headers": [],
@@ -1886,7 +2402,7 @@
     {
       "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details-6",
+      "Anchor": "api-details-8",
       "SectionPath": [
         "Delete Application Notes",
         "API Details"
@@ -1898,7 +2414,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-6",
+      "Anchor": "api-endpoint-8",
       "SectionPath": [
         "Delete Application Notes",
         "API Endpoint"
@@ -1910,7 +2426,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-6",
+      "Anchor": "api-authorization-8",
       "SectionPath": [
         "Delete Application Notes",
         "API Authorization"
@@ -1922,7 +2438,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-6",
+      "Anchor": "api-authorization-8",
       "SectionPath": [
         "Delete Application Notes",
         "API Authorization"
@@ -1934,7 +2450,7 @@
     {
       "Kind": "table",
       "Section": "API Request Headers",
-      "Anchor": "api-request-headers-6",
+      "Anchor": "api-request-headers-8",
       "SectionPath": [
         "Delete Application Notes",
         "API Request Headers"
@@ -1974,7 +2490,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-6",
+      "Anchor": "api-request-parameters-8",
       "SectionPath": [
         "Delete Application Notes",
         "API Request Parameters"
@@ -2106,7 +2622,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-6",
+      "Anchor": "sample-request-with-query-tunneling-9",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (with query tunneling)"
@@ -2118,7 +2634,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-6",
+      "Anchor": "sample-request-without-query-tunneling-9",
       "SectionPath": [
         "Delete Application Notes",
         "Sample Request (without query tunneling)"
@@ -2136,6 +2652,470 @@
         "Sample Response"
       ],
       "Text": "{\n  \u0022results\u0022: {\n    \u0022externalJobApplicationId=app_2025219_0001\u0026externalNoteId=note_20251219_0002\u0026integrationContext=urn%3Ali%3Aorganization%3A12345\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Response",
+      "Anchor": "sample-response-1",
+      "SectionPath": [
+        "Delete Application Notes",
+        "Sample Response"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API details",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "API details"
+      ],
+      "Text": "Perform an HTTP DELETE on the /applicationInterviewFeedbacks endpoint to delete application interview feedback.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "API endpoint"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/applicationInterviewFeedbacks?ids[0].jobApplicationId={jobApplicationId}\u0026ids[0].integrationContext={organization URN}\u0026ids[0].interviewFeedbackId={interviewFeedbackId}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "API authorization"
+      ],
+      "Text": "This API is governed by OAuth 2 authorization and you must pass an access token of type Bearer in your request as Authorization header.\nThe access token is obtained via OAuth 2 Client Credentials flow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "API authorization"
+      ],
+      "Text": "OAuth Application: You must use your Customer Application\u0027s Client ID and Client Secret to obtain this access token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202604",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ids[i].jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job application in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].interviewFeedbackId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the interview feedback in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "Sample request (with query tunneling)"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationInterviewFeedbacks\u0027 \\\n--header \u0027X-HTTP-Method-Override: DELETE\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Content-Type: application/x-www-form-urlencoded\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027ids[0].jobApplicationId=jdoe_sw_engr_1001\u0026ids[0].integrationContext=urn:li:organization:1000\u0026ids[0].interviewFeedbackId=APPL_INTERVIEW_0001\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/applicationInterviewFeedbacks?ids[0].jobApplicationId=jdoe_sw_engr_1001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A1000\u0026ids[0].interviewFeedbackId=APPL_INTERVIEW_0001\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "Sample response"
+      ],
+      "Text": "A successful request returns a 200 OK response code, and you will find the status of each entity in the response body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "Sample response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022integrationContext=urn%3Ali%3Aorganization%3A1000\u0026interviewFeedbackId=APPL_INTERVIEW_0001\u0026jobApplicationId=jdoe_sw_engr_1001\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "Sample response"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "Sample response"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Interview Feedback",
+        "Sample response"
+      ],
+      "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.\nUpon success, all copies of data will be deleted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "API endpoint"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/applicationStage?ids[0].jobApplicationId={jobApplicationId}\u0026ids[0].integrationContext={organization URN}\u0026ids[0].jobApplicationStageId={jobApplicationStageId}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "API endpoint"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "API endpoint"
+      ],
+      "Text": "The combination of jobApplicationId, jobApplicationStageId \u0026 integrationContext fields in above URL is the unique application stage identifier for your application stage synced in LinkedIn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "API authorization"
+      ],
+      "Text": "This API is governed by OAuth 2 authorization and you must pass an access token of type Bearer in your request as Authorization header.\nThe access token is obtained via OAuth 2 Client Credentials flow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "API authorization"
+      ],
+      "Text": "OAuth Application: You must use your Customer Application\u0027s Client ID and Client Secret to obtain this access token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202604",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "API request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ids[i].jobApplicationId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job application in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].jobApplicationStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the application stage in your ATS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Application Stages",
+        "Sample request (with query tunneling)"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/applicationStage\u0027 \\\n--header \u0027Content-Type: application/x-www-form-urlencoded\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027X-HTTP-Method-Override: DELETE\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027ids[0].jobApplicationId=test_app_0001\u0026ids[0].integrationContext=urn:li:organization:1000\u0026ids[0].jobApplicationStageId=job_appstage_0001\u0027",
       "Headers": [],
       "Rows": []
     },
@@ -2342,7 +3322,7 @@
     {
       "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details-8",
+      "Anchor": "api-details-11",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "API Details"
@@ -2354,7 +3334,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-8",
+      "Anchor": "api-endpoint-12",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "API Endpoint"
@@ -2366,7 +3346,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-8",
+      "Anchor": "api-authorization-12",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "API Authorization"
@@ -2378,7 +3358,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-8",
+      "Anchor": "api-authorization-12",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "API Authorization"
@@ -2390,7 +3370,7 @@
     {
       "Kind": "table",
       "Section": "API Request Headers",
-      "Anchor": "api-request-headers-8",
+      "Anchor": "api-request-headers-12",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "API Request Headers"
@@ -2442,7 +3422,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-8",
+      "Anchor": "api-request-parameters-11",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "API Request Parameters"
@@ -2646,7 +3626,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-12",
+      "Anchor": "sample-request-without-query-tunneling-16",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "Sample Request (without query tunneling)"
@@ -2658,7 +3638,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-12",
+      "Anchor": "sample-request-with-query-tunneling-17",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "Sample Request (with query tunneling)"
@@ -2670,7 +3650,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response",
-      "Anchor": "sample-response-2",
+      "Anchor": "sample-response-3",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "Sample Response"
@@ -2682,7 +3662,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response-2",
+      "Anchor": "sample-response-3",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "Sample Response"
@@ -2694,7 +3674,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response",
-      "Anchor": "sample-response-2",
+      "Anchor": "sample-response-3",
       "SectionPath": [
         "Delete Application Interview Feedback",
         "Sample Response"
@@ -2906,7 +3886,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-10",
+      "Anchor": "api-endpoint-14",
       "SectionPath": [
         "Delete Application Stages",
         "API Endpoint"
@@ -2918,7 +3898,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-10",
+      "Anchor": "api-endpoint-14",
       "SectionPath": [
         "Delete Application Stages",
         "API Endpoint"
@@ -2930,7 +3910,7 @@
     {
       "Kind": "text",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-10",
+      "Anchor": "api-endpoint-14",
       "SectionPath": [
         "Delete Application Stages",
         "API Endpoint"
@@ -2942,7 +3922,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-10",
+      "Anchor": "api-authorization-14",
       "SectionPath": [
         "Delete Application Stages",
         "API Authorization"
@@ -2954,7 +3934,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-10",
+      "Anchor": "api-authorization-14",
       "SectionPath": [
         "Delete Application Stages",
         "API Authorization"
@@ -2966,7 +3946,7 @@
     {
       "Kind": "table",
       "Section": "API Request Headers",
-      "Anchor": "api-request-headers-10",
+      "Anchor": "api-request-headers-14",
       "SectionPath": [
         "Delete Application Stages",
         "API Request Headers"
@@ -2994,7 +3974,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-10",
+      "Anchor": "api-request-parameters-13",
       "SectionPath": [
         "Delete Application Stages",
         "API Request Parameters"
@@ -3238,6 +4218,831 @@
         "Delete job requisitions"
       ],
       "Text": "Refer to the batch delete reference for prerequisites, request fields, responses, and errors. For an existing REST.li integration, follow Migrate job requisitions from REST.li to REST.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete job requisitions",
+      "Anchor": "delete-job-requisitions",
+      "SectionPath": [
+        "Delete job requisitions"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Details",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "API Details"
+      ],
+      "Text": "Perform HTTP DELETE on the endpoint /jobRequisitions to delete job requisitions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API Endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "API Endpoint"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/jobRequisitions?ids=List((externalJobRequisitionId:{external_job_requisition_id},integrationContext:{org_urn}))",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "API Endpoint"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "API Endpoint"
+      ],
+      "Text": "The combination of externalJobRequisitionId \u0026 integrationContext fields in above URL is the unique job requisition identifier for your job requisition synced in LinkedIn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "API Authorization"
+      ],
+      "Text": "This API is governed by OAuth 2 authorization and you must pass an access token of type Bearer in your request as Authorization header.\nThe access token is obtained via OAuth 2 Client Credentials flow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "API Authorization"
+      ],
+      "Text": "OAuth Application: You must use your Customer Application\u0027s Client ID and Client Secret to obtain this access token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202604",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "API request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "externalJobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition in the partner ATS (maximum 100 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "Sample request"
+      ],
+      "Text": "curl -X DELETE \u0022https://api.linkedin.com/rest/jobRequisitions?ids=List((externalJobRequisitionId:EXT_REQS_13,integrationContext:urn%3Ali%3Aorganization%3A1000))\u0022 \\\n-H \u0027Accept:application/json\u0027 \\\n-H \u0027Content-Type:application/json\u0027 \\\n-H \u0027X-RestLi-Protocol-Version:2.0.0\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "Sample response body"
+      ],
+      "Text": "A successful request returns a 200 OK response code, and you will find the status of each entity in the response body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "Sample response body"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(externalJobRequisitionId:EXT_REQS_13,integrationContext:urn%3Ali%3Aorganization%3A1000)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "Sample response body"
+      ],
+      "Text": "If a requisition doesn\u0027t exist, its key returns a 404 status in errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "Sample response body"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisitions",
+        "Sample response body"
+      ],
+      "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.\nUpon success, all copies of data will be deleted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API Details",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "API Details"
+      ],
+      "Text": "Perform HTTP DELETE on the endpoint /jobRequisitionStages to delete job requisition stages.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "API endpoint"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/jobRequisitionStages?ids=List((jobRequisitionId:{job_requisition_id},jobRequisitionStageId:{job_requisition_stage_id},integrationContext:{org_urn}))",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "API endpoint"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "API endpoint"
+      ],
+      "Text": "The combination of jobRequisitionId, jobRequisitionStageId \u0026 integrationContext fields in above URL is the unique job requisition stage identifier for your job requisition stage synced in LinkedIn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "API authorization"
+      ],
+      "Text": "This API is governed by OAuth 2 authorization and you must pass an access token of type Bearer in your request as Authorization header.\nThe access token is obtained via OAuth 2 Client Credentials flow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "API authorization"
+      ],
+      "Text": "OAuth Application: You must use your Customer Application\u0027s Client ID and Client Secret to obtain this access token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202604",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "API request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "API request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "jobRequisitionId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition in the partner ATS (maximum 100 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The organization URN in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "jobRequisitionStageId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the job requisition stage in the partner ATS (maximum 50 characters).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample request"
+      ],
+      "Text": "curl -X DELETE \u0022https://api.linkedin.com/rest/jobRequisitionStages?ids=List((jobRequisitionId:EXT_REQS_13,jobRequisitionStageId:TEST_APP_ACL_2,integrationContext:urn%3Ali%3Aorganization%3A1000))\u0022 \\\n-H \u0027Accept:application/json\u0027 \\\n-H \u0027Content-Type:application/json\u0027 \\\n-H \u0027X-RestLi-Protocol-Version:2.0.0\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n-H \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample response body"
+      ],
+      "Text": "A successful request returns a 200 OK response code, and you will find the status of each entity in the response body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample response body"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022(integrationContext:urn%3Ali%3Aorganization%3A1000,jobRequisitionId:EXT_REQS_13,jobRequisitionStageId:TEST_APP_ACL_2)\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample response body"
+      ],
+      "Text": "If a requisition stage doesn\u0027t exist, its key returns a 404 status in errors.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample response body"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete Job Requisition Stages",
+        "Sample response body"
+      ],
+      "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.\nUpon success, all copies of data will be deleted.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API details",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "API details"
+      ],
+      "Text": "Perform an HTTP DELETE on the /attachments endpoint to delete documents.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "API endpoint",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "API endpoint"
+      ],
+      "Text": "DELETE https://api.linkedin.com/rest/attachments?ids[0].externalReferenceEntityId={external_ref_entity_id}\u0026ids[0].externalAttachmentId={external_attachment_id}\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A{org_id}\u0026ids[0].externalReferenceEntityType=APPLICATION\u0026ids[0].attachmentType=RESUME",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "API authorization"
+      ],
+      "Text": "This API is governed by OAuth 2 authorization and you must pass an access token of type Bearer in your request as Authorization header.\nThe access token is obtained via OAuth 2 Client Credentials flow.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "API authorization",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "API authorization"
+      ],
+      "Text": "OAuth Application: You must use your Customer Application\u0027s Client ID and Client Secret to obtain this access token.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202604",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameter",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "ids[i].externalReferenceEntityId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique ID of the reference entity (the application or candidate) in your system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer\u0027s organization URN, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "OrganizationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].externalAttachmentId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique identifier of the attachment.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].externalReferenceEntityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of the reference entity. Possible values are APPLICATION and CANDIDATE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "ids[i].attachmentType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of the attachment. Currently only RESUME is supported.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Enum",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (with query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "Sample request (with query tunneling)"
+      ],
+      "Text": "curl --location --request POST \u0027https://api.linkedin.com/rest/attachments\u0027 \\\n--header \u0027Content-Type: application/x-www-form-urlencoded\u0027 \\\n--header \u0027X-HTTP-Method-Override: DELETE\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027 \\\n--data \u0027ids[0].externalReferenceEntityId=external_ref_entity_id_0001\u0026ids[0].externalAttachmentId=attachment_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A1000\u0026ids[0].externalReferenceEntityType=APPLICATION\u0026ids[0].attachmentType=RESUME\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location --globoff --request DELETE \u0027https://api.linkedin.com/rest/attachments?ids[0].externalReferenceEntityId=external_ref_entity_id_0001\u0026ids[0].externalAttachmentId=attachment_0001\u0026ids[0].integrationContext=urn%3Ali%3Aorganization%3A1000\u0026ids[0].externalReferenceEntityType=APPLICATION\u0026ids[0].attachmentType=RESUME\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "Sample response"
+      ],
+      "Text": "A successful request returns a 200 OK response code, and you will find the status of each entity in the response body.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "Sample response"
+      ],
+      "Text": "{\n  \u0022results\u0022: {\n    \u0022attachmentType=RESUME\u0026externalAttachmentId=attachment_0001\u0026externalReferenceEntityId=external_ref_entity_id_0001\u0026externalReferenceEntityType=APPLICATION\u0026integrationContext=urn%3Ali%3Aorganization%3A1000\u0022: {\n      \u0022status\u0022: 204\n    }\n  },\n  \u0022errors\u0022: {}\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "Sample response"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "Sample response"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete attachments",
+        "Sample response"
+      ],
+      "Text": "Be sure to check the response for error statuses corresponding to individual entities you submit.\nUpon success, all copies of data will be deleted.",
       "Headers": [],
       "Rows": []
     },
@@ -3540,7 +5345,7 @@
     {
       "Kind": "text",
       "Section": "Delete job requisition stages",
-      "Anchor": "delete-job-requisition-stages",
+      "Anchor": "delete-job-requisition-stages-1",
       "SectionPath": [
         "Delete job requisition stages"
       ],
@@ -3551,7 +5356,7 @@
     {
       "Kind": "text",
       "Section": "Delete job requisition stages",
-      "Anchor": "delete-job-requisition-stages",
+      "Anchor": "delete-job-requisition-stages-1",
       "SectionPath": [
         "Delete job requisition stages"
       ],
@@ -3858,7 +5663,7 @@
     {
       "Kind": "text",
       "Section": "API Details",
-      "Anchor": "api-details-12",
+      "Anchor": "api-details-18",
       "SectionPath": [
         "Delete Attachments",
         "API Details"
@@ -3870,7 +5675,7 @@
     {
       "Kind": "code",
       "Section": "API Endpoint",
-      "Anchor": "api-endpoint-13",
+      "Anchor": "api-endpoint-20",
       "SectionPath": [
         "Delete Attachments",
         "API Endpoint"
@@ -3882,7 +5687,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-13",
+      "Anchor": "api-authorization-20",
       "SectionPath": [
         "Delete Attachments",
         "API Authorization"
@@ -3894,7 +5699,7 @@
     {
       "Kind": "text",
       "Section": "API Authorization",
-      "Anchor": "api-authorization-13",
+      "Anchor": "api-authorization-20",
       "SectionPath": [
         "Delete Attachments",
         "API Authorization"
@@ -3906,7 +5711,7 @@
     {
       "Kind": "table",
       "Section": "API Request Headers",
-      "Anchor": "api-request-headers-13",
+      "Anchor": "api-request-headers-20",
       "SectionPath": [
         "Delete Attachments",
         "API Request Headers"
@@ -3934,7 +5739,7 @@
     {
       "Kind": "table",
       "Section": "API Request Parameters",
-      "Anchor": "api-request-parameters-13",
+      "Anchor": "api-request-parameters-18",
       "SectionPath": [
         "Delete Attachments",
         "API Request Parameters"
@@ -4158,7 +5963,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (without query tunneling)",
-      "Anchor": "sample-request-without-query-tunneling-17",
+      "Anchor": "sample-request-without-query-tunneling-22",
       "SectionPath": [
         "Delete Attachments",
         "Sample Request (without query tunneling)"
@@ -4170,7 +5975,7 @@
     {
       "Kind": "code",
       "Section": "Sample Request (with query tunneling)",
-      "Anchor": "sample-request-with-query-tunneling-17",
+      "Anchor": "sample-request-with-query-tunneling-23",
       "SectionPath": [
         "Delete Attachments",
         "Sample Request (with query tunneling)"
@@ -4182,7 +5987,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-10",
+      "Anchor": "sample-response-body-12",
       "SectionPath": [
         "Delete Attachments",
         "Sample Response Body"
@@ -4194,7 +5999,7 @@
     {
       "Kind": "code",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-10",
+      "Anchor": "sample-response-body-12",
       "SectionPath": [
         "Delete Attachments",
         "Sample Response Body"
@@ -4206,7 +6011,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-10",
+      "Anchor": "sample-response-body-12",
       "SectionPath": [
         "Delete Attachments",
         "Sample Response Body"
@@ -4218,7 +6023,7 @@
     {
       "Kind": "text",
       "Section": "Sample Response Body",
-      "Anchor": "sample-response-body-10",
+      "Anchor": "sample-response-body-12",
       "SectionPath": [
         "Delete Attachments",
         "Sample Response Body"

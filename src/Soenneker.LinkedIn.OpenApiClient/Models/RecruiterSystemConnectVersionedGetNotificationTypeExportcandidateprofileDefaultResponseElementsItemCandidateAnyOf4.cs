@@ -7,11 +7,10 @@ using System.IO;
 using System;
 namespace Soenneker.LinkedIn.OpenApiClient.Models
 {
-    /// <summary>
-    /// The LinkedIn stub profile of the candidate being exported.Documented type: StubProfileRequirement: Yes
-    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
+    #pragma warning disable CS1591
     public partial class RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4 : IAdditionalDataHolder, IParsable
+    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -46,7 +45,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The candidate&apos;s current employers. The array is empty when there are no values.Documented type: String[]Requirement: Required</summary>
+        /// <summary>The currentEmployerNames property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? CurrentEmployerNames { get => _explicitNullValueCurrentEmployerNames; set { _explicitNullValueCurrentEmployerNames = value; AdditionalData?.Remove("currentEmployerNames"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currentEmployerNames"); else _explicitNullProperties?.Remove("currentEmployerNames"); } }
@@ -56,17 +55,17 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public List<string> CurrentEmployerNames { get => _explicitNullValueCurrentEmployerNames; set { _explicitNullValueCurrentEmployerNames = value; AdditionalData?.Remove("currentEmployerNames"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currentEmployerNames"); else _explicitNullProperties?.Remove("currentEmployerNames"); } }
         private List<string> _explicitNullValueCurrentEmployerNames = default!;
 #endif
-        /// <summary>The candidate&apos;s education. The array is empty when there are no values.Documented type: Education[]Requirement: Required</summary>
+        /// <summary>The educations property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileEducationsItem>? Educations { get => _explicitNullValueEducations; set { _explicitNullValueEducations = value; AdditionalData?.Remove("educations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("educations"); else _explicitNullProperties?.Remove("educations"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileEducationsItem>? _explicitNullValueEducations = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4EducationsItem>? Educations { get => _explicitNullValueEducations; set { _explicitNullValueEducations = value; AdditionalData?.Remove("educations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("educations"); else _explicitNullProperties?.Remove("educations"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4EducationsItem>? _explicitNullValueEducations = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileEducationsItem> Educations { get => _explicitNullValueEducations; set { _explicitNullValueEducations = value; AdditionalData?.Remove("educations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("educations"); else _explicitNullProperties?.Remove("educations"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileEducationsItem> _explicitNullValueEducations = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4EducationsItem> Educations { get => _explicitNullValueEducations; set { _explicitNullValueEducations = value; AdditionalData?.Remove("educations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("educations"); else _explicitNullProperties?.Remove("educations"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4EducationsItem> _explicitNullValueEducations = default!;
 #endif
-        /// <summary>The email addresses manually provided by the recruiter. The array is empty when there are no values.Documented type: String[]Requirement: Required</summary>
+        /// <summary>The emailAddresses property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? EmailAddresses { get => _explicitNullValueEmailAddresses; set { _explicitNullValueEmailAddresses = value; AdditionalData?.Remove("emailAddresses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emailAddresses"); else _explicitNullProperties?.Remove("emailAddresses"); } }
@@ -76,7 +75,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public List<string> EmailAddresses { get => _explicitNullValueEmailAddresses; set { _explicitNullValueEmailAddresses = value; AdditionalData?.Remove("emailAddresses"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emailAddresses"); else _explicitNullProperties?.Remove("emailAddresses"); } }
         private List<string> _explicitNullValueEmailAddresses = default!;
 #endif
-        /// <summary>The candidate&apos;s first name.Documented type: StringRequirement: Required</summary>
+        /// <summary>The firstName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FirstName { get => _explicitNullValueFirstName; set { _explicitNullValueFirstName = value; AdditionalData?.Remove("firstName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("firstName"); else _explicitNullProperties?.Remove("firstName"); } }
@@ -86,7 +85,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string FirstName { get => _explicitNullValueFirstName; set { _explicitNullValueFirstName = value; AdditionalData?.Remove("firstName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("firstName"); else _explicitNullProperties?.Remove("firstName"); } }
         private string _explicitNullValueFirstName = default!;
 #endif
-        /// <summary>The candidate&apos;s headline.Documented type: StringRequirement: Optional</summary>
+        /// <summary>The headline property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Headline { get => _explicitNullValueHeadline; set { _explicitNullValueHeadline = value; AdditionalData?.Remove("headline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headline"); else _explicitNullProperties?.Remove("headline"); } }
@@ -96,7 +95,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string Headline { get => _explicitNullValueHeadline; set { _explicitNullValueHeadline = value; AdditionalData?.Remove("headline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("headline"); else _explicitNullProperties?.Remove("headline"); } }
         private string _explicitNullValueHeadline = default!;
 #endif
-        /// <summary>The candidate&apos;s last name.Documented type: StringRequirement: Required</summary>
+        /// <summary>The lastName property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LastName { get => _explicitNullValueLastName; set { _explicitNullValueLastName = value; AdditionalData?.Remove("lastName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lastName"); else _explicitNullProperties?.Remove("lastName"); } }
@@ -106,17 +105,17 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string LastName { get => _explicitNullValueLastName; set { _explicitNullValueLastName = value; AdditionalData?.Remove("lastName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lastName"); else _explicitNullProperties?.Remove("lastName"); } }
         private string _explicitNullValueLastName = default!;
 #endif
-        /// <summary>The candidate&apos;s current profile location.Documented type: ProfileLocationRequirement: Optional</summary>
+        /// <summary>The location property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileLocation? Location { get => _explicitNullValueLocation; set { _explicitNullValueLocation = value; AdditionalData?.Remove("location"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("location"); else _explicitNullProperties?.Remove("location"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileLocation? _explicitNullValueLocation = default!;
+        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4Location? Location { get => _explicitNullValueLocation; set { _explicitNullValueLocation = value; AdditionalData?.Remove("location"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("location"); else _explicitNullProperties?.Remove("location"); } }
+        private global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4Location? _explicitNullValueLocation = default!;
 #nullable restore
 #else
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileLocation Location { get => _explicitNullValueLocation; set { _explicitNullValueLocation = value; AdditionalData?.Remove("location"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("location"); else _explicitNullProperties?.Remove("location"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileLocation _explicitNullValueLocation = default!;
+        public global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4Location Location { get => _explicitNullValueLocation; set { _explicitNullValueLocation = value; AdditionalData?.Remove("location"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("location"); else _explicitNullProperties?.Remove("location"); } }
+        private global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4Location _explicitNullValueLocation = default!;
 #endif
-        /// <summary>The partner-scoped person URN for the exported candidate.Documented type: StringRequirement: Required</summary>
+        /// <summary>The member property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Member { get => _explicitNullValueMember; set { _explicitNullValueMember = value; AdditionalData?.Remove("member"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("member"); else _explicitNullProperties?.Remove("member"); } }
@@ -126,17 +125,17 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string Member { get => _explicitNullValueMember; set { _explicitNullValueMember = value; AdditionalData?.Remove("member"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("member"); else _explicitNullProperties?.Remove("member"); } }
         private string _explicitNullValueMember = default!;
 #endif
-        /// <summary>The candidate&apos;s work experience. The array is empty when there are no values.Documented type: Position[]Requirement: Required</summary>
+        /// <summary>The positions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofilePositionsItem>? Positions { get => _explicitNullValuePositions; set { _explicitNullValuePositions = value; AdditionalData?.Remove("positions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("positions"); else _explicitNullProperties?.Remove("positions"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofilePositionsItem>? _explicitNullValuePositions = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4PositionsItem>? Positions { get => _explicitNullValuePositions; set { _explicitNullValuePositions = value; AdditionalData?.Remove("positions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("positions"); else _explicitNullProperties?.Remove("positions"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4PositionsItem>? _explicitNullValuePositions = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofilePositionsItem> Positions { get => _explicitNullValuePositions; set { _explicitNullValuePositions = value; AdditionalData?.Remove("positions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("positions"); else _explicitNullProperties?.Remove("positions"); } }
-        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofilePositionsItem> _explicitNullValuePositions = default!;
+        public List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4PositionsItem> Positions { get => _explicitNullValuePositions; set { _explicitNullValuePositions = value; AdditionalData?.Remove("positions"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("positions"); else _explicitNullProperties?.Remove("positions"); } }
+        private List<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4PositionsItem> _explicitNullValuePositions = default!;
 #endif
-        /// <summary>The public profile URL.Documented type: StringRequirement: Required</summary>
+        /// <summary>The profileUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ProfileUrl { get => _explicitNullValueProfileUrl; set { _explicitNullValueProfileUrl = value; AdditionalData?.Remove("profileUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("profileUrl"); else _explicitNullProperties?.Remove("profileUrl"); } }
@@ -146,7 +145,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public string ProfileUrl { get => _explicitNullValueProfileUrl; set { _explicitNullValueProfileUrl = value; AdditionalData?.Remove("profileUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("profileUrl"); else _explicitNullProperties?.Remove("profileUrl"); } }
         private string _explicitNullValueProfileUrl = default!;
 #endif
-        /// <summary>The candidate&apos;s skills. The array is empty when there are no values.Documented type: String[]Requirement: Required</summary>
+        /// <summary>The skills property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Skills { get => _explicitNullValueSkills; set { _explicitNullValueSkills = value; AdditionalData?.Remove("skills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skills"); else _explicitNullProperties?.Remove("skills"); } }
@@ -156,7 +155,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         public List<string> Skills { get => _explicitNullValueSkills; set { _explicitNullValueSkills = value; AdditionalData?.Remove("skills"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skills"); else _explicitNullProperties?.Remove("skills"); } }
         private List<string> _explicitNullValueSkills = default!;
 #endif
-        /// <summary>The candidate&apos;s years of experience. Omitted when not available.Documented type: IntegerRequirement: Optional</summary>
+        /// <summary>The yearsOfExperience property</summary>
         public int? YearsOfExperience { get => _explicitNullValueYearsOfExperience; set { _explicitNullValueYearsOfExperience = value; AdditionalData?.Remove("yearsOfExperience"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("yearsOfExperience"); else _explicitNullProperties?.Remove("yearsOfExperience"); } }
         private int? _explicitNullValueYearsOfExperience = default!;
         /// <summary>
@@ -185,14 +184,14 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "currentEmployerNames", n => { CurrentEmployerNames = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "educations", n => { Educations = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileEducationsItem>(global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileEducationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "educations", n => { Educations = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4EducationsItem>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4EducationsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "emailAddresses", n => { EmailAddresses = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "firstName", n => { FirstName = n.GetStringValue(); } },
                 { "headline", n => { Headline = n.GetStringValue(); } },
                 { "lastName", n => { LastName = n.GetStringValue(); } },
-                { "location", n => { Location = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileLocation>(global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileLocation.CreateFromDiscriminatorValue); } },
+                { "location", n => { Location = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4Location>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4Location.CreateFromDiscriminatorValue); } },
                 { "member", n => { Member = n.GetStringValue(); } },
-                { "positions", n => { Positions = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofilePositionsItem>(global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofilePositionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "positions", n => { Positions = n.GetCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4PositionsItem>(global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4PositionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "profileUrl", n => { ProfileUrl = n.GetStringValue(); } },
                 { "skills", n => { Skills = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "yearsOfExperience", n => { YearsOfExperience = n.GetIntValue(); } },
@@ -206,14 +205,14 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("currentEmployerNames", CurrentEmployerNames);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileEducationsItem>("educations", Educations);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4EducationsItem>("educations", Educations);
             writer.WriteCollectionOfPrimitiveValues<string>("emailAddresses", EmailAddresses);
             writer.WriteStringValue("firstName", FirstName);
             writer.WriteStringValue("headline", Headline);
             writer.WriteStringValue("lastName", LastName);
-            writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofileLocation>("location", Location);
+            writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4Location>("location", Location);
             writer.WriteStringValue("member", Member);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnTalentRecruiterSystemConnectRetrieveExportedCandidatesStubprofilePositionsItem>("positions", Positions);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.LinkedIn.OpenApiClient.Models.RecruiterSystemConnectVersionedGetNotificationTypeExportcandidateprofileDefaultResponseElementsItemCandidateAnyOf4PositionsItem>("positions", Positions);
             writer.WriteStringValue("profileUrl", ProfileUrl);
             writer.WriteCollectionOfPrimitiveValues<string>("skills", Skills);
             writer.WriteIntValue("yearsOfExperience", YearsOfExperience);

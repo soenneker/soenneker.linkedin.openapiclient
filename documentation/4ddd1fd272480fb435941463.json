@@ -4,6 +4,7 @@
   "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes",
     "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/object-types",
@@ -1391,6 +1392,788 @@
       "Rows": [
         [
           {
+            "Text": "rest/mailStubs",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "100,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle Limits",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits"
+      ],
+      "Text": "Retrieve stub profiles for a contract:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Throttle Limits",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/mailStubs?q=contract",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Query parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "Query parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required",
+        "Notes"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "contract",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The contract identifier.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ContractUrn in format urn:li:contract:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Find stub profiles associated with a specific Recruiter contract.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "owners",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The seat identifiers.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Array of SeatUrn in format urn:li:seat:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Find stub profiles associated with specific seat holders. Multiple allowed: repeat the parameter for each seat.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdDateStart",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The inclusive lower date boundary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Find stub profiles created on or after a specific date.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdDateEnd",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The non-inclusive upper date boundary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Find stub profiles created before a specific date.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "start",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The index of the first result to return.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Refer to pagination.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "count",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The number of results to return.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Integer",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Refer to pagination.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Query parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "Query parameters"
+      ],
+      "Text": "Important",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Query parameters",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "Query parameters"
+      ],
+      "Text": "Use owners to filter by seat holder.\nUse as many filter criteria as possible.\nIf createdDateStart and createdDateEnd aren\u0027t specified, the API searches stub profiles from all time.\nThe hosted query search limit is 20000 results. A query that tries to access more results returns an error with status code 500.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request (without query tunneling)",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "Sample request (without query tunneling)"
+      ],
+      "Text": "curl --location \u0027https://api.linkedin.com/rest/mailStubs?q=contract\u0026start=0\u0026count=5\u0026contract=urn%3Ali%3Acontract%3A12345\u0026owners=urn%3Ali%3Aseat%3A987654321\u0026createdDateStart=1767225600000\u0026createdDateEnd=1798761600000\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "Response body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The first name of the member.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "lastName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The last name of the member.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "member",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The unique ID of the member within the LinkedIn system.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PersonUrn in format urn:li:person:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "email",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The prospect\u0027s email address at the time of sharing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "phone",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The prospect\u0027s phone number at the time of sharing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "phoneNumber",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles?view=li-lts-2026-11#phonenumber-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "location",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The location of the member (for example, San Francisco Bay Area or Sunnyvale, California).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "profileLocation",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles?view=li-lts-2026-11#profilelocation-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "position",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The prospect\u0027s position, including title and company, at the time of sharing.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Position",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles?view=li-lts-2026-11#position-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "seat",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The seat the member shared the mail stub with.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SeatUrn in format urn:li:seat:{id}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "createdAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The creation timestamp.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Epoch in Milliseconds (UTC)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "headline",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The headline of the member.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "profileUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The URL of the member\u0027s public LinkedIn profile.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "profileLocation schema",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "profileLocation schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "locationName",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The actual location, for example, San Francisco, California or Los Angeles, California, United States. It returns the full localized name of the member\u0027s location (from their LinkedIn profile geolocation).",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "countryCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The 2-letter country code from ISO 3166-1 alpha-2, for example, US for United States of America.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Position schema",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "Position schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "title",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The title name of the position.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "company",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The company name as entered by the member.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "PhoneNumber schema",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "PhoneNumber schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "number",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The formatted phone number, up to 25 characters.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "extension",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The formatted extension.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "countryCode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The country code, from the ISO 3166 country code set. If number contains a country code (for example, \u002B1) and you also provide countryCode (for example, GB), the numeric country code has higher priority.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "Sample response"
+      ],
+      "Text": "{\n    \u0022elements\u0022: [\n    {\n        \u0022seat\u0022: \u0022urn:li:seat:987654321\u0022,\n        \u0022createdAt\u0022: 1773268375000,\n        \u0022firstName\u0022: \u0022firstName0\u0022,\n        \u0022lastName\u0022: \u0022lastName0\u0022,\n        \u0022phone\u0022: {\n            \u0022number\u0022: \u0022123-456-7890\u0022,\n            \u0022extension\u0022: \u0022123\u0022,\n            \u0022countryCode\u0022: \u0022US\u0022\n        },\n        \u0022member\u0022: \u0022urn:li:person:a1b2c3d4e5\u0022,\n        \u0022location\u0022: {\n            \u0022locationName\u0022: \u0022San Francisco, California\u0022,\n            \u0022countryCode\u0022: \u0022US\u0022\n        },\n        \u0022position\u0022: {\n            \u0022title\u0022: \u0022Software Engineer\u0022,\n            \u0022company\u0022: \u0022LinkedIn\u0022\n        },\n        \u0022headline\u0022: \u0022Software Engineer at LinkedIn\u0022,\n        \u0022profileUrl\u0022: \u0022https://www.linkedin.com/in/firstname0-lastname0\u0022,\n        \u0022email\u0022: \u0022candidate@example.com\u0022\n    },\n    {\n        \u0022seat\u0022: \u0022urn:li:seat:987654321\u0022,\n        \u0022createdAt\u0022: 1774304923000,\n        \u0022firstName\u0022: \u0022firstName1\u0022,\n        \u0022lastName\u0022: \u0022lastName1\u0022,\n        \u0022member\u0022: \u0022urn:li:person:a2b3c4d5\u0022\n    },\n    {\n        \u0022seat\u0022: \u0022urn:li:seat:987654321\u0022,\n        \u0022createdAt\u0022: 1775749479000,\n        \u0022firstName\u0022: \u0022firstName2\u0022,\n        \u0022lastName\u0022: \u0022lastName2\u0022,\n        \u0022member\u0022: \u0022urn:li:person:a3b4c5d6\u0022\n    },\n    {\n        \u0022seat\u0022: \u0022urn:li:seat:987654321\u0022,\n        \u0022createdAt\u0022: 1776815520000,\n        \u0022firstName\u0022: \u0022firstName3\u0022,\n        \u0022lastName\u0022: \u0022lastName3\u0022,\n        \u0022member\u0022: \u0022urn:li:person:a4b5c6d7\u0022\n    },\n    {\n        \u0022seat\u0022: \u0022urn:li:seat:987654321\u0022,\n        \u0022createdAt\u0022: 1778566443000,\n        \u0022firstName\u0022: \u0022firstName4\u0022,\n        \u0022lastName\u0022: \u0022lastName4\u0022,\n        \u0022member\u0022: \u0022urn:li:person:a5b6c7d8\u0022\n    }\n    ],\n    \u0022paging\u0022: {\n        \u0022start\u0022: 0,\n        \u0022count\u0022: 5,\n        \u0022links\u0022: [\n            {\n                \u0022type\u0022: \u0022application/json\u0022,\n                \u0022rel\u0022: \u0022next\u0022,\n                \u0022href\u0022: \u0022/rest/mailStubs?contract=urn%3Ali%3Acontract%3A12345\u0026count=5\u0026createdDateEnd=1798761600000\u0026createdDateStart=1767225600000\u0026owners=urn%3Ali%3Aseat%3A987654321\u0026q=contract\u0026start=5\u0022\n            }\n        ],\n        \u0022total\u0022: 6\n    }\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "Sample response"
+      ],
+      "Text": "The InMail Stub Profile API allows you to retrieve basic profile data of LinkedIn members that have replied to InMails sent from Recruiter seat holders. When InMails are sent from Recruiter seatholders to members, the initial reply to that InMail asks the member if they would be willing to share their contact information with the Recruiter. On reply, if they elect to share, a subset of that member\u2019s profile data (mailStub) will be retrievable with this API. The stub profile data can then be stored in your application database. If a member does not share their contact info, a mailStub will not be stored for the member.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits",
+        "Sample response"
+      ],
+      "Text": "All API requests require authorization.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle Limits",
+      "Anchor": "",
+      "SectionPath": [
+        "Throttle Limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests Per Day (UTC)"
+      ],
+      "Rows": [
+        [
+          {
             "Text": "v2/mailStubs",
             "Links": [],
             "Values": []
@@ -1656,18 +2439,6 @@
         "Sample Request"
       ],
       "Text": "curl --location \u0027https://api.linkedin.com/rest/mailStubs?q=contract\u0026start=0\u0026count=5\u0026contract=urn%3Ali%3Acontract%3A{contract_id}\u0026owners=urn%3Ali%3Aseat%3A{seat_id}\u0027 \\\n--header \u0027LinkedIn-Version: 202603\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
-      "Headers": [],
-      "Rows": []
-    },
-    {
-      "Kind": "code",
-      "Section": "Sample Request",
-      "Anchor": "",
-      "SectionPath": [
-        "Throttle Limits",
-        "Sample Request"
-      ],
-      "Text": "curl --location \u0027https://api.linkedin.com/rest/mailStubs?q=contract\u0026start=0\u0026count=5\u0026contract=urn%3Ali%3Acontract%3A{contract_id}\u0026owners=urn%3Ali%3Aseat%3A{seat_id}\u0027 \\\n--header \u0027LinkedIn-Version: 202604\u0027 \\\n--header \u0027Authorization: Bearer {token}\u0027",
       "Headers": [],
       "Rows": []
     },

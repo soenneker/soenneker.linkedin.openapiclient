@@ -2954,6 +2954,30 @@
         "Create or update entity ACLs",
         "Request body fields"
       ],
+      "Text": "Tip",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "request-body-fields-1",
+      "SectionPath": [
+        "Create or update entity ACLs",
+        "Request body fields"
+      ],
+      "Text": "Send every field that your ATS has a value for, including optional fields. Complete records improve data quality.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "request-body-fields-1",
+      "SectionPath": [
+        "Create or update entity ACLs",
+        "Request body fields"
+      ],
       "Text": "The request body is an entities map. Each map key is the matching ids[i] key, and each map value has the following fields:",
       "Headers": [],
       "Rows": []
@@ -3504,6 +3528,17 @@
       "Rows": []
     },
     {
+      "Kind": "text",
+      "Section": "Delete entity ACLs",
+      "Anchor": "delete-entity-acls-1",
+      "SectionPath": [
+        "Delete entity ACLs"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
       "Kind": "table",
       "Section": "Request parameters",
       "Anchor": "request-parameters-2",
@@ -3755,6 +3790,30 @@
           }
         ]
       ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Create or update entity ACL assignees",
+        "Request body fields"
+      ],
+      "Text": "Tip",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "",
+      "SectionPath": [
+        "Create or update entity ACL assignees",
+        "Request body fields"
+      ],
+      "Text": "Send every field that your ATS has a value for, including optional fields. Complete records improve data quality.",
+      "Headers": [],
+      "Rows": []
     },
     {
       "Kind": "text",
@@ -4537,6 +4596,17 @@
         "Delete entity ACL assignees"
       ],
       "Text": "The maximum number of records which can be submitted during one batch call is 100.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Delete entity ACL assignees",
+      "Anchor": "",
+      "SectionPath": [
+        "Delete entity ACL assignees"
+      ],
+      "Text": "Deleting a key that doesn\u0027t exist returns a 204 status for that key in results.",
       "Headers": [],
       "Rows": []
     },
