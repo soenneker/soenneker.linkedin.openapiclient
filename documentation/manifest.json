@@ -152,7 +152,7 @@
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/socialactions": {
     "error": null,
     "file": "35653e061a05c3520e0b87f8.json",
-    "sha256": "8566a8a70d3fa7746693dec35c33d7d1a2c729104ea4e60889aaff5adcd100da",
+    "sha256": "f9fe9f286529f25b2f525009473c0a976184e0d54406df8180c33f24306a7586",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/ugcposts": {
@@ -236,7 +236,7 @@
   "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/live-video/live-video-scheduled-live": {
     "error": null,
     "file": "d272cfdb19f2bb01ffd7cf3e.json",
-    "sha256": "b83168ff9fc529cc818d70ab24ff2ac138d3eb1d1a8fd63de185c886639eca6a",
+    "sha256": "5f51d2b9631eb27546244094cc4300e67ec6b9e383fb61918b2c21575f6d1e05",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/live-video/live-video-spontaneous-migration": {
@@ -578,7 +578,7 @@
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-videos": {
     "error": null,
     "file": "73d5b5d6bb13e4afb77be7dc.json",
-    "sha256": "cd258b2bb48d21055f062c632cbcef9e8023f7289df379dc7ccd328590ec2ad5",
+    "sha256": "b545f37d6b56e386cf456e168d02d6e33dfe6ac400c66108a81aaf94f2a7efc2",
     "version": "li-dma-data-portability-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/events/live-viewer-count-analytics": {
