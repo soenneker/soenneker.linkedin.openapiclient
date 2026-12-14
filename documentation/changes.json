@@ -2,10 +2,12 @@
   "ChangedPages": [
     "https://learn.microsoft.com/en-us/linkedin/compliance/",
     "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/plugins",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api",
     "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/company-search",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/marketing-integrations-overview",
     "https://learn.microsoft.com/en-us/linkedin/sales/display-services/embedding-the-iframe",
-    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/best-practices/application-development",
-    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview"
+    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-migration-guide",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes"
   ],
   "ChangedPostmanCollections": [],
   "PostmanFetchIssues": [
