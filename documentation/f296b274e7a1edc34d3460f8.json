@@ -23,6 +23,15 @@
       "Section": "LinkedIn Talent Solutions overview",
       "Anchor": "hero-title",
       "SectionPath": [],
+      "Text": "Documentation index: https://learn.microsoft.com/llms.txt",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "LinkedIn Talent Solutions overview",
+      "Anchor": "hero-title",
+      "SectionPath": [],
       "Text": "LinkedIn Talent Solutions enhances candidate sourcing and recruiting experiences for ATSs and applications by leveraging the world\u0027s largest professional network. Follow the links below to learn more about the LinkedIn Talent Solutions APIs.",
       "Headers": [],
       "Rows": []

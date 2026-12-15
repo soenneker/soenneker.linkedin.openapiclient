@@ -4,9 +4,6 @@
   "Version": "",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/compliance/",
-    "https://learn.microsoft.com/en-us/linkedin/compliance/compliance-api/compliance-faq",
-    "https://learn.microsoft.com/en-us/linkedin/compliance/compliance-api/overview",
     "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/",
     "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/decoration-change-with-activityurn",
     "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/entity-monitoring",
@@ -23,8 +20,7 @@
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/decoration",
     "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/methods",
     "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
-    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
-    "https://learn.microsoft.com/en-us/linkedin/shared/references/v2"
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow"
   ],
   "Blocks": [
     {
@@ -591,7 +587,7 @@
           {
             "Text": "Name of resource being acted upon. Please refer below for a complete list of the resources being captured.",
             "Links": [
-              "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/?tabs=http#resource-references"
+              "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/#resource-references"
             ],
             "Values": []
           }

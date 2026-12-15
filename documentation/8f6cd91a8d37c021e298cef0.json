@@ -71,6 +71,15 @@
       "Section": "LinkedIn Marketing API Program",
       "Anchor": "hero-title",
       "SectionPath": [],
+      "Text": "Documentation index: https://learn.microsoft.com/llms.txt",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "LinkedIn Marketing API Program",
+      "Anchor": "hero-title",
+      "SectionPath": [],
       "Text": "The LinkedIn Marketing Platform helps businesses grow by building technology to reach, engage, and convert professional audiences at scale. The platform offers APIs to create LinkedIn marketing campaigns, to report campaign performance, to manage leads, and to grow a company Page.",
       "Headers": [],
       "Rows": []

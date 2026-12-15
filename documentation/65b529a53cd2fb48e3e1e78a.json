@@ -4,24 +4,13 @@
   "Version": "li-lms-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-api-gtm-guide",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-faq",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-overview",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-payload-builder",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-usecase",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-workflow",
     "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/custom-matching-identifiers",
     "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/deduplication",
     "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/enabling-first-party-cookies",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/getting-access-conversions",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/conversions/integration-requirements-conversions",
     "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversions-api",
     "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversions-api-schema",
     "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/account-structure/create-and-manage-account-users",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/recent-changes",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/leadsync",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/overview"
+    "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/leadsync"
   ],
   "Blocks": [
     {

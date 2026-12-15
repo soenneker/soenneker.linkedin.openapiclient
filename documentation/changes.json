@@ -1,12 +1,27 @@
 {
   "ChangedPages": [
     "https://learn.microsoft.com/en-us/linkedin/compliance/",
-    "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/plugins",
+    "https://learn.microsoft.com/en-us/linkedin/compliance/compliance-api/overview",
+    "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/",
+    "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/instant-reposts",
+    "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/compliance-events/resource-references/people",
+    "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/live-video/live-video-scheduled-live",
+    "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/branding-ux-guidelines",
+    "https://learn.microsoft.com/en-us/linkedin/learning/integrations/locale-and-type-api",
+    "https://learn.microsoft.com/en-us/linkedin/learning/lms-integrations/integration-docs/marc-records",
+    "https://learn.microsoft.com/en-us/linkedin/learning/sso-auth/sso-docs/lti-13-implementation",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/",
     "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/company-search",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads-reporting/conversions-api-schema",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/advertising-targeting/audience-counts",
     "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/marketing-integrations-overview",
     "https://learn.microsoft.com/en-us/linkedin/sales/display-services/embedding-the-iframe",
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/pagination",
+    "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/language-codes",
+    "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/profile/project",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
     "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-migration-guide",
+    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes"
   ],
   "ChangedPostmanCollections": [],
@@ -19,6 +34,235 @@
   ],
   "AddedOperations": [],
   "RemovedOperations": [],
-  "SpecificationChanges": [],
-  "SpecificationChanged": false
+  "SpecificationChanges": [
+    {
+      "Pointer": "/paths/~1linkedin-live-events~1v2~1liveVideos/post/requestBody/content/application~1json/schema/properties/announcementImage/properties/description",
+      "Before": {
+        "description": "Provide a short description for your image or article.\n\nDocumented type: string\n\nRequirement: No",
+        "type": "string"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1linkedin-live-events~1v2~1liveVideos/post/requestBody/content/application~1json/schema/properties/announcementImage/properties/media/description",
+      "Before": "ID of the uploaded image asset. If you are uploading an article, this field is not required.\n\nDocumented type: DigitalMediaAsset URN\n\nRequirement: No",
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1linkedin-live-events~1v2~1liveVideos/post/requestBody/content/application~1json/schema/properties/announcementImage/properties/originalUrl",
+      "Before": {
+        "description": "Provide the URL of the article you would like to share here.\n\nDocumented type: string\n\nRequirement: No",
+        "type": "string"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1linkedin-live-events~1v2~1liveVideos/post/requestBody/content/application~1json/schema/properties/announcementImage/properties/status",
+      "Before": {
+        "description": "Must be configured to READY.\n\nDocumented type: string\n\nRequirement: Yes",
+        "type": "string"
+      },
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1linkedin-live-events~1v2~1liveVideos/post/requestBody/content/application~1json/schema/properties/announcementImage/required",
+      "Before": [
+        "status"
+      ],
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1linkedin-live-events~1v2~1liveVideos/post/requestBody/content/application~1json/schema/properties/announcementImage/x-linkedin-schema",
+      "Before": "consumer_integrations_self_serve_share_on_linkedin_share_media",
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1linkedin-live-events~1v2~1liveVideos/post/requestBody/content/application~1json/schema/properties/announcementImage/x-source-url",
+      "Before": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin#share-media",
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1linkedin-live-events~1v2~1liveVideos/post/requestBody/content/application~1json/x-linkedin-learn-schema",
+      "Before": true,
+      "After": null
+    },
+    {
+      "Pointer": "/paths/~1linkedin-live-events~1v2~1ugcPosts/post/requestBody/content/application~1json/schema/properties/specificContent/anyOf",
+      "Before": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Learn_marketing_community_management_shares_ugc_post_api_sharecontent"
+            }
+          ],
+          "description": "Represents type-specific content of this object. For a share this is the share text and media, and for an article it\u0027s the article contents.\n\nDocumented type: ShareContent\n\nRequirement: Yes"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Learn_compliance_integrations_shares_ugc_post_api_sharecontent"
+            }
+          ],
+          "description": "Represents type-specific content of this object. For a share this is the share text and media, and for an article it is the article contents.\n\nDocumented type: ShareContent\n\nRequirement: Yes"
+        },
+        {
+          "properties": {
+            "com.linkedin.ugc.ShareContent": {
+              "properties": {
+                "media": {
+                  "items": {
+                    "properties": {
+                      "media": {
+                        "type": "string",
+                        "x-linkedin-inferred-from-example": true
+                      },
+                      "status": {
+                        "type": "string",
+                        "x-linkedin-inferred-from-example": true
+                      }
+                    },
+                    "type": "object",
+                    "x-linkedin-inferred-from-example": true
+                  },
+                  "type": "array",
+                  "x-linkedin-inferred-from-example": true
+                },
+                "shareCommentary": {
+                  "properties": {
+                    "attributes": {
+                      "items": {},
+                      "type": "array",
+                      "x-linkedin-inferred-from-example": true
+                    },
+                    "text": {
+                      "type": "string",
+                      "x-linkedin-inferred-from-example": true
+                    }
+                  },
+                  "type": "object",
+                  "x-linkedin-inferred-from-example": true
+                },
+                "shareMediaCategory": {
+                  "type": "string",
+                  "x-linkedin-inferred-from-example": true
+                }
+              },
+              "type": "object",
+              "x-linkedin-inferred-from-example": true
+            }
+          },
+          "type": "object",
+          "x-linkedin-inferred-from-example": true
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Learn_consumer_integrations_live_video_live_video_target_audience_share_content"
+            }
+          ],
+          "description": "Provides additional options while defining the content of the share.\n\nDocumented type: ShareContent\n\nRequirement: Yes"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Learn_consumer_integrations_self_serve_share_on_linkedin_share_content"
+            }
+          ],
+          "description": "Provides additional options while defining the content of the share.\n\nDocumented type: ShareContent\n\nRequirement: Yes"
+        }
+      ],
+      "After": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Learn_marketing_community_management_shares_ugc_post_api_sharecontent"
+            }
+          ],
+          "description": "Represents type-specific content of this object. For a share this is the share text and media, and for an article it\u0027s the article contents.\n\nDocumented type: ShareContent\n\nRequirement: Yes"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Learn_compliance_integrations_shares_ugc_post_api_sharecontent"
+            }
+          ],
+          "description": "Represents type-specific content of this object. For a share this is the share text and media, and for an article it is the article contents.\n\nDocumented type: ShareContent\n\nRequirement: Yes"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "com.linkedin.ugc.ShareContent": {
+              "type": "object",
+              "properties": {
+                "media": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "media": {
+                        "type": "string",
+                        "x-linkedin-inferred-from-example": true
+                      },
+                      "status": {
+                        "type": "string",
+                        "x-linkedin-inferred-from-example": true
+                      }
+                    },
+                    "x-linkedin-inferred-from-example": true
+                  },
+                  "x-linkedin-inferred-from-example": true
+                },
+                "shareCommentary": {
+                  "type": "object",
+                  "properties": {
+                    "attributes": {
+                      "type": "array",
+                      "items": {},
+                      "x-linkedin-inferred-from-example": true
+                    },
+                    "text": {
+                      "type": "string",
+                      "x-linkedin-inferred-from-example": true
+                    }
+                  },
+                  "x-linkedin-inferred-from-example": true
+                },
+                "shareMediaCategory": {
+                  "type": "string",
+                  "x-linkedin-inferred-from-example": true
+                }
+              },
+              "x-linkedin-inferred-from-example": true
+            }
+          },
+          "x-linkedin-inferred-from-example": true
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Learn_consumer_integrations_live_video__share_content"
+            }
+          ],
+          "description": "Provides additional options while defining the content of the share.\n\nDocumented type: ShareContent\n\nRequirement: Yes"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Learn_consumer_integrations_live_video_live_video_target_audience_share_content"
+            }
+          ],
+          "description": "Provides additional options while defining the content of the share.\n\nDocumented type: ShareContent\n\nRequirement: Yes"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/Learn_consumer_integrations_self_serve_share_on_linkedin_share_content"
+            }
+          ],
+          "description": "Provides additional options while defining the content of the share.\n\nDocumented type: ShareContent\n\nRequirement: Yes"
+        }
+      ]
+    }
+  ],
+  "SpecificationChanged": true
 }
