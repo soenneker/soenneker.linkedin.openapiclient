@@ -89,7 +89,7 @@
         "General",
         "Why do my results differ from those presented in LinkedIn Campaign Manager?"
       ],
-      "Text": "If a campaign is queried at the daily level, noise (\u002B/- 3) will be added to each result per day. If a campaign is queried at the week level noise will be added in once per week. Additionally, a minimum 3 threshold exists for reporting metrics such impressions, clicks, conversions, spend.",
+      "Text": "If a campaign is queried at the daily level, noise (\u002B/- 3) will be added to each result per day. If a campaign is queried at the week level noise will be added in once per week. Additionally, a minimum 3 threshold exists for reporting metrics such impressions, clicks, conversions, spend. Because of this, summing daily professional demographic results gives inaccurate totals; use timeGranularity=ALL or MONTHLY for demographic pivots and take totals from a non-demographic pivot.",
       "Headers": [],
       "Rows": []
     },

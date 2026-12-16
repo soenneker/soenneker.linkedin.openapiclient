@@ -9,6 +9,8 @@
     "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/members/follower-statistics",
     "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/members/post-statistics",
     "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/members/video-statistics",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/reactions-api",
+    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/social-metadata-api",
     "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/migrations",
     "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/recent-changes",
     "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq",
@@ -1143,8 +1145,11 @@
             "Values": []
           },
           {
-            "Text": "String. Options: IMPRESSION, MEMBERS_REACHED, RESHARE, REACTION, COMMENT. Note: RESHARE, REACTION, COMMENT are not consistent with UI at the moment.",
-            "Links": [],
+            "Text": "String. Options: IMPRESSION, MEMBERS_REACHED, RESHARE, REACTION, COMMENT. Note: RESHARE, REACTION, COMMENT are not consistent with UI at the moment. These metrics come from derived, near-real-time (not live) processing, so values can lag behind and may differ from (often be slightly higher than) the live totals shown in the LinkedIn UI, for example because duplicate events aren\u0027t removed. Use them for daily trends. For the exact current total of a post\u0027s reactions, use the Reactions API or the Social Metadata API for reaction counts and the per-type breakdown. Each requires its own permissions.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/reactions-api?view=li-lms-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/social-metadata-api?view=li-lms-2026-11#get-a-summary-of-social-metadata"
+            ],
             "Values": []
           },
           {
@@ -1249,8 +1254,11 @@
             "Values": []
           },
           {
-            "Text": "String. Options: IMPRESSION, MEMBERS_REACHED, RESHARE, REACTION, COMMENT, POST_SAVE, POST_SEND, LINK_CLICKS, PREMIUM_CTA_CLICKS, FOLLOWER_GAINED_FROM_CONTENT, PROFILE_VIEW_FROM_CONTENT. Note: RESHARE, REACTION, COMMENT are not consistent with UI at the moment.",
-            "Links": [],
+            "Text": "String. Options: IMPRESSION, MEMBERS_REACHED, RESHARE, REACTION, COMMENT, POST_SAVE, POST_SEND, LINK_CLICKS, PREMIUM_CTA_CLICKS, FOLLOWER_GAINED_FROM_CONTENT, PROFILE_VIEW_FROM_CONTENT. Note: RESHARE, REACTION, COMMENT are not consistent with UI at the moment. These metrics come from derived, near-real-time (not live) processing, so values can lag behind and may differ from (often be slightly higher than) the live totals shown in the LinkedIn UI, for example because duplicate events aren\u0027t removed. Use them for daily trends. For the exact current total of a post\u0027s reactions, use the Reactions API or the Social Metadata API for reaction counts and the per-type breakdown. Each requires its own permissions.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/reactions-api?view=li-lms-2026-11",
+              "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/social-metadata-api?view=li-lms-2026-11#get-a-summary-of-social-metadata"
+            ],
             "Values": []
           },
           {

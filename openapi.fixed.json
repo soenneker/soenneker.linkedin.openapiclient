@@ -504546,11 +504546,10 @@
       "CampaignManagementCreateACampaignGroup201ResponsePoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "CampaignManagementCreateACampaignGroup201ResponsePoliticalIntent",
           "modelAsString": false,
@@ -504562,10 +504561,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -505050,11 +505045,10 @@
       "CampaignManagementCreateCampaignSponsoredupdatesRequestPoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "CampaignManagementCreateCampaignSponsoredupdatesRequestPoliticalIntent",
           "modelAsString": false,
@@ -505066,10 +505060,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -505356,11 +505346,10 @@
       "CampaignManagementCreateCampaignSponsoredupdates201ResponsePoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "CampaignManagementCreateCampaignSponsoredupdates201ResponsePoliticalIntent",
           "modelAsString": false,
@@ -505372,10 +505361,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -507563,11 +507548,10 @@
       "CampaignManagementSearchForCampaignUsingCriteria200ResponseElementsItemPoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "CampaignManagementSearchForCampaignUsingCriteria200ResponseElementsItemPoliticalIntent",
           "modelAsString": false,
@@ -507579,10 +507563,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -507792,11 +507772,10 @@
       "CampaignManagementCreateCampaignSponsoredupdatesRequestElementsItemPoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "CampaignManagementCreateCampaignSponsoredupdatesRequestElementsItemPoliticalIntent",
           "modelAsString": false,
@@ -507808,10 +507787,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -508130,11 +508105,10 @@
       "CompanyIntelligenceApiSearchForCampaignsUsingSearchCriteria200ResponseElementsItemPoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "CompanyIntelligenceApiSearchForCampaignsUsingSearchCriteria200ResponseElementsItemPoliticalIntent",
           "modelAsString": false,
@@ -508146,10 +508120,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -508767,11 +508737,10 @@
       "ConversionsApiOperation7AFetchActiveCampaigns200ResponseElementsItemPoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "ConversionsApiOperation7AFetchActiveCampaigns200ResponseElementsItemPoliticalIntent",
           "modelAsString": false,
@@ -508783,10 +508752,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -510244,11 +510209,10 @@
       "CampaignManagementSearchForCampaignUsingCriteria200ResponseResultsAdditionalPropertiesPoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "CampaignManagementSearchForCampaignUsingCriteria200ResponseResultsAdditionalPropertiesPoliticalIntent",
           "modelAsString": false,
@@ -510260,10 +510224,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -510723,11 +510683,10 @@
       "CompanyIntelligenceApiSearchForCampaignsUsingSearchCriteria200ResponseResultsAdditionalPropertiesPoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "CompanyIntelligenceApiSearchForCampaignsUsingSearchCriteria200ResponseResultsAdditionalPropertiesPoliticalIntent",
           "modelAsString": false,
@@ -510739,10 +510698,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -511147,11 +511102,10 @@
       "ConversionsApiOperation7AFetchActiveCampaigns200ResponseResultsAdditionalPropertiesPoliticalIntent": {
         "enum": [
           "POLITICAL",
-          "NOT_POLITICAL",
-          "NOT_DECLARED"
+          "NOT_POLITICAL"
         ],
         "type": "string",
-        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+        "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
         "x-ms-enum": {
           "name": "ConversionsApiOperation7AFetchActiveCampaigns200ResponseResultsAdditionalPropertiesPoliticalIntent",
           "modelAsString": false,
@@ -511163,10 +511117,6 @@
             {
               "value": "NOT_POLITICAL",
               "name": "NotPolitical"
-            },
-            {
-              "value": "NOT_DECLARED",
-              "name": "NotDeclared"
             }
           ]
         }
@@ -529871,7 +529821,7 @@
         },
         "queryType": {
           "type": "string",
-          "description": "Type of analytics requested.\n\nDocumented type: String. Options: IMPRESSION, MEMBERS_REACHED, RESHARE, REACTION, COMMENT. Note: RESHARE, REACTION, COMMENT are not consistent with UI at the moment.\n\nRequirement: No"
+          "description": "Type of analytics requested.\n\nDocumented type: String. Options: IMPRESSION, MEMBERS_REACHED, RESHARE, REACTION, COMMENT. Note: RESHARE, REACTION, COMMENT are not consistent with UI at the moment. These metrics come from derived, near-real-time (not live) processing, so values can lag behind and may differ from (often be slightly higher than) the live totals shown in the LinkedIn UI, for example because duplicate events aren\u0027t removed. Use them for daily trends. For the exact current total of a post\u0027s reactions, use the Reactions API or the Social Metadata API for reaction counts and the per-type breakdown. Each requires its own permissions.\n\nRequirement: No"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/members/post-statistics#query-parameters-1"
@@ -529901,7 +529851,7 @@
         },
         "queryType": {
           "type": "string",
-          "description": "Type of analytics requested.\n\nDocumented type: String. Options: IMPRESSION, MEMBERS_REACHED, RESHARE, REACTION, COMMENT, POST_SAVE, POST_SEND, LINK_CLICKS, PREMIUM_CTA_CLICKS, FOLLOWER_GAINED_FROM_CONTENT, PROFILE_VIEW_FROM_CONTENT. Note: RESHARE, REACTION, COMMENT are not consistent with UI at the moment.\n\nRequirement: No"
+          "description": "Type of analytics requested.\n\nDocumented type: String. Options: IMPRESSION, MEMBERS_REACHED, RESHARE, REACTION, COMMENT, POST_SAVE, POST_SEND, LINK_CLICKS, PREMIUM_CTA_CLICKS, FOLLOWER_GAINED_FROM_CONTENT, PROFILE_VIEW_FROM_CONTENT. Note: RESHARE, REACTION, COMMENT are not consistent with UI at the moment. These metrics come from derived, near-real-time (not live) processing, so values can lag behind and may differ from (often be slightly higher than) the live totals shown in the LinkedIn UI, for example because duplicate events aren\u0027t removed. Use them for daily trends. For the exact current total of a post\u0027s reactions, use the Reactions API or the Social Metadata API for reaction counts and the per-type breakdown. Each requires its own permissions.\n\nRequirement: No"
         }
       },
       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/members/post-statistics#query-parameters-1"
@@ -580941,11 +580891,10 @@
     "LearnMarketingIntegrationsAdsAccountStructureCreateAndManageCampaignsCampaignSchemaPoliticalIntent": {
       "enum": [
         "POLITICAL",
-        "NOT_POLITICAL",
-        "NOT_DECLARED"
+        "NOT_POLITICAL"
       ],
       "type": "string",
-      "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.\n\nDocumented type: string\n\nRequirement: True",
+      "description": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.\n\nDocumented type: string\n\nRequirement: True",
       "x-ms-enum": {
         "name": "LearnMarketingIntegrationsAdsAccountStructureCreateAndManageCampaignsCampaignSchemaPoliticalIntent",
         "modelAsString": false,
@@ -580957,10 +580906,6 @@
           {
             "value": "NOT_POLITICAL",
             "name": "NotPolitical"
-          },
-          {
-            "value": "NOT_DECLARED",
-            "name": "NotDeclared"
           }
         ]
       }

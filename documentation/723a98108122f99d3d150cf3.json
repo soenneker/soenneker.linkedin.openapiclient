@@ -1336,12 +1336,11 @@
             "Values": []
           },
           {
-            "Text": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising. NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified.",
+            "Text": "Enum indicating whether a campaign is categorized as a political campaign. This allows advertisers to declare whether their ad constitutes political advertising. This field can be updated when the targeting of campaign changes. The possible values are: POLITICAL: Campaign is political advertising. NOT_POLITICAL: Campaign is not a political advertising.",
             "Links": [],
             "Values": [
               "POLITICAL: Campaign is political advertising.",
-              "NOT_POLITICAL: Campaign is not a political advertising.",
-              "NOT_DECLARED: Indicates that the campaign\u0027s political intent hasn\u0027t been specified."
+              "NOT_POLITICAL: Campaign is not a political advertising."
             ]
           },
           {
