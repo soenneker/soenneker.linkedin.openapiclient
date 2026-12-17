@@ -414,7 +414,7 @@
             "Values": []
           },
           {
-            "Text": "\u2022 The partner uses (or has a concrete plan to migrate to) the versioned rest/ DELETE APIs with the correct LinkedIn-Version header.\u2022 This is the same versioning requirement tracked in Module 6 (RSC-601-001).Related documentation: API versioning",
+            "Text": "\u2022 The partner uses (or has a concrete plan to migrate to) the versioned rest/ DELETE APIs with the correct LinkedIn-Version header.\u2022 This is the same versioning requirement tracked in Module 8 (RSC-801-001).Related documentation: API versioning",
             "Links": [
               "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-11"
             ],

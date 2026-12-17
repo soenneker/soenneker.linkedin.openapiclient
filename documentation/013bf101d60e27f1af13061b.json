@@ -21,6 +21,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
@@ -1731,6 +1732,30 @@
         "Whole-request errors and retries"
       ],
       "Text": "Complete the REST.li to REST migration by July 31, 2028.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Whole-request errors and retries",
+      "Anchor": "whole-request-errors-and-retries",
+      "SectionPath": [
+        "Batch responses and errors",
+        "Whole-request errors and retries"
+      ],
+      "Text": "RSC\u002B partners: The job requisition stages API is part of RSC and doesn\u0027t require RSC\u002B. RSC\u002B doesn\u0027t gate requests to add, update, or delete job requisition stages. For the attachment requests that RSC\u002B gates, refer to RSC\u002B entity synchronization.",
       "Headers": [],
       "Rows": []
     },

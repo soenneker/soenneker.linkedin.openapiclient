@@ -1,0 +1,2251 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
+  "Title": "Retrieve RSC\u002B integration status",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-changes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-tier-lifecycle",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Retrieve RSC\u002B integration status",
+      "Anchor": "retrieve-rsc-integration-status",
+      "SectionPath": [],
+      "Text": "Use the Recruiter System Connect Plus (RSC\u002B) integration status API to check a customer\u0027s product and feature states and retrieve per-entity sync directives. These directives tell your ATS which entities to send to LinkedIn and how.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve RSC\u002B integration status",
+      "Anchor": "retrieve-rsc-integration-status",
+      "SectionPath": [],
+      "Text": "Use findByIntegrationContext to retrieve status for each customer integration you already know. Refresh this status regularly, whether or not you use notifications.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve RSC\u002B integration status",
+      "Anchor": "retrieve-rsc-integration-status",
+      "SectionPath": [],
+      "Text": "If you register a callback URL, LinkedIn sends an INTEGRATION_STATUS_CHANGE push notification when the status changes. Pass the identifier from that notification to findByRequest to retrieve the current status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve RSC\u002B integration status",
+      "Anchor": "retrieve-rsc-integration-status",
+      "SectionPath": [],
+      "Text": "These finders are part of RSC\u002B, which extends Recruiter System Connect (RSC). For details about RSC\u002B capabilities, refer to RSC\u002B overview.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve RSC\u002B integration status",
+      "Anchor": "retrieve-rsc-integration-status",
+      "SectionPath": [],
+      "Text": "The existing RSC integration read remains unchanged. To check a customer\u0027s RSC onboarding status, refer to Verify customer integrations enablement.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve RSC\u002B integration status",
+      "Anchor": "retrieve-rsc-integration-status",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve RSC\u002B integration status",
+      "Anchor": "retrieve-rsc-integration-status",
+      "SectionPath": [],
+      "Text": "RSC\u002B APIs are available from LinkedIn-Version: 202611. Existing RSC partners need approval from LinkedIn to use the RSC\u002B APIs. To request access, contact your LinkedIn Partnership Manager or Business Development contact.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Use your existing RSC authentication to obtain an access token through the OAuth 2.0 client credentials flow. Include the token in the Authorization header as Bearer {token}. These finders do not require a new OAuth scope.\nUse the OAuth credentials of the application that directly owns the customer\u0027s integration. This must be a direct child application or a standalone application that owns its own integration. The API does not accept parent or alias credentials.\nFor findByIntegrationContext, use your customer-to-credential mapping to select the OAuth credentials for the customer\u0027s direct child application or standalone application. For guidance on selecting the child application, refer to Callback URLs and OAuth credentials.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Endpoints",
+      "Anchor": "endpoints",
+      "SectionPath": [
+        "Endpoints"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "GET /rest/integrationStatus:findByRequest",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#retrieve-integration-status"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "This finder retrieves the current status of the customer integration identified by an INTEGRATION_STATUS_CHANGE push notification.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "GET /rest/integrationStatus:findByIntegrationContext",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#refresh-status-for-a-customer"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "This finder retrieves the current status of one customer integration that you already know.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests per day (UTC)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "rest/integrationStatus:findByRequest",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "5,000",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "rest/integrationStatus:findByIntegrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "5,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "Each limit applies per child application. Each child application serves one customer, so the limits also apply per customer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve integration status",
+      "Anchor": "retrieve-integration-status",
+      "SectionPath": [
+        "Retrieve integration status"
+      ],
+      "Text": "Use the following endpoint to retrieve the current status of the customer integration identified by an INTEGRATION_STATUS_CHANGE push notification:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Retrieve integration status",
+      "Anchor": "retrieve-integration-status",
+      "SectionPath": [
+        "Retrieve integration status"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/integrationStatus:findByRequest?requestId={url-encoded-id}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "api-request-headers",
+      "SectionPath": [
+        "Retrieve integration status",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "request-parameters",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "requestId",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The id from the INTEGRATION_STATUS_CHANGE push notification for the customer\u0027s integration. URL-encode this value without otherwise changing it, and pass it as requestId. The identifier never expires.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events?view=li-lts-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Sample request"
+      ],
+      "Text": "curl --globoff \u0027https://api.linkedin.com/rest/integrationStatus:findByRequest?requestId={url-encoded-id}\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Sample request"
+      ],
+      "Text": "Replace {url-encoded-id} with the URL-encoded id of the notification you received.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Sample response body"
+      ],
+      "Text": "A successful request returns HTTP 200 and the customer\u0027s integration status summary. This example is shortened to two per-entity sync directives. A full response includes one directive for each applicable entity.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Sample response body"
+      ],
+      "Text": "{\n  \u0022paging\u0022: { \u0022start\u0022: 0, \u0022count\u0022: 1, \u0022total\u0022: 1 },\n  \u0022values\u0022: [{\n    \u0022key\u0022: { \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022, \u0022tenantType\u0022: \u0022RECRUITER\u0022 },\n    \u0022products\u0022: [{\n      \u0022product\u0022: \u0022RSC\u0022, \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022features\u0022: [\n        { \u0022feature\u0022: \u0022ONE_CLICK_EXPORT\u0022, \u0022state\u0022: \u0022ACTIVE\u0022 },\n        { \u0022feature\u0022: \u0022MAIL_STUB\u0022, \u0022state\u0022: \u0022ACTIVE\u0022 },\n        { \u0022feature\u0022: \u0022EXPORT_APPLICATION_EVALUATION\u0022, \u0022state\u0022: \u0022ACTIVE\u0022 }\n      ]\n    }],\n    \u0022entityDirectives\u0022: [\n      { \u0022entityType\u0022: \u0022CANDIDATE\u0022, \u0022mode\u0022: \u0022SEND_ONGOING\u0022 },\n      { \u0022entityType\u0022: \u0022ATTACHMENT_APPLICATION\u0022, \u0022mode\u0022: \u0022CONTINUE_HISTORICAL\u0022 }\n    ]\n  }]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Sample response body"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Sample response body"
+      ],
+      "Text": "If products[].features[] contains EXPORT_APPLICATION_EVALUATION with the state ACTIVE, prepare to receive, store, and display Hiring Assistant applicant evaluations in your ATS.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Sample response body"
+      ],
+      "Text": "A callback URL is required for the customer to receive these evaluations. For other RSC\u002B functionality, a callback URL is optional. For the workflow, refer to Exported application evaluation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response body fields",
+      "Anchor": "response-body-fields",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Response body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The paging information. start is always 0, and count and total are always 1.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration status summary of the customer integration. The list contains exactly one summary. A failed request returns an HTTP error status, not an empty list.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Summary[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#integration-status-summary-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response body fields",
+      "Anchor": "response-body-fields",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Response body fields"
+      ],
+      "Text": "The event identifier selects one customer integration, and the response contains one summary. This finder does not accept start or count and returns HTTP 400 if the request includes either parameter.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response body fields",
+      "Anchor": "response-body-fields",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Response body fields"
+      ],
+      "Text": "The identifier resolves the current state while the integration exists, not a snapshot from the time of the notification. Status reads are not cached, so the directives reflect an administrator\u0027s change as soon as LinkedIn saves it. Duplicate or delayed notifications can return newer states.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response body fields",
+      "Anchor": "response-body-fields",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Response body fields"
+      ],
+      "Text": "A field is either present with a non-null value or omitted. An omitted entity is not applicable to the response; do not interpret its absence as DO_NOT_SEND. The response does not include a top-level onboardingStatus field or an RSC\u002B tier flag.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Integration status summary schema",
+      "Anchor": "integration-status-summary-schema",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Integration status summary schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The normalized key of the selected customer, which contains the customer organization URN and the tenant.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Key",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#key-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "products",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The applicable product families and their states. When the customer\u0027s onboarding status is not set yet, this field can be omitted or contain an empty list. In that case, treat the customer as not onboarded yet, and check again on the next notification or scheduled refresh.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Product[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#product-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "entityDirectives",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The current sync action for each applicable required entity, including RSC entities. The list has one directive per applicable entity. For RSC\u002B-capable partners, it covers the six RSC entities and both attachment scopes, ATTACHMENT_APPLICATION and ATTACHMENT_CANDIDATE, including when they are disabled. An omitted entity is not applicable. When the customer\u0027s onboarding status is not set yet, this field can be omitted or contain an empty list. In that case, treat the customer as not onboarded yet, and check again on the next notification or scheduled refresh.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "EntityDirective[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#entitydirective-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Key schema",
+      "Anchor": "key-schema",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Key schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, in the format urn:li:organization:{id}.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenant. The value is RECRUITER.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Product schema",
+      "Anchor": "product-schema",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Product schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "product",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The product family. Supported value: RSC. Ignore values you do not recognize.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "state",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The product state. Supported values: DISABLED, PENDING, ACTIVE, and READY. The response leaves out a product that the integration is not eligible for.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "features",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The flat list of features, such as ONE_CLICK_EXPORT, MAIL_STUB, and EXPORT_APPLICATION_EVALUATION. The list can grow.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Feature[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#feature-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Feature schema",
+      "Anchor": "feature-schema",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Feature schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "feature",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feature. Supported values: ONE_CLICK_EXPORT, MAIL_STUB, and EXPORT_APPLICATION_EVALUATION. Ignore values you do not recognize.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "state",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The feature state. Supported values: DISABLED, PENDING, ACTIVE, READY, NOT_ELIGIBLE, and UNKNOWN. UNKNOWN means LinkedIn cannot determine the state of this feature right now, for example because the feature\u0027s lookup failed. The rest of the summary is still returned. Retrieve the status again later.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "EntityDirective schema",
+      "Anchor": "entitydirective-schema",
+      "SectionPath": [
+        "Retrieve integration status",
+        "EntityDirective schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "entityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entity the directive applies to. The value is one of the 13 entity types: CANDIDATE, APPLICATION, APPLICATION_STAGE, JOB_POSTING, JOB_REQUISITION, JOB_REQUISITION_STAGE, APPLICATION_NOTE, DISPOSITION_REASON, ATTACHMENT, PIPELINE, INTERACTION, ATTACHMENT_APPLICATION, and ATTACHMENT_CANDIDATE. The aggregate ATTACHMENT value is not returned. An attachment\u0027s scope follows the externalReferenceEntityType of the attachment write: APPLICATION maps to ATTACHMENT_APPLICATION, and CANDIDATE maps to ATTACHMENT_CANDIDATE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "mode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The sync action to take for the entity. Supported values: SEND_HISTORICAL, CONTINUE_HISTORICAL, SEND_ONGOING, and DO_NOT_SEND. For the meaning of each value, refer to Act on per-entity sync directives.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#act-on-per-entity-sync-directives"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "EntityDirective schema",
+      "Anchor": "entitydirective-schema",
+      "SectionPath": [
+        "Retrieve integration status",
+        "EntityDirective schema"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "EntityDirective schema",
+      "Anchor": "entitydirective-schema",
+      "SectionPath": [
+        "Retrieve integration status",
+        "EntityDirective schema"
+      ],
+      "Text": "Product state does not decide whether to send an entity. The RSC product can remain ACTIVE while application attachments have a DO_NOT_SEND directive. Follow the entity directive.\nAct on the attachment scopes that your ATS supports. Each attachment scope has its own directive.\nThe lists of products, features, and entity directives can grow, and the position of an item can change. Match items by their enum values (product, feature, entityType, and mode), not by their position in the array. Accept new items.\nIgnore products and features you do not recognize.\nFor an entityType you do not recognize, ignore the directive, and keep syncing the entities you know.\nFor a mode you do not recognize on a known entity, do not treat it as SEND_ONGOING, and do not start a backfill. Keep the entity\u0027s current local state, and raise an alert to update your integration for the new value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Errors"
+      ],
+      "Text": "Each error fails the whole request, and the response holds no partial summary.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Errors"
+      ],
+      "Text": "Except for version errors, the error response body holds only status, which is the HTTP status, and message. It has no separate field for the error status or the reason. When a row names a reason, such as PRODUCT_NOT_SUPPORTED, the reason appears in message, so look for it within the text.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Errors"
+      ],
+      "Text": "For version errors, the body also holds code, which is the error status, such as VERSION_MISSING.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Errors"
+      ],
+      "Text": "429 responses do not include a Retry-After header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Errors"
+      ],
+      "Text": "The following example shows a 403 error body:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Errors"
+      ],
+      "Text": "{\n  \u0022status\u0022: 403,\n  \u0022message\u0022: \u0022Integration is not accessible.\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Error status",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_ARGUMENT",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The requestId is missing, malformed, or cannot be decrypted.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the request. Do not retry it unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "\u2014",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request includes start or count, which the finder does not take.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove the parameter, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "VERSION_MISSING",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has no LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add the LinkedIn-Version header, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_VERSION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version value is not in a valid version format.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the header value, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UNAUTHENTICATED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request does not include a valid OAuth access token.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get an access token, and send it in the Authorization header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PERMISSION_DENIED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The caller cannot access this integration. The message is always Integration is not accessible., so it never reveals whether the integration exists.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check your customer-to-credential routing and access. Do not repeatedly retry the request unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason DIRECT_CHILD_CREDENTIAL_REQUIRED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The call uses a parent or alias credential. The message contains DIRECT_CHILD_CREDENTIAL_REQUIRED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the OAuth credentials of the application that directly owns the integration. Refer to Callback URLs and OAuth credentials.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#callback-urls-and-oauth-credentials"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason PRODUCT_NOT_SUPPORTED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration does not include the RSC product. The message contains PRODUCT_NOT_SUPPORTED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep using the existing RSC integration status read for that integration.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NONEXISTENT_VERSION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version value is not an active version.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use an active version enabled for your integration. For the active versions, refer to Supported versions. Do not retry the request unchanged.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-11#supported-versions"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RESOURCE_EXHAUSTED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INTERNAL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn hit an unexpected server error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use your normal server-error retry policy.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "503",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UNAVAILABLE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DEADLINE_EXCEEDED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Handling failures and retries"
+      ],
+      "Text": "The call is idempotent. Do not retry malformed or unauthorized identifiers. Retry 429, 503, and 504 responses with exponential backoff and jitter.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Retrieve integration status",
+        "Handling failures and retries"
+      ],
+      "Text": "If the integration has been deleted, a call with its event identifier returns 403 PERMISSION_DENIED, and the message is Integration is not accessible. An unknown or unauthorized identifier returns the same response, so the error does not reveal whether the integration exists. Do not retry the identifier. Refresh the customer with Refresh status for a customer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Refresh status for a customer",
+      "Anchor": "refresh-status-for-a-customer",
+      "SectionPath": [
+        "Refresh status for a customer"
+      ],
+      "Text": "Use the following endpoint to refresh the status of one customer integration that you already know:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Refresh status for a customer",
+      "Anchor": "refresh-status-for-a-customer",
+      "SectionPath": [
+        "Refresh status for a customer"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/integrationStatus:findByIntegrationContext?integrationContext=urn%3Ali%3Aorganization%3A123\u0026tenantType=RECRUITER",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Refresh status for a customer",
+      "Anchor": "refresh-status-for-a-customer",
+      "SectionPath": [
+        "Refresh status for a customer"
+      ],
+      "Text": "LinkedIn recommends refreshing each known integration weekly. You must refresh each integration at least once a month.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "api-request-headers-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "request-parameters-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, in the format urn:li:organization:{id}, URL-encoded. Use the value from your customer-to-credential mapping, which you maintain through onboarding. Send one organization URN. A missing, blank, invalid, or wildcard value, or a company or contract URN, returns INVALID_ARGUMENT.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenant. Supported value: RECRUITER. When you omit it, the API uses RECRUITER. UNKNOWN or JOBS returns INVALID_ARGUMENT.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request parameters",
+      "Anchor": "request-parameters-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Request parameters"
+      ],
+      "Text": "This finder has these constraints:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request parameters",
+      "Anchor": "request-parameters-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Request parameters"
+      ],
+      "Text": "The integrationContext and tenantType parameters each take one value, so you cannot send a batch of customer keys.\nThe API does not list customers or return mixed results, and it cannot discover a customer that is missing from your customer-to-credential mapping.\nRefresh each known integration separately: 101 integrations take 101 requests.\nThis finder does not accept start or count and returns HTTP 400 if the request includes either parameter.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Sample request"
+      ],
+      "Text": "curl \u0027https://api.linkedin.com/rest/integrationStatus:findByIntegrationContext?integrationContext=urn%3Ali%3Aorganization%3A123\u0026tenantType=RECRUITER\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Sample response body"
+      ],
+      "Text": "A successful request returns a 200 response code, and the response body has the same structure as the findByRequest response, for the selected customer and with its normalized key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Sample response body"
+      ],
+      "Text": "{\n  \u0022paging\u0022: { \u0022start\u0022: 0, \u0022count\u0022: 1, \u0022total\u0022: 1 },\n  \u0022values\u0022: [{\n    \u0022key\u0022: { \u0022integrationContext\u0022: \u0022urn:li:organization:123\u0022, \u0022tenantType\u0022: \u0022RECRUITER\u0022 },\n    \u0022products\u0022: [{\n      \u0022product\u0022: \u0022RSC\u0022, \u0022state\u0022: \u0022ACTIVE\u0022,\n      \u0022features\u0022: [\n        { \u0022feature\u0022: \u0022ONE_CLICK_EXPORT\u0022, \u0022state\u0022: \u0022ACTIVE\u0022 },\n        { \u0022feature\u0022: \u0022MAIL_STUB\u0022, \u0022state\u0022: \u0022ACTIVE\u0022 },\n        { \u0022feature\u0022: \u0022EXPORT_APPLICATION_EVALUATION\u0022, \u0022state\u0022: \u0022ACTIVE\u0022 }\n      ]\n    }],\n    \u0022entityDirectives\u0022: [\n      { \u0022entityType\u0022: \u0022CANDIDATE\u0022, \u0022mode\u0022: \u0022SEND_ONGOING\u0022 },\n      { \u0022entityType\u0022: \u0022ATTACHMENT_APPLICATION\u0022, \u0022mode\u0022: \u0022CONTINUE_HISTORICAL\u0022 }\n    ]\n  }]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Sample response body"
+      ],
+      "Text": "For the fields, refer to Response body fields.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Sample response body"
+      ],
+      "Text": "Disabled integrations are still readable. Keep them in your customer-to-credential mapping until you have processed their stop instructions.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Sample response body"
+      ],
+      "Text": "Concurrent changes can appear on a later read. The fields are not an atomic snapshot.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Sample response body"
+      ],
+      "Text": "The read does not change the integration status or the historical sync progress.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Errors"
+      ],
+      "Text": "Each error fails the whole request, and the response holds no partial summary.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Errors"
+      ],
+      "Text": "The error response body has the same format as for findByRequest: only status and message, with the reason, if any, in message. Version errors also hold code. 429 responses do not include a Retry-After header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Error status",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_ARGUMENT",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integrationContext is missing, blank, invalid, a wildcard, or a company or contract URN, or the tenantType is UNKNOWN or JOBS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Supply one organization URN and, optionally, the RECRUITER tenant.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "\u2014",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request includes start or count, which the finder does not take.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove the parameter, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "VERSION_MISSING",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has no LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add the LinkedIn-Version header, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_VERSION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version value is not in a valid version format.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the header value, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UNAUTHENTICATED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request does not include a valid OAuth access token.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get an access token, and send it in the Authorization header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PERMISSION_DENIED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The caller cannot access this integration. The message is always Integration is not accessible., so it never reveals whether the integration exists.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check your customer-to-credential routing and access. Do not repeatedly retry the request unchanged.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason DIRECT_CHILD_CREDENTIAL_REQUIRED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The call uses a parent or alias credential. The message contains DIRECT_CHILD_CREDENTIAL_REQUIRED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the OAuth credentials of the application that directly owns the integration. Refer to Callback URLs and OAuth credentials.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#callback-urls-and-oauth-credentials"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason PRODUCT_NOT_SUPPORTED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integration does not include the RSC product. The message contains PRODUCT_NOT_SUPPORTED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Keep using the existing RSC integration status read for that integration.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NONEXISTENT_VERSION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version value is not an active version.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use an active version enabled for your integration. For the active versions, refer to Supported versions. Do not retry the request unchanged.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-11#supported-versions"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RESOURCE_EXHAUSTED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INTERNAL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn hit an unexpected server error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use your normal server-error retry policy.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "503",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UNAVAILABLE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DEADLINE_EXCEEDED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Handling failures and retries"
+      ],
+      "Text": "A required lookup or dependency failure fails the request without a partial summary. Retry 429, 503, and 504 responses with exponential backoff and jitter.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries-1",
+      "SectionPath": [
+        "Refresh status for a customer",
+        "Handling failures and retries"
+      ],
+      "Text": "If the integration is deleted or inaccessible, verify its status through your existing onboarding and inventory workflows.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Callback URLs and OAuth credentials",
+      "Anchor": "callback-urls-and-oauth-credentials",
+      "SectionPath": [
+        "Callback URLs and OAuth credentials"
+      ],
+      "Text": "Neither status read accepts a product or child-application selector. If you register a callback URL, route each callback to the application that directly owns the customer integration:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Callback URLs and OAuth credentials",
+      "Anchor": "callback-urls-and-oauth-credentials",
+      "SectionPath": [
+        "Callback URLs and OAuth credentials"
+      ],
+      "Text": "Register a distinct, customer-specific CALLBACK_URL for each customer integration instance.\nIn your configuration, map that URL to the OAuth credentials of the application that directly owns the customer integration: the customer\u0027s direct child application, or a standalone application that owns its own integration.\nUse the incoming callback URL or route to select those credentials before you validate the signature and call the findByRequest finder.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Callback URLs and OAuth credentials",
+      "Anchor": "callback-urls-and-oauth-credentials",
+      "SectionPath": [
+        "Callback URLs and OAuth credentials"
+      ],
+      "Text": "Do not reuse the same callback URL across customers or sibling child applications. If a customer has several child applications, each one is a separate instance of the customer\u0027s integration, and each instance has its own callback URL. A shared callback service must expose distinct URLs or routes for those integrations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Callback URLs and OAuth credentials",
+      "Anchor": "callback-urls-and-oauth-credentials",
+      "SectionPath": [
+        "Callback URLs and OAuth credentials"
+      ],
+      "Text": "For example, /callbacks/customer-1234/integration-a and /callbacks/customer-1234/integration-b select different child applications for the same customer. These are route labels that you own, not credentials. Never place client secrets or access tokens in callback URLs.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Callback URLs and OAuth credentials",
+      "Anchor": "callback-urls-and-oauth-credentials",
+      "SectionPath": [
+        "Callback URLs and OAuth credentials"
+      ],
+      "Text": "For scheduled refreshes, keep a mapping from each known customer organization to the authorized application that directly owns its integration: a direct child application, or a standalone application.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Callback URLs and OAuth credentials",
+      "Anchor": "callback-urls-and-oauth-credentials",
+      "SectionPath": [
+        "Callback URLs and OAuth credentials"
+      ],
+      "Text": "The opaque event ID selects the customer for findByRequest, but it does not identify which child application your callback handler must use. Neither the event payload nor the status response exposes a child-application identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Act on per-entity sync directives",
+      "Anchor": "act-on-per-entity-sync-directives",
+      "SectionPath": [
+        "Act on per-entity sync directives"
+      ],
+      "Text": "Both status reads return a per-entity sync directive for each applicable entity. Act on the mode of each directive:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Act on per-entity sync directives",
+      "Anchor": "act-on-per-entity-sync-directives",
+      "SectionPath": [
+        "Act on per-entity sync directives"
+      ],
+      "Text": "",
+      "Headers": [
+        "Mode",
+        "Meaning",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "SEND_HISTORICAL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entity has an outstanding LinkedIn request without a qualifying current start or completion.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Run a full backfill, and report its progress, starting with IN_PROGRESS.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "CONTINUE_HISTORICAL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn first accepted the current IN_PROGRESS report at or after the outstanding request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Continue that historical sync run without restarting it.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "SEND_ONGOING",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entity has no outstanding request, either because none exists or because a qualifying completion fulfilled it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Send new and changed records.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "DO_NOT_SEND",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entity is disabled, no longer required, or not your integration\u0027s responsibility to send.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stop sending it, including work you already started.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Act on per-entity sync directives",
+      "Anchor": "act-on-per-entity-sync-directives",
+      "SectionPath": [
+        "Act on per-entity sync directives"
+      ],
+      "Text": "Missing progress metadata does not, by itself, request a backfill.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "New historical sync requests",
+      "Anchor": "new-historical-sync-requests",
+      "SectionPath": [
+        "Act on per-entity sync directives",
+        "New historical sync requests"
+      ],
+      "Text": "When LinkedIn requests a new historical sync, the directive becomes SEND_HISTORICAL. You do not need to close the earlier run first. The first IN_PROGRESS report that LinkedIn receives after the request starts the run for that request.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "New historical sync requests",
+      "Anchor": "new-historical-sync-requests",
+      "SectionPath": [
+        "Act on per-entity sync directives",
+        "New historical sync requests"
+      ],
+      "Text": "Follow these steps:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "New historical sync requests",
+      "Anchor": "new-historical-sync-requests",
+      "SectionPath": [
+        "Act on per-entity sync directives",
+        "New historical sync requests"
+      ],
+      "Text": "Stop the earlier run\u0027s workers, and drop its queued reports.\nReport IN_PROGRESS.\nWhen the run ends, report COMPLETED or FAILED.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "New historical sync requests",
+      "Anchor": "new-historical-sync-requests",
+      "SectionPath": [
+        "Act on per-entity sync directives",
+        "New historical sync requests"
+      ],
+      "Text": "Reports carry no run identifier. LinkedIn therefore cannot tell whether a delayed report belongs to an earlier run or to the current run.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request and progress scenarios",
+      "Anchor": "request-and-progress-scenarios",
+      "SectionPath": [
+        "Act on per-entity sync directives",
+        "Request and progress scenarios"
+      ],
+      "Text": "",
+      "Headers": [
+        "Scenario",
+        "Directive",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Existing integration with no LinkedIn request, even without a progress report",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SEND_ONGOING",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Continue incremental sync; do not manufacture a completion or start a backfill.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "New request without a qualifying historical sync run",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SEND_HISTORICAL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Start a full historical sync and report its start.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Current run\u0027s start first accepted at or after the request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "CONTINUE_HISTORICAL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Continue that run.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "A qualifying completion fulfilled the request, then an unrelated run starts or fails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SEND_ONGOING",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The later run does not undo fulfillment.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Partner starts a backfill without a LinkedIn request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "SEND_ONGOING",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Report progress if applicable; that observation does not create a request or make RSC\u002B features available to the customer.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Applicable entity is disabled or your integration is not responsible for sending it",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DO_NOT_SEND",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Stop sending, regardless of previous progress.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Related documentation",
+      "Anchor": "related-documentation",
+      "SectionPath": [
+        "Related documentation"
+      ],
+      "Text": "RSC\u002B integration status events\nReport and retrieve RSC\u002B historical synchronization status\nRSC\u002B overview\nRecruiter System Connect overview",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

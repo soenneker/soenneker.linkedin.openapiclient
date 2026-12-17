@@ -1,0 +1,208 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-tier-lifecycle",
+  "Title": "RSC\u002B tier lifecycle",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-changes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-tier-lifecycle",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B tier lifecycle",
+      "Anchor": "rsc-tier-lifecycle",
+      "SectionPath": [],
+      "Text": "A customer administrator decides whether their organization uses RSC\u002B, which sets the data that their Recruiter System Connect (RSC) connection syncs. When the administrator turns RSC\u002B on, turns it off, or turns it back on, LinkedIn updates the customer\u0027s per-entity sync directives. Use this guide to keep your ATS in step with each change. For what RSC\u002B adds, refer to RSC\u002B overview.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B tier lifecycle",
+      "Anchor": "rsc-tier-lifecycle",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B tier lifecycle",
+      "Anchor": "rsc-tier-lifecycle",
+      "SectionPath": [],
+      "Text": "RSC\u002B APIs are available from LinkedIn-Version: 202611. Existing RSC partners need approval from LinkedIn to use the RSC\u002B APIs. To request access, contact your LinkedIn Partnership Manager or Business Development contact.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Turn on RSC\u002B",
+      "Anchor": "turn-on-rsc",
+      "SectionPath": [
+        "Turn on RSC\u002B"
+      ],
+      "Text": "When an administrator turns RSC\u002B on:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Turn on RSC\u002B",
+      "Anchor": "turn-on-rsc",
+      "SectionPath": [
+        "Turn on RSC\u002B"
+      ],
+      "Text": "If you registered a callback URL, LinkedIn sends an INTEGRATION_STATUS_CHANGE push notification to it. Refer to RSC\u002B integration status events. Without a callback URL, your regular refresh of each known customer integration picks up the change.\nRetrieve the customer\u0027s integration status, and act on the mode of each per-entity sync directive.\nFor each entity with SEND_HISTORICAL, run the one-time backfill and report its progress.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Turn off RSC\u002B",
+      "Anchor": "turn-off-rsc",
+      "SectionPath": [
+        "Turn off RSC\u002B"
+      ],
+      "Text": "When an administrator turns RSC\u002B off:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Turn off RSC\u002B",
+      "Anchor": "turn-off-rsc",
+      "SectionPath": [
+        "Turn off RSC\u002B"
+      ],
+      "Text": "LinkedIn retains the records you already synced. Turning RSC\u002B off does not delete them.\nRSC continues to operate.\nLinkedIn rejects writes of RSC\u002B entities. Pause those writes for that customer, and resolve the current sync directives. Refer to RSC\u002B entity synchronization.\nStop sending any entity whose directive is DO_NOT_SEND.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Turn off RSC\u002B",
+      "Anchor": "turn-off-rsc",
+      "SectionPath": [
+        "Turn off RSC\u002B"
+      ],
+      "Text": "LinkedIn usually starts rejecting requests to add, update, or delete RSC\u002B entity data within a few minutes, rather than immediately. A request that LinkedIn accepted before the change can still complete.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Turn off RSC\u002B",
+      "Anchor": "turn-off-rsc",
+      "SectionPath": [
+        "Turn off RSC\u002B"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Turn off RSC\u002B",
+      "Anchor": "turn-off-rsc",
+      "SectionPath": [
+        "Turn off RSC\u002B"
+      ],
+      "Text": "If a customer requests deletion of previously synced RSC\u002B data, direct them to LinkedIn Support.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Turn RSC\u002B back on",
+      "Anchor": "turn-rsc-back-on",
+      "SectionPath": [
+        "Turn RSC\u002B back on"
+      ],
+      "Text": "Turning RSC\u002B back on creates a new historical sync requirement. An earlier completion cannot fulfill that new request. Follow the returned directives. Permission to send data does not mean that all required historical data has arrived.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Turn RSC\u002B back on",
+      "Anchor": "turn-rsc-back-on",
+      "SectionPath": [
+        "Turn RSC\u002B back on"
+      ],
+      "Text": "After an administrator turns RSC\u002B back on, LinkedIn usually stops rejecting requests to add, update, or delete RSC\u002B entity data within a few minutes, rather than immediately. A denial during that time does not mean the request payload is invalid, so LinkedIn recommends retrying later. Send the full current state of the entities that the directives request. You do not need a separate deletion reconciliation, and you do not replay delete requests that LinkedIn rejected while RSC\u002B was off.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Historical sync readiness",
+      "Anchor": "historical-sync-readiness",
+      "SectionPath": [
+        "Historical sync readiness"
+      ],
+      "Text": "Historical sync must complete before LinkedIn makes RSC\u002B features available to customers. When you track historical sync, follow these rules:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Historical sync readiness",
+      "Anchor": "historical-sync-readiness",
+      "SectionPath": [
+        "Historical sync readiness"
+      ],
+      "Text": "Do not infer or manufacture a COMPLETED report from feature availability.\nNeither receiving the first data record nor waiting for a timeout completes historical sync.\nA qualifying earlier completion continues to fulfill its request, even if a later unrelated run fails.\nA new historical sync request changes only the entity\u0027s sync directive, to SEND_HISTORICAL. RSC\u002B features that are already available to the customer stay available. Only an explicit disable, such as an administrator turning RSC\u002B off, makes them unavailable.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Administrator cooldown",
+      "Anchor": "administrator-cooldown",
+      "SectionPath": [
+        "Administrator cooldown"
+      ],
+      "Text": "After an administrator turns RSC\u002B on or off, they cannot change the setting again for 14 days. The cooldown is not an API rate limit, and it does not pause RSC. Continue following the current directives while the setting is unavailable.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Administrator cooldown",
+      "Anchor": "administrator-cooldown",
+      "SectionPath": [
+        "Administrator cooldown"
+      ],
+      "Text": "LinkedIn can also request a historical resync, for example, based on a customer\u0027s request to LinkedIn Support, or to address a data quality issue. A LinkedIn-requested resync is not a cooldown bypass. Honor it whenever LinkedIn asks, and do not use the cooldown to reject it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Related documentation",
+      "Anchor": "related-documentation",
+      "SectionPath": [
+        "Related documentation"
+      ],
+      "Text": "RSC\u002B overview\nRetrieve RSC\u002B integration status\nReport and retrieve RSC\u002B historical synchronization status\nRSC\u002B entity synchronization",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

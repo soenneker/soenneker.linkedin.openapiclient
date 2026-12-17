@@ -23,6 +23,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
@@ -129,6 +130,28 @@
         "Set up stage-change notifications"
       ],
       "Text": "When an action is taken within a LinkedIn product which corresponds to the specific event type, a push notification will be sent to the developer\u2019s registered callback URL. This notification will provide a unique identifier corresponding to the event within LinkedIn. This ID can then be used by your application to make a secondary API call to retrieve more data and information about the specific event.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration status notifications",
+      "Anchor": "rsc-integration-status-notifications",
+      "SectionPath": [
+        "RSC\u002B integration status notifications"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration status notifications",
+      "Anchor": "rsc-integration-status-notifications",
+      "SectionPath": [
+        "RSC\u002B integration status notifications"
+      ],
+      "Text": "RSC\u002B partners: LinkedIn sends the INTEGRATION_STATUS_CHANGE push notification for RSC\u002B changes to the callback URL you already registered for the customer. RSC\u002B doesn\u0027t need a separate callback registration, and a callback URL is optional for RSC\u002B. If a customer has several child applications, each one is a separate instance of the customer\u0027s integration, and each instance has its own callback URL. For the RSC\u002B flow, and for routing each callback to the OAuth credentials of the application that directly owns the customer integration, refer to RSC\u002B integration status events.",
       "Headers": [],
       "Rows": []
     },

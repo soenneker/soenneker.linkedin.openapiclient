@@ -1,0 +1,803 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization",
+  "Title": "RSC\u002B entity synchronization",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-changes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-tier-lifecycle",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B entity synchronization",
+      "Anchor": "rsc-entity-synchronization",
+      "SectionPath": [],
+      "Text": "With RSC\u002B, customers control the RSC\u002B entity data that your ATS syncs to LinkedIn through Recruiter System Connect (RSC). If RSC\u002B does not permit requests to add, update, or delete data for an entity scope, LinkedIn rejects those requests with 409 Conflict.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B entity synchronization",
+      "Anchor": "rsc-entity-synchronization",
+      "SectionPath": [],
+      "Text": "For attachments, LinkedIn rejects gated batchUpdate and batchDelete requests with the code entity_not_enabled, rejects the entire batch, and changes no records.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B entity synchronization",
+      "Anchor": "rsc-entity-synchronization",
+      "SectionPath": [],
+      "Text": "Pause these requests for the affected RSC\u002B entity scope for that customer until the scope\u0027s per-entity sync directive permits sending. Do not retry the rejected request before then, and do not treat the rejection as a hard failure.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B entity synchronization",
+      "Anchor": "rsc-entity-synchronization",
+      "SectionPath": [],
+      "Text": "Reads are not gated.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B entity synchronization",
+      "Anchor": "rsc-entity-synchronization",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B entity synchronization",
+      "Anchor": "rsc-entity-synchronization",
+      "SectionPath": [],
+      "Text": "RSC\u002B APIs are available from LinkedIn-Version: 202611. Existing RSC partners need approval from LinkedIn to use the RSC\u002B APIs. To request access, contact your LinkedIn Partnership Manager or Business Development contact.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check which requests RSC\u002B gates",
+      "Anchor": "check-which-requests-rsc-gates",
+      "SectionPath": [
+        "Check which requests RSC\u002B gates"
+      ],
+      "Text": "RSC\u002B gates requests to add, update, or delete RSC\u002B entity data for each customer. The currently gated entities are application attachments (ATTACHMENT_APPLICATION) and candidate attachments (ATTACHMENT_CANDIDATE). Your ATS sends these requests with Upload and sync attachments, using POST /rest/attachments:batchUpdate to add or update attachments and POST /rest/attachments:batchDelete to delete them.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check which requests RSC\u002B gates",
+      "Anchor": "check-which-requests-rsc-gates",
+      "SectionPath": [
+        "Check which requests RSC\u002B gates"
+      ],
+      "Text": "LinkedIn maps each attachment to an entity scope by its externalReferenceEntityType:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check which requests RSC\u002B gates",
+      "Anchor": "check-which-requests-rsc-gates",
+      "SectionPath": [
+        "Check which requests RSC\u002B gates"
+      ],
+      "Text": "APPLICATION maps to ATTACHMENT_APPLICATION.\nCANDIDATE maps to ATTACHMENT_CANDIDATE.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check which requests RSC\u002B gates",
+      "Anchor": "check-which-requests-rsc-gates",
+      "SectionPath": [
+        "Check which requests RSC\u002B gates"
+      ],
+      "Text": "For a candidate attachment, send externalReferenceEntityType CANDIDATE with attachmentType RESUME.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check which requests RSC\u002B gates",
+      "Anchor": "check-which-requests-rsc-gates",
+      "SectionPath": [
+        "Check which requests RSC\u002B gates"
+      ],
+      "Text": "RSC\u002B does not gate these requests:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check which requests RSC\u002B gates",
+      "Anchor": "check-which-requests-rsc-gates",
+      "SectionPath": [
+        "Check which requests RSC\u002B gates"
+      ],
+      "Text": "Reads\nRequests to add, update, or delete job requisitions or job requisition stages, which remain part of RSC\nRequests for a customer that does not have an active RSC integration",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check which requests RSC\u002B gates",
+      "Anchor": "check-which-requests-rsc-gates",
+      "SectionPath": [
+        "Check which requests RSC\u002B gates"
+      ],
+      "Text": "Gating adds no endpoint, header, or authentication requirement. The attachment endpoints, headers, and throttle limits do not change. Authentication errors and malformed requests continue to return their existing responses.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Check which requests RSC\u002B gates",
+      "Anchor": "check-which-requests-rsc-gates",
+      "SectionPath": [
+        "Check which requests RSC\u002B gates"
+      ],
+      "Text": "The set of gated entities can grow. When gating applies to another entity, its page gets an RSC\u002B note.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "How RSC\u002B gating works",
+      "Anchor": "how-rsc-gating-works",
+      "SectionPath": [
+        "How RSC\u002B gating works"
+      ],
+      "Text": "If the per-entity sync directive for an RSC\u002B entity scope does not permit sending, LinkedIn rejects requests to add, update, or delete data in that scope with 409 Conflict and the code entity_not_enabled. LinkedIn gates these requests by child application and customer. On every attachment add, update, and delete request, LinkedIn checks the customer\u0027s RSC\u002B state.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "How RSC\u002B gating works",
+      "Anchor": "how-rsc-gating-works",
+      "SectionPath": [
+        "How RSC\u002B gating works"
+      ],
+      "Text": "Gating applies to every version of the attachments API, including /v2/ and versions before 202611. Reading the integration status does not affect gating, and a failed read does not change it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "How RSC\u002B gating works",
+      "Anchor": "how-rsc-gating-works",
+      "SectionPath": [
+        "How RSC\u002B gating works"
+      ],
+      "Text": "Before you send attachment data, make sure your ATS can handle this rejection. Use the integration status reads to check the directives.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle a rejected add, update, or delete request",
+      "Anchor": "handle-a-rejected-add-update-or-delete-request",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request"
+      ],
+      "Text": "If RSC\u002B does not permit a request to add, update, or delete RSC\u002B entity data for the customer, LinkedIn rejects the entire request before it processes any records. Follow these steps when the response is 409 Conflict with the code entity_not_enabled:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle a rejected add, update, or delete request",
+      "Anchor": "handle-a-rejected-add-update-or-delete-request",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request"
+      ],
+      "Text": "Pause requests to add, update, or delete data for the affected RSC\u002B entity scope for that customer.\nRetrieve the customer\u0027s integration status and check the per-entity sync directive for the affected scope.\nDo not retry the rejected request until the directive permits sending.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Rejection response",
+      "Anchor": "rejection-response",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response"
+      ],
+      "Text": "The API returns 409 Conflict with this body for both batchUpdate and batchDelete requests:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Rejection response",
+      "Anchor": "rejection-response",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response"
+      ],
+      "Text": "{\n  \u0022status\u0022: 409,\n  \u0022code\u0022: \u0022entity_not_enabled\u0022,\n  \u0022message\u0022: \u0022This entity is not currently allowed to sync.\u0022,\n  \u0022errorDetails\u0022: {\n    \u0022entityType\u0022: \u0022ATTACHMENT_APPLICATION\u0022\n  },\n  \u0022errorDetailType\u0022: \u0022com.linkedin.restli.common.ErrorDetails\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Rejection response",
+      "Anchor": "rejection-response",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The HTTP status. The value is 409.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "number",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The rejection code. The value is entity_not_enabled.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The human-readable message. The value is This entity is not currently allowed to sync. Do not parse it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorDetails",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The details that identify the gated entity type or types that caused LinkedIn to reject the request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Error details",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization?view=li-lts-2026-11#error-details-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "errorDetailType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of the error details. The value is com.linkedin.restli.common.ErrorDetails. Ignore it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "entityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The gated entity type or types that caused LinkedIn to reject the request. The value is ATTACHMENT_APPLICATION, ATTACHMENT_CANDIDATE, or ATTACHMENT_APPLICATION,ATTACHMENT_CANDIDATE. If both scopes caused the rejection, the value contains both scopes in sorted order, separated by a comma. Split it on , to identify each scope. The value is never the aggregate ATTACHMENT.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "These values are the same entityType values that the per-entity sync directives and historical sync status reports use.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "If RSC\u002B does not permit the request, LinkedIn rejects the entire batch with one 409 Conflict response and changes no records. For example, a rejected batch of 100 records receives one response, not a separate rejection for each record.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "If RSC\u002B permits the batch, LinkedIn validates each record individually. Some records can succeed while others fail validation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "If a batch contains both application and candidate attachments, RSC\u002B must permit the requested operation for both scopes. Otherwise, LinkedIn rejects the entire batch and changes no records. errorDetails.entityType names only the scopes that caused the rejection.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "If LinkedIn cannot verify entity sync eligibility, the API returns 503 Service Unavailable with this body:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "{\n  \u0022status\u0022: 503,\n  \u0022message\u0022: \u0022Unable to verify entity sync eligibility.\u0022\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "status",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The HTTP status. The value is 503.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "number",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The human-readable message. The value is Unable to verify entity sync eligibility. Do not parse it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "A 503 Service Unavailable response means LinkedIn could not verify entity sync eligibility, not that LinkedIn rejected the request. It does not contain the code entity_not_enabled.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Error details schema",
+      "Anchor": "error-details-schema",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Rejection response",
+        "Error details schema"
+      ],
+      "Text": "For a 409 Conflict response, use code and errorDetails.entityType to identify the rejection and the affected entity types. For a 503 Service Unavailable response, follow the retry guidance in Errors. Do not use the message text to decide how to handle either response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Error code",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "409 Conflict",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "entity_not_enabled",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC\u002B does not permit the request to add, update, or delete RSC\u002B entity data in that scope for the customer. The message is This entity is not currently allowed to sync.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview?view=li-lts-2026-11#rsc-entities"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Pause requests to add, update, or delete data for the affected RSC\u002B entity scope for that customer. Retrieve the customer\u0027s integration status, and check the per-entity sync directive for that scope. Do not retry the rejected request until the directive permits sending.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "503 Service Unavailable",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "\u2014",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn cannot verify entity sync eligibility, and it changes no records.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter. Keep the existing sync mode that your ATS stores for the affected entity scope.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500 Internal Server Error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "\u2014",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "An unexpected server failure occurred.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use your normal server-error retry policy.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Handling failures and retries"
+      ],
+      "Text": "When an administrator turns RSC\u002B on or off, the per-entity sync directives reflect the change as soon as LinkedIn saves it. LinkedIn usually applies the change to allow requests to add, update, or delete RSC\u002B entity data within a few minutes. However, LinkedIn does not guarantee a maximum delay.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Handling failures and retries"
+      ],
+      "Text": "A request that LinkedIn accepted before the administrator turned RSC\u002B off can still complete.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Handling failures and retries"
+      ],
+      "Text": "After the administrator turns RSC\u002B back on, LinkedIn can temporarily reject these requests even when the directives permit sending. A rejection during this delay does not mean the request data is invalid. If the current directive permits sending, retry later.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Handling failures and retries"
+      ],
+      "Text": "When an administrator turns RSC\u002B back on, send the full current state of the requested entities. You do not need a separate deletion reconciliation, and you do not need to replay rejected delete requests.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Handling failures and retries"
+      ],
+      "Text": "For example, if attachment attachment-456 for customer urn:li:organization:1234 is not in your current state, leave it out of the resync.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handling failures and retries",
+      "Anchor": "handling-failures-and-retries",
+      "SectionPath": [
+        "Handle a rejected add, update, or delete request",
+        "Handling failures and retries"
+      ],
+      "Text": "For details about turning RSC\u002B on and off, refer to RSC\u002B tier lifecycle.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Manage historical and ongoing sync",
+      "Anchor": "manage-historical-and-ongoing-sync",
+      "SectionPath": [
+        "Manage historical and ongoing sync"
+      ],
+      "Text": "The per-entity sync directive, not the product state, tells you whether to send an entity:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Manage historical and ongoing sync",
+      "Anchor": "manage-historical-and-ongoing-sync",
+      "SectionPath": [
+        "Manage historical and ongoing sync"
+      ],
+      "Text": "SEND_ONGOING means that no requested backfill remains outstanding. A notification or missing progress metadata alone does not request a backfill.\nProduct state alone does not permit requests to add, update, or delete RSC\u002B entity data. Follow the sync directive for each entity scope.\nTrack synchronization jobs and individual records in your ATS.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Manage historical and ongoing sync",
+      "Anchor": "manage-historical-and-ongoing-sync",
+      "SectionPath": [
+        "Manage historical and ongoing sync"
+      ],
+      "Text": "For each directive and what to do, refer to Act on per-entity sync directives.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Related documentation",
+      "Anchor": "related-documentation",
+      "SectionPath": [
+        "Related documentation"
+      ],
+      "Text": "Upload and sync attachments\nSync job requisition stages\nRetrieve RSC\u002B integration status\nRSC\u002B overview",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "048D1F08A1A8B429951553DB21F0C1DC7079DA2B0B58760E2ADBADFD7E20775236E0216FA984E2B1E961CDA8709EE19E1ABC72828D3FF9E1F4A7CBD2D382D860",
+  "descriptionHash": "9066E533AB5E65369D75526AAB030D9DFB3FED0A5FC23F3957866AB68A05BA017498792EA6D5C3FE4D4B8554A38A4679A96D559E8C30DAB4C2ED1816F8897470",
   "descriptionLocation": "../../openapi.fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "LinkedInOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.LinkedIn.OpenApiClient",

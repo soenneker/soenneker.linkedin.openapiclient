@@ -1,0 +1,498 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
+  "Title": "RSC\u002B integration status events",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-changes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-tier-lifecycle",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration status events",
+      "Anchor": "rsc-integration-status-events",
+      "SectionPath": [],
+      "Text": "LinkedIn sends an INTEGRATION_STATUS_CHANGE push notification to tell you that a customer\u0027s integration status changed. RSC\u002B uses this existing Recruiter System Connect (RSC) event for RSC\u002B lifecycle changes and for historical resyncs that LinkedIn requests. It is not a separate event type or schema. The notification is a signal to check the customer\u0027s status: when you receive it, retrieve the customer\u0027s integration status and act on each per-entity sync directive. For what RSC\u002B adds to RSC, refer to RSC\u002B overview.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration status events",
+      "Anchor": "rsc-integration-status-events",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration status events",
+      "Anchor": "rsc-integration-status-events",
+      "SectionPath": [],
+      "Text": "RSC\u002B APIs are available from LinkedIn-Version: 202611. Existing RSC partners need approval from LinkedIn to use the RSC\u002B APIs. To request access, contact your LinkedIn Partnership Manager or Business Development contact.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Requirements",
+      "Anchor": "requirements",
+      "SectionPath": [
+        "Requirements"
+      ],
+      "Text": "LinkedIn sends an HTTP POST request to the existing CALLBACK_URL that you registered for the customer integration in Sync integration configurations. RSC\u002B does not need a separate callback registration. For the push notification framework, refer to Receive push events.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Requirements",
+      "Anchor": "requirements",
+      "SectionPath": [
+        "Requirements"
+      ],
+      "Text": "A callback URL is optional. The baseline way to keep status up to date is to refresh each known customer integration, and the notification is a signal to check sooner. Without a callback URL, refresh each customer with that read.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle a notification",
+      "Anchor": "handle-a-notification",
+      "SectionPath": [
+        "Handle a notification"
+      ],
+      "Text": "If you register a callback URL, map it to the OAuth credentials of the application that directly owns the customer integration: the customer\u0027s direct child application, or a standalone application that owns its own integration.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle a notification",
+      "Anchor": "handle-a-notification",
+      "SectionPath": [
+        "Handle a notification"
+      ],
+      "Text": "Different customers and sibling child applications require distinct callback URLs or routes, even when one service handles them. Do not infer the child application from the event ID. Neither the payload nor the status response exposes a child-application identifier.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle a notification",
+      "Anchor": "handle-a-notification",
+      "SectionPath": [
+        "Handle a notification"
+      ],
+      "Text": "To handle a notification:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle a notification",
+      "Anchor": "handle-a-notification",
+      "SectionPath": [
+        "Handle a notification"
+      ],
+      "Text": "Receive INTEGRATION_STATUS_CHANGE at the customer\u0027s distinct CALLBACK_URL, and select the OAuth credentials of the application configured for it: a direct child application, or a standalone application.\nVerify X-LI-Signature with that application\u0027s secret, and then return 200 OK.\nWith the same application\u0027s OAuth credentials, pass the event id as requestId to retrieve the integration status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Handle a notification",
+      "Anchor": "handle-a-notification",
+      "SectionPath": [
+        "Handle a notification"
+      ],
+      "Text": "For the mapping requirements, refer to Callback URLs and OAuth credentials.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Validate the request",
+      "Anchor": "validate-the-request",
+      "SectionPath": [
+        "Validate the request"
+      ],
+      "Text": "Each request from LinkedIn carries an X-LI-Signature header. Validate it before you process the notification:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Validate the request",
+      "Anchor": "validate-the-request",
+      "SectionPath": [
+        "Validate the request"
+      ],
+      "Text": "Take the exact request body you received, as raw bytes, and prefix it with hmacsha256=. Do not parse and re-serialize the JSON first: re-serializing can change the key order or whitespace, and the signature then does not match.\nCompute the HMAC-SHA256 of the UTF-8 bytes of that string, using the application secret of the application you selected as the key.\nCompare the hexadecimal digest with the X-LI-Signature value, using a constant-time comparison.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Validate the request",
+      "Anchor": "validate-the-request",
+      "SectionPath": [
+        "Validate the request"
+      ],
+      "Text": "The hmacsha256= prefix belongs to the signing input, not to the header value. X-LI-Signature carries only the hexadecimal digest. For the sample event, the signing input is:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Validate the request",
+      "Anchor": "validate-the-request",
+      "SectionPath": [
+        "Validate the request"
+      ],
+      "Text": "hmacsha256={\u0022type\u0022:\u0022INTEGRATION_STATUS_CHANGE\u0022,\u0022id\u0022:\u0022example-event-id\u0022,\u0022expiresAt\u0022:0}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Validate the request",
+      "Anchor": "validate-the-request",
+      "SectionPath": [
+        "Validate the request"
+      ],
+      "Text": "LinkedIn does not provide source IP ranges for push notifications.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request headers",
+      "Anchor": "request-headers",
+      "SectionPath": [
+        "Validate the request",
+        "Request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Name",
+        "Value"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "X-LI-Signature",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The hexadecimal HMAC-SHA256 digest of the signing input, without the hmacsha256= prefix.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request body fields",
+      "Anchor": "request-body-fields",
+      "SectionPath": [
+        "Validate the request",
+        "Request body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The event type. The value is INTEGRATION_STATUS_CHANGE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "id",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The opaque integration identifier. URL-encode this value without otherwise changing it, and pass it as requestId when you retrieve the integration status. The identifier does not expire, and using it does not consume it.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#retrieve-integration-status"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "String",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "expiresAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The expiry time. The value remains 0, because the identifier does not expire.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Long",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Validate the request",
+        "Sample request"
+      ],
+      "Text": "This sample uses the callback URL https://partner.example.com/callbacks/customer-1234/integration-a and the application secret dummy-application-secret. The sample body has no trailing newline. The signing input is hmacsha256= followed by that body, and its digest is the sample X-LI-Signature value.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Validate the request",
+        "Sample request"
+      ],
+      "Text": "curl --location --request POST \u0027https://partner.example.com/callbacks/customer-1234/integration-a\u0027 \\\n--header \u0027Content-Type: application/json\u0027 \\\n--header \u0027X-LI-Signature: beb8bff419a3464a82081de7be1f72b37940fca48f62c6051765ac7a48ded1c5\u0027 \\\n--data \u0027{\u0022type\u0022:\u0022INTEGRATION_STATUS_CHANGE\u0022,\u0022id\u0022:\u0022example-event-id\u0022,\u0022expiresAt\u0022:0}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Validate the request",
+        "Sample request"
+      ],
+      "Text": "example-event-id is a sample value. Use the id from the notification you receive.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Response codes",
+      "Anchor": "response-codes",
+      "SectionPath": [
+        "Validate the request",
+        "Response codes"
+      ],
+      "Text": "Return one of these responses when you receive a notification from LinkedIn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response codes",
+      "Anchor": "response-codes",
+      "SectionPath": [
+        "Validate the request",
+        "Response codes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Result",
+        "HTTP response code",
+        "Response payload"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "You received the notification.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "200 OK",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "You received the notification, but you could not understand the payload.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "400 Bad Request",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "JSON with the errorMessage field.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Your system hit an error while processing the request.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "500 Internal Server Error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "None.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Retry logic",
+      "Anchor": "retry-logic",
+      "SectionPath": [
+        "Validate the request",
+        "Retry logic"
+      ],
+      "Text": "If your callback URL returns a response other than 200 OK, LinkedIn retries the request a maximum of five times, 300 seconds apart. A retried delivery is the same event, with the same id.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retry logic",
+      "Anchor": "retry-logic",
+      "SectionPath": [
+        "Validate the request",
+        "Retry logic"
+      ],
+      "Text": "Process duplicate or delayed notifications by retrieving the current status. Do not discard a notification because you processed its id before.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Keep status current",
+      "Anchor": "keep-status-current",
+      "SectionPath": [
+        "Keep status current"
+      ],
+      "Text": "Not every product or feature change produces a notification. LinkedIn can also request a historical resync without a tier change, for example, based on a customer\u0027s request to LinkedIn Support.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Keep status current",
+      "Anchor": "keep-status-current",
+      "SectionPath": [
+        "Keep status current"
+      ],
+      "Text": "LinkedIn recommends refreshing each known customer integration weekly. You must refresh each integration at least once a month, even when notifications arrive as expected.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Keep status current",
+      "Anchor": "keep-status-current",
+      "SectionPath": [
+        "Keep status current"
+      ],
+      "Text": "If the integration is deleted, perform recovery through the refresh method instead of relying on an expiry window.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Related documentation",
+      "Anchor": "related-documentation",
+      "SectionPath": [
+        "Related documentation"
+      ],
+      "Text": "Retrieve RSC\u002B integration status\nRSC\u002B tier lifecycle\nReceive push events\nRSC\u002B overview",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

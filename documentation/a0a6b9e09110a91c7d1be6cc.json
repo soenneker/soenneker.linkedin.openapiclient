@@ -74,7 +74,7 @@
       "SectionPath": [
         "Certification process"
       ],
-      "Text": "Module 1 Certification - Configure Customer Applications and ATS Integrations\nModule 2 Certification - Sync Data from ATS to LinkedIn\nModule 3 Certification - Retrieve Data from LinkedIn\nModule 4 Certification - Sync ACLs\nModule 5 Certification - Data Deletion\nModule 6 Certification - Other\nModule 7 Certification - Job Posting to Job Requisition Migration",
+      "Text": "Module 1 Certification - Configure Customer Applications and ATS Integrations\nModule 2 Certification - Sync Data from ATS to LinkedIn\nModule 3 Certification - Retrieve Data from LinkedIn\nModule 4 Certification - Sync ACLs\nModule 5 Certification - Data Deletion\nModule 7 Certification - Job Posting to Job Requisition Migration\nModule 8 Certification - Other",
       "Headers": [],
       "Rows": []
     },
@@ -96,7 +96,7 @@
       "SectionPath": [
         "Rule ID scheme"
       ],
-      "Text": "Each test case in Modules 1 through 6 has a unique rule ID that follows this scheme:",
+      "Text": "Each test case in Modules 1 through 5 and Module 8 has a unique rule ID that follows this scheme:",
       "Headers": [],
       "Rows": []
     },
@@ -151,7 +151,7 @@
       "SectionPath": [
         "How to read each test case"
       ],
-      "Text": "Run each test case yourself, then demonstrate it to a LinkedIn reviewer. Test cases in Modules 1 through 6 include the following columns:",
+      "Text": "Run each test case yourself, then demonstrate it to a LinkedIn reviewer. Test cases in Modules 1 through 5 and Module 8 include the following columns:",
       "Headers": [],
       "Rows": []
     },
@@ -226,7 +226,7 @@
       "SectionPath": [
         "Check types"
       ],
-      "Text": "Modules 1 through 6 use the subset of check types that applies to each module. The module page states which ones.",
+      "Text": "Modules 1 through 5 and Module 8 use the subset of check types that applies to each module. The module page states which ones.",
       "Headers": [],
       "Rows": []
     },

@@ -47,7 +47,9 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/provisioning-api",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-jobs",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
     "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
     "https://learn.microsoft.com/en-us/linkedin/talent/new-widget-urls-migration-guide",
     "https://learn.microsoft.com/en-us/linkedin/talent/premium-job-posting",
@@ -84,6 +86,17 @@
       "Anchor": "talent-release-notes",
       "SectionPath": [],
       "Text": "All unversioned (v2) API deprecation deadlines are extended to July 2028 to provide additional flexibility for partner integration teams. Connect with your LinkedIn Business Development partner before planning migration work.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B documentation update",
+      "Anchor": "rsc-documentation-update",
+      "SectionPath": [
+        "RSC\u002B documentation update"
+      ],
+      "Text": "RSC: Added RSC\u002B notes to Upload and sync attachments and Sync job requisition stages. Behavior change: rest/attachments batch_update and batch_delete can return 409 entity_not_enabled (errorDetails.entityType: ATTACHMENT_APPLICATION and/or ATTACHMENT_CANDIDATE) while RSC\u002B doesn\u0027t permit attachment writes. Job requisition stages remain part of RSC. The RSC\u002B APIs are available from LinkedIn-Version: 202611. For details, refer to RSC Release Notes \u2014 RSC\u002B integration guide.",
       "Headers": [],
       "Rows": []
     },

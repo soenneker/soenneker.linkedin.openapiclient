@@ -1,0 +1,190 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-changes",
+  "Title": "RSC\u002B changes across modules",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-changes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-tier-lifecycle",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B changes across modules",
+      "Anchor": "rsc-changes-across-modules",
+      "SectionPath": [],
+      "Text": "As an existing Recruiter System Connect (RSC) partner, use this guide to identify the modules affected by RSC\u002B and follow the linked guidance for each module.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Changed pages",
+      "Anchor": "changed-pages",
+      "SectionPath": [
+        "Changed pages"
+      ],
+      "Text": "",
+      "Headers": [
+        "Location",
+        "What changes for RSC\u002B"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Module 1 - Sync integration configurations",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration?view=li-lts-2026-11\u0026preserve-view=true#4-sync-integration-configurations"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "RSC\u002B uses the same customer-specific CALLBACK_URL, and RSC\u002B does not need a separate callback registration. A callback URL is optional. Your callback route identifies the OAuth credentials of the application that directly owns the customer integration, a direct child application or a standalone application, for the follow-up read.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Module 1 - Verify customer integrations enablement",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration?view=li-lts-2026-11\u0026preserve-view=true#5-verify-customer-integrations-enablement"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "The RSC\u002B flow after an INTEGRATION_STATUS_CHANGE notification: retrieve the integration status, act on each per-entity sync directive, and report historical sync progress.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Receive push events",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/receive-push-events?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "RSC\u002B customers\u0027 INTEGRATION_STATUS_CHANGE notifications arrive on the existing callback URL. The note links to the RSC\u002B events page for routing each callback to the right child application.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Module 2 - Upload and sync attachments",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn rejects application and candidate attachment writes while RSC\u002B does not permit them for the customer. Product state alone does not permit attachment writes.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Module 2 - Sync job requisition stages",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Job requisition stages remain part of RSC, and RSC\u002B does not gate their writes.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Recruiter System Connect overview",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect?view=li-lts-2026-11\u0026preserve-view=true#2-begin-development"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "The development modules include Module 6 - RSC\u002B, and the RSC 1.0 and RSC\u002B comparison table lists job requisition stages for both tiers.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "RSC release notes",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes?view=li-lts-2026-11#rsc-integration-guide"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "The RSC\u002B integration guide entry.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Talent release notes",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/release-notes?view=li-lts-2026-11#rsc-documentation-update"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "The documentation update entry for the RSC\u002B notes on the attachments and job requisition stages pages.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "New glossary terms",
+      "Anchor": "new-glossary-terms",
+      "SectionPath": [
+        "New glossary terms"
+      ],
+      "Text": "Child application (changed)\nGated entity\nHistorical sync\nOnboarding status\nOngoing sync\nPer-entity sync directive\nRSC\u002B (tier)",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Related documentation",
+      "Anchor": "related-documentation",
+      "SectionPath": [
+        "Related documentation"
+      ],
+      "Text": "RSC\u002B overview\nRSC\u002B tier lifecycle",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

@@ -23,6 +23,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-support-resources",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
@@ -67,7 +68,7 @@
       "SectionPath": [
         "RSC 1.0 and RSC\u002B"
       ],
-      "Text": "RSC\u002B extends RSC 1.0 with the following additional features:",
+      "Text": "The following table compares feature availability in RSC 1.0 and RSC\u002B:",
       "Headers": [],
       "Rows": []
     },
@@ -100,7 +101,7 @@
             "Values": []
           },
           {
-            "Text": "No",
+            "Text": "Yes",
             "Links": [],
             "Values": []
           },
@@ -417,7 +418,7 @@
         "2. Begin Development",
         "Get Started"
       ],
-      "Text": "In order to implement Recruiter System Connect, LinkedIn has broken down the scope of integration into 5 Development Modules that can be found under API \u0026 Plugin Guide documentation. As a customer or partner, you will need to utilize the components described within below modules:",
+      "Text": "In order to implement Recruiter System Connect, LinkedIn has broken down the scope of integration into Development Modules that can be found under API \u0026 Plugin Guide documentation. As a customer or partner, you will need to utilize the components described within below modules:",
       "Headers": [],
       "Rows": []
     },
@@ -430,6 +431,18 @@
         "Get Started"
       ],
       "Text": "Module 1 - Configure Customer Applications and ATS Integrations : This module needs to be implemented by Partner ATS only. It describes the steps for customer onboarding for Partners.\nModule 2 - Sync Data from ATS to LinkedIn : This module includes Middleware Platform APIs to sync candidates, applications, notes from ATS to LinkedIn. The data synced will show up in the ATS indicator in your Recruiter account.\nModule 3 - Retrieve Data from LinkedIn : This module includes the Push Notification calls that LinkedIn makes to your callback URL to notify of One-Click Export \u0026 provide other updates. This also includes APIs to help you retrieve data from LinkedIn once you get these Push Notifications.\nModule 4 - Sync ACLs : This module includes APIs to help you define ACL permissions to control who all can access what data within your Recruiter account.\nModule 5 - Data Deletion : This module includes all Entity Deletion APIs provided by LinkedIn\u0027s Middleware Platform.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Get Started",
+      "Anchor": "get-started",
+      "SectionPath": [
+        "2. Begin Development",
+        "Get Started"
+      ],
+      "Text": "Module 6 - RSC\u002B : This module describes the RSC\u002B tier: integration status, per-entity sync directives, historical sync status, attachment write gating, and the tier lifecycle.",
       "Headers": [],
       "Rows": []
     },

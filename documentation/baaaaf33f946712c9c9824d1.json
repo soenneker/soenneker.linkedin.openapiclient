@@ -1,0 +1,2332 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+  "Title": "Report and retrieve RSC\u002B historical synchronization status",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-changes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-tier-lifecycle",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "Report and retrieve RSC\u002B historical synchronization status",
+      "Anchor": "report-and-retrieve-rsc-historical-synchronization-status",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use this guide to report your historical backfill progress for each entity to LinkedIn and retrieve the historical sync status that LinkedIn holds.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Report and retrieve RSC\u002B historical synchronization status",
+      "Anchor": "report-and-retrieve-rsc-historical-synchronization-status",
+      "SectionPath": [],
+      "Text": "When a per-entity sync directive asks you to backfill an entity:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Report and retrieve RSC\u002B historical synchronization status",
+      "Anchor": "report-and-retrieve-rsc-historical-synchronization-status",
+      "SectionPath": [],
+      "Text": "Report IN_PROGRESS when the backfill starts.\nReport COMPLETED or FAILED when it ends.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Report and retrieve RSC\u002B historical synchronization status",
+      "Anchor": "report-and-retrieve-rsc-historical-synchronization-status",
+      "SectionPath": [],
+      "Text": "LinkedIn makes RSC\u002B features available to a customer only after the requested historical sync completes.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Report and retrieve RSC\u002B historical synchronization status",
+      "Anchor": "report-and-retrieve-rsc-historical-synchronization-status",
+      "SectionPath": [],
+      "Text": "These APIs are available to Recruiter System Connect (RSC) and RSC\u002B integrations that submit ATS data to LinkedIn through partner APIs. These APIs cover the six RSC entities. When RSC\u002B is enabled, they also cover the RSC\u002B entities, including the attachment scopes ATTACHMENT_APPLICATION and ATTACHMENT_CANDIDATE. The catalog of RSC\u002B-specific entities can change.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Report and retrieve RSC\u002B historical synchronization status",
+      "Anchor": "report-and-retrieve-rsc-historical-synchronization-status",
+      "SectionPath": [],
+      "Text": "These APIs require RSC\u002B approval and the applicable amended API agreement. For the other prerequisites, refer to RSC\u002B overview.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Report and retrieve RSC\u002B historical synchronization status",
+      "Anchor": "report-and-retrieve-rsc-historical-synchronization-status",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Report and retrieve RSC\u002B historical synchronization status",
+      "Anchor": "report-and-retrieve-rsc-historical-synchronization-status",
+      "SectionPath": [],
+      "Text": "RSC\u002B APIs are available from LinkedIn-Version: 202611. Existing RSC partners need approval from LinkedIn to use the RSC\u002B APIs. To request access, contact your LinkedIn Partnership Manager or Business Development contact.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Before you begin",
+      "Anchor": "before-you-begin",
+      "SectionPath": [
+        "Before you begin"
+      ],
+      "Text": "Use your existing RSC authentication to obtain an access token through the OAuth 2.0 client credentials flow. Include the token in the Authorization header as Bearer {token}. These APIs do not require a new OAuth scope.\nUse the OAuth credentials of the application that directly owns the customer\u0027s integration. This must be a direct child application or a standalone application that owns its own integration. The API does not accept parent or alias credentials.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Endpoints",
+      "Anchor": "endpoints",
+      "SectionPath": [
+        "Endpoints"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "POST /rest/historicalSyncStatus:batchUpdate",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11#report-historical-synchronization-status"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "This batch update action reports the historical sync status of up to 100 entities for one customer.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "GET /rest/historicalSyncStatus:findByIntegrationContext",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11#retrieve-historical-synchronization-status"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "This finder retrieves the historical sync status that LinkedIn holds for every applicable entity of one customer.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "",
+      "Headers": [
+        "Endpoint",
+        "Requests per day (UTC)"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "rest/historicalSyncStatus:batchUpdate",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "5,000",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "rest/historicalSyncStatus:findByIntegrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "5,000",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Throttle limits",
+      "Anchor": "throttle-limits",
+      "SectionPath": [
+        "Throttle limits"
+      ],
+      "Text": "Each limit applies per child application. Each child application serves one customer, so the limits also apply per customer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Report historical synchronization status",
+      "Anchor": "report-historical-synchronization-status",
+      "SectionPath": [
+        "Report historical synchronization status"
+      ],
+      "Text": "Use the following endpoint to report the historical sync status of up to 100 entities for one customer:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Report historical synchronization status",
+      "Anchor": "report-historical-synchronization-status",
+      "SectionPath": [
+        "Report historical synchronization status"
+      ],
+      "Text": "POST https://api.linkedin.com/rest/historicalSyncStatus:batchUpdate",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "api-request-headers",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Content-Type",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "application/json",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request body format.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Request body fields",
+      "Anchor": "request-body-fields",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Request body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "envelopes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The list of historical sync reports. Send between 1 and 100 entries per call, all for one customer, with no repeated entityType.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "array",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request body fields",
+      "Anchor": "request-body-fields",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Request body fields"
+      ],
+      "Text": "Each entry in envelopes has a key, with the fields in Request keys, and a value, with the fields in Value schema.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request keys",
+      "Anchor": "request-keys",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Request keys"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, in the format urn:li:organization:{id}. Use the value from your customer-to-credential mapping. The value must be the same in every entry of a batch.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "entityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entity whose backfill you are reporting. Use the entityType of the per-entity sync directive you are fulfilling. The value is one of the 13 entity types: CANDIDATE, APPLICATION, APPLICATION_STAGE, JOB_POSTING, JOB_REQUISITION, JOB_REQUISITION_STAGE, APPLICATION_NOTE, DISPOSITION_REASON, ATTACHMENT, PIPELINE, INTERACTION, ATTACHMENT_APPLICATION, and ATTACHMENT_CANDIDATE. Application-associated resumes use ATTACHMENT_APPLICATION.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#entitydirective-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenant. Supported value: RECRUITER. When you omit it, the API uses RECRUITER. Any other value fails the whole request with INVALID_ARGUMENT.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request keys",
+      "Anchor": "request-keys",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Request keys"
+      ],
+      "Text": "LinkedIn validates entityType as follows:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request keys",
+      "Anchor": "request-keys",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Request keys"
+      ],
+      "Text": "The entity must be enabled for the integration.\nAn entity that is not enabled, for example APPLICATION_NOTE, DISPOSITION_REASON, PIPELINE, or INTERACTION, fails only that entry with ENTITY_NOT_ENABLED, and LinkedIn still processes the other entries.\nA missing, unknown, or repeated value fails the whole request with INVALID_ARGUMENT.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Request keys",
+      "Anchor": "request-keys",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Request keys"
+      ],
+      "Text": "Each attachment scope has its own directive and its own historical sync status. Completing one scope does not complete the other scope or fulfill its request. A completed backfill of either attachment scope counts for RSC\u002B. Report only the attachment scopes that your ATS supports.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Value schema",
+      "Anchor": "value-schema",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Value schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "phase",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The progress of the historical sync run. Supported values: IN_PROGRESS, COMPLETED, and FAILED. Report IN_PROGRESS before COMPLETED or FAILED. A missing or unknown value fails the entry with INVALID_PHASE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "startedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time your backfill run started, in epoch milliseconds. Send it as a JSON number or a numeric string. The value must be positive. The field is optional with any phase, and a later report can change it. LinkedIn stores the value as you send it. It does not reject a start time that is in the future, for example because your system clock is ahead, and it does not use start times to order reports.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "uint64 (epoch ms)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "completedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The time your backfill finished, in epoch milliseconds. Send it as a JSON number or a numeric string. The value must be positive. You must send it when phase is COMPLETED. Send it only with COMPLETED: a completedAt with IN_PROGRESS or FAILED fails the entry with INVALID_TIMESTAMPS. LinkedIn does not compare it with startedAt.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "uint64 (epoch ms)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Sample request"
+      ],
+      "Text": "This sample reports the start of a run for two entities.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Sample request"
+      ],
+      "Text": "curl -X POST \u0027https://api.linkedin.com/rest/historicalSyncStatus:batchUpdate\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027 \\\n  -H \u0027Content-Type: application/json\u0027 \\\n  --data \u0027{\n  \u0022envelopes\u0022: [\n    { \u0022key\u0022: { \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022, \u0022entityType\u0022: \u0022CANDIDATE\u0022 },\n      \u0022value\u0022: { \u0022phase\u0022: \u0022IN_PROGRESS\u0022, \u0022startedAt\u0022: 1721400000000 } },\n    { \u0022key\u0022: { \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022, \u0022entityType\u0022: \u0022ATTACHMENT_APPLICATION\u0022 },\n      \u0022value\u0022: { \u0022phase\u0022: \u0022IN_PROGRESS\u0022, \u0022startedAt\u0022: 1721400000000 } }\n  ]\n}\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Sample response body"
+      ],
+      "Text": "A successful request returns a 200 response code, and the response body holds one result for each entry, in the same order. Each result has either success or error, never both. A 200 response does not mean every entry succeeded.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Sample response body"
+      ],
+      "Text": "In this example, the customer does not have RSC\u002B enabled, so the attachment entry fails:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Sample response body"
+      ],
+      "Text": "{\n  \u0022responses\u0022: [\n    { \u0022key\u0022: { \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022, \u0022entityType\u0022: \u0022CANDIDATE\u0022 }, \u0022success\u0022: {} },\n    { \u0022key\u0022: { \u0022integrationContext\u0022: \u0022urn:li:organization:12345\u0022, \u0022entityType\u0022: \u0022ATTACHMENT_APPLICATION\u0022 },\n      \u0022error\u0022: { \u0022code\u0022: 9, \u0022message\u0022: \u0022ENTITY_NOT_ENABLED\u0022 } }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Sample response body"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Sample response body"
+      ],
+      "Text": "Ensure to check the response for error statuses corresponding to individual entities you submit.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response body fields",
+      "Anchor": "response-body-fields",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Response body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "responses",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The result for each entry, in the order you submitted the entries.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Batch update result[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11#batch-update-result-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response body fields",
+      "Anchor": "response-body-fields",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Response body fields"
+      ],
+      "Text": "Each result carries its key. Match each result to your entry by its key.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Batch update result schema",
+      "Anchor": "batch-update-result-schema",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Batch update result schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "key",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The key of the entry this result belongs to.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Request keys",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11#request-keys"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "success",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field is present only when the entry succeeds. Its value is an empty object.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "error",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This field is present only when the entry fails.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Error",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11#error-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Error schema",
+      "Anchor": "error-schema",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Error schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "code",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error status code for the entry: 9 (FAILED_PRECONDITION) or 3 (INVALID_ARGUMENT). The code is a numeric error code, not an HTTP status. Other codes can occur for server-side failures. Refer to Entry error codes.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11#entry-error-codes"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "number",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "message",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error message, which contains the reason the entry failed: ENTITY_NOT_ENABLED, MISSING_CURRENT_SWEEP, INVALID_PHASE_TRANSITION, INVALID_PHASE, or INVALID_TIMESTAMPS. The message can include other text, for example Entry at index 0 (...): INVALID_PHASE: ..., so look for the reason within it.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors affecting the entire request",
+      "Anchor": "errors-affecting-the-entire-request",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Errors affecting the entire request"
+      ],
+      "Text": "When LinkedIn rejects the request as a whole with a 4XX status, it saves none of the entries, and no entry counts as a success.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors affecting the entire request",
+      "Anchor": "errors-affecting-the-entire-request",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Errors affecting the entire request"
+      ],
+      "Text": "After a timeout, 503, or 504, the outcome of the whole batch is unknown: LinkedIn might have saved some or all of the entries. Resend the same batch with its original payloads, which is safe, or retrieve the historical sync status before you continue.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors affecting the entire request",
+      "Anchor": "errors-affecting-the-entire-request",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Errors affecting the entire request"
+      ],
+      "Text": "Except for version errors, the error response body holds only status, which is the HTTP status, and message. It has no separate field for the error status or the reason. When a row names a reason, such as DIRECT_CHILD_CREDENTIAL_REQUIRED, the reason appears in message, so look for it within the text.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors affecting the entire request",
+      "Anchor": "errors-affecting-the-entire-request",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Errors affecting the entire request"
+      ],
+      "Text": "For version errors, the body also holds code, which is the error status, such as VERSION_MISSING.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors affecting the entire request",
+      "Anchor": "errors-affecting-the-entire-request",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Errors affecting the entire request"
+      ],
+      "Text": "429 responses do not include a Retry-After header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors affecting the entire request",
+      "Anchor": "errors-affecting-the-entire-request",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Errors affecting the entire request"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Error status",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_ARGUMENT",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The batch size, a key, or the tenant is not valid. For example, the batch is empty or has more than 100 entries, an entry has a missing, unknown, or repeated entityType, the tenantType is not RECRUITER, or the integrationContext or the tenant differs across entries.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the request before you resend it.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "VERSION_MISSING",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has no LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add the LinkedIn-Version header, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_VERSION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version value is not in a valid version format.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the header value, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UNAUTHENTICATED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request does not include a valid OAuth access token.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get an access token, and send it in the Authorization header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PERMISSION_DENIED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The caller cannot access this customer\u0027s integration, or the integration does not include the RSC product.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check your customer-to-credential routing and access. Do not report historical sync status for an integration that does not include the RSC product.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason DIRECT_CHILD_CREDENTIAL_REQUIRED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The call uses a parent or alias credential. The message contains DIRECT_CHILD_CREDENTIAL_REQUIRED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the OAuth credentials of the application that directly owns the integration.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason BO_PRIMARY_NOT_APPLICABLE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This API does not support this integration. The message contains BO_PRIMARY_NOT_APPLICABLE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not report historical sync status for this integration. For more information, contact your LinkedIn Partnership Manager.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason HISTORICAL_STATUS_NOT_APPLICABLE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This API does not support this integration. The message contains HISTORICAL_STATUS_NOT_APPLICABLE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not report historical sync status for this integration. For more information, contact your LinkedIn Partnership Manager.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NONEXISTENT_VERSION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version value is not an active version.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use an active version enabled for your integration. For the active versions, refer to Supported versions. Do not retry the request unchanged.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-11#supported-versions"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RESOURCE_EXHAUSTED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INTERNAL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn hit an unexpected server error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use your normal server-error retry policy.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "503",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UNAVAILABLE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DEADLINE_EXCEEDED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry error codes",
+      "Anchor": "entry-error-codes",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Entry error codes"
+      ],
+      "Text": "After the whole request passes validation, each entry succeeds or fails on its own. The response is 200, a failed entry carries error with a code and a message, and LinkedIn still saves the other entries.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Entry error codes",
+      "Anchor": "entry-error-codes",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Entry error codes"
+      ],
+      "Text": "",
+      "Headers": [
+        "Code",
+        "Reason in message",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "9",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ENTITY_NOT_ENABLED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entity is not enabled for the integration.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct deterministic failures before you resend them.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "9",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MISSING_CURRENT_SWEEP",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A COMPLETED or FAILED report arrived without a stored current run.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the entry before you resend it.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "9",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_PHASE_TRANSITION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The terminal phase differs from the stored terminal phase.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Restart the work by reporting IN_PROGRESS after the terminal phase.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "3",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_PHASE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The phase is missing or unknown.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the entry before you resend it.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "3",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_TIMESTAMPS",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A timestamp you supplied is malformed or outside the positive range, a COMPLETED report omits completedAt, or an IN_PROGRESS or FAILED report includes completedAt. An omitted startedAt is valid.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the entry before you resend it.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entry error codes",
+      "Anchor": "entry-error-codes",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Entry error codes"
+      ],
+      "Text": "Other per-entry error codes can occur when LinkedIn hits a server-side failure for an entry. Treat such an error as a server error for that entry only: LinkedIn still saves the other entries. Retry the entry once with its original payload, using backoff. If the retry fails, contact LinkedIn.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Best practices for handling failures and retries",
+      "Anchor": "best-practices-for-handling-failures-and-retries",
+      "SectionPath": [
+        "Report historical synchronization status",
+        "Best practices for handling failures and retries"
+      ],
+      "Text": "One customer per batch: If your batch has more than one integrationContext, split it into one batch per customer, and do not treat any entry as accepted.\nSerialized reporting: Report the phases of each customer, tenant, and entity one at a time, in order: IN_PROGRESS before COMPLETED or FAILED. No start timestamp is required. Send retries in order.\nActive runs: Another IN_PROGRESS report while a run is active is a retry or an update to the start information, not a restart. Changing startedAt does not restart a run.\nPartner-initiated replacement: To replace an active run on your own initiative, report COMPLETED or FAILED first, and then IN_PROGRESS.\nLinkedIn-requested historical sync: When LinkedIn requests a new historical sync, you do not need to close the earlier run first. Refer to New historical sync requests.\nAfter a terminal phase: An IN_PROGRESS report after COMPLETED or FAILED starts a new run.\nNew historical sync requests: When LinkedIn requests a new historical sync, the directive becomes SEND_HISTORICAL. The first IN_PROGRESS report that LinkedIn receives after the request starts the run for that request. Stop the earlier run\u0027s workers, and drop its queued reports.\nRetries: LinkedIn accepts a resent IN_PROGRESS report. Resending the same COMPLETED or FAILED report succeeds and keeps the values of the first report. Retry temporary failures with the original payloads, using exponential backoff and jitter.\nNo reset: No API resets or cancels a run, and runs have no ID. These status APIs do not ingest or delete records.\nLate reports: Cancelling a worker does not cancel a report it already sent. Reports carry no run identifier. LinkedIn therefore cannot tell whether a delayed report belongs to an earlier run or to the current run. A delayed COMPLETED or FAILED report from an abandoned run can close or fail the current run. A read cannot reconstruct which run a report belonged to. Do not assume exactly-once completion, and do not rely on a read to make overlapping reports safe.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve historical synchronization status",
+      "Anchor": "retrieve-historical-synchronization-status",
+      "SectionPath": [
+        "Retrieve historical synchronization status"
+      ],
+      "Text": "Use the following endpoint to retrieve the historical sync status that LinkedIn holds for every applicable entity of one customer:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Retrieve historical synchronization status",
+      "Anchor": "retrieve-historical-synchronization-status",
+      "SectionPath": [
+        "Retrieve historical synchronization status"
+      ],
+      "Text": "GET https://api.linkedin.com/rest/historicalSyncStatus:findByIntegrationContext?integrationContext=urn%3Ali%3Aorganization%3A12345\u0026tenantType=RECRUITER",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Retrieve historical synchronization status",
+      "Anchor": "retrieve-historical-synchronization-status",
+      "SectionPath": [
+        "Retrieve historical synchronization status"
+      ],
+      "Text": "This read must be enabled for your application. Otherwise, it returns FAILED_PRECONDITION with the reason HISTORICAL_READ_DISABLED.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "API request headers",
+      "Anchor": "api-request-headers-1",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "API request headers"
+      ],
+      "Text": "",
+      "Headers": [
+        "Header",
+        "Value",
+        "Description"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Authorization",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Bearer {token}",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The OAuth 2.0 access token from the client credentials flow.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "LinkedIn-Version",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "202611",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The API version.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request parameters",
+      "Anchor": "request-parameters",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Request parameters"
+      ],
+      "Text": "The request parameters are the same as for the integration status findByIntegrationContext finder.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Request parameters",
+      "Anchor": "request-parameters",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Request parameters"
+      ],
+      "Text": "",
+      "Headers": [
+        "Parameters",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "integrationContext",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The customer organization URN, in the format urn:li:organization:{id}, URL-encoded. Use the value from your customer-to-credential mapping. A missing, malformed, or non-organization URN returns INVALID_ARGUMENT.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "tenantType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The tenant. Supported value: RECRUITER. When you omit it, the API uses RECRUITER. UNKNOWN or JOBS returns INVALID_ARGUMENT.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Request parameters",
+      "Anchor": "request-parameters",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Request parameters"
+      ],
+      "Text": "The read accepts one customer key, with no entity selector. The finder does not take start or count, and a request that includes them returns 400.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample request",
+      "Anchor": "sample-request-1",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Sample request"
+      ],
+      "Text": "curl \u0027https://api.linkedin.com/rest/historicalSyncStatus:findByIntegrationContext?integrationContext=urn%3Ali%3Aorganization%3A12345\u0026tenantType=RECRUITER\u0027 \\\n  -H \u0027Authorization: Bearer {token}\u0027 \\\n  -H \u0027LinkedIn-Version: 202611\u0027",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body-1",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Sample response body"
+      ],
+      "Text": "A successful request returns a 200 response code, and the response body holds one entry for each applicable entity of the customer. This sample is shortened to three entries. A full response has an entry for each applicable entity, and paging.count and paging.total equal the number of entries.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "code",
+      "Section": "Sample response body",
+      "Anchor": "sample-response-body-1",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Sample response body"
+      ],
+      "Text": "{\n  \u0022paging\u0022: { \u0022start\u0022: 0, \u0022count\u0022: 3, \u0022total\u0022: 3 },\n  \u0022values\u0022: [\n    { \u0022entityType\u0022: \u0022CANDIDATE\u0022, \u0022mode\u0022: \u0022CONTINUE_HISTORICAL\u0022, \u0022phase\u0022: \u0022IN_PROGRESS\u0022, \u0022startedAt\u0022: \u00221789797600000\u0022 },\n    { \u0022entityType\u0022: \u0022JOB_REQUISITION\u0022, \u0022mode\u0022: \u0022SEND_ONGOING\u0022, \u0022phase\u0022: \u0022COMPLETED\u0022,\n      \u0022startedAt\u0022: \u00221789797600000\u0022, \u0022completedAt\u0022: \u00221789801200000\u0022 },\n    { \u0022entityType\u0022: \u0022ATTACHMENT_APPLICATION\u0022, \u0022mode\u0022: \u0022DO_NOT_SEND\u0022 }\n  ]\n}",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Response body fields",
+      "Anchor": "response-body-fields-1",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Response body fields"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "paging",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The paging information. start is 0, and count and total are the number of entries in values.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "object",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "values",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The historical sync status of every applicable entity of the customer, one entry per entity. A successful response is never empty. The response does not repeat the customer key.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Entity status[]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11#entity-status-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Response body fields",
+      "Anchor": "response-body-fields-1",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Response body fields"
+      ],
+      "Text": "paging describes one page that holds every entry.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Description",
+        "Format",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "entityType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The entity. The values are the same as the entityType values of the per-entity sync directive. The field is always present.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11#entitydirective-schema"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "mode",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The current sync directive for the entity. Supported values: SEND_HISTORICAL, CONTINUE_HISTORICAL, SEND_ONGOING, and DO_NOT_SEND. The field is always present.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "phase",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The accepted progress you reported for the current run. Supported values: IN_PROGRESS, COMPLETED, and FAILED. The field is left out when there is no current sync, or when mode is DO_NOT_SEND.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "startedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The start of the current run, in epoch milliseconds, sent as a string.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "completedAt",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The completion time of the current run, in epoch milliseconds, sent as a string. The field appears only when phase is COMPLETED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "string",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "entityType and mode are always present. The other fields depend on the state:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "With no current sync, the response leaves out phase, startedAt, and completedAt, and it does not return null or zero timestamps.\nIN_PROGRESS and FAILED include the phase and the available start.\nCOMPLETED adds the completion time.\nDO_NOT_SEND leaves out all phase and timestamp fields.\nDisabled but authorized integrations remain readable, with DO_NOT_SEND for disabled applicable entities.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "Missing metadata does not remove required entities from the response.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "Subsequent reads can return concurrent changes. Read the status again after a report, a timeout, or a restart.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "The read is idempotent and does not change the progress you reported or any feature\u0027s availability. It returns only the current state, not history, so keep your own sync and retry tracking.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "Read mode before you interpret phase. The two can disagree:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "A new request can produce SEND_HISTORICAL alongside an old IN_PROGRESS or COMPLETED observation.\nA fulfilled request can produce SEND_ONGOING alongside a later FAILED observation.\nAn existing ready integration can have no observation.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Entity status schema",
+      "Anchor": "entity-status-schema",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Entity status schema"
+      ],
+      "Text": "Do not synthesize COMPLETED from lifecycle state.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Errors"
+      ],
+      "Text": "Each error fails the whole request, and the response holds no partial value. The error response body has the same format as for report errors that affect the entire request: only status and message, with the reason, if any, in message. Version errors also hold code. 429 responses do not include a Retry-After header.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "Errors",
+      "Anchor": "errors",
+      "SectionPath": [
+        "Retrieve historical synchronization status",
+        "Errors"
+      ],
+      "Text": "",
+      "Headers": [
+        "HTTP status",
+        "Error status",
+        "Cause",
+        "What to do"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_ARGUMENT",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The integrationContext is missing, malformed, or not an organization URN, or the tenantType is UNKNOWN or JOBS.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the request.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "\u2014",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request includes start or count, which the finder does not take.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Remove the parameter, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "VERSION_MISSING",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request has no LinkedIn-Version header.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Add the LinkedIn-Version header, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INVALID_VERSION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version value is not in a valid version format.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Correct the header value, and send the request again.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "401",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UNAUTHENTICATED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The request does not include a valid OAuth access token.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Get an access token, and send it in the Authorization header.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "403",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "PERMISSION_DENIED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The caller cannot access this integration. The message is Integration is not accessible., and it does not disclose whether another integration exists. An integration that does not include the RSC product also returns this error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Check your customer-to-credential routing and access. Do not read historical sync status for an integration that does not include the RSC product.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason DIRECT_CHILD_CREDENTIAL_REQUIRED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The call uses a parent or alias credential. The message contains DIRECT_CHILD_CREDENTIAL_REQUIRED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use the OAuth credentials of the application that directly owns the integration.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason BO_PRIMARY_NOT_APPLICABLE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This API does not support this integration. The message contains BO_PRIMARY_NOT_APPLICABLE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not read historical sync status for this integration. For more information, contact your LinkedIn Partnership Manager.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason HISTORICAL_STATUS_NOT_APPLICABLE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This API does not support this integration. The message contains HISTORICAL_STATUS_NOT_APPLICABLE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Do not read historical sync status for this integration. For more information, contact your LinkedIn Partnership Manager.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason HISTORICAL_STATUS_UNAVAILABLE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "A required status cannot be resolved, or the stored status data is corrupt. An authorized integration that resolves to no applicable entities also returns this error. The message contains HISTORICAL_STATUS_UNAVAILABLE.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Contact LinkedIn. Do not infer an empty inventory or a default phase.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "400",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FAILED_PRECONDITION with the reason HISTORICAL_READ_DISABLED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "This read is not enabled for your application. The message contains HISTORICAL_READ_DISABLED.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "To request access, contact your LinkedIn Partnership Manager or Business Development contact. Do not retry continuously.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "426",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "NONEXISTENT_VERSION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The LinkedIn-Version value is not an active version.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use an active version enabled for your integration. For the active versions, refer to Supported versions. Do not retry the request unchanged.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/versioning?view=li-lts-2026-11#supported-versions"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "429",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RESOURCE_EXHAUSTED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "500",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "INTERNAL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "LinkedIn hit an unexpected server error.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Use your normal server-error retry policy.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "503",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "UNAVAILABLE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry the same customer key with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "504",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DEADLINE_EXCEEDED",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The error is temporary.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retry the same customer key with exponential backoff and jitter.",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Reporting rules",
+      "Anchor": "reporting-rules",
+      "SectionPath": [
+        "Reporting rules"
+      ],
+      "Text": "Report when a historical sync run starts, completes, or fails. You do not need to send periodic reports.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Reporting rules",
+      "Anchor": "reporting-rules",
+      "SectionPath": [
+        "Reporting rules"
+      ],
+      "Text": "A run counts toward a historical sync request from LinkedIn only if LinkedIn first receives the run\u0027s IN_PROGRESS report at or after the request. A run that you started before the request does not count, even if it completes later.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Follow the sync directive",
+      "Anchor": "follow-the-sync-directive",
+      "SectionPath": [
+        "Follow the sync directive"
+      ],
+      "Text": "Follow each entity\u0027s per-entity sync directive to decide whether a backfill is due:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Follow the sync directive",
+      "Anchor": "follow-the-sync-directive",
+      "SectionPath": [
+        "Follow the sync directive"
+      ],
+      "Text": "mode is the instruction to follow. phase is the accepted progress that you reported. It does not prove that your backfill fulfilled the request or that downstream data is ready.\nMissing progress alone does not request a backfill.\nApplication-associated resumes use ATTACHMENT_APPLICATION, not RESUME.\nIf a requested run fails, the directive remains SEND_HISTORICAL. Settle your earlier updates, and then start a replacement run by reporting IN_PROGRESS after the terminal phase.\nIf an earlier completion already fulfilled the request, a later unrelated failed run leaves the directive at SEND_ONGOING.\nA backfill that you start without a LinkedIn request records progress, but it cannot make RSC\u002B features available to the customer.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Related documentation",
+      "Anchor": "related-documentation",
+      "SectionPath": [
+        "Related documentation"
+      ],
+      "Text": "Retrieve RSC\u002B integration status\nRSC\u002B tier lifecycle\nRSC\u002B overview\nConfigure customer applications and ATS integrations",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module6",
-  "Title": "Module 6 - Other",
+  "Title": "Module 8 - Other",
   "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
@@ -24,17 +24,17 @@
   "Blocks": [
     {
       "Kind": "text",
-      "Section": "Module 6 - Other",
-      "Anchor": "module-6---other",
+      "Section": "Module 8 - Other",
+      "Anchor": "module-8---other",
       "SectionPath": [],
-      "Text": "Module 6 covers the remaining cross-cutting integration and compliance requirements\nthat are not tied to a single data flow: keeping the integration on versioned APIs, and\nconfirming the partner has reviewed and complies with the LinkedIn Terms of Service and\npartnership agreement (including the Non-Official LinkedIn Content policy). To be\ncertified for this module, you must demonstrate every applicable test case below to\nLinkedIn.",
+      "Text": "Module 8 covers the remaining cross-cutting integration and compliance requirements\nthat are not tied to a single data flow: keeping the integration on versioned APIs, and\nconfirming the partner has reviewed and complies with the LinkedIn Terms of Service and\npartnership agreement (including the Non-Official LinkedIn Content policy). To be\ncertified for this module, you must demonstrate every applicable test case below to\nLinkedIn.",
       "Headers": [],
       "Rows": []
     },
     {
       "Kind": "text",
-      "Section": "Module 6 - Other",
-      "Anchor": "module-6---other",
+      "Section": "Module 8 - Other",
+      "Anchor": "module-8---other",
       "SectionPath": [],
       "Text": "Test cases in this module use the Functional and Compliance check types. For the rule ID scheme, how to read each test case, and the check type definitions, refer to the certification overview.",
       "Headers": [],
@@ -67,12 +67,12 @@
       "Rows": [
         [
           {
-            "Text": "RSC-601",
+            "Text": "RSC-601, RSC-601-001",
             "Links": [],
             "Values": []
           },
           {
-            "Text": "RSC-601-001",
+            "Text": "RSC-801-001",
             "Links": [],
             "Values": []
           },
@@ -84,12 +84,12 @@
         ],
         [
           {
-            "Text": "RSC-602",
+            "Text": "RSC-602, RSC-601-002",
             "Links": [],
             "Values": []
           },
           {
-            "Text": "RSC-601-002",
+            "Text": "RSC-801-002",
             "Links": [],
             "Values": []
           },
@@ -117,7 +117,7 @@
       "Rows": [
         [
           {
-            "Text": "RSC-601-001Check type: functional",
+            "Text": "RSC-801-001Check type: functional",
             "Links": [],
             "Values": []
           },
@@ -136,7 +136,7 @@
         ],
         [
           {
-            "Text": "RSC-601-002Check type: compliance",
+            "Text": "RSC-801-002Check type: compliance",
             "Links": [],
             "Values": []
           },

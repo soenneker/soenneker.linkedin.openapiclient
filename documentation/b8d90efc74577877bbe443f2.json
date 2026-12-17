@@ -53,6 +53,7 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-migration-guide",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-support-resources",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/unified-search",
@@ -664,6 +665,39 @@
           }
         ]
       ]
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration guide",
+      "Anchor": "rsc-integration-guide",
+      "SectionPath": [
+        "RSC\u002B integration guide"
+      ],
+      "Text": "Added Module 6 - RSC\u002B to the API and development guide. The new pages describe the RSC\u002B tier, integration status and per-entity sync directives, historical sync status reporting, attachment write gating, and the tier lifecycle. Added RSC\u002B notes to Module 1, Module 2, and the push events page, and added RSC\u002B terms to the glossary. The RSC\u002B APIs are available from LinkedIn-Version: 202611.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration guide",
+      "Anchor": "rsc-integration-guide",
+      "SectionPath": [
+        "RSC\u002B integration guide"
+      ],
+      "Text": "New (non-breaking): rest/integrationStatus (finders findByRequest and findByIntegrationContext) and rest/historicalSyncStatus (batch update batchUpdate and finder findByIntegrationContext).\nBehavior change: POST /rest/attachments:batchUpdate and POST /rest/attachments:batchDelete can return 409 with the code entity_not_enabled and errorDetails.entityType ATTACHMENT_APPLICATION, ATTACHMENT_CANDIDATE, or both while RSC\u002B doesn\u0027t permit attachment writes for the customer, or 503 when LinkedIn can\u0027t verify eligibility.\nCertification update: Renumbered the Other certification module from Module 6 to Module 8 and changed its rule IDs from RSC-601-001 and RSC-601-002 to RSC-801-001 and RSC-801-002. Certification requirements are unchanged.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration guide",
+      "Anchor": "rsc-integration-guide",
+      "SectionPath": [
+        "RSC\u002B integration guide"
+      ],
+      "Text": "Refer to RSC\u002B overview.",
+      "Headers": [],
+      "Rows": []
     },
     {
       "Kind": "text",

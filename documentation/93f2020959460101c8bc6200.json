@@ -22,6 +22,9 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
@@ -3204,6 +3207,30 @@
         "4. Sync Integration Configurations",
         "Sample Response"
       ],
+      "Text": "RSC\u002B partners: RSC\u002B uses the same customer-specific CALLBACK_URL. You don\u0027t register a separate callback for RSC\u002B. If you register a callback URL, your callback route must identify the OAuth credentials of the application that directly owns the customer integration: a direct child application, or a standalone application that owns its own integration. Use those credentials for the follow-up read. A callback URL is optional for RSC\u002B: without one, refresh each customer\u0027s RSC\u002B integration status on a regular schedule. For the RSC\u002B push notification, refer to RSC\u002B integration status events.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Response",
+      "Anchor": "",
+      "SectionPath": [
+        "4. Sync Integration Configurations",
+        "Sample Response"
+      ],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Sample Response",
+      "Anchor": "",
+      "SectionPath": [
+        "4. Sync Integration Configurations",
+        "Sample Response"
+      ],
       "Text": "If a customer opts-out of restricting user-based entity visibility or your ATS doesn\u0027t offer this security functionality, you should configure customer entity visibility defaults so that entities without ACLs are shown in LinkedIn products.",
       "Headers": [],
       "Rows": []
@@ -5695,6 +5722,42 @@
         "Sample Response"
       ],
       "Text": "During development, we recommend not having more than 10-15 integrations on your development contract as this may cause issues with our APIs. This will not be an issue in production as most customers generally have between 1-2 enabled integrations. If you should have more than 10-15 integrations please file a support ticket with a list of integrations you would like to delete.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration status",
+      "Anchor": "rsc-integration-status",
+      "SectionPath": [
+        "5. Verify Customer Integrations Enablement",
+        "RSC\u002B integration status"
+      ],
+      "Text": "If the customer uses RSC\u002B, follow these steps after you verify the INTEGRATION_STATUS_CHANGE notification:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration status",
+      "Anchor": "rsc-integration-status",
+      "SectionPath": [
+        "5. Verify Customer Integrations Enablement",
+        "RSC\u002B integration status"
+      ],
+      "Text": "Pass the notification id, unchanged and URL-encoded, as requestId to retrieve the RSC\u002B integration status.\nAct on the mode of each per-entity sync directive in the response.\nFor each entity with SEND_HISTORICAL, backfill the entity and report its historical sync status: IN_PROGRESS when the backfill starts, then COMPLETED or FAILED.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B integration status",
+      "Anchor": "rsc-integration-status",
+      "SectionPath": [
+        "5. Verify Customer Integrations Enablement",
+        "RSC\u002B integration status"
+      ],
+      "Text": "LinkedIn also recommends refreshing each known customer integration weekly, and you must refresh each integration at least once a month. Act on the directives the same way. For the push notification and its validation, refer to RSC\u002B integration status events.",
       "Headers": [],
       "Rows": []
     },

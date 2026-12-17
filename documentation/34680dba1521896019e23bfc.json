@@ -1,0 +1,399 @@
+{
+  "Url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
+  "Title": "RSC\u002B overview",
+  "Version": "li-lts-2026-11",
+  "Error": null,
+  "Links": [
+    "https://learn.microsoft.com/en-us/linkedin/talent/",
+    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents",
+    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-system-connect",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-development-tools",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-faq",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-changes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-overview",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-tier-lifecycle",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+  ],
+  "Blocks": [
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B overview",
+      "Anchor": "rsc-overview",
+      "SectionPath": [],
+      "Text": "As a LinkedIn partner, use Recruiter System Connect Plus (RSC\u002B) to extend your Recruiter System Connect (RSC) integration. RSC\u002B adds data entities to support features such as Connected Projects, Hiring Assistant evaluation of all your ATS applicants, and syncing those evaluations back to your ATS. RSC\u002B is an additive tier, not a standalone product or a replacement for RSC.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B overview",
+      "Anchor": "rsc-overview",
+      "SectionPath": [],
+      "Text": "With RSC\u002B, each customer controls the data they sync through their RSC connection, and chooses RSC or the advanced RSC\u002B tier. Through historical sync, customers start using RSC\u002B features only after their data is fully synced.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B overview",
+      "Anchor": "rsc-overview",
+      "SectionPath": [],
+      "Text": "Note",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B overview",
+      "Anchor": "rsc-overview",
+      "SectionPath": [],
+      "Text": "RSC\u002B APIs are available from LinkedIn-Version: 202611. Existing RSC partners need approval from LinkedIn to use the RSC\u002B APIs. To request access, contact your LinkedIn Partnership Manager or Business Development contact.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B features",
+      "Anchor": "rsc-features",
+      "SectionPath": [
+        "RSC\u002B features"
+      ],
+      "Text": "RSC\u002B powers features such as Connected Projects and Hiring Assistant applicant evaluations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "RSC and RSC\u002B",
+      "Anchor": "rsc-and-rsc",
+      "SectionPath": [
+        "RSC and RSC\u002B"
+      ],
+      "Text": "",
+      "Headers": [
+        "Capability",
+        "RSC",
+        "RSC\u002B"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Features: In-ATS Indicator and Tab, One-Click Export, and InMail stub profiles",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Features: Connected Projects and Hiring Assistant applicant evaluations",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entities: candidates, applications, application stages, job postings, job requisitions, and job requisition stages",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Entities: application attachments (ATTACHMENT_APPLICATION) and candidate attachments (ATTACHMENT_CANDIDATE)",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC and RSC\u002B",
+      "Anchor": "rsc-and-rsc",
+      "SectionPath": [
+        "RSC and RSC\u002B"
+      ],
+      "Text": "RSC\u002B gates only the writes of RSC\u002B entities from your ATS. Act on the RSC\u002B entities that your ATS supports. Job requisitions and job requisition stages remain part of RSC, and RSC\u002B does not gate their writes. For details, refer to RSC\u002B entity synchronization.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B entities",
+      "Anchor": "rsc-entities",
+      "SectionPath": [
+        "RSC\u002B entities"
+      ],
+      "Text": "RSC\u002B adds these entities to the RSC entities. Each entity\u0027s per-entity sync directive tells you when to send it.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "RSC\u002B entities",
+      "Anchor": "rsc-entities",
+      "SectionPath": [
+        "RSC\u002B entities"
+      ],
+      "Text": "",
+      "Headers": [
+        "Entity",
+        "entityType value",
+        "Description",
+        "Sync with"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Application attachments",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ATTACHMENT_APPLICATION",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Attachments associated with an application, including resumes.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Upload and sync attachments",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Candidate attachments",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ATTACHMENT_CANDIDATE",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Resumes associated with a candidate.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Upload and sync attachments",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Prerequisites",
+      "Anchor": "prerequisites",
+      "SectionPath": [
+        "Prerequisites"
+      ],
+      "Text": "Before you build for RSC\u002B, you must have:",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Prerequisites",
+      "Anchor": "prerequisites",
+      "SectionPath": [
+        "Prerequisites"
+      ],
+      "Text": "An active RSC integration.\nLinkedIn approval for RSC\u002B.\nThe applicable amended API agreement.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Prerequisites",
+      "Anchor": "prerequisites",
+      "SectionPath": [
+        "Prerequisites"
+      ],
+      "Text": "Your existing credentials and callback registrations do not grant access to the RSC\u002B APIs. Reuse your existing customer applications and middleware configuration. Use the OAuth credentials of the application that directly owns the customer integration: a direct child application, or a standalone application that owns its own integration. A customer administrator turns RSC\u002B on or off for their organization in LinkedIn Recruiter Settings. For the transitions and what you do at each one, refer to RSC\u002B tier lifecycle.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Recommended best practices for partners",
+      "Anchor": "recommended-best-practices-for-partners",
+      "SectionPath": [
+        "Recommended best practices for partners"
+      ],
+      "Text": "You keep each customer\u0027s integration status current. Refresh each known customer integration regularly. If you registered a callback URL for the customer, also retrieve the status when LinkedIn sends an INTEGRATION_STATUS_CHANGE push notification. A callback URL is optional. Refer to RSC\u002B integration status events and Retrieve RSC\u002B integration status.\nYou act on the per-entity sync directive that the status returns for each entity.\nYou handle rejected attachment writes while RSC\u002B does not permit them. Refer to RSC\u002B entity synchronization.\nWhen a directive asks for a historical sync, you backfill the entity and report your progress. Refer to Report and retrieve RSC\u002B historical synchronization status.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Recommended best practices for partners",
+      "Anchor": "recommended-best-practices-for-partners",
+      "SectionPath": [
+        "Recommended best practices for partners"
+      ],
+      "Text": "For every place RSC\u002B changes the existing guide, refer to RSC\u002B changes across modules.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "table",
+      "Section": "RSC\u002B guides",
+      "Anchor": "rsc-guides",
+      "SectionPath": [
+        "RSC\u002B guides"
+      ],
+      "Text": "",
+      "Headers": [
+        "Topic",
+        "Page"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "Respond to sync directives when a customer administrator turns RSC\u002B on, off, or back on, and handle the 14-day administrator cooldown.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC\u002B tier lifecycle",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-tier-lifecycle?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Receive and validate the existing INTEGRATION_STATUS_CHANGE event for RSC\u002B lifecycle changes and LinkedIn-requested historical resyncs.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC\u002B integration status events",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status-events?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Read one customer integration\u0027s product and feature states and per-entity sync directives with the findByRequest and findByIntegrationContext GET finders.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Retrieve RSC\u002B integration status",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Which requests to add, update, or delete attachments RSC\u002B gates, how LinkedIn rejects them, and the current-state resync after RSC\u002B is turned back on.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC\u002B entity synchronization",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "Report per-entity historical-sync progress with the batch update action, and read one customer\u0027s historical-sync status with the findByIntegrationContext finder.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Report and retrieve RSC\u002B historical synchronization status",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11"
+            ],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "text",
+      "Section": "Related documentation",
+      "Anchor": "related-documentation",
+      "SectionPath": [
+        "Related documentation"
+      ],
+      "Text": "Recruiter System Connect overview\nConfigure customer applications and ATS integrations\nGlossary terms",
+      "Headers": [],
+      "Rows": []
+    }
+  ]
+}

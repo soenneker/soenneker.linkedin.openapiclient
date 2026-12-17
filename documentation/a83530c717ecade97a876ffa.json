@@ -124,7 +124,7 @@
         "C",
         "Child application"
       ],
-      "Text": "A child application is a developer application created programmatically by a partner using a parent application. Child applications are used to isolate data and traffic across individual customers.",
+      "Text": "A child application is a developer application created programmatically by a partner using a parent application. Child applications are used to isolate data and traffic across individual customers. A child application\u0027s OAuth credentials give access only to the customer integrations that the child application is authorized for.",
       "Headers": [],
       "Rows": []
     },
@@ -173,6 +173,42 @@
         "Full profile"
       ],
       "Text": "A full profile is a complete LinkedIn member profile containing detailed information such as work history, education, skills, certifications, and recommendations.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Gated entity",
+      "Anchor": "gated-entity",
+      "SectionPath": [
+        "G",
+        "Gated entity"
+      ],
+      "Text": "A gated entity is an RSC\u002B entity whose writes LinkedIn accepts only while RSC\u002B permits them for the customer. Application attachments and candidate attachments are the gated entities. RSC\u002B doesn\u0027t gate job requisitions and job requisition stages.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Historical sync",
+      "Anchor": "historical-sync",
+      "SectionPath": [
+        "H",
+        "Historical sync"
+      ],
+      "Text": "Historical sync is the one-time backfill of a customer\u0027s existing records for an entity.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Historical sync",
+      "Anchor": "historical-sync",
+      "SectionPath": [
+        "H",
+        "Historical sync"
+      ],
+      "Text": "For RSC\u002B, the per-entity sync directive tells you which sync to run for each entity, and you report the progress of each historical sync to LinkedIn. A LinkedIn request for historical sync can follow enablement, re-enablement, or a resync request without a tier change. A notification or a missing progress report alone doesn\u0027t request historical sync.",
       "Headers": [],
       "Rows": []
     },
@@ -310,6 +346,30 @@
     },
     {
       "Kind": "text",
+      "Section": "Onboarding status",
+      "Anchor": "onboarding-status",
+      "SectionPath": [
+        "O",
+        "Onboarding status"
+      ],
+      "Text": "Onboarding status is the state of a customer integration: requested, partner-ready, enabled, or disabled.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Onboarding status",
+      "Anchor": "onboarding-status",
+      "SectionPath": [
+        "O",
+        "Onboarding status"
+      ],
+      "Text": "For RSC\u002B, the integration status response returns product and feature states and per-entity sync directives instead of a flat onboardingStatus.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
       "Section": "One Click Export",
       "Anchor": "one-click-export",
       "SectionPath": [
@@ -317,6 +377,18 @@
         "One Click Export"
       ],
       "Text": "One Click Export is the action in Recruiter System Connect or CRM Connect of sending a LinkedIn member\u0027s profile data from LinkedIn Recruiter to an ATS or CRM system when requested by a Recruiter user.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "Ongoing sync",
+      "Anchor": "ongoing-sync",
+      "SectionPath": [
+        "O",
+        "Ongoing sync"
+      ],
+      "Text": "Ongoing sync sends new and changed records from the ATS to LinkedIn.",
       "Headers": [],
       "Rows": []
     },
@@ -370,6 +442,18 @@
     },
     {
       "Kind": "text",
+      "Section": "Per-entity sync directive",
+      "Anchor": "per-entity-sync-directive",
+      "SectionPath": [
+        "P",
+        "Per-entity sync directive"
+      ],
+      "Text": "A per-entity sync directive is the action LinkedIn asks you to take for one entity, returned in the RSC\u002B integration status response. Each directive pairs an entityType with a mode: SEND_HISTORICAL, CONTINUE_HISTORICAL, SEND_ONGOING, or DO_NOT_SEND. A historical sync request from LinkedIn and your qualifying progress determine the mode. The notification alone doesn\u0027t.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
       "Section": "Premium job (promoted job)",
       "Anchor": "premium-job-promoted-job",
       "SectionPath": [
@@ -413,6 +497,18 @@
         "Resync"
       ],
       "Text": "Resync is the process of updating job information between an ATS and LinkedIn to resolve inconsistencies and ensure data consistency.",
+      "Headers": [],
+      "Rows": []
+    },
+    {
+      "Kind": "text",
+      "Section": "RSC\u002B (tier)",
+      "Anchor": "rsc-tier",
+      "SectionPath": [
+        "R",
+        "RSC\u002B (tier)"
+      ],
+      "Text": "RSC\u002B is an additive tier of Recruiter System Connect (RSC) on top of RSC 1.0. A customer administrator turns it on or off. RSC\u002B is a tier, not a feature.",
       "Headers": [],
       "Rows": []
     },

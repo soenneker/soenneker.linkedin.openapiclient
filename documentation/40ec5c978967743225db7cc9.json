@@ -71,6 +71,8 @@
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages",
     "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status",
     "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/talent-apis-versioned-release-announcement",
     "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
@@ -580,6 +582,44 @@
             "Links": [
               "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/migrations/conversation-events?view=li-lts-2026-11\u0026preserve-view=true"
             ],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/integrationStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC\u002B integration status API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-integration-status?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable \u2014 new API; no REST.li predecessor",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "/historicalSyncStatus",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "RSC\u002B historical synchronization status API",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-historical-synchronization-status?view=li-lts-2026-11\u0026preserve-view=true"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Not applicable \u2014 new API; no REST.li predecessor",
+            "Links": [],
             "Values": []
           }
         ],
