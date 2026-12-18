@@ -170,7 +170,7 @@
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/groups/": {
     "error": null,
     "file": "bc0b2a5cd3afe220ec5a2f99.json",
-    "sha256": "2b4172708dcaa8b0e04e1a487770f9889762ed8097280022842791e66f98abde",
+    "sha256": "3a1ea6de65dce87f5e2d605af97cf6e14e1943aa7e5f4fdbc7a3ccf76348610a",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/groups/group-definitions": {
@@ -194,7 +194,7 @@
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/organizations/organization-access-control": {
     "error": null,
     "file": "174e5371f110e05eb90682c5.json",
-    "sha256": "ded4d80d0fcc3f5c928f3ad682bbb516c823515a2f529ecb2669ad5db7e5bfdd",
+    "sha256": "e430768d1acadc860ed087b1af0caebb9eda9829a4a76c42bde5d6332c6d5691",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/compliance/integrations/shares/ugc-post-api": {
@@ -2090,7 +2090,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/campaign-formats": {
     "error": null,
     "file": "3851192ce9b19be063019dec.json",
-    "sha256": "da8fd259431d0331dff071b05505302c7ef0966959f8b6ab796d32fb6a9f1411",
+    "sha256": "4cd1de0946f2815fb93ec0b05189afbdf3d6c4ecacfa06552fc4e85b3c706f8f",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/ads/cursor-based-pagination": {
@@ -2882,7 +2882,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/integrations/communications/invitations": {
     "error": null,
     "file": "ca9441db8da1a901157d0dbb.json",
-    "sha256": "774e77544eed2f7fecbcca89173d6aea4cfb9981913b29a73602b2e2b3d8a47d",
+    "sha256": "8bb218876c7c9053a5e8e94917beff17c5952946094a75350310162f9e4dfdd3",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/integrations/communications/messages": {
@@ -3284,7 +3284,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/profile/full-profile": {
     "error": null,
     "file": "429ca2beb7c0a60a65c3a25a.json",
-    "sha256": "5285f4cf5447b376d9fe5051fde0883ed55fc60bdbb3cf1877ac43ddabf5ceaf",
+    "sha256": "6ed7614a49acac8bae7c7fef29cec0cb22ed2e6adc4b7f811d50a62599c02199",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/profile/honor": {
