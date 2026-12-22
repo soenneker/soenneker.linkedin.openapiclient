@@ -8,7 +8,7 @@
   "https://learn.microsoft.com/en-us/linkedin/compliance/": {
     "error": null,
     "file": "4a79ddbdab55860516e690cb.json",
-    "sha256": "4e34772b4b38b15c5bd8570ea2a51d9d4011b1bb7e554836a432566be14c3a16",
+    "sha256": "43a4e52803f54d429506f5234be8701b1ac7392e9510f0704f46a7b5880208b6",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/compliance/announcements/data-restrictions": {
@@ -1412,7 +1412,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review": {
     "error": null,
     "file": "7c565bc51a790293385f9b11.json",
-    "sha256": "3616a2e1376c2a7a7eaf79c6d3fae4a652a3acfe185e094294824b50f43dabd6",
+    "sha256": "4e8d9e2a209bc743756f2cd03b1d899d21699d412adce1ea371cb2da42b9a91a",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics": {
@@ -1460,7 +1460,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-overview": {
     "error": null,
     "file": "a5af772addff9f42a97fbfc4.json",
-    "sha256": "a9cfa34568de783e25f0ef6effa80b60cf7e574c1c36548cfde18ff2d4631828",
+    "sha256": "ada7eb011bda470266927c22ce412e0a4a3394834828f32544e0526376b88752",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/contentapi-migration-guide": {
@@ -2600,7 +2600,7 @@
   "https://learn.microsoft.com/en-us/linkedin/sales/display-services/embedding-the-iframe": {
     "error": null,
     "file": "55b0427bf7c3253d60b01463.json",
-    "sha256": "ae406f8991a7326da9ebce9e0f541ff3362f75b504f9fb5026a593ecf38d67f9",
+    "sha256": "33ff69dc8073724547459ca7ee3ab170ac073e26e1fca8e17ff1d78f55595f4e",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/sales/display-services/faq": {
@@ -2696,7 +2696,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/best-practices/application-development": {
     "error": null,
     "file": "fc13908da730ba4bb4ee20c7.json",
-    "sha256": "dab053848667ed8fcac6fe6d18bd99b5e828f18a0b677ffe08bca06614314562",
+    "sha256": "e87af67fa90a3cf02116313f376fc52a201f58a4dbdd00abcc3a91c1dce97c54",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/best-practices/overview": {
@@ -3104,7 +3104,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-requisition-job-function-codes": {
     "error": null,
     "file": "9ec94354d182285e05051744.json",
-    "sha256": "d28c0cbb9d17f3712d458e48f6c7a40bbfe57526a5357a9bf8576f7ba608813b",
+    "sha256": "02a9cfe0b7a6f5a42baf9bbced00ed7d65fe53adcaec3f6f18f0ac36ebe7fb2d",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/job-type-codes": {
