@@ -7535,10 +7535,67 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizations#sub-schemas"
       },
+      "Learn_dma_pages_data_portability_products_developer_applications_parameters": {
+        "properties": {
+          "id": {
+            "description": "The developer application ID, taken from a urn:li:developerApplication:{ID} URN.\n\nDocumented type: long\n\nRequirement: Yes",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/developer-applications#parameters"
+      },
+      "Learn_dma_pages_data_portability_products_developer_applications_parameters_1": {
+        "properties": {
+          "ids": {
+            "description": "List of developer application IDs, taken from urn:li:developerApplication:{ID} URNs.\n\nDocumented type: Array[long]\n\nRequirement: Yes",
+            "items": {
+              "format": "int64",
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "ids"
+        ],
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/developer-applications#parameters-1"
+      },
+      "Learn_dma_pages_data_portability_products_developer_applications_schema": {
+        "properties": {
+          "id": {
+            "description": "Unique developer application ID. This is the {ID} in a developer application URN (urn:li:developerApplication:{ID}).\n\nDocumented type: long\n\nRequirement: Yes",
+            "format": "int64",
+            "type": "integer"
+          },
+          "logoAsset": {
+            "description": "Asset URN (urn:li:digitalmediaAsset:{ID}) for the developer application\u0027s logo. Only present when the developer application has a logo.\n\nDocumented type: DigitalmediaAssetUrn\n\nRequirement: No",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name provided by the developer application owner.\n\nDocumented type: String\n\nRequirement: Yes",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/developer-applications#schema"
+      },
       "Learn_dma_pages_data_portability_products_organization_products_organizationproducts": {
         "properties": {
           "callToAction": {
             "description": "Customizable call-to-action that the product is associated with. This is optional as an admin may choose to not create one.\n\nDocumented type: ProductCallToAction\n\nRequirement: No"
+          },
+          "connectApplicationAttributes": {
+            "description": "Attributes that configure how the product participates in the Connected Apps experience. Only returned when connected application attributes are configured for the product. Developer application URNs in this field can be resolved with the Developer Applications API.Note: Applicable from versions 202611 and later.\n\nDocumented type: ConnectApplicationAttributes\n\nRequirement: No"
           },
           "created": {
             "description": "An AuditStamp corresponding to the creation of this resource/association/sub-resource.\n\nDocumented type: AuditStamp\n\nRequirement: No"
@@ -7782,7 +7839,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_279": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_282": {
         "properties": {
           "description": {
             "description": "Description for the product media section.\n\nDocumented type: String\n\nRequirement: No",
@@ -7817,7 +7874,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_280": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_283": {
         "properties": {
           "active": {
             "description": "Whether or not CTA should be active. If the CTA is active, it will be visible for both members and admins. If its inactive, it will be visible to neither, though admins can access the last ctaType and redirectUrl values that were inputted in case they wish to reactivate it with the same values.\n\nDocumented type: Boolean\n\nRequirement: Yes",
@@ -7853,7 +7910,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_281": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_284": {
         "properties": {
           "actor": {
             "description": "The actor URN (PersonUrn) who last downloaded the associated lead gen form response report for the product.\n\nDocumented type: PersonUrn\n\nRequirement: Yes",
@@ -7872,7 +7929,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_282": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_285": {
         "properties": {
           "competingCompanies": {
             "description": "An array of organizationUrn representing companies that offer competing / similar products to the current product. Should be of at least length 1.\n\nDocumented type: Array[OrganizationUrn]\n\nRequirement: Yes",
@@ -7913,7 +7970,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_283": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_286": {
         "properties": {
           "freePricingPlanAvailable": {
             "description": "Derived and read only field denoting whether the pricing plans attribute contains a free plan.\n\nDocumented type: Boolean\n\nRequirement: Yes",
@@ -7945,7 +8002,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_284": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_287": {
         "properties": {
           "description": {
             "description": "Description of the pricing plan. Description is in en_US locale.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -7967,7 +8024,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_285": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_288": {
         "properties": {
           "chargeFrequency": {
             "description": "Indicates whether the price is determined on a monthly basis, yearly basis, etc. Value enums include: YEARLYMONTHLYWEEKLYDAILYONCE\n\nDocumented type: ChargeFrequency\n\nRequirement: Yes",
@@ -8000,7 +8057,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_286": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_289": {
         "properties": {
           "contactMethod": {
             "description": "Denotes whether to serve a lead gen form or a sales contact URL as contact method CTA (Call to Action). LeadGenForm represents the lead gen form stored on the product as the contact method. SalesContactUrl represents external URL to the sales contact page of the product.\n\nDocumented type: union[leadGenForm: EmptyRecord, salesContactUrl: Url]\n\nRequirement: Yes",
@@ -8013,7 +8070,122 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_287": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_290": {
+        "properties": {
+          "allowedConnectedAppActivityLabelKeys": {
+            "description": "Activity label keys that the connected application can use.\n\nDocumented type: Array[String]\n\nRequirement: No",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "allowedDeliverables": {
+            "description": "Deprecated. Use allowedDeliverablesSettings. Deliverable types this connected application is allowed to provide. Value enums include: UNKNOWNLANGUAGE_SCOREPROJECTCERTIFICATION\n\nDocumented type: Array[ConnectedAppDeliverableType]\n\nRequirement: No",
+            "items": {
+              "enum": [
+                "UNKNOWN",
+                "LANGUAGE_SCORE",
+                "PROJECT",
+                "CERTIFICATION"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "allowedDeliverablesSettings": {
+            "description": "Deliverable-specific settings supported by the connected application.\n\nDocumented type: Array[ConnectedAppAllowedDeliverableSettings]\n\nRequirement: No",
+            "items": {},
+            "type": "array"
+          },
+          "allowedProjectDeliverableActivityLabelKeys": {
+            "description": "Project deliverable activity label keys that the connected application can use.\n\nDocumented type: Array[String]\n\nRequirement: No",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "allowsCapabilityStatement": {
+            "description": "Whether this connected application can provide capability statements. Default value is false.\n\nDocumented type: Boolean\n\nRequirement: No",
+            "type": "boolean"
+          },
+          "authRedirectUrl": {
+            "description": "URL used to redirect members during connected application authorization.\n\nDocumented type: URL\n\nRequirement: No",
+            "type": "string"
+          },
+          "enabledToBeAdded": {
+            "description": "Whether this product appears in the list of connected applications available for members to add. Default value is false.\n\nDocumented type: Boolean\n\nRequirement: No",
+            "type": "boolean"
+          },
+          "learnMoreUrl": {
+            "description": "URL where members can learn more about the connected application.\n\nDocumented type: URL\n\nRequirement: No",
+            "type": "string"
+          },
+          "partnerAttributes": {
+            "description": "Partner-specific attributes for the connected application.\n\nDocumented type: union[thirdPartyPartnerAttributes: ThirdPartyPartnerAttributes, firstPartyPartnerAttributes: FirstPartyPartnerAttributes]\n\nRequirement: No"
+          },
+          "subtitleForConnectedApps": {
+            "description": "Localized subtitle displayed for the connected application.\n\nDocumented type: MultiLocaleString\n\nRequirement: No"
+          }
+        },
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
+      },
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_291": {
+        "properties": {
+          "primaryDeveloperApplicationUrn": {
+            "description": "The primary developer application (urn:li:developerApplication:{ID}) used by the connected application. The {ID} can be resolved via the Developer Applications API.\n\nDocumented type: DeveloperApplicationUrn\n\nRequirement: No",
+            "type": "string"
+          },
+          "secondaryDeveloperApplicationUrns": {
+            "description": "Additional developer applications (urn:li:developerApplication:{ID}) used by the connected application. Each {ID} can be resolved via the Developer Applications API.\n\nDocumented type: Array[DeveloperApplicationUrn]\n\nRequirement: No",
+            "items": {},
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
+      },
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_292": {
+        "properties": {
+          "firstPartyPartnerType": {
+            "description": "The type of first-party partner associated with the connected application. Value enums include: UNKNOWNRECRUITER\n\nDocumented type: FirstPartyPartnerType\n\nRequirement: No",
+            "enum": [
+              "UNKNOWN",
+              "RECRUITER"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
+      },
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_293": {
+        "properties": {
+          "deliverableSyncType": {
+            "description": "Whether this deliverable is synced from the partner. Value enums include: UNKNOWNSYNCED: the deliverable is synced from the partnerUNSYNCED: the deliverable is not synced from the partnerBOTH: the deliverable can be either synced or unsynced\n\nDocumented type: DeliverableSyncType\n\nRequirement: No",
+            "enum": [
+              "UNKNOWN",
+              "SYNCED",
+              "UNSYNCED",
+              "BOTH"
+            ],
+            "type": "string"
+          },
+          "profileComponentType": {
+            "description": "The profile component type this connected application is allowed to provide. Value enums include: UNKNOWNLANGUAGE_SCORE: a verified score on the member\u0027s Languages profile sectionPROJECT: an entry in the member\u0027s Projects profile sectionCERTIFICATION: an entry in the member\u0027s Licenses \u0026 Certifications profile section\n\nDocumented type: ConnectedAppDeliverableType\n\nRequirement: No",
+            "enum": [
+              "UNKNOWN",
+              "LANGUAGE_SCORE",
+              "PROJECT",
+              "CERTIFICATION"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
+      },
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_294": {
         "properties": {
           "downloadUrl": {
             "description": "URL to download/view the media asset.\n\nDocumented type: String\n\nRequirement: No",
@@ -8041,7 +8213,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_288": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_295": {
         "properties": {
           "captions": {
             "description": "Identifies the Captions provided by page admins. If not found returns an empty array.\n\nDocumented type: array[Caption]\n\nRequirement: Yes",
@@ -8081,7 +8253,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_289": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_296": {
         "properties": {
           "downloadUrl": {
             "description": "URL to retrieve the caption file.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -8099,7 +8271,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_290": {
+      "Learn_dma_pages_data_portability_products_organization_products_sub_schemas_297": {
         "properties": {
           "downloadUrl": {
             "description": "URL to retrieve the thumbnail file.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -8523,7 +8695,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/services/#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_services__sub_schemas_311": {
+      "Learn_dma_pages_data_portability_services__sub_schemas_318": {
         "properties": {
           "secondaryServiceCategories": {
             "description": "The list of L2 service categories that the provider has selected.\n\nDocumented type: Array[SkillUrn]\n\nRequirement: Yes",
@@ -8543,7 +8715,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/services/#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_services__sub_schemas_312": {
+      "Learn_dma_pages_data_portability_services__sub_schemas_319": {
         "properties": {
           "currency": {
             "description": "The currency for the hourly rate.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -8562,7 +8734,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/services/#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_services__sub_schemas_313": {
+      "Learn_dma_pages_data_portability_services__sub_schemas_320": {
         "enum": [
           "ACTIVE",
           "PENDING_REVIEW",
@@ -8700,7 +8872,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-access-control#subschemas"
       },
-      "Learn_dma_pages_data_portability_settings_organization_access_control_subschemas_317": {
+      "Learn_dma_pages_data_portability_settings_organization_access_control_subschemas_324": {
         "properties": {
           "organization": {
             "description": "URN of an organization for which a role assignee is assigned a role.\n\nDocumented type: OrganizationUrn](../pages-profiles/organizations.md)\n\nRequirement: Yes"
@@ -8734,7 +8906,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-access-control#subschemas"
       },
-      "Learn_dma_pages_data_portability_settings_organization_access_control_subschemas_318": {
+      "Learn_dma_pages_data_portability_settings_organization_access_control_subschemas_325": {
         "properties": {
           "businessManagerAccount": {
             "description": "The scope within which the role assignment is valid is a business manager account.\n\nDocumented type: BusinessManagerAccountUrn\n\nRequirement: Yes",
@@ -8747,7 +8919,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-access-control#subschemas"
       },
-      "Learn_dma_pages_data_portability_settings_organization_access_control_subschemas_319": {
+      "Learn_dma_pages_data_portability_settings_organization_access_control_subschemas_326": {
         "properties": {
           "enabled": {
             "description": "Need this otherwise the rest.li encoding for query params will exclude the whole ScopeFilter object if the scope field is set to null.\n\nDocumented type: boolean\n\nRequirement: Yes",
@@ -8896,7 +9068,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
       },
-      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_325": {
+      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_332": {
         "properties": {
           "authorizationRenderingContext": {
             "description": "Contextual information regarding how to render an authorized action.\n\nDocumented type: AuthorizationRenderingContext\n\nRequirement: No"
@@ -8905,7 +9077,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
       },
-      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_326": {
+      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_333": {
         "properties": {
           "disallowedEntryPoints": {
             "description": "Enum of entry points that an authorization should not be rendered in. This is a deny list, so any entry points that do not show up in the array can be considered allowed. Value enum includes:VOYAGERCAMPAIGN_MANAGER\n\nDocumented type: Array[AuthorizationEntryPoint]\n\nRequirement: No",
@@ -8922,7 +9094,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
       },
-      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_327": {
+      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_334": {
         "properties": {
           "reasons": {
             "description": "Enum of reasons for the OrganizationAuthorization request being denied. If there are multiple denial reasons for a request, all must be resolved in order to get an approved response. Value enum includes:MEMBER_HAS_INSUFFICIENT_PERMISSIONS_IN_ACCESS_CONTROLORGANIZATION_INACTIVENOT_BROADCAST_AUTHOR_NOR_ORGANIZATION_ADMINUNSUPPORTED_AUTHORIZATION_ACTIONCONDITIONS_NOT_MET_FOR_EMPLOYEE_EXPERIENCENOT_VERIFIED_EMPLOYEE_OF_ORGANIZATIONORGANIZATION_NOT_LISTED_AS_EMPLOYER_ON_MEMBER_PROFILEORGANIZATION_ARCHIVEDIMPERSONATING_SUBJECT_HAS_INSUFFICIENT_PERMISSIONS_IN_BUSINESS_MANAGERORGANIZATION_AND_BUSINESS_MANAGER_RELATIONSHIP_NOT_FOUNDROLE_NOT_ALLOWED_TO_BE_EDITED_FOR_ORGANIZATION_SHARED_TO_BUSINESS_MANAGERMEMBER_HAS_INSUFFICIENT_FIRST_DEGREE_CONNECTIONS_TO_INVITE_TO_FOLLOWADMIN_UNAUTHORIZED_USE_EMPLOYEE_INVITE_TO_FOLLOWMEMBER_IMPERSONATION_REQUIREDADMIN_UNAUTHORIZEDEMPLOYEE_UNAUTHORIZEDMEMBER_DOES_NOT_HAVE_PROFILE_PICTUREORGANIZATION_HAS_INSUFFICIENT_FOLLOWERSORGANIZATION_HAS_TOO_MANY_FOLLOWERSORGANIZATION_HAS_NOT_POSTED_RECENTLYORGANIZATION_MISSING_DATA\n\nDocumented type: array[AuthorizationDenialReason]\n\nRequirement: No",
@@ -8958,7 +9130,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
       },
-      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_328": {
+      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_335": {
         "properties": {
           "scope": {
             "description": "The scope within which the subject can attempt to perform an action on the organization.\n\nDocumented type: Scope\n\nRequirement: No"
@@ -8973,7 +9145,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
       },
-      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_329": {
+      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_336": {
         "properties": {
           "value": {
             "description": "Represents the subject that can attempt to perform an action on a target. It can be of type urn:li:person:{ID},urn:li:enterpriseProfile:(urn:li:enterpriseAccount:{ID_1},{ID_2}) (see below table for more details on EnterpriseProfileUrn) or EnterpriseMember.\n\nDocumented type: Union [ enterpriseProfile: EnterpriseProfileUrn,member: PersonUrn,enterpriseMember: EnterpriseMember]\n\nRequirement: Yes"
@@ -8985,7 +9157,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
       },
-      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_330": {
+      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_337": {
         "properties": {
           "enterpriseProfile": {
             "description": "A reference to the enterprise user. It is of type urn:li:enterpriseProfile:(urn:li:enterpriseAccount:{ID_1},{ID_2}). Where ID_1 is the ID of the enterprise account which this user belongs to. ID_2 is the unique ID of this user profile within the enterprise account, there is no guarantee that this ID would be unique globally.\n\nDocumented type: EnterpriseProfileUrn\n\nRequirement: Yes",
@@ -9003,7 +9175,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
       },
-      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_331": {
+      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_338": {
         "properties": {
           "value": {
             "allOf": [
@@ -9020,7 +9192,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
       },
-      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_332": {
+      "Learn_dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_339": {
         "properties": {
           "asset": {
             "description": "The asset urn to optionally be added to the scope. This will be specified when the target for the Decision falls within the scope of a Business Manager account and an asset. It is of type urn:li:organizatio:{ID}.\n\nDocumented type: OrganizationUrn](../pages-profiles/organizations.md)\n\nRequirement: No"
@@ -9532,7 +9704,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-email-domain-mapping#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_settings_organization_email_domain_mapping_sub_schemas_361": {
+      "Learn_dma_pages_data_portability_settings_organization_email_domain_mapping_sub_schemas_368": {
         "properties": {
           "emailDomain": {
             "description": "Email domain associated with the organizational page and use case.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -9560,7 +9732,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-email-domain-mapping#sub-schemas"
       },
-      "Learn_dma_pages_data_portability_settings_organization_email_domain_mapping_sub_schemas_362": {
+      "Learn_dma_pages_data_portability_settings_organization_email_domain_mapping_sub_schemas_369": {
         "properties": {
           "value": {
             "description": "Use case associated with the organizational page and email domain. Value enums include: JOB_POSTINGMY_COMPANYLINKEDIN_SALES_SOLUTIONS_PRODUCTS\n\nDocumented type: OrganizationEmailDomainMappingUseCase\n\nRequirement: Yes",
@@ -10774,7 +10946,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api#company-intelligence-filter-criteria"
       },
-      "Learn_marketing_account_intel_account_intel_api_company_intelligence_filter_criteria_418": {
+      "Learn_marketing_account_intel_account_intel_api_company_intelligence_filter_criteria_425": {
         "properties": {
           "adSegments": {
             "description": "The collection of ad segment URNs to filter results. You can provide none, one, or multiple ad segments.Example: [\u0022urn:li:adSegment:1234\u0022, \u0022urn:li:adSegment:4567\u0022].For more information, see Find Ad Segments by Ad Account API.\n\nDocumented type: Array[Ad Segment URN]\n\nRequirement: No (defaults to all ad segments)",
@@ -10794,7 +10966,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api#company-intelligence-filter-criteria"
       },
-      "Learn_marketing_account_intel_account_intel_api_company_intelligence_filter_criteria_419": {
+      "Learn_marketing_account_intel_account_intel_api_company_intelligence_filter_criteria_426": {
         "properties": {
           "adSegments": {
             "description": "The collection of ad segment URNs to filter results. You can provide none, one, or multiple ad segments.Example: [\u0022urn:li:adSegment:1234\u0022, \u0022urn:li:adSegment:4567\u0022].For more information, see Find Ad Segments by Ad Account API.\n\nDocumented type: Array[Ad Segment URN]\n\nRequirement: No (defaults to all ad segments)",
@@ -10814,7 +10986,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api#company-intelligence-filter-criteria"
       },
-      "Learn_marketing_account_intel_account_intel_api_company_intelligence_filter_criteria_420": {
+      "Learn_marketing_account_intel_account_intel_api_company_intelligence_filter_criteria_427": {
         "properties": {
           "adSegments": {
             "description": "The collection of ad segment URNs to filter results. You can provide none, one, or multiple ad segments.Example: [\u0022urn:li:adSegment:1234\u0022, \u0022urn:li:adSegment:4567\u0022].For more information, see Find Ad Segments by Ad Account API.\n\nDocumented type: Array[Ad Segment URN]\n\nRequirement: No (defaults to all ad segments)",
@@ -10846,7 +11018,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api#company-intelligence-filter-criteria"
       },
-      "Learn_marketing_account_intel_account_intel_api_company_intelligence_filter_criteria_421": {
+      "Learn_marketing_account_intel_account_intel_api_company_intelligence_filter_criteria_428": {
         "properties": {
           "adSegments": {
             "description": "The collection of ad segment URNs to filter results. You can provide none, one, or multiple ad segments.Example: [\u0022urn:li:adSegment:1234\u0022, \u0022urn:li:adSegment:4567\u0022].For more information, see Find Ad Segments by Ad Account API.\n\nDocumented type: Array[Ad Segment URN]\n\nRequirement: No (defaults to all ad segments)",
@@ -11045,7 +11217,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics#response-body-fields"
       },
-      "Learn_marketing_community_management_boost_boost_analytics_response_body_fields_425": {
+      "Learn_marketing_community_management_boost_boost_analytics_response_body_fields_432": {
         "properties": {},
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/boost/boost-analytics#response-body-fields"
@@ -12327,7 +12499,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/members/post-statistics#query-parameters-1"
       },
-      "Learn_marketing_community_management_members_post_statistics_query_parameters_1_456": {
+      "Learn_marketing_community_management_members_post_statistics_query_parameters_1_463": {
         "properties": {
           "aggregation": {
             "description": "Type of aggregation.\n\nDocumented type: String. Options: DAILY: The query result will be a list of data points with metric counts broken down by day for the content. Note: DAILY aggregation is not supported for MEMBERS_REACHED, LINK_CLICKS, FOLLOWER_GAINED_FROM_CONTENT or PROFILE_VIEW_FROM_CONTENT. TOTAL (default): The query result will be a single data point with the total number of metric counts for the content.\n\nRequirement: Yes",
@@ -12357,7 +12529,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/members/post-statistics#query-parameters-1"
       },
-      "Learn_marketing_community_management_members_post_statistics_query_parameters_451": {
+      "Learn_marketing_community_management_members_post_statistics_query_parameters_458": {
         "properties": {
           "aggregation": {
             "description": "Type of aggregation.\n\nDocumented type: String. Options: DAILY: The query result will be a list of data points with metric counts broken down by day for the content. Note: DAILY aggregation is not supported for MEMBERS_REACHED, LINK_CLICKS, FOLLOWER_GAINED_FROM_CONTENT or PROFILE_VIEW_FROM_CONTENT. TOTAL (default): The query result will be a single data point with the total number of metric counts for the content.\n\nRequirement: Yes",
@@ -12443,7 +12615,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/members/post-statistics#response-body-fields-1"
       },
-      "Learn_marketing_community_management_members_post_statistics_response_body_fields_1_458": {
+      "Learn_marketing_community_management_members_post_statistics_response_body_fields_1_465": {
         "properties": {
           "count": {
             "description": "The value of analytics returned for all available metrics. Data is best-effort accurate and shouldn\u0027t be used for billing purposes.\n\nDocumented type: Long\n\nRequirement: Yes",
@@ -12466,7 +12638,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/members/post-statistics#response-body-fields-1"
       },
-      "Learn_marketing_community_management_members_post_statistics_response_body_fields_453": {
+      "Learn_marketing_community_management_members_post_statistics_response_body_fields_460": {
         "properties": {
           "count": {
             "description": "The value of analytics returned for all available metrics. Data is best-effort accurate and shouldn\u0027t be used for billing purposes.\n\nDocumented type: Long\n\nRequirement: Yes",
@@ -15788,7 +15960,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/event-management/events#events-1"
       },
-      "Learn_marketing_event_management_events_events_1_546": {
+      "Learn_marketing_event_management_events_events_1_553": {
         "properties": {
           "hasDarkUgc": {
             "description": "When true, the event is backed only by a dark UGC post created through sponsored ad workflows. The event has no LinkedIn Events Detail Page and is suppressed from all organic surfaces regardless of discoveryMode. Default: false.\n\nDocumented type: Boolean",
@@ -21065,7 +21237,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/lead-sync-schema#multiplechoicequestiondetails-sub-object"
       },
-      "Learn_marketing_lead_sync_lead_sync_schema_multiplechoicequestiondetails_sub_object_691": {
+      "Learn_marketing_lead_sync_lead_sync_schema_multiplechoicequestiondetails_sub_object_698": {
         "properties": {
           "id": {
             "description": "The identifier for a MultipleChoiceQuestionOption within the context of a MultipleChoiceQuestion. This be unique only under the scope of a MultipleChoiceQuestion.\n\nDocumented type: int",
@@ -22964,7 +23136,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/shared/references/migrations/article-migration#background"
       },
-      "Learn_shared_references_migrations_article_migration_background_781": {
+      "Learn_shared_references_migrations_article_migration_background_788": {
         "properties": {
           "ugcPost": {
             "description": "The ugcPost (urn:li:ugcPost:{id}) created when the article is initially published. This field only applies to articles created after migration, and is only valid for published articles\n\nDocumented type: optional ugcPost URN",
@@ -24747,7 +24919,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__836": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__843": {
         "properties": {
           "additionalQuestions": {
             "description": "A collection of custom questions which can be added if questions don\u0027t fit into any other question sections. Questions asked in additional Questions will be rendered in the \u0022Additional Questions\u0022 section of the Job Application UI. If this field is null, then no Additional Questions will be asked.\n\nDocumented type: AdditionalQuestions\n\nRequirement: Yes, if required on application."
@@ -24774,7 +24946,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__837": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__844": {
         "properties": {
           "cellphoneNumberQuestionRequirement": {
             "description": "This field captures whether cell phone number should be collected. Defaults to OPTIONAL.\n\nDocumented type: QuestionRequirement\n\nRequirement: Yes, if required on application."
@@ -24791,7 +24963,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__838": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__845": {
         "properties": {
           "customQuestions": {
             "description": "The custom questions to be included within Resume Question section.\n\nDocumented type: SimpleTalentQuestionDefinition[]\n\nRequirement: Yes, if required on application.",
@@ -24805,7 +24977,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__839": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__846": {
         "properties": {
           "coverLetterQuestionRequirement": {
             "description": "This field captures whether a cover letter file (max 512 KB, accepted file types: \u0022doc\u0022, \u0022docx\u0022, \u0022pdf\u0022) needs to be provided. Defaults to OPTIONAL.\n\nDocumented type: QuestionRequirement\n\nRequirement: Yes, if required on application."
@@ -24822,7 +24994,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__840": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__847": {
         "properties": {
           "workExperienceQuestionSet": {
             "description": "The work experience set of repeatable questions.\n\nDocumented type: WorkExperienceQuestionSet\n\nRequirement: Yes, if required on application."
@@ -24831,7 +25003,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__841": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__848": {
         "properties": {
           "cityQuestionRequirement": {
             "description": "Captures whether the \u0022City\u0022 question should be asked. If not specified, this field will default to OPTIONAL.\n\nDocumented type: QuestionRequirement\n\nRequirement: Yes, if required on application."
@@ -24867,7 +25039,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__842": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__849": {
         "properties": {
           "educationExperienceQuestionSet": {
             "description": "The education experience set of repeatable questions.\n\nDocumented type: EducationExperienceQuestionSet\n\nRequirement: Yes, if required on application."
@@ -24876,7 +25048,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__843": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__850": {
         "properties": {
           "cityQuestionRequirement": {
             "description": "Captures whether the \u0022City\u0022 question should be asked. If not specified, this field will defaults to OPTIONAL.\n\nDocumented type: QuestionRequirement\n\nRequirement: Yes, if required on application."
@@ -24912,7 +25084,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__844": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__851": {
         "properties": {
           "customQuestions": {
             "description": "The additional repeatable custom questions to be included within the Voluntary Self Identification question set.\n\nDocumented type: SimpleTalentQuestionDefinition[]\n\nRequirement: Yes, if required on application.",
@@ -24935,7 +25107,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__845": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__852": {
         "properties": {
           "partnerQuestionIdentifier": {
             "description": "A unique identifier for this custom question. This is intended to be used by your systems to associate the answer(s) to this question when a job application is delivered by LinkedIn.\n\nDocumented type: String\n\nRequirement: Yes, if custom questions are required on application.",
@@ -24956,7 +25128,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__846": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__853": {
         "properties": {
           "dateQuestionDetails": {
             "description": "If this field is present, all other fields must be null. The representation of a question where a date must be provided as the answer.\n\nDocumented type: DateQuestionDetails\n\nRequirement: Yes, if required on application."
@@ -24980,7 +25152,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__847": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__854": {
         "enum": [
           "REQUIRED",
           "OPTIONAL",
@@ -24989,7 +25161,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__848": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__855": {
         "properties": {
           "hideEndDateLabel": {
             "description": "The text that will be used to describe the input that will control whether or not the end date question is shown. For example, for employment dates this might be displayed as a checkbox with a label of \u0022I currently work here\u0022. Checking the checkbox would unset and hide the end date question regardless of the content of the label.\n\nDocumented type: String\n\nRequirement: Yes, if required on application.",
@@ -24999,7 +25171,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__849": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__856": {
         "properties": {
           "prerequisiteQuestion": {
             "description": "The prerequisite question that triggers the display of this question. The prerequisite question must be a multiple choice question with RADIO_BUTTONS as form component.\n\nDocumented type: PrerequisiteQuestionIdentifier\n\nRequirement: Yes, if required on application."
@@ -25011,7 +25183,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__850": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__857": {
         "properties": {
           "partnerQuestionIdentifier": {
             "description": "The identifier for custom questions. Each custom question has an identifier specified in partnerQuestionIdentifier under SimpleTalentQuestionDefinition.\n\nDocumented type: String\n\nRequirement: Yes, if required on application.",
@@ -25021,7 +25193,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__851": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__858": {
         "properties": {
           "multipleChoiceAnswerValue": {
             "description": "An answer to a multiple choice question.\n\nDocumented type: MultipleChoiceAnswerValue\n\nRequirement: Yes, if required on application."
@@ -25030,7 +25202,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__852": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__859": {
         "properties": {
           "choices": {
             "description": "The array of possible answers to this question.\n\nDocumented type: MultipleChoiceAnswerOption[]\n\nRequirement: Yes, if required on application.",
@@ -25041,7 +25213,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__853": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__860": {
         "properties": {
           "displayValue": {
             "description": "The display value for this multiple choice answer.\n\nDocumented type: String\n\nRequirement: Yes, if required on application.",
@@ -25055,7 +25227,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__854": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__861": {
         "properties": {
           "symbolicNames": {
             "description": "An array of symbolic names for the answer value from the array of choices. Specify only one symbolic name when this MultipleChoiceAnswerValue is used to represent a prerequisite answer value.\n\nDocumented type: String[]\n\nRequirement: Yes, if required on application.",
@@ -25068,7 +25240,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__855": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__862": {
         "properties": {
           "favorableSymbolicNames": {
             "description": "The symbolicNames from MultipleChoiceQuestionDetails that should be considered favorable. An example could be [\u0022BACHELOR\u0022, \u0022MASTERS\u0022] to indicate that the job poster wants the candidate to have either one of the educational levels.\n\nDocumented type: String[]\n\nRequirement: Yes, if required on application.",
@@ -25081,7 +25253,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields__856": {
+      "Learn_talent_apply_connect_apply_connect_required_fields__863": {
         "properties": {
           "decimalQuestionDetails": {
             "description": "If this field is present, the field integerQuestionDetails must be null. If this field is null, integerQuestionDetails must be present.\n\nDocumented type: DecimalQuestionDetails\n\nRequirement: Yes, if required on application. Yes, if integerQuestionDetails is not provided."
@@ -25247,7 +25419,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#other-integration-fields"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields_other_integration_fields_833": {
+      "Learn_talent_apply_connect_apply_connect_required_fields_other_integration_fields_840": {
         "properties": {
           "action": {
             "description": "The action taken on the given job application. Possible enum values: APPLICATION_VIEWED, RESUME_DOWNLOADED, or APPLICATION_REJECTED.\n\nDocumented type: Enum\n\nRequirement: Yes",
@@ -25398,7 +25570,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-required-fields#other-integration-fields"
       },
-      "Learn_talent_apply_connect_apply_connect_required_fields_other_integration_fields_834": {
+      "Learn_talent_apply_connect_apply_connect_required_fields_other_integration_fields_841": {
         "properties": {
           "action": {
             "description": "The action taken on the given job application. Possible enum values: APPLICATION_VIEWED, RESUME_DOWNLOADED, or APPLICATION_REJECTED.\n\nDocumented type: Enum\n\nRequirement: Yes",
@@ -28046,7 +28218,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration#"
       },
-      "Learn_talent_crm_connect_crm_customer_configuration__973": {
+      "Learn_talent_crm_connect_crm_customer_configuration__980": {
         "enum": [
           "batch_partial_update",
           "Bearer {accessToken}"
@@ -28054,7 +28226,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration#"
       },
-      "Learn_talent_crm_connect_crm_customer_configuration__974": {
+      "Learn_talent_crm_connect_crm_customer_configuration__981": {
         "properties": {
           "integrationContext": {
             "description": "Use the customer\u0027s integration context obtained in step 2. The format will be urn:li:organization:{id}\n\nDocumented type: string\n\nRequirement: Yes",
@@ -28082,7 +28254,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration#"
       },
-      "Learn_talent_crm_connect_crm_customer_configuration__975": {
+      "Learn_talent_crm_connect_crm_customer_configuration__982": {
         "properties": {
           "dataProvider": {
             "description": "Use \u0022ATS\u0022 as the value for data provider\n\nDocumented type: string\n\nRequirement: Yes",
@@ -28115,7 +28287,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration#"
       },
-      "Learn_talent_crm_connect_crm_customer_configuration__984": {
+      "Learn_talent_crm_connect_crm_customer_configuration__991": {
         "enum": [
           "Bearer {accessToken}",
           "202602"
@@ -28123,7 +28295,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration#"
       },
-      "Learn_talent_crm_connect_crm_customer_configuration__985": {
+      "Learn_talent_crm_connect_crm_customer_configuration__992": {
         "enum": [
           "Bearer {accessToken}"
         ],
@@ -28361,7 +28533,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-history#"
       },
-      "Learn_talent_crm_connect_crm_inmail_history__987": {
+      "Learn_talent_crm_connect_crm_inmail_history__994": {
         "properties": {
           "author": {
             "description": "The participant that created this event. If the mail is sent by the candidate this field will contain a Person URN else if the email is sent by the recruiter this field will contain a Recruiter seatholder URN.\n\nDocumented type: Author URN will be in format urn:li:seat:{id} or urn:li:person:{id}\n\nRequirement: Yes",
@@ -28370,7 +28542,7 @@
           "content": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_crm_connect_crm_inmail_history__988"
+                "$ref": "#/components/schemas/Learn_talent_crm_connect_crm_inmail_history__995"
               }
             ],
             "description": "The content of this event, for example mail item with a subject and body.\n\nDocumented type: MailContent\n\nRequirement: Yes"
@@ -28407,7 +28579,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-history#"
       },
-      "Learn_talent_crm_connect_crm_inmail_history__988": {
+      "Learn_talent_crm_connect_crm_inmail_history__995": {
         "properties": {
           "body": {
             "description": "The body of the mail. This field holds the content of the body in the text field as described in the sample response body below.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -28452,52 +28624,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles#"
       },
-      "Learn_talent_crm_connect_crm_inmail_stub_profiles__1000": {
-        "properties": {
-          "companyName": {
-            "description": "The company name as entered by the member\n\nDocumented type: String\n\nRequirement: No",
-            "type": "string"
-          },
-          "description": {
-            "description": "The description for this position.\n\nDocumented type: String\n\nRequirement: No",
-            "type": "string"
-          },
-          "endMonthYear": {
-            "description": "The end date of the education. It is a Date type. Does not support \u0022day\u0022 and \u0022month\u0022 field.\n\nDocumented type: Date\n\nRequirement: No"
-          },
-          "startMonthYear": {
-            "description": "The start date of the education. It is a Date type. Does not support \u0022day\u0022 and \u0022month\u0022 field.\n\nDocumented type: Date\n\nRequirement: No"
-          },
-          "title": {
-            "description": "The title name of the position.\n\nDocumented type: String\n\nRequirement: No",
-            "type": "string"
-          }
-        },
-        "type": "object",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles#"
-      },
-      "Learn_talent_crm_connect_crm_inmail_stub_profiles__1001": {
-        "properties": {
-          "countryCode": {
-            "description": "If countryCode is provided, it must be in the ISO 3166 country code set. If number contains a country code (e.g., \u002B1) and countryCode (e.g., GB) is provided, then the numeric country code has higher priority.\n\nDocumented type: String\n\nRequirement: Optional",
-            "type": "string"
-          },
-          "extension": {
-            "description": "Formatted String of the extension\n\nDocumented type: String\n\nRequirement: Optional",
-            "type": "string"
-          },
-          "number": {
-            "description": "Formatted String of the phone number. The length should be no more than 25.\n\nDocumented type: String\n\nRequirement: Required",
-            "type": "string"
-          }
-        },
-        "required": [
-          "number"
-        ],
-        "type": "object",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles#"
-      },
-      "Learn_talent_crm_connect_crm_inmail_stub_profiles__997": {
+      "Learn_talent_crm_connect_crm_inmail_stub_profiles__1004": {
         "properties": {
           "createdAt": {
             "description": "Created timestamp\n\nDocumented type: Epoch in Milliseconds (UTC)\n\nRequirement: Yes",
@@ -28531,7 +28658,7 @@
           "phone": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_crm_connect_crm_inmail_stub_profiles__1001"
+                "$ref": "#/components/schemas/Learn_talent_crm_connect_crm_inmail_stub_profiles__1008"
               }
             ],
             "description": "Prospect\u0027s phone number at the time of sharing\n\nDocumented type: phoneNumber\n\nRequirement: No"
@@ -28559,7 +28686,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles#"
       },
-      "Learn_talent_crm_connect_crm_inmail_stub_profiles__998": {
+      "Learn_talent_crm_connect_crm_inmail_stub_profiles__1005": {
         "properties": {
           "createdAt": {
             "description": "Created timestamp\n\nDocumented type: Epoch in Milliseconds (UTC)\n\nRequirement: Yes",
@@ -28592,7 +28719,7 @@
           "phone": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_crm_connect_crm_inmail_stub_profiles__1001"
+                "$ref": "#/components/schemas/Learn_talent_crm_connect_crm_inmail_stub_profiles__1008"
               }
             ],
             "description": "Prospect\u0027s phone number at the time of sharing\n\nDocumented type: phoneNumber\n\nRequirement: No"
@@ -28621,7 +28748,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles#"
       },
-      "Learn_talent_crm_connect_crm_inmail_stub_profiles__999": {
+      "Learn_talent_crm_connect_crm_inmail_stub_profiles__1006": {
         "properties": {
           "countryCode": {
             "description": "The 2-letter country code from ISO 3166-1 alpha-2, e.g., \u0027US\u0027 for United States of America.\n\nDocumented type: String\n\nRequirement: No",
@@ -28632,6 +28759,51 @@
             "type": "string"
           }
         },
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles#"
+      },
+      "Learn_talent_crm_connect_crm_inmail_stub_profiles__1007": {
+        "properties": {
+          "companyName": {
+            "description": "The company name as entered by the member\n\nDocumented type: String\n\nRequirement: No",
+            "type": "string"
+          },
+          "description": {
+            "description": "The description for this position.\n\nDocumented type: String\n\nRequirement: No",
+            "type": "string"
+          },
+          "endMonthYear": {
+            "description": "The end date of the education. It is a Date type. Does not support \u0022day\u0022 and \u0022month\u0022 field.\n\nDocumented type: Date\n\nRequirement: No"
+          },
+          "startMonthYear": {
+            "description": "The start date of the education. It is a Date type. Does not support \u0022day\u0022 and \u0022month\u0022 field.\n\nDocumented type: Date\n\nRequirement: No"
+          },
+          "title": {
+            "description": "The title name of the position.\n\nDocumented type: String\n\nRequirement: No",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles#"
+      },
+      "Learn_talent_crm_connect_crm_inmail_stub_profiles__1008": {
+        "properties": {
+          "countryCode": {
+            "description": "If countryCode is provided, it must be in the ISO 3166 country code set. If number contains a country code (e.g., \u002B1) and countryCode (e.g., GB) is provided, then the numeric country code has higher priority.\n\nDocumented type: String\n\nRequirement: Optional",
+            "type": "string"
+          },
+          "extension": {
+            "description": "Formatted String of the extension\n\nDocumented type: String\n\nRequirement: Optional",
+            "type": "string"
+          },
+          "number": {
+            "description": "Formatted String of the phone number. The length should be no more than 25.\n\nDocumented type: String\n\nRequirement: Required",
+            "type": "string"
+          }
+        },
+        "required": [
+          "number"
+        ],
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-inmail-stub-profiles#"
       },
@@ -28975,7 +29147,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-recruiter-seatholders#"
       },
-      "Learn_talent_crm_connect_crm_recruiter_seatholders__1009": {
+      "Learn_talent_crm_connect_crm_recruiter_seatholders__1016": {
         "properties": {
           "actor": {
             "description": "The actor in format of urn:li:enterpriseProfile:xxx\n\nDocumented type: String\n\nRequirement: Required",
@@ -28994,7 +29166,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-recruiter-seatholders#"
       },
-      "Learn_talent_crm_connect_crm_recruiter_seatholders__1010": {
+      "Learn_talent_crm_connect_crm_recruiter_seatholders__1017": {
         "properties": {
           "contract": {
             "description": "The URN of the hiring platform contract the seat belongs to.\n\nDocumented type: string\n\nRequirement: Yes",
@@ -29048,7 +29220,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-recruiter-seatholders#"
       },
-      "Learn_talent_crm_connect_crm_recruiter_seatholders__1011": {
+      "Learn_talent_crm_connect_crm_recruiter_seatholders__1018": {
         "properties": {
           "actor": {
             "description": "The actor in format of urn:li:enterpriseProfile:xxx\n\nDocumented type: String\n\nRequirement: Required",
@@ -29120,7 +29292,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/retrieve-crm-exported-candidates#"
       },
-      "Learn_talent_crm_connect_retrieve_crm_exported_candidates__1023": {
+      "Learn_talent_crm_connect_retrieve_crm_exported_candidates__1030": {
         "properties": {
           "candidate": {
             "allOf": [
@@ -29789,7 +29961,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipeline-stages#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidate_pipeline_stages__1047": {
+      "Learn_talent_crm_connect_sync_crm_candidate_pipeline_stages__1054": {
         "properties": {
           "externalCandidateId": {
             "description": "The unique identifier of the candidate within external system.\n\nDocumented type: String\n\nRequirement: Required",
@@ -30048,7 +30220,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidate-pipelines#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidate_pipelines__1059": {
+      "Learn_talent_crm_connect_sync_crm_candidate_pipelines__1066": {
         "properties": {
           "dispositionReason": {
             "description": "The reason for the disposition of the candidate in this pipeline.\n\nDocumented type: String\n\nRequirement: Optional",
@@ -30425,7 +30597,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1063": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1070": {
         "properties": {
           "city": {
             "description": "Address city.\n\nDocumented type: String\n\nRequirement: Optional",
@@ -30470,7 +30642,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1064": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1071": {
         "properties": {
           "latitude": {
             "description": "Latitude in decimal degrees\n\nDocumented type: Float\n\nRequirement: Optional",
@@ -30484,7 +30656,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1065": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1072": {
         "properties": {
           "countryCode": {
             "description": "If countryCode is provided, it must be in the ISO 3166 country code set. If number contains a country code (e.g., \u002B1) and countryCode (e.g., GB) is provided, then the numeric country code has higher priority.\n\nDocumented type: String\n\nRequirement: Optional",
@@ -30505,7 +30677,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1066": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1073": {
         "properties": {
           "sourceCategory": {
             "description": "Category of the candidate\u0027s source. Must be one of these source category type : LINKEDINEMAILSOCIAL_MEDIAEVENTCAREER_SITEAGENCYREFERRALINTERNALJOB_POSTINGOTHER\n\nDocumented type: Enum\n\nRequirement: Required",
@@ -30535,7 +30707,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1067": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1074": {
         "properties": {
           "addresses": {
             "description": "A list of personal addresses of the candidate. All fields are optional but must comply with the following rules: Address.Line1 is required if Line 2 or Line3 or Line4 are provided.Address.Line2 is required if Line3 or Line4 are provided.Address.Line3 is required if Line4 is provided.Address.GeographicArea required if Address.GeographicAreaType is provided. Address.GeographicAreaType is required if Address.GeographicArea is provided.If Address.Country is US, and Address.GeographicAreaType is provided, Address.GeographicAreaType must be set to STATE.At most 30 addresses can be provided.. May be an empty array.\n\nDocumented type: Address[]\n\nRequirement: Required",
@@ -30640,7 +30812,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1068": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1075": {
         "properties": {
           "city": {
             "description": "Address city.\n\nDocumented type: String\n\nRequirement: Optional",
@@ -30685,7 +30857,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1069": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1076": {
         "properties": {
           "latitude": {
             "description": "Latitude in decimal degrees\n\nDocumented type: Float\n\nRequirement: Optional",
@@ -30699,7 +30871,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1070": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1077": {
         "properties": {
           "countryCode": {
             "description": "If countryCode is provided, it must be in the ISO 3166 country code set. If number contains a country code (e.g., \u002B1) and countryCode (e.g., GB) is provided, then the numeric country code has higher priority.\n\nDocumented type: String\n\nRequirement: Optional",
@@ -30720,7 +30892,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1071": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1078": {
         "properties": {
           "sourceCategory": {
             "description": "Category of the candidate\u0027s source. Must be one of these source category type : LINKEDINEMAILSOCIAL_MEDIAEVENTCAREER_SITEAGENCYREFERRALINTERNALJOB_POSTINGOTHER\n\nDocumented type: Enum\n\nRequirement: Required",
@@ -30750,7 +30922,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates#"
       },
-      "Learn_talent_crm_connect_sync_crm_candidates__1072": {
+      "Learn_talent_crm_connect_sync_crm_candidates__1079": {
         "properties": {
           "manualMatchedMember": {
             "description": "The candidate match specified by the customer (for example, via the Profile Plugin). Use this as the preferred match if present.\n\nDocumented type: Person URN null or not returned when customer hasn\u0027t specified a match.\n\nRequirement: No",
@@ -31198,7 +31370,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#"
       },
-      "Learn_talent_job_postings_api_check_job_posting_status__1086": {
+      "Learn_talent_job_postings_api_check_job_posting_status__1093": {
         "properties": {
           "alternateLocations": {
             "description": "Represents alternate locations for a job with multiple locations. This field takes the locations as input (including the one set in the location field). This field is null if the job has only one location. Maximum up to seven alternate locations are allowed.\n\nDocumented type: String\n\nRequirement: Optional",
@@ -31237,7 +31409,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#"
       },
-      "Learn_talent_job_postings_api_check_job_posting_status__1087": {
+      "Learn_talent_job_postings_api_check_job_posting_status__1094": {
         "properties": {
           "companyName": {
             "description": "The name of a company.\n\nDocumented type: string\n\nRequirement: Yes",
@@ -31255,7 +31427,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#"
       },
-      "Learn_talent_job_postings_api_check_job_posting_status__1088": {
+      "Learn_talent_job_postings_api_check_job_posting_status__1095": {
         "enum": [
           "PRIVATE",
           "TEST",
@@ -31266,7 +31438,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#"
       },
-      "Learn_talent_job_postings_api_check_job_posting_status__1089": {
+      "Learn_talent_job_postings_api_check_job_posting_status__1096": {
         "properties": {
           "errorCode": {
             "description": "Error code identifier.\n\nDocumented type: int\n\nRequirement: optional",
@@ -31373,7 +31545,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/check-job-posting-status#jobpostinginfo-schema"
       },
-      "Learn_talent_job_postings_api_check_job_posting_status_jobpostinginfo_schema_1097": {
+      "Learn_talent_job_postings_api_check_job_posting_status_jobpostinginfo_schema_1104": {
         "enum": [
           "UNKNOWN",
           "PRIVATE",
@@ -31776,7 +31948,7 @@
           "compensation": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1111"
+                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1118"
               }
             ],
             "description": "Compensation provided by the job poster.\n\nDocumented type: PosterProvidedCompensation\n\nRequirement: No"
@@ -31866,7 +32038,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
       },
-      "Learn_talent_job_postings_api_job_posting_api_schema__1110": {
+      "Learn_talent_job_postings_api_job_posting_api_schema__1117": {
         "properties": {
           "alternateLocations": {
             "description": "Represents alternate locations for a job with multiple locations. This field takes the locations as input (including the one set in the location field). This field is null if the job has only one location. Maximum up to seven alternate locations are allowed. US locations - City Non-US locations - City, Country/Region (for example, \u201CLondon, United Kingdom\u201D) NOTE: Alternate locations are not supported for RSC and CRM Connect\n\nDocumented type: String Array\n\nRequirement: Optional",
@@ -31909,7 +32081,7 @@
           "compensation": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1111"
+                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1118"
               }
             ],
             "description": "Compensation provided by the job poster.\n\nDocumented type: PosterProvidedCompensation\n\nRequirement: No"
@@ -32001,14 +32173,14 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
       },
-      "Learn_talent_job_postings_api_job_posting_api_schema__1111": {
+      "Learn_talent_job_postings_api_job_posting_api_schema__1118": {
         "properties": {
           "compensations": {
             "description": "Compensation detail\n\nDocumented type: Array of compensation\n\nRequirement: Yes",
             "items": {
               "allOf": [
                 {
-                  "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1112"
+                  "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1119"
                 }
               ]
             },
@@ -32021,12 +32193,12 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
       },
-      "Learn_talent_job_postings_api_job_posting_api_schema__1112": {
+      "Learn_talent_job_postings_api_job_posting_api_schema__1119": {
         "properties": {
           "amount": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1113"
+                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1120"
               }
             ],
             "description": "The amount of compensation.\n\nDocumented type: MoneyAmount\n\nRequirement: No"
@@ -32042,7 +32214,7 @@
           "value": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1114"
+                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1121"
               }
             ],
             "description": "The compensation amount, which may be either \u0022range\u0022 or \u0022exactAmount\u0022\n\nDocumented type: MoneyAmountRange\n\nRequirement: Yes"
@@ -32056,7 +32228,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
       },
-      "Learn_talent_job_postings_api_job_posting_api_schema__1113": {
+      "Learn_talent_job_postings_api_job_posting_api_schema__1120": {
         "properties": {
           "amount": {
             "description": "The amount of money as a real number string\n\nDocumented type: String\n\nRequirement: Yes",
@@ -32074,12 +32246,12 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
       },
-      "Learn_talent_job_postings_api_job_posting_api_schema__1114": {
+      "Learn_talent_job_postings_api_job_posting_api_schema__1121": {
         "properties": {
           "end": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1113"
+                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1120"
               }
             ],
             "description": "Represents the inclusive (less than or equal to) value in which to end the range. This field is optional. An unset field indicates an open range; for example if start is 2 it means everything greater than or equal to 2.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes"
@@ -32087,7 +32259,7 @@
           "start": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1113"
+                "$ref": "#/components/schemas/Learn_talent_job_postings_api_job_posting_api_schema__1120"
               }
             ],
             "description": "Represents the inclusive (greater than or equal to) value in which to start the range. This field is optional. An unset field indicates an open range; for example, if end is 5, it means everything less than or equal to 5.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes"
@@ -32100,7 +32272,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
       },
-      "Learn_talent_job_postings_api_job_posting_api_schema__1115": {
+      "Learn_talent_job_postings_api_job_posting_api_schema__1122": {
         "properties": {
           "contract": {
             "description": "Represents the contract this job posting is published to, which is signed by the customer with LinkedIn to use LinkedIn Recruiter services. Must be in the format urn:li:contract:{contractId}\n\nDocumented type: Contract URN\n\nRequirement: Yes",
@@ -32117,7 +32289,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
       },
-      "Learn_talent_job_postings_api_job_posting_api_schema__1116": {
+      "Learn_talent_job_postings_api_job_posting_api_schema__1123": {
         "properties": {
           "accessRestricted": {
             "description": "Flag indicating whether the job is visible in the Recruiter UI and 1-Click Export dropdown list. For any ATS that does not have the ATS Integration Configuration set to \u0022JOB_POSTING_VIEWERS\u0022 or \u0022APPLICATION_VIEWERS\u0022: If accessRestricted is set to true, only recruiters in an ACL group tied to the job will see the job in the 1-Click Export dropdown list and be able to view associated associated applications in the LinkedIn Recruiter UI (In-ATS Indicator and ATS Tab). If accessRestricted is set to false, jobs and applications will be visible for all recruiters in 1 Click Export dropdown list and the Recruiter UI respectively. For an ATS which has ATS integration configuration \u0022JOB_POSTING_VIEWER\u0022 setting as \u0022ALL_PRODUCT_USERS\u0022, jobs will be visible for all recruiters in 1 Click Export dropdown list and in the LinkedIn Recruiter UI. For an ATS which has ATS IntegrationConfiguration \u0022APPLICATION_VIEWER\u0022 setting \u0022ALL_PRODUCT_USERS\u0022, associated applications with jobs will be visible for all recruiters in the LinkedIn Recruiter UI.\n\nDocumented type: Boolean\n\nRequirement: No",
@@ -32146,7 +32318,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-api-schema#"
       },
-      "Learn_talent_job_postings_api_job_posting_api_schema__1117": {
+      "Learn_talent_job_postings_api_job_posting_api_schema__1124": {
         "properties": {
           "onsiteApplyConfiguration": {
             "description": "Information required to configure job applications to be collected on LinkedIn\n\nDocumented type: Onsite ApplyConfiguration\n\nRequirement: Yes"
@@ -32174,7 +32346,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-%26-location-lookup#"
       },
-      "Learn_talent_job_postings_api_job_posting_company__26_location_lookup__1126": {
+      "Learn_talent_job_postings_api_job_posting_company__26_location_lookup__1133": {
         "properties": {
           "geoUrn": {
             "description": "The geo URN of the location.\n\nDocumented type: URN\n\nRequirement: Required",
@@ -32191,7 +32363,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-%26-location-lookup#"
       },
-      "Learn_talent_job_postings_api_job_posting_company__26_location_lookup__1127": {
+      "Learn_talent_job_postings_api_job_posting_company__26_location_lookup__1134": {
         "properties": {
           "company": {
             "description": "The company name with url-encoded formatting (e.g. \u201DLinkedIn%20Corporation\u201D).\n\nDocumented type: String\n\nRequirement: Required",
@@ -32204,7 +32376,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/job-posting-company-%26-location-lookup#"
       },
-      "Learn_talent_job_postings_api_job_posting_company__26_location_lookup__1128": {
+      "Learn_talent_job_postings_api_job_posting_company__26_location_lookup__1135": {
         "properties": {
           "companyName": {
             "description": "The standardized name of the company.\n\nDocumented type: String\n\nRequirement: Required",
@@ -33555,7 +33727,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/customer-configuration#"
       },
-      "Learn_talent_middleware_platform_customer_configuration__1201": {
+      "Learn_talent_middleware_platform_customer_configuration__1208": {
         "properties": {
           "integrationName": {
             "description": "The customer-facing integration name you supplied\n\nDocumented type: string",
@@ -33864,7 +34036,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/delete-integrations#"
       },
-      "Learn_talent_middleware_platform_delete_integrations__1203": {
+      "Learn_talent_middleware_platform_delete_integrations__1210": {
         "enum": [
           "Bearer {accessToken}",
           "202603",
@@ -33873,7 +34045,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/delete-integrations#"
       },
-      "Learn_talent_middleware_platform_delete_integrations__1204": {
+      "Learn_talent_middleware_platform_delete_integrations__1211": {
         "enum": [
           "Bearer {accessToken}",
           "202604",
@@ -33882,7 +34054,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/delete-integrations#"
       },
-      "Learn_talent_middleware_platform_delete_integrations__1205": {
+      "Learn_talent_middleware_platform_delete_integrations__1212": {
         "enum": [
           "Bearer {accessToken}"
         ],
@@ -35157,7 +35329,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#"
       },
-      "Learn_talent_middleware_platform_sync_acls__1279": {
+      "Learn_talent_middleware_platform_sync_acls__1286": {
         "properties": {
           "assignee": {
             "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Use the same value as in the request key. Read-only key field.\n\nDocumented type: PersonUrn\n\nRequirement: Yes",
@@ -35192,7 +35364,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#"
       },
-      "Learn_talent_middleware_platform_sync_acls__1280": {
+      "Learn_talent_middleware_platform_sync_acls__1287": {
         "properties": {
           "assignee": {
             "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Read-only key field.\n\nDocumented type: PersonUrn\n\nRequirement: Yes",
@@ -35225,7 +35397,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#"
       },
-      "Learn_talent_middleware_platform_sync_acls__1281": {
+      "Learn_talent_middleware_platform_sync_acls__1288": {
         "properties": {
           "assignee": {
             "description": "The user\u0027s Person URN, in the format urn:li:person:{id}. Read-only key field.\n\nDocumented type: PersonUrn\n\nRequirement: Yes",
@@ -35258,7 +35430,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#"
       },
-      "Learn_talent_middleware_platform_sync_acls__1282": {
+      "Learn_talent_middleware_platform_sync_acls__1289": {
         "properties": {
           "externalCreatedAt": {
             "description": "The timestamp indicating when this entityAclAssignee was created in the partner system, represented in milliseconds since epoch. This value must be greater than 0.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
@@ -35497,14 +35669,14 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#securable-entity-types"
       },
-      "Learn_talent_middleware_platform_sync_acls_securable_entity_types_1266": {
+      "Learn_talent_middleware_platform_sync_acls_securable_entity_types_1273": {
         "enum": [
           "JOB_REQUISITION"
         ],
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-acls#securable-entity-types"
       },
-      "Learn_talent_middleware_platform_sync_acls_securable_entity_types_1267": {
+      "Learn_talent_middleware_platform_sync_acls_securable_entity_types_1274": {
         "enum": [
           "JOB_REQUISITION",
           "PIPELINE",
@@ -35559,7 +35731,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback__1284": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback__1291": {
         "properties": {
           "firstName": {
             "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required",
@@ -35577,7 +35749,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback__1285": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback__1292": {
         "properties": {
           "attribute": {
             "description": "The descriptive name about the qualification the candidate was evaluated for, for example \u0022Verbal Communication\u0022, \u0022Technical Qualifications\u0022.\n\nDocumented type: String\n\nRequirement: Required",
@@ -35594,7 +35766,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback__1286": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback__1293": {
         "properties": {
           "evaluations": {
             "description": "The list of final evaluations for this interview, for example a final recommendation or an interview score.\n\nDocumented type: Array of InterviewEvaluation\n\nRequirement: Yes",
@@ -35632,7 +35804,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback__1287": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback__1294": {
         "properties": {
           "firstName": {
             "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -35650,7 +35822,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback__1288": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback__1295": {
         "properties": {
           "attribute": {
             "description": "The descriptive name of the qualification the candidate was evaluated for, for example \u0022Verbal Communication\u0022 or \u0022Technical Qualifications\u0022.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -35668,7 +35840,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback__1289": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback__1296": {
         "properties": {
           "evaluations": {
             "description": "A list of final evaluations for this interview.\n\nDocumented type: Array\n\nRequirement: Yes",
@@ -35916,7 +36088,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#nested-request-fields-for-batchupdateapplicationinterviewfeedbacks"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback_nested_request_fields_for_batchupdateapplicationinterviewfeedbacks_1293": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback_nested_request_fields_for_batchupdateapplicationinterviewfeedbacks_1300": {
         "properties": {
           "externalApplicationId": {
             "description": "The unique application ID from your ATS.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -35939,7 +36111,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#nested-request-fields-for-batchupdateapplicationinterviewfeedbacks"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback_nested_request_fields_for_batchupdateapplicationinterviewfeedbacks_1294": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback_nested_request_fields_for_batchupdateapplicationinterviewfeedbacks_1301": {
         "properties": {
           "evaluations": {
             "description": "A list of final evaluations for this interview.\n\nDocumented type: InterviewEvaluation[]\n\nRequirement: Yes",
@@ -35975,7 +36147,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#nested-request-fields-for-batchupdateapplicationinterviewfeedbacks"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback_nested_request_fields_for_batchupdateapplicationinterviewfeedbacks_1295": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback_nested_request_fields_for_batchupdateapplicationinterviewfeedbacks_1302": {
         "properties": {
           "firstName": {
             "description": "The interviewer\u0027s first name.\n\nDocumented type: String\n\nRequirement: Required",
@@ -35993,7 +36165,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-interview-feedback#nested-request-fields-for-batchupdateapplicationinterviewfeedbacks"
       },
-      "Learn_talent_middleware_platform_sync_application_interview_feedback_nested_request_fields_for_batchupdateapplicationinterviewfeedbacks_1296": {
+      "Learn_talent_middleware_platform_sync_application_interview_feedback_nested_request_fields_for_batchupdateapplicationinterviewfeedbacks_1303": {
         "properties": {
           "attribute": {
             "description": "The descriptive name of the qualification the candidate was evaluated for, for example \u0022Verbal Communication\u0022 or \u0022Technical Qualifications\u0022.\n\nDocumented type: String\n\nRequirement: Required",
@@ -36120,7 +36292,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
       },
-      "Learn_talent_middleware_platform_sync_application_notes__1310": {
+      "Learn_talent_middleware_platform_sync_application_notes__1317": {
         "properties": {
           "firstName": {
             "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required",
@@ -36138,7 +36310,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
       },
-      "Learn_talent_middleware_platform_sync_application_notes__1311": {
+      "Learn_talent_middleware_platform_sync_application_notes__1318": {
         "properties": {
           "author": {
             "description": "The person who wrote the note.\n\nDocumented type: Actor\n\nRequirement: No"
@@ -36181,7 +36353,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
       },
-      "Learn_talent_middleware_platform_sync_application_notes__1312": {
+      "Learn_talent_middleware_platform_sync_application_notes__1319": {
         "properties": {
           "firstName": {
             "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -36199,7 +36371,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
       },
-      "Learn_talent_middleware_platform_sync_application_notes__1321": {
+      "Learn_talent_middleware_platform_sync_application_notes__1328": {
         "properties": {
           "author": {
             "description": "The person who wrote the note.\n\nDocumented type: Actor\n\nRequirement: No"
@@ -36227,7 +36399,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-notes#"
       },
-      "Learn_talent_middleware_platform_sync_application_notes__1322": {
+      "Learn_talent_middleware_platform_sync_application_notes__1329": {
         "properties": {
           "firstName": {
             "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required",
@@ -36405,7 +36577,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages#"
       },
-      "Learn_talent_middleware_platform_sync_application_stages__1324": {
+      "Learn_talent_middleware_platform_sync_application_stages__1331": {
         "properties": {
           "externalCreatedAt": {
             "description": "The timestamp indicating when this application stage was created in the partner system, represented in milliseconds since epoch. This value must be greater than 0.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
@@ -36445,7 +36617,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages#"
       },
-      "Learn_talent_middleware_platform_sync_application_stages__1325": {
+      "Learn_talent_middleware_platform_sync_application_stages__1332": {
         "properties": {
           "externalCreatedAt": {
             "description": "The timestamp indicating when this application stage was created in the partner system, represented in milliseconds since epoch. This value must be greater than 0.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
@@ -36485,7 +36657,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-application-stages#"
       },
-      "Learn_talent_middleware_platform_sync_application_stages__1333": {
+      "Learn_talent_middleware_platform_sync_application_stages__1340": {
         "properties": {
           "integrationContext": {
             "description": "The customer\u0027s organization URN in the format urn:li:organization:{id}.\n\nDocumented type: OrganizationUrn\n\nRequirement: Yes",
@@ -36775,7 +36947,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#"
       },
-      "Learn_talent_middleware_platform_sync_applications__1341": {
+      "Learn_talent_middleware_platform_sync_applications__1348": {
         "properties": {
           "accessRestricted": {
             "description": "Flag indicating whether the application is restricted by ACL. If true, the application is only accessible to a set of Recruiter users specified via ACLs. If false, the application is accessible to all Recruiter users. (Default value: false). NOTE: This field is not applicable from October 2025 version and above.\n\nDocumented type: boolean\n\nRequirement: Optional",
@@ -36839,7 +37011,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#"
       },
-      "Learn_talent_middleware_platform_sync_applications__1342": {
+      "Learn_talent_middleware_platform_sync_applications__1349": {
         "properties": {
           "accessRestricted": {
             "description": "Flag indicating whether the application is restricted by ACL. NOTE: The value of this field is currently hardcoded to false. Support for this field may be added in a future release.\n\nDocumented type: boolean\n\nRequirement: No",
@@ -36905,7 +37077,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#"
       },
-      "Learn_talent_middleware_platform_sync_applications__1343": {
+      "Learn_talent_middleware_platform_sync_applications__1350": {
         "properties": {
           "contentType": {
             "description": "Type of the resume file. Valid values are: \u0022text/plain\u0022 for TXT file \u0022application/pdf\u0022 for PDF file\u0022application/msword\u0022 for DOC file\n\nDocumented type: String\n\nRequirement: Yes",
@@ -36931,7 +37103,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#"
       },
-      "Learn_talent_middleware_platform_sync_applications__1357": {
+      "Learn_talent_middleware_platform_sync_applications__1364": {
         "properties": {
           "atsCreatedAt": {
             "description": "Date record was created in your ATS\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
@@ -37051,7 +37223,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-applications#delete-request-fields"
       },
-      "Learn_talent_middleware_platform_sync_applications_delete_request_fields_1352": {
+      "Learn_talent_middleware_platform_sync_applications_delete_request_fields_1359": {
         "properties": {
           "externalApplicationId": {
             "description": "The job application identifier in your ATS.\n\nDocumented type: String\n\nRequirement: Required",
@@ -37207,7 +37379,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes#"
       },
-      "Learn_talent_middleware_platform_sync_candidate_notes__1372": {
+      "Learn_talent_middleware_platform_sync_candidate_notes__1379": {
         "properties": {
           "firstName": {
             "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required",
@@ -37225,7 +37397,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes#"
       },
-      "Learn_talent_middleware_platform_sync_candidate_notes__1373": {
+      "Learn_talent_middleware_platform_sync_candidate_notes__1380": {
         "properties": {
           "author": {
             "description": "The person who wrote the note.\n\nDocumented type: Actor\n\nRequirement: No"
@@ -37268,7 +37440,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes#"
       },
-      "Learn_talent_middleware_platform_sync_candidate_notes__1374": {
+      "Learn_talent_middleware_platform_sync_candidate_notes__1381": {
         "properties": {
           "firstName": {
             "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -37286,7 +37458,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes#"
       },
-      "Learn_talent_middleware_platform_sync_candidate_notes__1375": {
+      "Learn_talent_middleware_platform_sync_candidate_notes__1382": {
         "properties": {
           "author": {
             "description": "The person who wrote the note.\n\nDocumented type: Actor\n\nRequirement: No"
@@ -37314,7 +37486,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidate-notes#"
       },
-      "Learn_talent_middleware_platform_sync_candidate_notes__1376": {
+      "Learn_talent_middleware_platform_sync_candidate_notes__1383": {
         "properties": {
           "firstName": {
             "description": "The first name of the actor.\n\nDocumented type: String\n\nRequirement: Required",
@@ -37676,7 +37848,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1388": {
+      "Learn_talent_middleware_platform_sync_candidates__1395": {
         "properties": {
           "city": {
             "description": "The city of the candidate\u0027s address.\n\nDocumented type: String\n\nRequirement: No",
@@ -37697,7 +37869,7 @@
           "latLong": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_middleware_platform_sync_candidates__1389"
+                "$ref": "#/components/schemas/Learn_talent_middleware_platform_sync_candidates__1396"
               }
             ],
             "description": "The latitude and longitude of the candidate\u0027s address.\n\nDocumented type: LatLong\n\nRequirement: No"
@@ -37726,7 +37898,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1389": {
+      "Learn_talent_middleware_platform_sync_candidates__1396": {
         "properties": {
           "latitude": {
             "description": "The latitude of the candidate\u0027s address.\n\nDocumented type: Float\n\nRequirement: No",
@@ -37740,7 +37912,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1390": {
+      "Learn_talent_middleware_platform_sync_candidates__1397": {
         "properties": {
           "countryCode": {
             "description": "The country code, from the ISO 3166 country code set. If number includes a country code (for example, \u002B1), that numeric code takes precedence over countryCode (for example, GB).\n\nDocumented type: String\n\nRequirement: No",
@@ -37761,7 +37933,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1391": {
+      "Learn_talent_middleware_platform_sync_candidates__1398": {
         "properties": {
           "sourceCategory": {
             "description": "The category of the candidate\u0027s source. Valid values are LINKEDIN, EMAIL, SOCIAL_MEDIA, EVENT, CAREER_SITE, AGENCY, REFERRAL, INTERNAL, JOB_POSTING, and OTHER.\n\nDocumented type: Enum\n\nRequirement: Yes",
@@ -37779,7 +37951,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1392": {
+      "Learn_talent_middleware_platform_sync_candidates__1399": {
         "properties": {
           "addresses": {
             "description": "A list of the candidate\u0027s addresses. May be an empty array if not available.\n\nDocumented type: Address[]\n\nRequirement: Yes",
@@ -37881,7 +38053,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1393": {
+      "Learn_talent_middleware_platform_sync_candidates__1400": {
         "properties": {
           "city": {
             "description": "The city of the candidate\u0027s address.\n\nDocumented type: String\n\nRequirement: No",
@@ -37923,7 +38095,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1394": {
+      "Learn_talent_middleware_platform_sync_candidates__1401": {
         "properties": {
           "countryCode": {
             "description": "If countryCode is provided, it must be in the ISO 3166 country code set. If number contains a country code (e.g., \u002B1) and countryCode (e.g., GB) is provided, then the numeric country code has higher priority.\n\nDocumented type: String\n\nRequirement: Optional",
@@ -37944,7 +38116,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1395": {
+      "Learn_talent_middleware_platform_sync_candidates__1402": {
         "properties": {
           "sourceCategory": {
             "description": "Category of where the candidate originated from. Must be one of these source category type : LINKEDINEMAILSOCIAL_MEDIAEVENTCAREER_SITEAGENCYREFERRALINTERNALJOB_POSTINGOTHER\n\nDocumented type: Enum\n\nRequirement: Required",
@@ -37974,7 +38146,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1396": {
+      "Learn_talent_middleware_platform_sync_candidates__1403": {
         "properties": {
           "addresses": {
             "description": "A list of the candidate\u0027s addresses. May be an empty array if not available.\n\nDocumented type: Address[]\n\nRequirement: Yes",
@@ -38076,7 +38248,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1397": {
+      "Learn_talent_middleware_platform_sync_candidates__1404": {
         "properties": {
           "city": {
             "description": "The city of the candidate\u0027s address.\n\nDocumented type: String\n\nRequirement: No",
@@ -38118,7 +38290,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1398": {
+      "Learn_talent_middleware_platform_sync_candidates__1405": {
         "properties": {
           "countryCode": {
             "description": "If countryCode is provided, it must be in the ISO 3166 country code set. If number contains a country code (e.g., \u002B1) and countryCode (e.g., GB) is provided, then the numeric country code has higher priority.\n\nDocumented type: String\n\nRequirement: Optional",
@@ -38139,7 +38311,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1399": {
+      "Learn_talent_middleware_platform_sync_candidates__1406": {
         "properties": {
           "sourceCategory": {
             "description": "Category of where the candidate originated from. Must be one of these source category type : LINKEDINEMAILSOCIAL_MEDIAEVENTCAREER_SITEAGENCYREFERRALINTERNALJOB_POSTINGOTHER\n\nDocumented type: Enum\n\nRequirement: Required",
@@ -38169,7 +38341,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1400": {
+      "Learn_talent_middleware_platform_sync_candidates__1407": {
         "properties": {
           "manualMatchedMember": {
             "description": "The candidate match specified by the customer (for example, via the Profile Plugin). Use this as the preferred match if present. This field is null or not returned when the customer hasn\u0027t specified a match.\n\nDocumented type: PersonUrn\n\nRequirement: No",
@@ -38186,7 +38358,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1401": {
+      "Learn_talent_middleware_platform_sync_candidates__1408": {
         "properties": {
           "manualMatchedMember": {
             "description": "The candidate match specified by the customer (for example, via the Profile Plugin). Use this as the preferred match if present.\n\nDocumented type: Person URN null or not returned when customer hasn\u0027t specified a match\n\nRequirement: no",
@@ -38203,7 +38375,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-candidates#"
       },
-      "Learn_talent_middleware_platform_sync_candidates__1402": {
+      "Learn_talent_middleware_platform_sync_candidates__1409": {
         "properties": {
           "manualMatchedMember": {
             "description": "LinkedIn Person URN received from One-Click Export.\n\nDocumented type: Person URN\n\nRequirement: yes",
@@ -38555,7 +38727,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisition_stages__1414": {
+      "Learn_talent_middleware_platform_sync_job_requisition_stages__1421": {
         "properties": {
           "integrationContext": {
             "description": "The organization URN in the format urn:li:organization:{id}.\n\nDocumented type: OrganizationUrn\n\nRequirement: Yes",
@@ -38578,7 +38750,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisition_stages__1415": {
+      "Learn_talent_middleware_platform_sync_job_requisition_stages__1422": {
         "properties": {
           "integrationContext": {
             "description": "The organization URN in the format urn:li:organization:{id}\n\nDocumented type: String\n\nRequirement: Yes",
@@ -38601,7 +38773,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisition-stages#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisition_stages__1416": {
+      "Learn_talent_middleware_platform_sync_job_requisition_stages__1423": {
         "properties": {
           "externalCreatedAt": {
             "description": "Time at which the stage was created in the partner system. This is epoch timestamp in milliseconds (UTC) and should not be a future time.\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Required",
@@ -38992,7 +39164,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1430": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1437": {
         "properties": {
           "locationGeoUrn": {
             "description": "The standardized location in the format urn:li:geo:12345. Look up GeoUrns through the jobPostingGeoLocations API. Send locationGeoUrn whenever possible, and provide it if locationName can\u0027t be provided.\n\nDocumented type: GeoUrn\n\nRequirement: No",
@@ -39013,7 +39185,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1431": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1438": {
         "properties": {
           "compensations": {
             "description": "The compensation details.\n\nDocumented type: Array of compensation\n\nRequirement: Yes",
@@ -39034,7 +39206,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1432": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1439": {
         "properties": {
           "period": {
             "description": "The period in which the compensation is paid. Valid values are YEARLY, QUARTERLY, MONTHLY, SEMIMONTHLY, BIWEEKLY, WEEKLY, DAILY, HOURLY, ONCE, MILE, and UNKNOWN.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39047,7 +39219,7 @@
           "value": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/Learn_talent_middleware_platform_sync_job_requisitions__1433"
+                "$ref": "#/components/schemas/Learn_talent_middleware_platform_sync_job_requisitions__1440"
               }
             ],
             "description": "The compensation amount, which may be either range or exactAmount.\n\nDocumented type: CompensationValue\n\nRequirement: Yes"
@@ -39061,7 +39233,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1433": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1440": {
         "properties": {
           "exactAmount": {
             "description": "The exact compensation amount.\n\nDocumented type: MoneyAmount\n\nRequirement: No"
@@ -39073,7 +39245,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1434": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1441": {
         "properties": {
           "amount": {
             "description": "The amount of money as a real number string.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39091,7 +39263,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1435": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1442": {
         "properties": {
           "end": {
             "description": "Represents the inclusive (less than or equal to) value in which to end the range. This field is optional. An unset field indicates an open range; For example, if end is 5, it means everything less than or equal to 5.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes"
@@ -39107,7 +39279,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1436": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1443": {
         "properties": {
           "externalJobRequisitionId": {
             "description": "The unique identifier of the job requisition in the partner ATS (maximum 100 characters).\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39125,7 +39297,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1437": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1444": {
         "properties": {
           "accessRestricted": {
             "description": "Flag indicating whether the job requisition is ACL-protected.\n\nDocumented type: Boolean\n\nRequirement: Required",
@@ -39245,7 +39417,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1438": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1445": {
         "properties": {
           "accessRestricted": {
             "description": "Flag indicating whether the job requisition is ACL-protected or not.When set to false\u2014all recruiters can view the job requisitions in the 1CE dropdown list.When set to true\u2014if access group settings exist, only recruiters in the access group (ACL group) can view and search job requisitions in the 1CE dropdown list. If no access group settings exist, no recruiter can view or search job requisitions in the 1CE dropdown list.Note (version 202510 and later): The job owner can view all job requisitions regardless of the ACL settings.\n\nDocumented type: Boolean\n\nRequirement: Required",
@@ -39374,7 +39546,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1439": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1446": {
         "properties": {
           "locationGeoUrn": {
             "description": "will be the standardized location in format of urn:li:geo:12345. GeoUrns can be looked up using jobPostingGeoLocations externalized API. Please send the geoUrn whenever possible.\n\nDocumented type: String\n\nRequirement: Provide locationGeoUrn if locationName can not be provided.",
@@ -39395,7 +39567,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1440": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1447": {
         "properties": {
           "compensations": {
             "description": "Compensation detail\n\nDocumented type: Array of compensation\n\nRequirement: Yes",
@@ -39415,7 +39587,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1441": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1448": {
         "properties": {
           "period": {
             "description": "Period in which the amount of compensation is paid. Valid value is YEARLY,MONTHLY, SEMIMONTHLY, QUARTERLY, BIWEEKLY,WEEKLY,DAILY,HOURLY,ONCE,MILE, UNKNOWN\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39437,7 +39609,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1442": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1449": {
         "properties": {
           "amount": {
             "description": "The amount of money as a real number string.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39455,7 +39627,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1443": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1450": {
         "properties": {
           "end": {
             "description": "Represents the inclusive (less than or equal to) value in which to end the range. This field is optional. An unset field indicates an open range; For example, if end is 5, it means everything less than or equal to 5.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes"
@@ -39471,7 +39643,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1444": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1451": {
         "properties": {
           "emailAddress": {
             "description": "Email address of the owner. This is mandatory.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39492,7 +39664,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1445": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1452": {
         "properties": {
           "emailAddress": {
             "description": "Email address of the owner. This is mandatory.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39518,7 +39690,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions__1446": {
+      "Learn_talent_middleware_platform_sync_job_requisitions__1453": {
         "properties": {
           "externalJobRequisitionId": {
             "description": "The unique identifier of the job requisition in the partner ATS (maximum 100 characters).\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39706,7 +39878,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#batch-update-request-fields"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions_batch_update_request_fields_1419": {
+      "Learn_talent_middleware_platform_sync_job_requisitions_batch_update_request_fields_1426": {
         "properties": {
           "key": {
             "allOf": [
@@ -39750,7 +39922,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#compensation-schema"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions_compensation_schema_1424": {
+      "Learn_talent_middleware_platform_sync_job_requisitions_compensation_schema_1431": {
         "properties": {
           "period": {
             "description": "The period in which compensation is paid. Accepted values are YEARLY, MONTHLY, SEMIMONTHLY, QUARTERLY, BIWEEKLY, WEEKLY, DAILY, HOURLY, ONCE, MILE. Explicit UNKNOWN fails the whole request with HTTP 400.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39772,7 +39944,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#compensation-schema"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions_compensation_schema_1425": {
+      "Learn_talent_middleware_platform_sync_job_requisitions_compensation_schema_1432": {
         "properties": {
           "exactAmount": {
             "description": "An exact money amount.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes, unless range is provided"
@@ -39784,7 +39956,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#compensation-schema"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions_compensation_schema_1426": {
+      "Learn_talent_middleware_platform_sync_job_requisitions_compensation_schema_1433": {
         "properties": {
           "end": {
             "description": "The maximum amount, included in the range, within a provided value.range object.\n\nDocumented type: MoneyAmount\n\nRequirement: Yes"
@@ -39800,7 +39972,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/sync-job-requisitions#compensation-schema"
       },
-      "Learn_talent_middleware_platform_sync_job_requisitions_compensation_schema_1427": {
+      "Learn_talent_middleware_platform_sync_job_requisitions_compensation_schema_1434": {
         "properties": {
           "amount": {
             "description": "The amount as a real number string, within a provided exactAmount, range.start, or range.end object.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -39922,7 +40094,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#"
       },
-      "Learn_talent_middleware_platform_upload_sync_documents__1449": {
+      "Learn_talent_middleware_platform_upload_sync_documents__1456": {
         "enum": [
           "PDF",
           "DOC",
@@ -39932,7 +40104,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#"
       },
-      "Learn_talent_middleware_platform_upload_sync_documents__1450": {
+      "Learn_talent_middleware_platform_upload_sync_documents__1457": {
         "enum": [
           "APPLICATION",
           "CANDIDATE"
@@ -39940,14 +40112,14 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#"
       },
-      "Learn_talent_middleware_platform_upload_sync_documents__1451": {
+      "Learn_talent_middleware_platform_upload_sync_documents__1458": {
         "enum": [
           "RESUME"
         ],
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#"
       },
-      "Learn_talent_middleware_platform_upload_sync_documents__1452": {
+      "Learn_talent_middleware_platform_upload_sync_documents__1459": {
         "properties": {
           "externalCreatedAt": {
             "description": "The timestamp when the file was created in your system (epoch milliseconds, UTC). It must be a positive value and not a future timestamp.\n\nDocumented type: Time\n\nRequirement: Yes",
@@ -39981,7 +40153,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#"
       },
-      "Learn_talent_middleware_platform_upload_sync_documents__1453": {
+      "Learn_talent_middleware_platform_upload_sync_documents__1460": {
         "enum": [
           "PDF",
           "DOC",
@@ -39991,14 +40163,14 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#"
       },
-      "Learn_talent_middleware_platform_upload_sync_documents__1454": {
+      "Learn_talent_middleware_platform_upload_sync_documents__1461": {
         "enum": [
           "APPLICATION"
         ],
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/upload-sync-documents#"
       },
-      "Learn_talent_middleware_platform_upload_sync_documents__1455": {
+      "Learn_talent_middleware_platform_upload_sync_documents__1462": {
         "enum": [
           "RESUME"
         ],
@@ -40557,7 +40729,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/premium-job-posting/job-posting-field-schema#prepare-the-submission"
       },
-      "Learn_talent_premium_job_posting_job_posting_field_schema_prepare_the_submission_1477": {
+      "Learn_talent_premium_job_posting_job_posting_field_schema_prepare_the_submission_1484": {
         "properties": {
           "alternateLocationGeoIds": {
             "description": "Location IDs for Bing Geo location entities\n\nDocumented type: Long[]\n\nRequirement: No",
@@ -40631,7 +40803,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_history__1489": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_history__1496": {
         "properties": {
           "author": {
             "description": "The participant that created this event. If the mail is sent by the candidate this field will contain a Person URN else if the email is sent by the recruiter this field will contain a Recruiter seatholder URN.\n\nDocumented type: Author URN will be in format urn:li:seat:{id} or urn:li:person:{id}\n\nRequirement: Yes",
@@ -40677,7 +40849,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-history#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_history__1490": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_history__1497": {
         "properties": {
           "body": {
             "description": "The body of the mail. This field holds the content of the body in the text field as described in the sample response body below.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -40932,7 +41104,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1499": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1506": {
         "properties": {
           "createdAt": {
             "description": "The creation timestamp.\n\nDocumented type: Epoch in Milliseconds (UTC)\n\nRequirement: Yes",
@@ -40987,7 +41159,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1500": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1507": {
         "properties": {
           "countryCode": {
             "description": "The 2-letter country code from ISO 3166-1 alpha-2, for example, US for United States of America.\n\nDocumented type: String\n\nRequirement: No",
@@ -41001,7 +41173,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1501": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1508": {
         "properties": {
           "company": {
             "description": "The company name as entered by the member.\n\nDocumented type: String\n\nRequirement: No",
@@ -41015,7 +41187,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1502": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1509": {
         "properties": {
           "countryCode": {
             "description": "The country code, from the ISO 3166 country code set. If number contains a country code (for example, \u002B1) and you also provide countryCode (for example, GB), the numeric country code has higher priority.\n\nDocumented type: String\n\nRequirement: No",
@@ -41036,7 +41208,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1503": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1510": {
         "properties": {
           "contract": {
             "description": "The contract identifier\n\nDocumented type: ContractUrn in format urn:li:contract:{id}\n\nRequirement: Yes",
@@ -41063,7 +41235,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1504": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1511": {
         "properties": {
           "createdAt": {
             "description": "Created timestamp\n\nDocumented type: Epoch in Milliseconds (UTC)\n\nRequirement: Yes",
@@ -41120,7 +41292,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1505": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1512": {
         "properties": {
           "createdAt": {
             "description": "Created timestamp\n\nDocumented type: Epoch in Milliseconds (UTC)\n\nRequirement: Yes",
@@ -41178,7 +41350,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1506": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1513": {
         "properties": {
           "countryCode": {
             "description": "The 2-letter country code from ISO 3166-1 alpha-2, e.g., \u0027US\u0027 for United States of America.\n\nDocumented type: String\n\nRequirement: No",
@@ -41192,7 +41364,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1507": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1514": {
         "properties": {
           "companyName": {
             "description": "The company name as entered by the member\n\nDocumented type: String\n\nRequirement: No",
@@ -41216,7 +41388,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/inmail-stub-profiles#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1508": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_inmail_stub_profiles__1515": {
         "properties": {
           "countryCode": {
             "description": "If countryCode is provided, it must be in the ISO 3166 country code set. If number contains a country code (e.g., \u002B1) and countryCode (e.g., GB) is provided, then the numeric country code has higher priority.\n\nDocumented type: String\n\nRequirement: Optional",
@@ -41551,7 +41723,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1512": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1519": {
         "properties": {
           "actor": {
             "description": "The URN of the actor that created the seat.\n\nDocumented type: Urn\n\nRequirement: Yes",
@@ -41574,7 +41746,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1513": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1520": {
         "properties": {
           "contracts": {
             "description": "The Recruiter contract ID(s)\n\nDocumented type: Contract URN in format urn:li:contract:{id}\n\nRequirement: Yes",
@@ -41591,7 +41763,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1514": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1521": {
         "properties": {
           "actor": {
             "description": "The actor in format of urn:li:enterpriseProfile:xxx\n\nDocumented type: String\n\nRequirement: Required",
@@ -41610,7 +41782,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1521": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1528": {
         "properties": {
           "contract": {
             "description": "The URN of the hiring platform contract the seat belongs to.\n\nDocumented type: string\n\nRequirement: Yes",
@@ -41664,7 +41836,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/recruiter-prospect-interactions/recruiter-seatholders#"
       },
-      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1522": {
+      "Learn_talent_recruiter_system_connect_recruiter_prospect_interactions_recruiter_seatholders__1529": {
         "properties": {
           "actor": {
             "description": "The actor in format of urn:li:enterpriseProfile:xxx\n\nDocumented type: String\n\nRequirement: Required",
@@ -42060,7 +42232,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields#candidate-and-application-fields"
       },
-      "Learn_talent_recruiter_system_connect_required_fields_candidate_and_application_fields_1527": {
+      "Learn_talent_recruiter_system_connect_required_fields_candidate_and_application_fields_1534": {
         "properties": {
           "atsCreatedAt": {
             "description": "Date record was created in your ATS\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
@@ -42167,7 +42339,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/required-fields#job-requisitions-with-stages"
       },
-      "Learn_talent_recruiter_system_connect_required_fields_job_requisitions_with_stages_1525": {
+      "Learn_talent_recruiter_system_connect_required_fields_job_requisitions_with_stages_1532": {
         "properties": {
           "atsCreatedAt": {
             "description": "Date stage record was created in your ATS\n\nDocumented type: UTC Epoch Milliseconds\n\nRequirement: Yes",
@@ -42329,7 +42501,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/application-evaluation-receive-push-notifications#request-body-fields"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_application_evaluation_receive_push_notifications_request_body_fields_1535": {
+      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_application_evaluation_receive_push_notifications_request_body_fields_1542": {
         "properties": {
           "expiresAt": {
             "description": "The time when id expires. For REST retrieval with API version 202611, the identifier expires 24 hours after the notification is sent.\n\nDocumented type: Epoch in Milliseconds (UTC)\n\nRequirement: Optional",
@@ -42365,7 +42537,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1537": {
+      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1544": {
         "properties": {
           "applicationEvaluation": {
             "allOf": [
@@ -42408,7 +42580,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1538": {
+      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1545": {
         "properties": {
           "evaluatedAt": {
             "description": "The epoch time (in milliseconds) when an application is evaluated.\n\nDocumented type: Long\n\nRequirement: Yes",
@@ -42502,7 +42674,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1539": {
+      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1546": {
         "properties": {
           "criteria": {
             "description": "The hiring intent criteria that the explanation is for.\n\nDocumented type: String\n\nRequirement: Yes",
@@ -42524,7 +42696,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1540": {
+      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1547": {
         "properties": {
           "applicationEvaluation": {
             "allOf": [
@@ -42562,7 +42734,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1541": {
+      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1548": {
         "properties": {
           "evaluatedAt": {
             "description": "The epoch time (in milliseconds) when an application is evaluated.\n\nDocumented type: Long",
@@ -42643,7 +42815,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1542": {
+      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation__1549": {
         "properties": {
           "criteria": {
             "description": "The hiring intent criteria that the explanation is for.\n\nDocumented type: String",
@@ -42832,7 +43004,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-application-evaluation/exported-application-evaluation#error-response-bodies"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation_error_response_bodies_1554": {
+      "Learn_talent_recruiter_system_connect_retrieve_application_evaluation_exported_application_evaluation_error_response_bodies_1561": {
         "properties": {
           "message": {
             "description": "The error description. Its wording can change.\n\nDocumented type: String",
@@ -42995,7 +43167,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-application-stages#error-response"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_application_stages_error_response_1560": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_application_stages_error_response_1567": {
         "properties": {
           "message": {
             "description": "The description of the error.\n\nDocumented type: String",
@@ -43098,7 +43270,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1572": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1579": {
         "properties": {
           "candidate": {
             "allOf": [
@@ -43152,7 +43324,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1573": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1580": {
         "properties": {
           "candidate": {
             "allOf": [
@@ -43203,7 +43375,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1574": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1581": {
         "properties": {
           "candidate": {
             "allOf": [
@@ -43256,7 +43428,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1577": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1584": {
         "properties": {
           "timeRange": {
             "properties": {
@@ -43277,7 +43449,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1578": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1585": {
         "properties": {
           "count": {
             "description": "The number of results to return.\n\nDocumented type: Integer\n\nRequirement: No",
@@ -43315,7 +43487,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1579": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1586": {
         "properties": {
           "exportType": {
             "description": "Represents the feature that exports the candidate to an external Applicant Tracking System (ATS). You should always provide ONE_CLICK_EXPORT.\n\nDocumented type: Enum\n\nRequirement: Yes",
@@ -43343,7 +43515,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1580": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1587": {
         "properties": {
           "candidate": {
             "allOf": [
@@ -43394,7 +43566,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1581": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1588": {
         "properties": {
           "candidate": {
             "description": "Candidate that was exported and profile is now closed.\n\nDocumented type: PersonUrn in format urn:li:person:{id}\n\nRequirement: Yes",
@@ -43407,7 +43579,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1582": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1589": {
         "properties": {
           "count": {
             "description": "The number of results to return.\n\nDocumented type: Integer\n\nRequirement: No",
@@ -43445,7 +43617,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates#"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1583": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates__1590": {
         "properties": {
           "candidate": {
             "description": "The exported candidate whose LinkedIn member account is now closed.\n\nDocumented type: PersonUrn in format urn:li:person:{id}\n\nRequirement: Yes",
@@ -43913,7 +44085,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile#education-schema"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates_stubprofile_education_schema_1589": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates_stubprofile_education_schema_1596": {
         "properties": {
           "degreeName": {
             "description": "The degree attained at this school.\n\nDocumented type: String\n\nRequirement: No",
@@ -43961,7 +44133,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile#position-schema"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates_stubprofile_position_schema_1591": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates_stubprofile_position_schema_1598": {
         "properties": {
           "companyName": {
             "description": "The company name as entered by the member.\n\nDocumented type: String\n\nRequirement: No",
@@ -44075,7 +44247,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile#stubprofile-fields"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates_stubprofile_stubprofile_fields_1586": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates_stubprofile_stubprofile_fields_1593": {
         "properties": {
           "currentEmployerNames": {
             "description": "The names of the member\u0027s current employers. This field remains empty if none are listed.\n\nDocumented type: string[]\n\nRequirement: Yes",
@@ -44156,7 +44328,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/retrieve-exported-candidates/stubprofile#stubprofile-fields"
       },
-      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates_stubprofile_stubprofile_fields_1587": {
+      "Learn_talent_recruiter_system_connect_retrieve_exported_candidates_stubprofile_stubprofile_fields_1594": {
         "properties": {
           "currentEmployerNames": {
             "description": "The names of the member\u0027s current employers. This field remains empty if none are listed.\n\nDocumented type: string[]\n\nRequirement: Yes",
@@ -44254,7 +44426,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-customer-configuration#"
       },
-      "Learn_talent_recruiter_system_connect_rsc_customer_configuration__1610": {
+      "Learn_talent_recruiter_system_connect_rsc_customer_configuration__1617": {
         "properties": {
           "integrationName": {
             "description": "The customer-facing integration name you supplied\n\nDocumented type: string",
@@ -44561,30 +44733,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
       },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1615": {
-        "enum": [
-          "Bearer {accessToken}"
-        ],
-        "type": "string",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
-      },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1616": {
-        "enum": [
-          "Bearer {token}",
-          "Refer to per-version sample requests below."
-        ],
-        "type": "string",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
-      },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1620": {
-        "enum": [
-          "Bearer {token}",
-          "Refer to per-version sample requests below."
-        ],
-        "type": "string",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
-      },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1621": {
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1622": {
         "enum": [
           "Bearer {accessToken}"
         ],
@@ -44594,37 +44743,22 @@
       "Learn_talent_recruiter_system_connect_rsc_data_deletion__1623": {
         "enum": [
           "Bearer {token}",
-          "202604"
-        ],
-        "type": "string",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
-      },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1624": {
-        "enum": [
-          "Bearer {token}",
-          "202604"
-        ],
-        "type": "string",
-        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
-      },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1625": {
-        "enum": [
-          "Bearer {accessToken}"
+          "Refer to per-version sample requests below."
         ],
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
       },
       "Learn_talent_recruiter_system_connect_rsc_data_deletion__1627": {
         "enum": [
-          "Bearer {accessToken}"
+          "Bearer {token}",
+          "Refer to per-version sample requests below."
         ],
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
       },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1629": {
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1628": {
         "enum": [
-          "Bearer {token}",
-          "202604"
+          "Bearer {accessToken}"
         ],
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
@@ -44652,7 +44786,45 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
       },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1633": {
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1634": {
+        "enum": [
+          "Bearer {accessToken}"
+        ],
+        "type": "string",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
+      },
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1636": {
+        "enum": [
+          "Bearer {token}",
+          "202604"
+        ],
+        "type": "string",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
+      },
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1637": {
+        "enum": [
+          "Bearer {token}",
+          "202604"
+        ],
+        "type": "string",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
+      },
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1638": {
+        "enum": [
+          "Bearer {token}",
+          "202604"
+        ],
+        "type": "string",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
+      },
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1639": {
+        "enum": [
+          "Bearer {accessToken}"
+        ],
+        "type": "string",
+        "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#"
+      },
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion__1640": {
         "enum": [
           "Bearer {accessToken}"
         ],
@@ -44683,7 +44855,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#api-request-headers-14"
       },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion_api_request_headers_1_1613": {
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion_api_request_headers_1_1620": {
         "enum": [
           "Bearer {token}",
           "202604"
@@ -44691,7 +44863,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#api-request-headers-1"
       },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion_api_request_headers_1_1614": {
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion_api_request_headers_1_1621": {
         "enum": [
           "Bearer {accessToken}",
           "202603"
@@ -44721,7 +44893,7 @@
         "type": "string",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-data-deletion#api-request-headers-5"
       },
-      "Learn_talent_recruiter_system_connect_rsc_data_deletion_api_request_headers_5_1619": {
+      "Learn_talent_recruiter_system_connect_rsc_data_deletion_api_request_headers_5_1626": {
         "enum": [
           "Bearer {token}",
           "Refer to per-version sample requests below."
@@ -44750,7 +44922,7 @@
         "type": "object",
         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-plus/recruiter-system-connect-plus-entity-synchronization#error-details-schema"
       },
-      "Learn_talent_recruiter_system_connect_rsc_plus_recruiter_system_connect_plus_entity_synchronization_error_details_schema_1637": {
+      "Learn_talent_recruiter_system_connect_rsc_plus_recruiter_system_connect_plus_entity_synchronization_error_details_schema_1644": {
         "properties": {
           "message": {
             "description": "The human-readable message. The value is Unable to verify entity sync eligibility. Do not parse it.\n\nDocumented type: string\n\nRequirement: Yes",
@@ -246018,17 +246190,35 @@
                         "errors": {
                           "additionalProperties": {
                             "properties": {
+                              "code": {
+                                "description": "The constant error code that defines the category of the error. Please see this section for all possible error codes.\n\nDocumented type: string",
+                                "type": "string"
+                              },
+                              "errorDetailType": {
+                                "description": "Name of the schema for error detail. com.linkedin.common.error.BadRequest is the only available type in this release and more will be added in the future. This field may be absent in certain cases.\n\nDocumented type: string",
+                                "type": "string"
+                              },
+                              "errorDetails": {
+                                "description": "Additional error details. This field may be absent in certain cases.\n\nDocumented type: JSON object"
+                              },
                               "message": {
-                                "type": "string",
-                                "x-linkedin-inferred-from-example": true
+                                "description": "A description of the error.\n\nDocumented type: string",
+                                "type": "string"
+                              },
+                              "serviceErrorCode": {
+                                "description": "A subcode that further classifies the error.\n\nDocumented type: int",
+                                "format": "int32",
+                                "type": "integer"
                               },
                               "status": {
-                                "type": "integer",
-                                "x-linkedin-inferred-from-example": true
+                                "description": "The HTTP status code.\n\nDocumented type: int",
+                                "format": "int32",
+                                "type": "integer"
                               }
                             },
                             "type": "object",
-                            "x-linkedin-inferred-from-example": true
+                            "x-linkedin-schema": "dma_error_responses_error_response",
+                            "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/error-responses#error-response"
                           },
                           "type": "object",
                           "x-linkedin-inferred-from-example": true
@@ -250173,7 +250363,7 @@
                                     "subject"
                                   ],
                                   "type": "object",
-                                  "x-linkedin-schema": "dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_328",
+                                  "x-linkedin-schema": "dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_335",
                                   "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
                                 },
                                 "organization": {
@@ -250258,7 +250448,7 @@
                                 "subject"
                               ],
                               "type": "object",
-                              "x-linkedin-schema": "dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_328",
+                              "x-linkedin-schema": "dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_335",
                               "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
                             }
                           },
@@ -250292,7 +250482,7 @@
                                 "subject"
                               ],
                               "type": "object",
-                              "x-linkedin-schema": "dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_328",
+                              "x-linkedin-schema": "dma_pages_data_portability_settings_organization_authorization_organizationauthorizationactioncriteria_335",
                               "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization#organizationauthorizationactioncriteria"
                             }
                           },
@@ -257406,8 +257596,11 @@
                         "active"
                       ],
                       "type": "object",
-                      "x-linkedin-schema": "dma_pages_data_portability_products_organization_products_sub_schemas_280",
+                      "x-linkedin-schema": "dma_pages_data_portability_products_organization_products_sub_schemas_283",
                       "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products#sub-schemas"
+                    },
+                    "connectApplicationAttributes": {
+                      "description": "Attributes that configure how the product participates in the Connected Apps experience. Only returned when connected application attributes are configured for the product. Developer application URNs in this field can be resolved with the Developer Applications API.Note: Applicable from versions 202611 and later.\n\nDocumented type: ConnectApplicationAttributes\n\nRequirement: No"
                     },
                     "created": {
                       "properties": {
@@ -268875,7 +269068,7 @@
                               "useCase"
                             ],
                             "type": "object",
-                            "x-linkedin-schema": "dma_pages_data_portability_settings_organization_email_domain_mapping_sub_schemas_361",
+                            "x-linkedin-schema": "dma_pages_data_portability_settings_organization_email_domain_mapping_sub_schemas_368",
                             "x-source-url": "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-email-domain-mapping#sub-schemas"
                           },
                           "lastModified": {
@@ -309025,7 +309218,7 @@
                           }
                         },
                         "type": "object",
-                        "x-linkedin-schema": "talent_crm_connect_retrieve_crm_exported_candidates__1023",
+                        "x-linkedin-schema": "talent_crm_connect_retrieve_crm_exported_candidates__1030",
                         "x-source-url": "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/retrieve-crm-exported-candidates#"
                       },
                       "type": "array"

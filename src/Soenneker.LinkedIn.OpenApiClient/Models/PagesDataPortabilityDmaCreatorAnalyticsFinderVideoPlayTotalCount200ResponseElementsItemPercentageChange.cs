@@ -26,7 +26,7 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Represents what the percentage change value is calculated against. Possible values are PREVIOUS_PERIOD: indicates the percentage is calculated against the previous period of the date range in CreatorAnalyticsDataPoint. For example, if the dateRange in the CreatorAnalyticsDataPoint is 7 days from 2020-01-08 to 2020-01-14, the percentage is calculated against the previous period with the same number of days: 2020-01-01 to 2020-01-07Documented type: enumRequirement: Yes</summary>
+        /// <summary>The comparedTo property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.LinkedIn.OpenApiClient.Models.PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponseElementsItemPercentageChangeComparedTo? ComparedTo { get => _explicitNullValueComparedTo; set { _explicitNullValueComparedTo = value; AdditionalData?.Remove("comparedTo"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("comparedTo"); else _explicitNullProperties?.Remove("comparedTo"); } }

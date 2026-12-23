@@ -9,6 +9,7 @@
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/content/ingested-content-summaries",
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-data-portability-overview",
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/pages-profiles/organizational-page-profiles",
+    "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/developer-applications",
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products",
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/recent-changes",
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/settings/organization-authorization",
@@ -16,7 +17,8 @@
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/skills",
     "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/taxonomy/titles",
     "https://learn.microsoft.com/en-us/linkedin/dma/versioning",
-    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-access-control-by-role"
+    "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/organization-access-control-by-role",
+    "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/object-types"
   ],
   "Blocks": [
     {
@@ -984,6 +986,32 @@
             "Links": [],
             "Values": []
           }
+        ],
+        [
+          {
+            "Text": "connectApplicationAttributes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ConnectApplicationAttributes",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products?view=li-dma-data-portability-2026-11\u0026tabs=http%2Cnon-obfuscated#connectapplicationattributes"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Attributes that configure how the product participates in the Connected Apps experience. Only returned when connected application attributes are configured for the product. Developer application URNs in this field can be resolved with the Developer Applications API.Note: Applicable from versions 202611 and later.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/developer-applications?view=li-dma-data-portability-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
         ]
       ]
     },
@@ -1930,6 +1958,441 @@
           },
           {
             "Text": "Yes",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Sub Schemas",
+      "Anchor": "sub-schemas",
+      "SectionPath": [
+        "Permissions",
+        "Schema",
+        "Sub Schemas"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Format",
+        "Description",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "enabledToBeAdded",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whether this product appears in the list of connected applications available for members to add. Default value is false.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "allowsCapabilityStatement",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Boolean",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whether this connected application can provide capability statements. Default value is false.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "allowedDeliverables",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Array[ConnectedAppDeliverableType]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Deprecated. Use allowedDeliverablesSettings. Deliverable types this connected application is allowed to provide. Value enums include: UNKNOWNLANGUAGE_SCOREPROJECTCERTIFICATION",
+            "Links": [],
+            "Values": [
+              "UNKNOWN",
+              "LANGUAGE_SCORE",
+              "PROJECT",
+              "CERTIFICATION"
+            ]
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "partnerAttributes",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "union[thirdPartyPartnerAttributes: ThirdPartyPartnerAttributes, firstPartyPartnerAttributes: FirstPartyPartnerAttributes]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products?view=li-dma-data-portability-2026-11\u0026tabs=http%2Cnon-obfuscated#thirdpartypartnerattributes",
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products?view=li-dma-data-portability-2026-11\u0026tabs=http%2Cnon-obfuscated#firstpartypartnerattributes"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Partner-specific attributes for the connected application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "subtitleForConnectedApps",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "MultiLocaleString",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/object-types?view=li-dma-data-portability-2026-11#multilocalestring"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Localized subtitle displayed for the connected application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "learnMoreUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "URL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "URL where members can learn more about the connected application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "allowedDeliverablesSettings",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Array[ConnectedAppAllowedDeliverableSettings]",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/organization-products?view=li-dma-data-portability-2026-11\u0026tabs=http%2Cnon-obfuscated#connectedappalloweddeliverablesettings"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "Deliverable-specific settings supported by the connected application.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "allowedConnectedAppActivityLabelKeys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Array[String]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Activity label keys that the connected application can use.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "allowedProjectDeliverableActivityLabelKeys",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Array[String]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Project deliverable activity label keys that the connected application can use.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "authRedirectUrl",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "URL",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "URL used to redirect members during connected application authorization.",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Sub Schemas",
+      "Anchor": "sub-schemas",
+      "SectionPath": [
+        "Permissions",
+        "Schema",
+        "Sub Schemas"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Format",
+        "Description",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "primaryDeveloperApplicationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DeveloperApplicationUrn",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The primary developer application (urn:li:developerApplication:{ID}) used by the connected application. The {ID} can be resolved via the Developer Applications API.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/developer-applications?view=li-dma-data-portability-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "secondaryDeveloperApplicationUrns",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Array[DeveloperApplicationUrn]",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Additional developer applications (urn:li:developerApplication:{ID}) used by the connected application. Each {ID} can be resolved via the Developer Applications API.",
+            "Links": [
+              "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/products/developer-applications?view=li-dma-data-portability-2026-11"
+            ],
+            "Values": []
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Sub Schemas",
+      "Anchor": "sub-schemas",
+      "SectionPath": [
+        "Permissions",
+        "Schema",
+        "Sub Schemas"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Format",
+        "Description",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "firstPartyPartnerType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "FirstPartyPartnerType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The type of first-party partner associated with the connected application. Value enums include: UNKNOWNRECRUITER",
+            "Links": [],
+            "Values": [
+              "UNKNOWN",
+              "RECRUITER"
+            ]
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ]
+      ]
+    },
+    {
+      "Kind": "table",
+      "Section": "Sub Schemas",
+      "Anchor": "sub-schemas",
+      "SectionPath": [
+        "Permissions",
+        "Schema",
+        "Sub Schemas"
+      ],
+      "Text": "",
+      "Headers": [
+        "Field",
+        "Format",
+        "Description",
+        "Required"
+      ],
+      "Rows": [
+        [
+          {
+            "Text": "profileComponentType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "ConnectedAppDeliverableType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "The profile component type this connected application is allowed to provide. Value enums include: UNKNOWNLANGUAGE_SCORE: a verified score on the member\u0027s Languages profile sectionPROJECT: an entry in the member\u0027s Projects profile sectionCERTIFICATION: an entry in the member\u0027s Licenses \u0026 Certifications profile section",
+            "Links": [],
+            "Values": [
+              "UNKNOWN",
+              "LANGUAGE_SCORE: a verified score on the member\u0027s Languages profile section",
+              "PROJECT: an entry in the member\u0027s Projects profile section",
+              "CERTIFICATION: an entry in the member\u0027s Licenses \u0026 Certifications profile section"
+            ]
+          },
+          {
+            "Text": "No",
+            "Links": [],
+            "Values": []
+          }
+        ],
+        [
+          {
+            "Text": "deliverableSyncType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "DeliverableSyncType",
+            "Links": [],
+            "Values": []
+          },
+          {
+            "Text": "Whether this deliverable is synced from the partner. Value enums include: UNKNOWNSYNCED: the deliverable is synced from the partnerUNSYNCED: the deliverable is not synced from the partnerBOTH: the deliverable can be either synced or unsynced",
+            "Links": [],
+            "Values": [
+              "UNKNOWN",
+              "SYNCED: the deliverable is synced from the partner",
+              "UNSYNCED: the deliverable is not synced from the partner",
+              "BOTH: the deliverable can be either synced or unsynced"
+            ]
+          },
+          {
+            "Text": "No",
             "Links": [],
             "Values": []
           }

@@ -7,92 +7,25 @@ using System.IO;
 using System;
 namespace Soenneker.LinkedIn.OpenApiClient.Models
 {
-    /// <summary>
-    /// Represents what the percentage change value is calculated against. Possible values are PREVIOUS_PERIOD: indicates the percentage is calculated against the previous period of the date range in CreatorAnalyticsDataPoint. For example, if the dateRange in the CreatorAnalyticsDataPoint is 7 days from 2020-01-08 to 2020-01-14, the percentage is calculated against the previous period with the same number of days: 2020-01-01 to 2020-01-07Documented type: enumRequirement: Yes
-    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponseElementsItemPercentageChangeComparedTo : IAdditionalDataHolder, IParsable
-    , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
+    #pragma warning disable CS1591
+    public partial class PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponseElementsItemPercentageChangeComparedTo : global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsPercentagechangeComparedTo, IParsable
+    #pragma warning restore CS1591
+    {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
-        public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
+        public override void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("dateRange") is null) { _explicitNullValueDateRange = default!; _explicitNullProperties?.Remove("dateRange"); }
-            else if (parseNode.GetChildNode("dateRange") is { } nullNodeDateRange && nullNodeDateRange.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DateRange = null;
-            if (parseNode.GetChildNode("demographicDimension") is null) { _explicitNullValueDemographicDimension = default!; _explicitNullProperties?.Remove("demographicDimension"); }
-            else if (parseNode.GetChildNode("demographicDimension") is { } nullNodeDemographicDimension && nullNodeDemographicDimension.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DemographicDimension = null;
-            if (parseNode.GetChildNode("metric") is null) { _explicitNullValueMetric = default!; _explicitNullProperties?.Remove("metric"); }
-            else if (parseNode.GetChildNode("metric") is { } nullNodeMetric && nullNodeMetric.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Metric = null;
-            if (parseNode.GetChildNode("percentageChange") is null) { _explicitNullValuePercentageChange = default!; _explicitNullProperties?.Remove("percentageChange"); }
-            else if (parseNode.GetChildNode("percentageChange") is { } nullNodePercentageChange && nullNodePercentageChange.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PercentageChange = null;
-            if (parseNode.GetChildNode("targetEntity") is null) { _explicitNullValueTargetEntity = default!; _explicitNullProperties?.Remove("targetEntity"); }
-            else if (parseNode.GetChildNode("targetEntity") is { } nullNodeTargetEntity && nullNodeTargetEntity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetEntity = null;
-            if (parseNode.GetChildNode("value") is null) { _explicitNullValueValue = default!; _explicitNullProperties?.Remove("value"); }
-            else if (parseNode.GetChildNode("value") is { } nullNodeValue && nullNodeValue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Value = null;
+            base.CaptureExplicitNulls(parseNode);
         }
 
-        /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
-        public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The date range that the analytics data point represents. If the value covers the whole analytics data retention period of the target entity, this field is not set.Documented type: DateRangeRequirement: No</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDateRange? DateRange { get => _explicitNullValueDateRange; set { _explicitNullValueDateRange = value; AdditionalData?.Remove("dateRange"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dateRange"); else _explicitNullProperties?.Remove("dateRange"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDateRange? _explicitNullValueDateRange = default!;
-#nullable restore
-#else
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDateRange DateRange { get => _explicitNullValueDateRange; set { _explicitNullValueDateRange = value; AdditionalData?.Remove("dateRange"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dateRange"); else _explicitNullProperties?.Remove("dateRange"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDateRange _explicitNullValueDateRange = default!;
-#endif
-        /// <summary>The dimension of the analytics data point. The field is present only if the requested queryType is ACTOR_DEMOGRAPHICSDocumented type: DemographicDimensionRequirement: No</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDemographicDimension? DemographicDimension { get => _explicitNullValueDemographicDimension; set { _explicitNullValueDemographicDimension = value; AdditionalData?.Remove("demographicDimension"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("demographicDimension"); else _explicitNullProperties?.Remove("demographicDimension"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDemographicDimension? _explicitNullValueDemographicDimension = default!;
-#nullable restore
-#else
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDemographicDimension DemographicDimension { get => _explicitNullValueDemographicDimension; set { _explicitNullValueDemographicDimension = value; AdditionalData?.Remove("demographicDimension"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("demographicDimension"); else _explicitNullProperties?.Remove("demographicDimension"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDemographicDimension _explicitNullValueDemographicDimension = default!;
-#endif
-        /// <summary>The metric type of analytics data point represents. Possible values are VIDEO_PLAYVIDEO_WATCH_TIMEARTICLE_VIEWNEWSLETTER_ARTICLE_VIEWNEWSLETTER_IMPRESSIONNEWSLETTER_SUBSCRIBERNEWSLETTER_ENGAGEMENTVIDEO_VIEWERARTICLE_VIEWERDocumented type: enumRequirement: Yes</summary>
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointMetric? Metric { get => _explicitNullValueMetric; set { _explicitNullValueMetric = value; AdditionalData?.Remove("metric"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metric"); else _explicitNullProperties?.Remove("metric"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointMetric? _explicitNullValueMetric = default!;
-        /// <summary>The percentage change of the analytics data point. The field is missing if the percentage change is not available.Documented type: PercentageChangeRequirement: No</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointPercentageChange? PercentageChange { get => _explicitNullValuePercentageChange; set { _explicitNullValuePercentageChange = value; AdditionalData?.Remove("percentageChange"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("percentageChange"); else _explicitNullProperties?.Remove("percentageChange"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointPercentageChange? _explicitNullValuePercentageChange = default!;
-#nullable restore
-#else
-        public global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointPercentageChange PercentageChange { get => _explicitNullValuePercentageChange; set { _explicitNullValuePercentageChange = value; AdditionalData?.Remove("percentageChange"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("percentageChange"); else _explicitNullProperties?.Remove("percentageChange"); } }
-        private global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointPercentageChange _explicitNullValuePercentageChange = default!;
-#endif
-        /// <summary>The target entity that the analytics data point is for. The URN type is determined by the content type:If the data point is for a video, this field is a ugc post URN (urn:li:ugcPost:123)If the data point is for an article, this field is an article URN (urn:li:article:123 or urn:li:linkedArticleUrn:456)If the data point is for a newsletter, this field is an contentSeries URN (urn:li:contentSeries:123)Documented type: URNRequirement: Yes</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? TargetEntity { get => _explicitNullValueTargetEntity; set { _explicitNullValueTargetEntity = value; AdditionalData?.Remove("targetEntity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("targetEntity"); else _explicitNullProperties?.Remove("targetEntity"); } }
-        private string? _explicitNullValueTargetEntity = default!;
-#nullable restore
-#else
-        public string TargetEntity { get => _explicitNullValueTargetEntity; set { _explicitNullValueTargetEntity = value; AdditionalData?.Remove("targetEntity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("targetEntity"); else _explicitNullProperties?.Remove("targetEntity"); } }
-        private string _explicitNullValueTargetEntity = default!;
-#endif
-        /// <summary>The value of the analytics data point. It is either an integer count or a float percentage number.Documented type: Union [count: long, percentage: float]Requirement: Yes</summary>
-        public long? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; AdditionalData?.Remove("value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private long? _explicitNullValueValue = default!;
-        /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.LinkedIn.OpenApiClient.Models.PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponseElementsItemPercentageChangeComparedTo"/> and sets the default values.
-        /// </summary>
-        public PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponseElementsItemPercentageChangeComparedTo()
-        {
-            AdditionalData = new Dictionary<string, object>();
-        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.LinkedIn.OpenApiClient.Models.PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponseElementsItemPercentageChangeComparedTo"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.LinkedIn.OpenApiClient.Models.PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponseElementsItemPercentageChangeComparedTo CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static new global::Soenneker.LinkedIn.OpenApiClient.Models.PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponseElementsItemPercentageChangeComparedTo CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
             return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.LinkedIn.OpenApiClient.Models.PagesDataPortabilityDmaCreatorAnalyticsFinderVideoPlayTotalCount200ResponseElementsItemPercentageChangeComparedTo(), parseNode);
@@ -101,33 +34,21 @@ namespace Soenneker.LinkedIn.OpenApiClient.Models
         /// The deserialization information for the current model
         /// </summary>
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
-        public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
+        public override IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
-                { "dateRange", n => { DateRange = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDateRange>(global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDateRange.CreateFromDiscriminatorValue); } },
-                { "demographicDimension", n => { DemographicDimension = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDemographicDimension>(global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDemographicDimension.CreateFromDiscriminatorValue); } },
-                { "metric", n => { var parsed = n.GetEnumValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointMetric>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMetric = default; _explicitNullProperties?.Remove("metric"); AdditionalData["metric"] = unknown; } else { Metric = parsed; AdditionalData.Remove("metric"); } } },
-                { "percentageChange", n => { PercentageChange = n.GetObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointPercentageChange>(global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointPercentageChange.CreateFromDiscriminatorValue); } },
-                { "targetEntity", n => { TargetEntity = n.GetStringValue(); } },
-                { "value", n => { Value = n.GetLongValue(); } },
             };
         }
         /// <summary>
         /// Serializes information the current object
         /// </summary>
         /// <param name="writer">Serialization writer to use to serialize this model</param>
-        public virtual void Serialize(ISerializationWriter writer)
+        public override void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDateRange>("dateRange", DateRange);
-            writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointDemographicDimension>("demographicDimension", DemographicDimension);
-            writer.WriteEnumValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointMetric>("metric", Metric);
-            writer.WriteObjectValue<global::Soenneker.LinkedIn.OpenApiClient.Models.LearnDmaPagesDataPortabilityAnalyticsCreatorAnalyticsCreatoranalyticsdatapointPercentageChange>("percentageChange", PercentageChange);
-            writer.WriteStringValue("targetEntity", TargetEntity);
-            writer.WriteLongValue("value", Value);
-            if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
-            writer.WriteAdditionalData(AdditionalData);
+            base.Serialize(writer);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            
         }
     }
 }
