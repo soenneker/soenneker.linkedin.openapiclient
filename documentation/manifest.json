@@ -1388,7 +1388,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api": {
     "error": null,
     "file": "900f8e2ecc020ef34ba6876c.json",
-    "sha256": "30fd8f4ea1f54761cd6f8ea288119b1a20c41904d0282b28450ecafa38e6678f",
+    "sha256": "0413c0d93134b9f60c510bd7ef5ce71b6751c26c66a8950903baabcc731729f4",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/company-intelligence-overview": {
@@ -1508,7 +1508,7 @@
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/company-search": {
     "error": null,
     "file": "2fe4c53e786da55f090297d7.json",
-    "sha256": "dc57848be7e07309509df9dd212a1e7e224838bc2068f10a1d49ecc2dee75a26",
+    "sha256": "e428ad4c255e78fd88328972135546f7f09b96efde5d918dca1e04f8c061a119",
     "version": "li-lms-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/follower-statistics": {
@@ -3578,7 +3578,7 @@
   "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview": {
     "error": null,
     "file": "87c9e661438d9bea560e664f.json",
-    "sha256": "804a4d1148e16a8389c9ac59a0244d8313cc047b2f7b7c90a131a270ddac16bf",
+    "sha256": "35a888a4fabb99c03826cf59731fd33f71f8da60ccdf2a24768620737266ebf7",
     "version": "li-lts-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-release-notes": {
@@ -3812,7 +3812,7 @@
   "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes": {
     "error": null,
     "file": "466bdc80c80613a174ea688e.json",
-    "sha256": "e55870069e8fd3f5f69e4d7277f01db48494552fa5edf1863c6b8c03a2c2290a",
+    "sha256": "5e5ba785b89c63272da484539cb42245bdab7c33a27814a362ae8ae19b55947a",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/retrieve-crm-exported-candidates": {
