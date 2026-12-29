@@ -4,20 +4,10 @@
   "Version": "li-lts-2026-11",
   "Error": null,
   "Links": [
-    "https://learn.microsoft.com/en-us/linkedin/talent/",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-certification",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-connect-overview",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-customer-configuration",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-error-handling",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-integration-types",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
     "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/sync-crm-candidates",
-    "https://learn.microsoft.com/en-us/linkedin/talent/lts-glossary-terms",
-    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/provisioning-api",
-    "https://learn.microsoft.com/en-us/linkedin/talent/migrations",
-    "https://learn.microsoft.com/en-us/linkedin/talent/release-notes",
-    "https://learn.microsoft.com/en-us/linkedin/talent/versioning"
+    "https://learn.microsoft.com/en-us/linkedin/talent/middleware-platform/provisioning-api"
   ],
   "Blocks": [
     {

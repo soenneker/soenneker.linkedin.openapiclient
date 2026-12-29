@@ -1,9 +1,15 @@
 {
   "ChangedPages": [
+    "https://learn.microsoft.com/en-us/linkedin/learning/",
     "https://learn.microsoft.com/en-us/linkedin/marketing/account-intel/account-intel-api",
     "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/organizations/company-search",
-    "https://learn.microsoft.com/en-us/linkedin/talent/apply-connect/apply-connect-overview",
-    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes"
+    "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/best-practices/application-development",
+    "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/country-codes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-profile-plugin",
+    "https://learn.microsoft.com/en-us/linkedin/talent/crm-connect/crm-release-notes",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module4",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-cert-module6",
+    "https://learn.microsoft.com/en-us/linkedin/talent/recruiter-system-connect/rsc-release-notes"
   ],
   "ChangedPostmanCollections": [],
   "PostmanFetchIssues": [
