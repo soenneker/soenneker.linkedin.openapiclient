@@ -236,7 +236,7 @@
   "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/live-video/live-video-scheduled-live": {
     "error": null,
     "file": "d272cfdb19f2bb01ffd7cf3e.json",
-    "sha256": "b83168ff9fc529cc818d70ab24ff2ac138d3eb1d1a8fd63de185c886639eca6a",
+    "sha256": "5f51d2b9631eb27546244094cc4300e67ec6b9e383fb61918b2c21575f6d1e05",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/live-video/live-video-spontaneous-migration": {
@@ -548,7 +548,7 @@
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/employer-brand/organization-targeted-contents": {
     "error": null,
     "file": "032d60b452825bf42faf1a16.json",
-    "sha256": "cb679d41135de5daf105df36dcc09f48933f1fe53860e5ee5cb89f6b48f292c9",
+    "sha256": "0be050064243a70029ef504d7552316dc82fca3ffa6c01494f76eeb4bc9c8b6a",
     "version": "li-dma-data-portability-2026-11"
   },
   "https://learn.microsoft.com/en-us/linkedin/dma/pages-data-portability/employer-brand/organization-workplace-policies": {
@@ -3122,7 +3122,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/references/reference-tables/language-codes": {
     "error": null,
     "file": "c406c11b315229fcc7b3fd6c.json",
-    "sha256": "d4aaad54234205f0fd944ca5924b42fea99c4da293738d88c72bd10763af5b3f",
+    "sha256": "022d210d3a3ce38906b20a40714ffe0e584d088091c43d0ccc81ecfec4eb59bf",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/references/v2": {
@@ -3236,7 +3236,7 @@
   "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/object-types": {
     "error": null,
     "file": "ae2de4e7959824577bc0ffa5.json",
-    "sha256": "5fb1aacd8b623a9b0b5083f8222858a74502647341d4857e35d74c075eee8d64",
+    "sha256": "90a0c3a7e70b3a8a29c971457f945e632f1ea6510ca0256de6d50a33261192af",
     "version": ""
   },
   "https://learn.microsoft.com/en-us/linkedin/shared/references/v2/profile": {

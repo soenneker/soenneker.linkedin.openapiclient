@@ -253,7 +253,7 @@
         "How to Obtain Query Parameters?",
         "Step 2: Get Targeted Content URNs"
       ],
-      "Text": "Construct the organizationTargetedContentUrn directly using this format:\n Copy urn:li:organizationTargetedContent:(urn:li:organization:{ORG_ID},{TARGETED_CONTENT_ID})\n\n\nUse the Organization Content Revisions API to retrieve all content revisions for an organization. This includes the targeted content configurations and their IDs.",
+      "Text": "Construct the organizationTargetedContentUrn directly using this format:\nurn:li:organizationTargetedContent:(urn:li:organization:{ORG_ID},{TARGETED_CONTENT_ID})\n\n\nUse the Organization Content Revisions API to retrieve all content revisions for an organization. This includes the targeted content configurations and their IDs.",
       "Headers": [],
       "Rows": []
     },
